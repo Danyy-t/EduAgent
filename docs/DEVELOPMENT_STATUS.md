@@ -1,63 +1,62 @@
 # EduAgent — состояние разработки
 
-Обновлено: 2026-12-11. Текущий этап: **v0.3.1 Local AI Integration — код стабилизирован; повторная приёмка реального Ollama после обновления benchmark ожидает запуска на host**.
+Обновлено: 2026-12-11. **Принятый этап: v0.3.1 Local AI Integration. Текущий этап: v0.3.2 Multimodal Understanding, реализация готова к проверке на целевом Windows host.**
 
 ## Актуальное состояние
 
-- Сохранён Extraction Engine v0.2.7. Документные и мультимедийные извлекатели не переписывались.
-- Локальная конфигурация `configs/local.yaml` использует Ollama по loopback; модель и роли задаются конфигурацией. Для рабочего профиля запрещены платные API, cloud provider, облачный fallback и автоматическая загрузка моделей. В `OllamaProvider` выключены redirects и HTTP proxy из окружения.
-- `MaterialEnvelope` собирается командой `prepare` и сохраняет идентификаторы источников, файлы, блоки, таблицы, медиаартефакты и provenance без включения больших бинарных данных.
-- Ollama adapter поддерживает `/api/version`, `/api/tags`, `/api/show`, `/api/chat`, текст, структурированные ответы с JSON Schema и локальные изображения. Ollama-reported capability проверяется для completion и vision.
-- Структурированный результат проходит Pydantic-проверку. Неполные ответы и `done_reason=length` не считаются успехом. Генерационные counters Ollama сохраняются; скорость токенов не рассчитывается из шумных однократных/микроскопических измерений.
-- AI cache атомарный и привязан к содержимому, модели/digest, параметрам генерации, типу операции и версиям prompt/schema. Локальный Ollama cache обходится, если digest нельзя установить. Повреждённые или невалидные результаты не становятся cache hit. Семантический cache требует явной версии quality validator. `force` выполняет свежий запрос.
-- Структурная валидность и семантическая проверка разделены. Benchmark quality validator сохраняет исходный ответ модели, отмечает прошедшие/непрошедшие проверки, а семантически не прошедший ответ не записывает как пригодный cache result.
-- Benchmark v2 охватывает краткий русский ответ, три синтетических примера из разных дисциплин, Vision, повтор кэшированного текстового запроса и реакцию на `num_predict=1`. Он пишет в `benchmark_latest.json` по умолчанию и не перезаписывает исторический `benchmark.json`.
-- Тестовое изображение сформировано заново локально; подписи центрируются и подгоняются под область фигур.
+### v0.3.1 Local AI Integration — принято пользователем
 
-## Проверки в текущем рабочем окружении
+- Пользовательский офлайн-прогон: 61 passed, 0 failed, 0 skipped, 5 предупреждений SWIG/PyMuPDF, 5.16 с.
+- Ollama 0.40.21 и `qwen3.5:4b` проверены пользователем: русскоязычный текстовый запрос, структурированный JSON, локальный Vision, cache hit без повторного вызова и корректный partial на лимите генерации.
+- Пользовательский benchmark v2: 46.484 с. Фактический результат [benchmark_v2.json](demo_local_ai/benchmark_v2.json), SHA-256 `4C93F042C54F211639836E732D0A1091AA804DFED2A8314033FD8F3B928E6333`. Этот принятый результат сохранён без изменений.
 
-- Python `.venv`: 3.12.10; системные FFmpeg/FFprobe заданы через `EDUAGENT_FFMPEG` и `EDUAGENT_FFPROBE`.
-- Полный pytest после изменений: **61 passed, 0 failed, 0 skipped, 5 warnings за 5.08 с**. Пять предупреждений — SWIG/PyMuPDF deprecation warnings при document fixture tests.
-- `configs/local.yaml` повторно принят CLI строгой проверкой конфигурации после всех изменений.
-- `compileall` прошёл для `src` и `scripts`.
-- Новый benchmark действительно запущен, но sandbox запретил подключение к `127.0.0.1:11434` (`WinError 10013`). Результат зафиксирован в `docs/demo_local_ai/benchmark_codex_environment.json` со статусом `preflight_status=unavailable`; это не результат работы модели.
-- Один промежуточный полный прогон дал разовый отказ проверки встроенного PPTX-видео; тест прошёл отдельно и затем ещё раз в полном успешном запуске. Последний полный запуск использовал явные пути FFmpeg/FFprobe и не имел пропусков.
-- Новые синтетические материалы benchmark лежат в `tests/fixtures/ai_quality_cases.json`; промпт — `prompts/v2/benchmark_lesson_card.txt`.
+### v0.3.2 Multimodal Understanding — реализовано, host inference не подтверждён
 
-## Подтверждённые пользователем host результаты до текущих изменений
+- Добавлены типизированные результаты OCR, ASR, Vision и EnrichedMaterial; обогащение сохраняет исходный envelope и происхождение source/root/parent/artifact, страницу, frame и временные отметки.
+- Добавлен Tesseract адаптер: локальный executable, проверка `rus`/`eng` traineddata, TSV-блоки и координаты, confidence, Pillow preprocessing, размер/таймаут, атомарное кэширование.
+- Добавлен Faster Whisper адаптер: только CPU/int8, исключительно локальный каталог модели, `local_files_only=True`, проверка `config.json` и `model.bin`, временные метки слов, overlap merge, worker timeout/terminate; автоматической загрузки модели нет.
+- Vision использует локальный Ollama provider, существующий структурированный JSON контракт и AI cache; исходники не перезаписываются. Проверяется хеш, формат, размеры и лимиты кадров/объектов. Кэшируемая операция сохраняет provenance.
+- Оркестратор применяет общий бюджет, различает unavailable/skipped/empty/low_quality и partial, продолжает обработку материалов после единичных ошибок.
+- Добавлены локальный генератор воспроизводимых image/PDF/DOCX/video fixtures, benchmark OCR/ASR/Vision, русская инструкция записи речи и integration-contract тесты.
+- Benchmark скрипт пишет summary JSON отдельно от каталогов first/repeat; smoke-запуск обнаружил и исправил прежнюю коллизию пути summary с артефактами прогонов.
 
-Пользователь подтвердил Ollama 0.40.21, установленную `qwen3.5:4b`, реальную генерацию текста и JSON API, а также реальное распознавание красного круга и синего прямоугольника. Host pytest на тогдашнем коде: **56 passed, 0 failed, 0 skipped, 5 warnings за 5.36 с**.
+## Проверки текущего рабочего окружения
 
-Ранее полученный `docs/demo_local_ai/benchmark.json` сохранён байт-в-байт в `docs/demo_local_ai/history/benchmark_host_acceptance_2026-12-10.json` (SHA-256: `68337CD813336DAFB0C586072D55228177EEB751F119ABA42179BDCFE0CC3406`). Это историческая фактическая запись. Она показала структурно валидный, но семантически неверный lesson card: `subject` был названием метода, а `topic` — «Определение и назначение». Vision распознал обе фигуры. Повтор структурного результата был cache hit, хотя смысловая проверка провалилась; код benchmark/cache теперь исправлен, но обновлённый host benchmark ещё не запускался.
+- Python 3.12.10, существующий `.venv`; `compileall` прошёл.
+- Полный pytest после реализации: **73 passed, 0 failed, 0 skipped, 5 предупреждений SWIG/PyMuPDF за 7.18 с.**
+- CLI `config validate`, `doctor`, `enrich --help`, benchmark `--help` и генератор fixtures запускаются. `doctor` обнаруживает Python и конфигурацию; Tesseract отсутствует, Faster Whisper ASR выключен, оба компонента диагностируются как необязательные.
+- Реальный sandbox benchmark на одном envelope завершился за 0.367 с в первом и 0.096 с в повторном прогоне; материал partial. Пять OCR операций получили `unavailable` (Tesseract не найден), пять Vision операций `failed` (Ollama loopback заблокирован, capabilities не подтверждены), ASR не запускался. Cache hit/miss = 0/0, model calls = 0. WER/CER недоступны: тестовый speech WAV не создан. Это не benchmark модели и не подтверждение OCR/ASR/Vision inference. JSON: [codex_environment_run.json](demo_multimodal/codex_environment_run.json); операции сохранены в соседней папке `_runs`.
+- Локальная Ollama в sandbox недоступна (`WinError 10013`); повторный v0.3.2 Vision smoke на реальной модели не выполнен. Ранее подтверждённые v0.3.1 результаты остаются в сохранённом benchmark выше.
+- Tesseract, Faster Whisper пакет и Whisper веса не устанавливались. Генератор не нашёл доступный русскоязычный Windows SAPI голос, поэтому видео fixture без звука и не годится для проверки распознавания речи.
+- Попытка обновить `uv.lock` не удалась из-за отсутствующих offline package index metadata и заблокированной сети PyPI. После добавления optional `asr` extra lock нужно пересоздать на host с доступом к индексу.
 
-Предыдущая host-проверка подтвердила старый benchmark и старый fixture, но не закрывает проверку улучшенного prompt v2, multi-discipline quality cases, force, digest fallback и обновлённого cache поведения.
-
-## Host-приёмка, которую осталось выполнить
-
-В PowerShell из корня проекта при запущенном Ollama и установленной модели:
+## Команды целевого Windows host
 
 ```powershell
 $env:OLLAMA_NO_CLOUD = "1"
+$env:EDUAGENT_FFMPEG = (Get-Command ffmpeg).Source
+$env:EDUAGENT_FFPROBE = (Get-Command ffprobe).Source
+.\.venv\Scripts\python.exe -m pytest -v --basetemp .pytest-tmp
 .\.venv\Scripts\eduagent.exe config validate --config configs\local.yaml
-.\.venv\Scripts\eduagent.exe ai doctor --config configs\local.yaml
+.\.venv\Scripts\eduagent.exe doctor --config configs\local.yaml
 .\.venv\Scripts\eduagent.exe ai doctor --config configs\local.yaml --test-request
-.\.venv\Scripts\python.exe scripts\create_local_ai_demo.py
-.\.venv\Scripts\python.exe scripts\benchmark_ollama.py --config configs\local.yaml --output docs\demo_local_ai\benchmark_v2.json --max-seconds 900 --force
+.\.venv\Scripts\python.exe scripts\generate_multimodal_fixtures.py
+.\.venv\Scripts\python.exe scripts\benchmark_multimodal.py --config configs\local.yaml --envelopes-dir docs\demo_ai_foundation\material_envelopes --output docs\demo_multimodal\benchmark_host.json --limit 4 --budget-seconds 5400
+.\.venv\Scripts\eduagent.exe enrich --config configs\local.yaml --envelopes-dir docs\demo_ai_foundation\material_envelopes --output docs\demo_multimodal\enriched_host
 ```
 
-Просмотреть каждый `structured_quality_cases[*]`: `structural_status` и `semantic_quality_status` — независимые сигналы. Требовать реальные subject/topic matches, обе true Vision-проверки, и cache hit без model call только для результата, прошедшего quality checks. Для полной offline-приёмки повторить тесты с отключённой внешней сетью; одного `OLLAMA_NO_CLOUD=1` и loopback-URL для такой гарантии недостаточно.
+Для реального OCR установить Tesseract 5 с `rus` и `eng` traineddata. Для ASR сначала `uv lock`, затем `uv sync --extra documents --extra local-ai --extra asr --extra test`; предварительно сохранить multilingual модель `Systran/faster-whisper-base` в `models/faster-whisper-base`, включить `multimodal.asr.enabled: true`, проверить наличие `config.json`, `model.bin` и `tokenizer.json`. Задать SHA-совместимый локальный speech reference для WER/CER. Не использовать тишину как ASR подтверждение.
 
-## Известные ограничения и backlog
+## Ограничения и критерий перехода
 
-- Реальная проверка Ollama после новых изменений и отключённой внешней сети ещё не выполнена в этой среде.
-- Качество локальной модели не гарантируется схемой JSON; требуется ручная/правиловая проверка предметных ожиданий в последующих агентах.
-- Performance на соревновательном i7-8700 не измерена; домашняя скорость не переносится на другое оборудование.
-- OCR/Tesseract, ASR/Faster Whisper, полноценные analysis/moderation/generation agents, embeddings, PostgreSQL, education graph, reports, UI и portable bundle относятся к следующим этапам.
-- Extraction backlog: строгая квота временного диска до записи, scene detection, pHash, дополнительное покрытие редких форматов и потоков.
+v0.3.2 проходит модульные и mock/contract проверки, но реальный host OCR, ASR, обновлённый Vision запрос и полный benchmark ещё должны быть проверены пользователем. Не считать текущий этап принятым до реального host результата для установленных компонентов. Следующий этап v0.3.3 не начат.
 
 ## История
 
-- v0.3.1 AI Foundation до живой интеграции: 45 passed; созданы MaterialEnvelope, contracts, структурированный разбор, cache и prompts v1.
-- v0.2.7 Extraction Stabilization принято: 40 passed; рекурсивный cache и смешанный набор подтверждены пользователем.
-- v0.2.3 Audio & Video принято: 27 passed; пользователь подтвердил видео 8 секунд, 9 кадров и 2 аудиосегмента.
-- v0.1.1 Core Validation принято: 9 тестов, CLI и uv.lock.
+- v0.3.1 принят; результаты Ollama хранятся в `docs/demo_local_ai/benchmark_v2.json`.
+- v0.2.7 принят; 40 тестов, рекурсивный кэш и mixed_dataset подтверждены пользователем.
+- v0.2.3 принят; пользователь подтвердил видео 8 с, 9 кадров, 2 аудиосегмента; pytest 27 passed.
+- v0.1.1 принят; 9 тестов, CLI и uv.lock.
+
+
+

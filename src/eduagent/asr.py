@@ -68,6 +68,16 @@ class FasterWhisperASR:
         if not self.config.enabled:return {"available":False,"status":"disabled","error":"ASR is disabled in configuration"}
         if self.config.model_path is None or not self.config.model_path.is_dir():
             return {"available":False,"status":"model_missing","error":f"Local ASR model directory is missing: {self.config.model_path}"}
+        # A local CTranslate2 model directory alone can still trigger a tokenizer
+        # lookup by some Faster Whisper versions if tokenizer.json is absent.
+        # Require the local tokenizer as well so runtime cannot fall back to Hub.
+        required_files=(self.config.model_path/"config.json",self.config.model_path/"model.bin",
+                        self.config.model_path/"tokenizer.json")
+        missing_files=[str(path) for path in required_files if not path.is_file()]
+        if missing_files:
+            return {"available":False,"status":"model_incomplete",
+                    "error":"Local Faster Whisper model is incomplete; missing: "+", ".join(missing_files),
+                    "model_path":str(self.config.model_path)}
         try:
             import faster_whisper
             return {"available":True,"status":"ready","version":getattr(faster_whisper,"__version__","unknown"),

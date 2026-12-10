@@ -9,6 +9,7 @@ from pathlib import Path
 from eduagent.ai_models import MaterialEnvelope
 from eduagent.config import load_config
 from eduagent.enrichment import MultimodalEnrichmentEngine
+from eduagent.enrichment import merge_overlapping_transcripts
 
 
 def load_envelopes(directory:Path,limit:int|None):
@@ -43,20 +44,59 @@ def aggregate(records):
         "warnings":[warning for item in ops for warning in item.warnings]}
 
 
+def _edit_distance(reference:list[str],hypothesis:list[str])->int:
+    previous=list(range(len(hypothesis)+1))
+    for i,left in enumerate(reference,1):
+        current=[i]
+        for j,right in enumerate(hypothesis,1):
+            current.append(min(current[-1]+1,previous[j]+1,previous[j-1]+(left!=right)))
+        previous=current
+    return previous[-1]
+
+
+def reference_metrics(records):
+    fixture=Path("tests/fixtures/multimodal/ground_truth.json")
+    if not fixture.is_file():return {"wer":None,"cer":None,"status":"no_ground_truth_fixture"}
+    ground=json.loads(fixture.read_text(encoding="utf-8"));digest=ground.get("audio_sha256")
+    if not digest:return {"wer":None,"cer":None,"status":"no_reference_speech_audio_was_created_or_supplied"}
+    reference=ground.get("known_russian_phrase","")
+    transcripts=[];matched=False
+    for record in records:
+        record_matches=any(source.get("sha256") and source["sha256"].lower()==digest.lower()
+                           for source in record.original_envelope.get("source_files",[]))
+        if record_matches:matched=True;transcripts.extend(record.asr_results)
+    if not matched:return {"wer":None,"cer":None,"status":"no_envelope_source_matches_reference_audio_sha256"}
+    if not any(item.status in {"success","no_speech","low_confidence"} for item in transcripts):
+        return {"wer":None,"cer":None,"status":"asr_did_not_complete_for_reference_audio"}
+    hypothesis=merge_overlapping_transcripts(transcripts)["text"]
+    ref_words=reference.casefold().split();hyp_words=hypothesis.casefold().split()
+    ref_chars=[char for char in reference.casefold() if char.isalnum()]
+    hyp_chars=[char for char in hypothesis.casefold() if char.isalnum()]
+    return {"wer":_edit_distance(ref_words,hyp_words)/len(ref_words) if ref_words else None,
+        "cer":_edit_distance(ref_chars,hyp_chars)/len(ref_chars) if ref_chars else None,
+        "reference_text":reference,"hypothesis_text":hypothesis,"status":"measured"}
+
+
 def run(config_path:Path,envelopes_dir:Path,output:Path,*,limit:int|None=None,budget_seconds:int|None=None,force:bool=False):
     cfg=load_config(config_path);envelopes,invalid=load_envelopes(envelopes_dir,limit)
+    # Enrichment writes per-material JSON files under its output directory. Keep
+    # those files separate from the benchmark summary JSON itself.
+    run_output_dir=output.with_name(f"{output.stem}_runs")
     result={"benchmark_version":1,"config":str(config_path),"envelopes_dir":str(envelopes_dir),
-        "input_materials":len(envelopes),"invalid_envelopes":invalid,"runs":{},"reference_metrics":
-        {"wer":None,"cer":None,"status":"not_available_until_reference_audio_is_included_in_envelopes"}}
+        "input_materials":len(envelopes),"invalid_envelopes":invalid,
+        "run_artifacts_dir":str(run_output_dir),"runs":{},"reference_metrics":{}}
     engine=MultimodalEnrichmentEngine(cfg)
+    first_records=[]
     for label,force_run in (("first",force),("repeat",False)):
         start=time.perf_counter();records=[];material_errors=[]
         for envelope in envelopes:
-            try:records.append(engine.enrich(envelope,output_dir=output/label,force=force_run,budget_seconds=budget_seconds))
+            try:records.append(engine.enrich(envelope,output_dir=run_output_dir/label,force=force_run,budget_seconds=budget_seconds))
             except Exception as exc:material_errors.append({"material_id":envelope.material_id,"error":f"{type(exc).__name__}: {exc}"})
+        if label=="first":first_records=records
         result["runs"][label]={"elapsed_seconds":time.perf_counter()-start,"metrics":aggregate(records),
                                 "material_errors":material_errors,
                                 "material_ids":[record.material_id for record in records]}
+    result["reference_metrics"]=reference_metrics(first_records)
     first=result["runs"]["first"]["metrics"];repeat=result["runs"]["repeat"]["metrics"]
     result["cache_comparison"]={"first_hits":first["cache_hits"],"repeat_hits":repeat["cache_hits"],
         "first_misses":first["cache_misses"],"repeat_misses":repeat["cache_misses"],

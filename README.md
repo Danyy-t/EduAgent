@@ -1,71 +1,73 @@
 # EduAgent — Universal Module A
 
-EduAgent processes educational materials for the «Профессионалы 2027» selection task. The project is configurable and keeps technical metadata and provenance separate from analytical fields.
+EduAgent prepares and processes educational materials for the «Профессионалы 2027» selection task. The project keeps analytical content separate from technical metadata and provenance.
 
 ## AI policy: LOCAL FIRST — OFFLINE FIRST — ZERO PAID API
 
-The working AI profile is `configs/local.yaml`: local Ollama on loopback, `qwen3.5:4b`, `think: false`, one concurrent request, and no API key. Cloud mode is rejected by configuration validation. There is no cloud fallback, model auto-download, or proxy use by the Ollama client. Ordinary extraction does not make an AI request. Ollama must already be installed with the selected model.
-
-The configured profile is checked with:
-
-```powershell
-.\.venv\Scripts\eduagent.exe config validate --config configs\local.yaml
-.\.venv\Scripts\eduagent.exe ai doctor --config configs\local.yaml
-.\.venv\Scripts\eduagent.exe ai doctor --config configs\local.yaml --test-request
-```
-
-`ai doctor` checks `/api/version`, `/api/tags`, `/api/show` and the selected local model. `--test-request` sends a small synthetic connectivity prompt only. The HTTP client rejects non-loopback URLs, disables redirects, and ignores environment proxy settings. This limits EduAgent's Ollama connection; fully proving offline operation still requires a separate run with external networking disabled and Ollama cloud features turned off.
+Working AI uses local Ollama on loopback. `configs/local.yaml` configures `qwen3.5:4b`, `think: false`, one concurrent operation and no cloud fallback, API keys, model downloads, redirects or proxy. Ollama must already have the model installed. Set `OLLAMA_NO_CLOUD=1`; an offline network-isolation check remains a separate host verification.
 
 ## Windows setup
 
-Use the existing Python 3.12 virtual environment when present. Document/media dependencies are installable with:
+Use the existing Python 3.12 `.venv` when available. Install document and local-AI dependencies:
 
 ```powershell
 uv sync --extra documents --extra local-ai --extra test
 $env:EDUAGENT_FFMPEG = (Get-Command ffmpeg).Source
 $env:EDUAGENT_FFPROBE = (Get-Command ffprobe).Source
+$env:OLLAMA_NO_CLOUD = "1"
 ```
 
-Ollama should be prepared before the event; EduAgent does not pull models. Disable its cloud features in the user environment:
+EduAgent does not install or download models. Ollama weights are commonly stored in `%USERPROFILE%\.ollama\models`; stage the full local model store and Python wheels before an offline event, then verify `ollama list` and `eduagent ai doctor` on the target machine.
+
+Optional OCR requires Tesseract 5 and `rus`/`eng` language data. Set `EDUAGENT_TESSERACT` or `multimodal.ocr.executable`. Optional ASR requires the `asr` extra and a pre-downloaded Faster Whisper model directory; no network model lookup is allowed. To prepare it on a connected setup machine:
 
 ```powershell
-[Environment]::SetEnvironmentVariable("OLLAMA_NO_CLOUD", "1", "User")
-[Environment]::SetEnvironmentVariable("OLLAMA_NUM_PARALLEL", "1", "User")
-[Environment]::SetEnvironmentVariable("OLLAMA_MAX_LOADED_MODELS", "1", "User")
+uv lock
+uv sync --extra documents --extra local-ai --extra asr --extra test
+# Download/copy Systran/faster-whisper-base into models\faster-whisper-base using Hugging Face tooling.
 ```
 
-The model weights are managed by Ollama (normally under `%USERPROFILE%\.ollama\models`). For transfer, use Ollama's documented model storage/export procedure or copy the complete model store while Ollama is stopped; validate it on the target machine with `ollama list` and `eduagent ai doctor`. Offline readiness also requires a prebuilt Python wheel cache and installer packages. No weights or installers are committed to this repository.
+Then set `multimodal.asr.enabled: true`. Model directory must contain `config.json`, `model.bin` and `tokenizer.json` so runtime does not need a tokenizer lookup; runtime selects CPU/int8. `uv.lock` needs regeneration because this environment could not resolve PyPI while adding the optional ASR extra.
 
-## Main commands
+## Commands
 
 ```powershell
 .\.venv\Scripts\eduagent.exe --help
-.\.venv\Scripts\eduagent.exe doctor --config configs\example.yaml
+.\.venv\Scripts\eduagent.exe config validate --config configs\local.yaml
+.\.venv\Scripts\eduagent.exe doctor --config configs\local.yaml
+.\.venv\Scripts\eduagent.exe ai doctor --config configs\local.yaml --test-request
 .\.venv\Scripts\eduagent.exe inventory --config configs\example.yaml
 .\.venv\Scripts\eduagent.exe extract --config configs\example.yaml
 .\.venv\Scripts\eduagent.exe group --config configs\example.yaml
 .\.venv\Scripts\eduagent.exe prepare --config configs\mixed_dataset.yaml
+.\.venv\Scripts\eduagent.exe enrich --config configs\local.yaml --envelopes-dir docs\demo_ai_foundation\material_envelopes --output docs\demo_multimodal\enriched
 ```
 
-`prepare` combines `materials.json` and `extraction.json` into typed `MaterialEnvelope` files, preserving source and artifact provenance. Extraction supports documents and media already listed in [development status](docs/DEVELOPMENT_STATUS.md). OCR, ASR, PostgreSQL, semantic agents, generation, and UI are later stages.
+`prepare` combines grouping and extraction results into typed MaterialEnvelope files. `enrich` performs available local OCR, ASR, Vision and subtitle integration, records unavailable operations without fabricating data, and supports `--force` / `--budget-seconds`.
 
-## Real local checks
-
-The real Ollama benchmark uses only synthetic text and a local generated image:
+## Fixtures, benchmark and tests
 
 ```powershell
-.\.venv\Scripts\python.exe scripts\create_local_ai_demo.py
-.\.venv\Scripts\python.exe scripts\benchmark_ollama.py --config configs\local.yaml --output docs\demo_local_ai\benchmark_v2.json --max-seconds 900 --force
-```
-
-The v2 benchmark uses a versioned short prompt and synthetic examples from three disciplines. It records structural JSON validity separately from semantic subject/topic checks. Semantically rejected results are not cached as usable results. Its default output is `docs/demo_local_ai/benchmark_latest.json`; the earlier real host result remains preserved under `docs/demo_local_ai/history/` and is not overwritten. A failed/unavailable real request is recorded as such; tests using mock HTTP transport are not evidence of model output. Current results and host checks are in [DEVELOPMENT_STATUS.md](docs/DEVELOPMENT_STATUS.md).
-
-## Tests
-
-```powershell
+.\.venv\Scripts\python.exe scripts\generate_multimodal_fixtures.py
+.\.venv\Scripts\python.exe scripts\benchmark_multimodal.py --config configs\local.yaml --envelopes-dir docs\demo_ai_foundation\material_envelopes --output docs\demo_multimodal\benchmark_host.json --limit 4 --budget-seconds 5400
 $env:EDUAGENT_FFMPEG = (Get-Command ffmpeg).Source
 $env:EDUAGENT_FFPROBE = (Get-Command ffprobe).Source
 .\.venv\Scripts\python.exe -m pytest -v --basetemp .pytest-tmp
 ```
 
-The five SWIG/PyMuPDF deprecation warnings currently originate from document fixtures. No paid API keys are needed for tests or the configured local workflow.
+The fixture generator creates local images, scanned and text/vector PDFs, DOCX and a short video. It does not invent spoken audio: if Windows speech synthesis is unavailable, the video is silent and an instruction file is provided for recording a reference voice clip. WER/CER is only computed when a supplied audio reference hash matches an input artifact. Benchmark summary JSON is separate from per-run artifacts (`*_runs` directory).
+
+The current v0.3.2 test suite exercises OCR/ASR adapters with controlled test doubles and Vision with mock HTTP transport. These do not establish actual Tesseract, Faster Whisper, or live Ollama inference. See [development status](docs/DEVELOPMENT_STATUS.md) for what has been run and the host validation still required.
+
+## Architecture and status
+
+Extraction is modular and provenance-preserving. AI, OCR and ASR failures produce explicit statuses and do not trigger cloud fallback. PostgreSQL, analysis/moderation agents, curriculum graph, generation, reporting and UI belong to later stages.
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [AI Engine contract](docs/AI_ENGINE_CONTRACT.md)
+- [Technology stack](docs/TECH_STACK.md)
+- [Test plan](docs/TEST_PLAN.md)
+- [Risks](docs/RISKS.md)
+- [Development status](docs/DEVELOPMENT_STATUS.md)
+
+

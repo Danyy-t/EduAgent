@@ -1,48 +1,43 @@
-# План тестирования и текущие результаты
+# План тестирования EduAgent
 
-## Автоматические тесты
+## Статус текущей проверки
 
-Последний запуск в текущем рабочем окружении использовал Python 3.12.10 из `.venv` и заданные пользователем пути FFmpeg/FFprobe:
+Python 3.12.10 из существующего `.venv`; полный pytest и compileall запускались в текущем рабочем окружении. Актуальные точные числа — в [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
 
 ```powershell
 $env:EDUAGENT_FFMPEG = (Get-Command ffmpeg).Source
 $env:EDUAGENT_FFPROBE = (Get-Command ffprobe).Source
 $env:OLLAMA_NO_CLOUD = "1"
+.\.venv\Scripts\python.exe -m compileall -q src scripts
 .\.venv\Scripts\python.exe -m pytest -v --basetemp .pytest-tmp
-```
-
-Результат последнего полного прогона: **61 passed, 0 failed, 0 skipped, 5 SWIG/PyMuPDF deprecation warnings за 5.08 с**. `compileall` и CLI строгая валидация `configs/local.yaml` прошли. Перед успешными полными прогонами был один разовый сбой проверки вложенного PPTX-видео; изолированный повтор и последующие полные прогоны прошли.
-
-## Локальные unit/mock проверки
-
-- Строгая загрузка `configs/local.yaml`, local-only настройки, блокировка cloud/remote endpoints/fallback.
-- Ollama `version/tags/show/chat`, model capability, JSON Schema payload, `think=false`, `stream=false`, redirect refusal, отсутствующая модель/сервис.
-- Структурный Pydantic response validation, токен-усечение, bounded retry, model digest cache invalidation и bypass при отсутствующем локальном digest.
-- AI cache hit без повторного HTTP chat; provenance rebinding; force fresh calls; семантически не прошедший результат не становится usable cache hit; semantic cache требует версии validator.
-- Vision payload preparation, SHA validation, artifact/source provenance и failures как типизированный результат.
-- Полная регрессия extraction, документов, архивов, группировки и FFmpeg media.
-
-Mock HTTP tests проверяют контракт адаптера, но не поведение Qwen.
-
-## Предыдущая реальная host-проверка
-
-Пользователь подтвердил реальную Ollama 0.40.21 / Qwen3.5:4b интеграцию на предыдущей версии кода и host pytest **56 passed, 0 failed, 0 skipped, 5 warnings за 5.36 с**. Исторический benchmark сохранён в `docs/demo_local_ai/history/benchmark_host_acceptance_2026-12-10.json`. Он показал реальный Vision успех и JSON, валидный структурно, но ошибочный по смыслу. Новый benchmark v2 и semantic cache guard требуют отдельного host прогона.
-
-## Новый реальный benchmark v2
-
-Запуск в этом sandbox завершился до вызова модели: соединение loopback отклонено Windows `WinError 10013`. Диагностика — `docs/demo_local_ai/benchmark_codex_environment.json`; это не модельный результат. Пользовательский реальный прогон:
-
-```powershell
-$env:OLLAMA_NO_CLOUD = "1"
 .\.venv\Scripts\eduagent.exe config validate --config configs\local.yaml
-.\.venv\Scripts\eduagent.exe ai doctor --config configs\local.yaml
-.\.venv\Scripts\eduagent.exe ai doctor --config configs\local.yaml --test-request
-.\.venv\Scripts\python.exe scripts\create_local_ai_demo.py
-.\.venv\Scripts\python.exe scripts\benchmark_ollama.py --config configs\local.yaml --output docs\demo_local_ai\benchmark_v2.json --max-seconds 900 --force
+.\.venv\Scripts\eduagent.exe doctor --config configs\local.yaml
 ```
 
-Проверить для трёх синтетических дисциплин раздельные `structural_status`, `semantic_quality_status`, subject/topic checks и исходные `raw_response`; для Vision — оба булевых визуальных результата. Провал quality check обязан остаться видимым и не кэшироваться. Подтвердить cache hit только для результата, который прошёл качество; повторный вызов должен иметь `model_call_count=0` и `usage_is_historical=true`. Output-limit сценарий фиксирует фактический `done_reason` и не выводит бессмысленную скорость при одном токене/микросекундном duration.
+Пять warning в полном pytest относятся к SWIG/PyMuPDF document fixture import. Отдельная deprecation заметка может появляться при завершении интерпретатора; не подавлять её без понимания источника.
 
-## Отдельная offline-приёмка
+## Покрытие тестами
 
-`OLLAMA_NO_CLOUD=1`, loopback URL, запрет redirects и proxy ограничивают Ollama-клиент, но сами по себе не подтверждают полную работу без внешней сети. Повторить doctor, синтетические benchmark и тесты после отключения внешней сети. Не использовать реальные учебные материалы для benchmark.
+- Regression конфигурации и Pydantic strict validation для локальных OCR/ASR/Vision настроек.
+- Tesseract unavailable status, TSV parsing, координаты/confidence, cache hit и rebind provenance.
+- Faster Whisper missing/incomplete local model behavior, controlled local-model adapter, word timestamps, CPU settings, cache/provenance, no-speech and overlap merge.
+- Subtitle cues and ASR timeline merge with both provenance references.
+- Vision payload/schema response, failure provenance, AI cache hit without second mock HTTP chat call.
+- Partial enrichment, artifact loss and exhausted operation budget preserve original envelope.
+- Full core, document, recursive archive/cache and FFmpeg regression.
+
+Mocked OCR/ASR/Ollama transports test software contracts only. They are not real model quality evidence.
+
+## Host acceptance for v0.3.2
+
+On Windows with Tesseract, `rus`/`eng` data, local Faster Whisper package/model, FFmpeg and Ollama ready:
+
+1. Run `scripts/generate_multimodal_fixtures.py`; supply an actual recorded Russian speech WAV or set `EDUAGENT_TEST_SPEECH_WAV`. Do not count the generated silent video as ASR coverage.
+2. Run `eduagent doctor --config configs/local.yaml` and `eduagent ai doctor --config configs/local.yaml --test-request` with `OLLAMA_NO_CLOUD=1`.
+3. Run `eduagent enrich` and inspect OCR blocks/bounds, ASR segments/word timing, Vision structured outputs, per-artifact provenance, status and cache metadata.
+4. Run `scripts/benchmark_multimodal.py` twice against the same envelopes; compare first/repeat duration, real model call count/cache hits and operation statuses. Compute WER/CER only with a SHA-matched reference recording.
+5. Repeat with external networking disabled. Local URL restrictions and `OLLAMA_NO_CLOUD` are not, by themselves, proof of whole-machine offline behavior.
+6. Run the complete pytest suite after host dependencies are installed. Record passed/failed/skipped/warnings and versions; do not merge mock metrics with real inference metrics.
+
+See `docs/DEVELOPMENT_STATUS.md` for exact current host commands and what remains unverified.
+

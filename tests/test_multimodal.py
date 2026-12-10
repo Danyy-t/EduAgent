@@ -90,9 +90,21 @@ def test_asr_missing_model_is_reported_without_download(tmp_path):
     assert result.status=="unavailable" and "missing" in result.errors[0].lower()
 
 
+def test_asr_incomplete_local_model_is_reported(tmp_path):
+    model_dir=tmp_path/"incomplete-model";model_dir.mkdir()
+    (model_dir/"config.json").write_text("{}",encoding="utf-8")
+    adapter=FasterWhisperASR(ASRConfig(enabled=True,model_path=model_dir))
+    assert adapter.probe()["status"]=="model_incomplete"
+    assert "model.bin" in adapter.probe()["error"]
+    (model_dir/"model.bin").write_bytes(b"placeholder")
+    assert adapter.probe()["status"]=="model_incomplete"
+    assert "tokenizer.json" in adapter.probe()["error"]
+
+
 def test_asr_fake_local_model_timestamps_cache_and_no_speech(tmp_path,monkeypatch):
     model_dir=tmp_path/"whisper-base";model_dir.mkdir();(model_dir/"config.json").write_text('{"model":"test"}',encoding="utf-8")
     (model_dir/"model.bin").write_bytes(b"small test weights placeholder")
+    (model_dir/"tokenizer.json").write_text("{}",encoding="utf-8")
     audio=tmp_path/"clip.wav";audio.write_bytes(b"wav bytes")
     class FakeWhisper:
         calls=0
@@ -179,4 +191,19 @@ def test_partial_enrichment_on_missing_artifact_keeps_original(tmp_path):
     result=MultimodalEnrichmentEngine(cfg.model_copy(update={"multimodal":mm})).enrich(env,output_dir=tmp_path/"out")
     assert result.processing_status=="partial" and result.original_text==env.text
     assert result.vision_results[0].status=="skipped"
+
+
+def test_exhausted_budget_skips_vision_and_preserves_input(tmp_path,monkeypatch):
+    image=tmp_path/"diagram.png";make_image(image);env=make_envelope(image)
+    cfg=load_config("configs/local.yaml")
+    mm=cfg.multimodal.model_copy(update={"cache_dir":tmp_path/"cache",
+        "ocr":cfg.multimodal.ocr.model_copy(update={"enabled":False}),
+        "asr":cfg.multimodal.asr.model_copy(update={"enabled":False})})
+    times=iter([10.0,12.0,12.0])
+    monkeypatch.setattr("eduagent.enrichment.time.monotonic",lambda:next(times))
+    result=MultimodalEnrichmentEngine(cfg.model_copy(update={"multimodal":mm}),provider=object()).enrich(
+        env,output_dir=tmp_path/"out",budget_seconds=1)
+    assert result.processing_status=="partial" and result.original_text==env.text
+    assert result.vision_results[0].status=="skipped"
+    assert "deadline" in result.vision_results[0].warnings[0]
 

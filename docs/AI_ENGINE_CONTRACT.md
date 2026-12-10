@@ -24,7 +24,7 @@ Actual envelopes generated from the mixed dataset are available in `docs/demo_ai
 
 The structured path passes Pydantic `model_json_schema()` to Ollama `/api/chat` as `format`, sets `stream=false` and uses `think=false` by default, then validates with Pydantic. For Ollama, the operation also requires the installed model's `/api/show` response to declare the requested capability. A caller may attach bounded semantic quality checks; schema validity alone does not establish that subject and topic are correct. The small test schema is:
 
-This request shape follows Ollama's documented [chat API](https://github.com/ollama/ollama/blob/main/docs/api.md#chat-request-structured-outputs), including schema-valued `format`, image arrays and response timing fields. The user confirmed that the earlier EduAgent version used this API on Ollama 0.40.21; the updated prompt and acceptance checks still need a new host run.
+This request shape follows Ollama's documented [chat API](https://github.com/ollama/ollama/blob/main/docs/api.md#chat-request-structured-outputs), including schema-valued `format`, image arrays and response timing fields. The user confirmed the v0.3.1 benchmark v2 on Ollama 0.40.21 with Qwen3.5:4b; this does not verify the new v0.3.2 enrichment integration.
 
 ```json
 {
@@ -36,7 +36,7 @@ This request shape follows Ollama's documented [chat API](https://github.com/oll
 }
 ```
 
-The user's earlier host run confirmed Ollama 0.40.21, Qwen3.5:4b text/JSON API use and recognition of both shapes in the Vision image. Its real output is preserved at `docs/demo_local_ai/history/benchmark_host_acceptance_2026-12-10.json`. That run exposed a structurally valid but semantically incorrect lesson card. The updated benchmark v2 uses `prompts/v2/benchmark_lesson_card.txt` and three local synthetic subject/topic cases. The new benchmark has not completed against the live model in the Codex sandbox: the connection to `127.0.0.1:11434` was denied. An unavailable diagnostic is recorded separately as `docs/demo_local_ai/benchmark_codex_environment.json`; it contains no model response.
+The user accepted the real v0.3.1 host benchmark v2: it used `prompts/v2/benchmark_lesson_card.txt` with three local synthetic subject/topic cases, validated the JSON structure and semantic subject/topic checks, and exercised a local Vision fixture. The real output is `docs/demo_local_ai/benchmark_v2.json`. That result does not cover the new v0.3.2 enrichment prompt or OCR/ASR. A separate v0.3.2 sandbox run is recorded under `docs/demo_multimodal/`; its Vision operations failed because sandbox loopback access to Ollama was denied, and it contains no fabricated model response.
 
 ## Prompt and input safety
 
@@ -45,3 +45,9 @@ Prompt templates are separately versioned under `prompts/v1/` and `prompts/v2/`.
 ## Future analytical record
 
 The future analytical dataset's provisional attributes are `id`, `subject`, `topic`, `content`, `annotation`, `media_description`, `lesson_type`, `key_concepts`, `prerequisites`, `learning_outcomes`, `difficulty`, `moderation_status`, `moderation_score`, `previous_ids`, `next_ids`, and `is_generated`. These are not filled with placeholder semantics. Technical provenance, hashes, model/prompt versions, errors and moderation evidence belong in separate metadata records.
+
+## v0.3.2 multimodal enrichment result
+
+`EnrichedMaterial` wraps the validated original `MaterialEnvelope` and adds `ocr_results[]`, `asr_results[]`, `vision_results[]`, `transcript_timeline[]`, `artifact_coverage`, overall processing status, errors and warnings. OCR blocks carry recognized text, bounding box, confidence only when returned by Tesseract, image/page `artifact_id`, `source_id`, `root_id`, `parent_id`, and source provenance. Empty OCR is distinguished from unavailable OCR and low confidence. ASR preserves original segment and word timings and maps chunk-relative timestamps to source-video absolute timestamps; overlap deduplication retains source references, and a real repeated word is retained unless text and timestamps demonstrate it is the duplicated overlap. `no_speech`, `low_confidence`, `timeout`, `unavailable`, and `failed` are distinct states. Subtitles retain cue timing and subtitle artifact provenance when merged into the transcript timeline. Vision outputs are typed structured results keyed to the exact image/frame artifact and include model/prompt/schema metadata.
+
+No image/audio/video binary is embedded into the JSON result. Host OCR, ASR and updated Vision smoke checks are still required; mock results are not represented as real model outputs.

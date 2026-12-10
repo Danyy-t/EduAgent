@@ -1,0 +1,152 @@
+{
+  "benchmark_version": 1,
+  "config": "configs\\local.yaml",
+  "envelopes_dir": "docs\\demo_ai_foundation\\material_envelopes",
+  "input_materials": 1,
+  "invalid_envelopes": [],
+  "run_artifacts_dir": "docs\\demo_multimodal\\codex_environment_run_runs",
+  "runs": {
+    "first": {
+      "elapsed_seconds": 0.3665920998901129,
+      "metrics": {
+        "materials": 1,
+        "statuses": {
+          "success": 0,
+          "partial": 1,
+          "failed": 0
+        },
+        "artifacts_seen": 5,
+        "operations": {
+          "ocr": 5,
+          "asr": 0,
+          "vision": 5,
+          "vision_model_calls": 0,
+          "cache_hits": 0,
+          "cache_misses": 0
+        },
+        "cache_hits": 0,
+        "cache_misses": 0,
+        "audio_duration_seconds": 0,
+        "asr_processing_seconds": 0,
+        "asr_real_time_factor": null,
+        "coverage": {
+          "artifacts_total": 5,
+          "visual_total": 5,
+          "audio_total": 0,
+          "ocr_attempted": 5,
+          "asr_attempted": 0,
+          "vision_attempted": 5,
+          "vision_skipped_frame_limit": 0,
+          "vision_skipped_duplicate": 0,
+          "vision_skipped_budget": 0,
+          "cache_hits": 0,
+          "cache_misses": 0,
+          "ocr_status_counts": {
+            "unavailable": 5
+          },
+          "asr_status_counts": {},
+          "vision_status_counts": {
+            "failed": 5
+          },
+          "vision_model_calls": 0,
+          "transcript_overlap_duplicates_removed": 0
+        },
+        "errors": [
+          "Tesseract executable was not found",
+          "Tesseract executable was not found",
+          "Tesseract executable was not found",
+          "Tesseract executable was not found",
+          "Tesseract executable was not found",
+          "UnsupportedCapability: Ollama did not report model capabilities (model_capabilities_lookup_failed:ProviderError)",
+          "UnsupportedCapability: Ollama did not report model capabilities (model_capabilities_lookup_failed:ProviderError)",
+          "UnsupportedCapability: Ollama did not report model capabilities (model_capabilities_lookup_failed:ProviderError)",
+          "UnsupportedCapability: Ollama did not report model capabilities (model_capabilities_lookup_failed:ProviderError)",
+          "UnsupportedCapability: Ollama did not report model capabilities (model_capabilities_lookup_failed:ProviderError)"
+        ],
+        "warnings": []
+      },
+      "material_errors": [],
+      "material_ids": [
+        "31006c41e6fcc9dbdff5"
+      ]
+    },
+    "repeat": {
+      "elapsed_seconds": 0.09555940004065633,
+      "metrics": {
+        "materials": 1,
+        "statuses": {
+          "success": 0,
+          "partial": 1,
+          "failed": 0
+        },
+        "artifacts_seen": 5,
+        "operations": {
+          "ocr": 5,
+          "asr": 0,
+          "vision": 5,
+          "vision_model_calls": 0,
+          "cache_hits": 0,
+          "cache_misses": 0
+        },
+        "cache_hits": 0,
+        "cache_misses": 0,
+        "audio_duration_seconds": 0,
+        "asr_processing_seconds": 0,
+        "asr_real_time_factor": null,
+        "coverage": {
+          "artifacts_total": 5,
+          "visual_total": 5,
+          "audio_total": 0,
+          "ocr_attempted": 5,
+          "asr_attempted": 0,
+          "vision_attempted": 5,
+          "vision_skipped_frame_limit": 0,
+          "vision_skipped_duplicate": 0,
+          "vision_skipped_budget": 0,
+          "cache_hits": 0,
+          "cache_misses": 0,
+          "ocr_status_counts": {
+            "unavailable": 5
+          },
+          "asr_status_counts": {},
+          "vision_status_counts": {
+            "failed": 5
+          },
+          "vision_model_calls": 0,
+          "transcript_overlap_duplicates_removed": 0
+        },
+        "errors": [
+          "Tesseract executable was not found",
+          "Tesseract executable was not found",
+          "Tesseract executable was not found",
+          "Tesseract executable was not found",
+          "Tesseract executable was not found",
+          "UnsupportedCapability: Ollama did not report model capabilities (model_capabilities_lookup_failed:ProviderError)",
+          "UnsupportedCapability: Ollama did not report model capabilities (model_capabilities_lookup_failed:ProviderError)",
+          "UnsupportedCapability: Ollama did not report model capabilities (model_capabilities_lookup_failed:ProviderError)",
+          "UnsupportedCapability: Ollama did not report model capabilities (model_capabilities_lookup_failed:ProviderError)",
+          "UnsupportedCapability: Ollama did not report model capabilities (model_capabilities_lookup_failed:ProviderError)"
+        ],
+        "warnings": []
+      },
+      "material_errors": [],
+      "material_ids": [
+        "31006c41e6fcc9dbdff5"
+      ]
+    }
+  },
+  "reference_metrics": {
+    "wer": null,
+    "cer": null,
+    "status": "no_reference_speech_audio_was_created_or_supplied"
+  },
+  "cache_comparison": {
+    "first_hits": 0,
+    "repeat_hits": 0,
+    "first_misses": 0,
+    "repeat_misses": 0,
+    "first_model_calls": 0,
+    "repeat_model_calls": 0,
+    "elapsed_speedup": 3.8362746075649703
+  }
+}

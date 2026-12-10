@@ -1,6 +1,6 @@
 # Архитектура EduAgent
 
-AI foundation adds a typed MaterialEnvelope assembler (`materials.json` + recursive `extraction.json` + inventory manifest), provider capability contracts and operation result/cache layer. The accepted project policy is local Ollama only; cloud API configurations are rejected. Prompt templates are versioned, and structural schema validation is distinct from optional semantic quality checks.
+AI foundation adds a typed MaterialEnvelope assembler (`materials.json` + recursive `extraction.json` + inventory manifest), provider capability contracts and operation result/cache layer. The accepted project policy is local Ollama only; cloud API configurations are rejected. Prompt templates are versioned, and structural schema validation is distinct from optional semantic quality checks. v0.3.2 adds an enrichment orchestration layer for local OCR, ASR, Vision and subtitle timelines while preserving original extraction records.
 
 ## Контракт передачи в AI Engine (техническая граница)
 
@@ -9,6 +9,10 @@ AI foundation adds a typed MaterialEnvelope assembler (`materials.json` + recurs
 v0.2.4 добавляет `RecursiveExtractor`: обработка исходных вложений и архивных членов, root/parent/depth provenance, дедупликация по SHA-256 и пределы глубины, размера и числа объектов. Кадры и аудиосегменты являются терминальными артефактами. PPTX media members передаются существующему MediaExtractor.
 
 Реализация v0.1 Core и её ограничения фиксируются в [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md). Настоящий документ описывает целевую архитектуру, включая компоненты будущих этапов.
+
+## v0.3.2 Multimodal enrichment
+
+`MultimodalEnrichmentEngine` accepts MaterialEnvelope, keeps the original text and artifacts, and adds typed OCR/ASR/Vision results plus subtitle/ASR timeline. It only passes individual verified artifacts to the relevant adapter. OCR uses local Tesseract; ASR uses a local Faster Whisper directory on CPU; Vision routes to the existing loopback Ollama provider. Each operation has its own status, provenance, source/artifact ids and atomic content-addressed cache. Unavailable OCR/ASR/Vision remains explicit; no synthetic content or cloud fallback is introduced. One material's error does not cancel later materials. A shared budget limits future operations, and ASR can be terminated in an isolated worker. Actual local Tesseract, Whisper and the updated Vision request still require host verification.
 
 ## Принципы
 

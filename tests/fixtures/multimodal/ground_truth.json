@@ -3,5 +3,6 @@
   "known_english_text_in_image": "A linear model maps features to a numeric output.",
   "reference_applies_to_tts_only_if_generated": false,
   "audio_file": null,
+  "audio_sha256": null,
   "video": "C:\\Users\\Asus\\Downloads\\EduAgent\\tests\\fixtures\\multimodal\\lesson_video.mp4"
 }
