@@ -1,0 +1,57 @@
+{
+  "material_id": "accept-insufficient",
+  "title": "Короткая заметка",
+  "source_ids": [
+    "src-accept-insufficient"
+  ],
+  "original_envelope": {
+    "material_id": "accept-insufficient",
+    "title": "Короткая заметка",
+    "grouping_mode": "file",
+    "source_ids": [
+      "src-accept-insufficient"
+    ],
+    "source_files": [
+      {
+        "source_id": "src-accept-insufficient",
+        "uri": "synthetic://material-analysis/accept-insufficient.txt",
+        "sha256": "96761b68ac79d07ff93b337a08034b3e1932a2e2222f79ad473d24426642505a",
+        "size_bytes": 32,
+        "filename": "accept-insufficient.txt"
+      }
+    ],
+    "text": "Изучить материал.",
+    "blocks": [
+      {
+        "type": "heading_and_paragraph",
+        "source_id": "src-accept-insufficient",
+        "block_index": 0,
+        "text": "Изучить материал."
+      }
+    ],
+    "tables": [],
+    "artifacts": [],
+    "images": [],
+    "video_frames": [],
+    "audio_segments": [],
+    "subtitles": [],
+    "requires_analysis": [],
+    "processing_status": "success",
+    "errors": [],
+    "warnings": [],
+    "provenance": {
+      "fixture": "synthetic"
+    }
+  },
+  "original_text": "Изучить материал.",
+  "ocr_results": [],
+  "asr_results": [],
+  "vision_results": [],
+  "subtitles": [],
+  "merged_content": [],
+  "artifact_coverage": {},
+  "processing_status": "success",
+  "duration_seconds": 0.0,
+  "warnings": [],
+  "errors": []
+}

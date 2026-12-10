@@ -1,6 +1,8 @@
 from __future__ import annotations
 import importlib.util, shutil, sys
 import os
+import json
+import time
 from pathlib import Path
 import typer
 from rich.console import Console
@@ -15,6 +17,8 @@ from eduagent.enrichment import MultimodalEnrichmentEngine
 from eduagent.ai_models import MaterialEnvelope
 from eduagent.ocr import TesseractOCR
 from eduagent.asr import FasterWhisperASR
+from eduagent.analysis import MaterialAnalysisAgent, MaterialAnalysisResult, export_results, write_result
+from eduagent.multimodal_models import EnrichedMaterial
 
 app = typer.Typer(help="EduAgent — инструменты подготовки учебных материалов", no_args_is_help=True)
 config_app = typer.Typer(help="Работа с конфигурацией")
@@ -150,6 +154,79 @@ def enrich(config:Path=typer.Option(...,"--config","-c",exists=True),
             if not cfg.multimodal.continue_on_error:break
     console.print(f"Обогащено: {len(envelopes)-len(failed)}; статусы: {counts}; ошибок: {len(failed)+len(invalid)}; результаты: {destination}")
     if failed or invalid:raise typer.Exit(1)
+
+@app.command()
+def analyze(config:Path=typer.Option(...,"--config","-c",exists=True),
+            enriched_dir:Path|None=typer.Option(None,"--enriched-dir",exists=True,file_okay=False),
+            material_id:str|None=typer.Option(None,"--material-id"),
+            limit:int|None=typer.Option(None,"--limit",min=1),
+            force:bool=typer.Option(False,"--force"),
+            resume:bool=typer.Option(True,"--resume/--no-resume"),
+            budget_seconds:int|None=typer.Option(None,"--budget-seconds",min=1,max=7200),
+            output:Path|None=typer.Option(None,"--output","-o")):
+    """Создать аналитические записи из готовых EnrichedMaterial."""
+    cfg=load_config(config)
+    if not cfg.analysis.enabled:
+        console.print("[red]Material Analysis отключён в конфигурации[/red]");raise typer.Exit(2)
+    input_dir=enriched_dir or (cfg.app.results_dir/"enriched_materials")
+    destination=output or cfg.analysis.output_dir
+    envelopes=[];invalid=[]
+    for path in sorted(input_dir.glob("*.json")):
+        try:
+            enriched=EnrichedMaterial.model_validate_json(path.read_text(encoding="utf-8"))
+            if material_id is None or enriched.material_id==material_id:envelopes.append(enriched)
+        except Exception as exc:invalid.append({"path":str(path),"error":f"{type(exc).__name__}: {exc}"})
+    if material_id and not envelopes:
+        console.print(f"[red]EnrichedMaterial не найден:[/red] {material_id} в {input_dir}");raise typer.Exit(2)
+    if not envelopes:
+        console.print(f"Нет EnrichedMaterial: {input_dir}; повреждённых: {len(invalid)}")
+        raise typer.Exit(1 if invalid else 0)
+    if limit is not None:envelopes=envelopes[:limit]
+    started=time.perf_counter();deadline=time.monotonic()+(budget_seconds or cfg.analysis.overall_budget_seconds)
+    destination.mkdir(parents=True,exist_ok=True)
+    agent=MaterialAnalysisAgent(cfg)
+    results=[];counts={};errors=[];resumed=0
+    for enriched in envelopes:
+        if resume and not force:
+            cached=agent.load_resumable(enriched,destination)
+            if cached:
+                results.append(cached);resumed+=1
+                counts[cached.metadata.status]=counts.get(cached.metadata.status,0)+1
+                continue
+        try:
+            result=agent.analyze(enriched,force=force,deadline=deadline)
+            path=write_result(result,destination);results.append(result)
+            counts[result.metadata.status]=counts.get(result.metadata.status,0)+1
+            console.print(f"{result.record.id}: {result.metadata.status}; {result.record.subject} / {result.record.topic}; calls={result.metadata.metrics['model_calls_current']}; cache={result.metadata.metrics['cache_hits']}/{result.metadata.metrics['cache_misses']}; {path}")
+        except Exception as exc:
+            errors.append({"material_id":enriched.material_id,"error":f"{type(exc).__name__}: {exc}"})
+            console.print(f"[red]{enriched.material_id}: {errors[-1]['error']}[/red]")
+        summary={"materials_seen":len(envelopes),"records_written":len(results),"resumed":resumed,
+            "statuses":counts,"errors":errors,"invalid_inputs":invalid,
+            "elapsed_seconds":time.perf_counter()-started,
+            "cache_hits":sum(item.metadata.metrics["cache_hits"] for item in results),
+            "cache_misses":sum(item.metadata.metrics["cache_misses"] for item in results),
+            "model_calls_current":sum(item.metadata.metrics["model_calls_current"] for item in results),
+            "chunks_processed":sum(item.metadata.chunking["chunks_processed"] for item in results),
+            "chunks_skipped":sum(item.metadata.chunking["chunks_skipped"] for item in results),
+            "budget_exhausted":time.monotonic()>=deadline}
+        # Per-material exports are checkpoints: a later interruption keeps completed work usable.
+        export_results(results,destination,run_summary=summary)
+        if time.monotonic()>=deadline:
+            console.print("[yellow]Общий бюджет исчерпан; сохранены уже обработанные материалы[/yellow]")
+            break
+    summary={"materials_seen":len(envelopes),"records_written":len(results),"resumed":resumed,
+        "statuses":counts,"errors":errors,"invalid_inputs":invalid,
+        "elapsed_seconds":time.perf_counter()-started,
+        "cache_hits":sum(item.metadata.metrics["cache_hits"] for item in results),
+        "cache_misses":sum(item.metadata.metrics["cache_misses"] for item in results),
+        "model_calls_current":sum(item.metadata.metrics["model_calls_current"] for item in results),
+        "chunks_processed":sum(item.metadata.chunking["chunks_processed"] for item in results),
+        "chunks_skipped":sum(item.metadata.chunking["chunks_skipped"] for item in results),
+        "budget_exhausted":time.monotonic()>=deadline}
+    paths=export_results(results,destination,run_summary=summary)
+    console.print(f"Анализ завершён: {summary['records_written']} записей; статусы={counts}; resumed={resumed}; model calls={summary['model_calls_current']}; cache hits/misses={summary['cache_hits']}/{summary['cache_misses']}; JSON/JSONL/CSV: {paths['json']}, {paths['jsonl']}, {paths['csv']}")
+    if errors or invalid or counts.get("failed",0):raise typer.Exit(1)
 
 @ai_app.command('doctor')
 def ai_doctor(config:Path=typer.Option(...,'--config','-c',exists=True),connect:bool=typer.Option(False,'--connect'),

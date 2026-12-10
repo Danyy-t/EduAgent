@@ -1,0 +1,57 @@
+{
+  "material_id": "accept-math-pythagoras",
+  "title": "Теорема Пифагора",
+  "source_ids": [
+    "src-accept-math-pythagoras"
+  ],
+  "original_envelope": {
+    "material_id": "accept-math-pythagoras",
+    "title": "Теорема Пифагора",
+    "grouping_mode": "file",
+    "source_ids": [
+      "src-accept-math-pythagoras"
+    ],
+    "source_files": [
+      {
+        "source_id": "src-accept-math-pythagoras",
+        "uri": "synthetic://material-analysis/accept-math-pythagoras.txt",
+        "sha256": "2ab3510ca1f8b4cd351f972db9ddb2a080459ac2c0245fad5dca64e8b9da899d",
+        "size_bytes": 549,
+        "filename": "accept-math-pythagoras.txt"
+      }
+    ],
+    "text": "В прямоугольном треугольнике квадрат длины гипотенузы равен сумме квадратов катетов. Если катеты имеют длины a и b, а гипотенуза — c, то выполняется равенство a² + b² = c². По двум известным сторонам можно вычислить третью, предварительно убедившись, что стороны относятся к прямоугольному треугольнику.",
+    "blocks": [
+      {
+        "type": "heading_and_paragraph",
+        "source_id": "src-accept-math-pythagoras",
+        "block_index": 0,
+        "text": "В прямоугольном треугольнике квадрат длины гипотенузы равен сумме квадратов катетов. Если катеты имеют длины a и b, а гипотенуза — c, то выполняется равенство a² + b² = c². По двум известным сторонам можно вычислить третью, предварительно убедившись, что стороны относятся к прямоугольному треугольнику."
+      }
+    ],
+    "tables": [],
+    "artifacts": [],
+    "images": [],
+    "video_frames": [],
+    "audio_segments": [],
+    "subtitles": [],
+    "requires_analysis": [],
+    "processing_status": "success",
+    "errors": [],
+    "warnings": [],
+    "provenance": {
+      "fixture": "synthetic"
+    }
+  },
+  "original_text": "В прямоугольном треугольнике квадрат длины гипотенузы равен сумме квадратов катетов. Если катеты имеют длины a и b, а гипотенуза — c, то выполняется равенство a² + b² = c². По двум известным сторонам можно вычислить третью, предварительно убедившись, что стороны относятся к прямоугольному треугольнику.",
+  "ocr_results": [],
+  "asr_results": [],
+  "vision_results": [],
+  "subtitles": [],
+  "merged_content": [],
+  "artifact_coverage": {},
+  "processing_status": "success",
+  "duration_seconds": 0.0,
+  "warnings": [],
+  "errors": []
+}

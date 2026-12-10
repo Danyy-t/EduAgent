@@ -1,0 +1,57 @@
+{
+  "material_id": "accept-ml-regression",
+  "title": "Линейная регрессия",
+  "source_ids": [
+    "src-accept-ml-regression"
+  ],
+  "original_envelope": {
+    "material_id": "accept-ml-regression",
+    "title": "Линейная регрессия",
+    "grouping_mode": "file",
+    "source_ids": [
+      "src-accept-ml-regression"
+    ],
+    "source_files": [
+      {
+        "source_id": "src-accept-ml-regression",
+        "uri": "synthetic://material-analysis/accept-ml-regression.txt",
+        "sha256": "514a5d43cba5c951544dc38dbac98ce788d6d86d9be9cd57a50b88aebc56822d",
+        "size_bytes": 652,
+        "filename": "accept-ml-regression.txt"
+      }
+    ],
+    "text": "Линейная регрессия описывает зависимость числового отклика от одного или нескольких признаков. В простой модели прогноз вычисляется как y = ax + b. Коэффициенты a и b подбирают по обучающим наблюдениям, обычно минимизируя сумму квадратов ошибок. Модель применяют для прогноза числовых значений, а качество проверяют на данных, не использованных при обучении.",
+    "blocks": [
+      {
+        "type": "heading_and_paragraph",
+        "source_id": "src-accept-ml-regression",
+        "block_index": 0,
+        "text": "Линейная регрессия описывает зависимость числового отклика от одного или нескольких признаков. В простой модели прогноз вычисляется как y = ax + b. Коэффициенты a и b подбирают по обучающим наблюдениям, обычно минимизируя сумму квадратов ошибок. Модель применяют для прогноза числовых значений, а качество проверяют на данных, не использованных при обучении."
+      }
+    ],
+    "tables": [],
+    "artifacts": [],
+    "images": [],
+    "video_frames": [],
+    "audio_segments": [],
+    "subtitles": [],
+    "requires_analysis": [],
+    "processing_status": "success",
+    "errors": [],
+    "warnings": [],
+    "provenance": {
+      "fixture": "synthetic"
+    }
+  },
+  "original_text": "Линейная регрессия описывает зависимость числового отклика от одного или нескольких признаков. В простой модели прогноз вычисляется как y = ax + b. Коэффициенты a и b подбирают по обучающим наблюдениям, обычно минимизируя сумму квадратов ошибок. Модель применяют для прогноза числовых значений, а качество проверяют на данных, не использованных при обучении.",
+  "ocr_results": [],
+  "asr_results": [],
+  "vision_results": [],
+  "subtitles": [],
+  "merged_content": [],
+  "artifact_coverage": {},
+  "processing_status": "success",
+  "duration_seconds": 0.0,
+  "warnings": [],
+  "errors": []
+}

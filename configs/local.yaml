@@ -48,6 +48,21 @@ ai:
   max_input_chars: 12000
   cache_enabled: true
   cache_dir: .cache/eduagent/multimodal_acceptance/ai
+analysis:
+  enabled: true
+  model: qwen3.5:4b
+  output_dir: results/multimodal_acceptance/analysis
+  cache_dir: .cache/eduagent/multimodal_acceptance/analysis
+  cache_enabled: true
+  overall_budget_seconds: 3600
+  per_material_seconds: 300
+  max_chunks: 6
+  chunk_chars: 3000
+  max_aggregate_chars: 8000
+  reserve_context_tokens: 1000
+  minimum_content_chars: 50
+  num_predict: 512
+  lesson_types: [theory, practice, laboratory, assessment, mixed, other, unknown]
 multimodal:
   ocr:
     enabled: true

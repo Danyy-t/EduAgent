@@ -1,58 +1,56 @@
 # EduAgent — состояние разработки
 
-Обновлено: 2026-12-11. **v0.3.1 принят. v0.3.2 ожидает повторной host-приёмки ASR после установки совместимой PyAV. v0.3.3 не начат.**
+Обновлено: 2026-12-11. **v0.3.2 принят пользователем; v0.3.3 Material Analysis Agent реализован в коде и проходит автоматическую проверку. Реальная интеграционная проверка v0.3.3 через локальную Ollama в sandbox пока не выполнена.**
 
-## Текущее состояние v0.3.2
+## Актуальное состояние
 
-- OCR, Vision и их cache подтверждены пользователем в офлайн-проверке.
-- Подготовлена запись `data/host_acceptance/known_russian_speech.wav`: PCM S16, mono, 16 kHz, 19.27 с, 616,782 байта. Она локальная, не включается в Git.
-- Причина обоих ASR failures установлена: Faster Whisper 1.2.1 вызывает `av.open(..., metadata_errors=...)`, а установленный PyAV 19.0.2 больше не принимает этот параметр. Это совпадает с [issue #1589 Faster Whisper](https://github.com/SYSTRAN/faster-whisper/issues/1589); описанный там workaround — `av < 19`.
-- В `pyproject.toml` для extra `asr` задано `av>=11,<19`; `uv.lock` обновлён до PyAV 18.1.1 для поддерживаемого Python, сохраняя остальные разрешённые версии. `uv lock --check --offline` успешно проверил lock: 58 пакетов.
-- ASR doctor теперь отвергает несовместимую версию PyAV до запуска модели и сообщает версию PyAV, Faster Whisper и причину. Версия PyAV включена в ключ ASR cache.
-- Добавлен `scripts/validate_asr.py`: режим `decode` проверяет реальный путь декодирования Faster Whisper без загрузки модели; режим `transcribe` сохраняет реальные сегменты/таймкоды, транскрипцию, длительность, время, RTF, provenance, ошибки и WER/CER при совпадении аудио с эталоном.
-- Benchmark теперь отделяет сохранённые в cache предупреждения `ai_cache_miss:*` от предупреждений текущего вызова: они попадают в `cached_historical_warnings`, не выдаются за новую ошибку или новый miss.
+### v0.3.3 Material Analysis Agent
 
-## Последние проверки в рабочей среде
+- Добавлен типизированный аналитический контракт: одна плоская `AnalyticalRecord` содержит 16 предварительных атрибутов; технические метаданные, evidence, происхождение и операции LLM хранятся отдельно в `MaterialAnalysisResult`.
+- Реализован `MaterialAnalysisAgent`: content собирается детерминированно из EnrichedMaterial (текст, блоки, таблицы, OCR, ASR, субтитры); существующие Vision-описания добавляются без повторного Vision-инференса. Исходная ASR-транскрипция не переписывается.
+- Реализованы структурированные запросы через существующий локальный Ollama/AI Foundation, строгая Pydantic-валидация, версия промпта/схемы, semantic sanity checks, неизвестные значения и частичные статусы. Модерация и образовательные связи остаются pending/пустыми; confidence не выдумывается.
+- Добавлены provenance-ссылки по source/artifact и локаторам блоков, таблиц, OCR, ASR, субтитров и Vision. Проверяются источники и артефакты. Ссылки результата ограничены блоками, для которых получен проверенный ответ.
+- Реализованы chunking с ограничением количества блоков, агрегирование, сохранение покрытия/пропусков, бюджет на материал и общий CLI deadline. Backend-вызов не обещает немедленного прерывания сверх своего таймаута; превышение фиксируется как предупреждение и partial.
+- AI cache использует существующий структурированный operation cache; resume-идентичность учитывает материал и мультимодальное содержимое, хеши промптов, версии правил/схемы, модель/digest, параметры генерации и chunking. Успешные результаты инкрементально возобновляются, force отключает переиспользование.
+- CLI `eduagent analyze` читает EnrichedMaterial, поддерживает фильтр материала/лимит/force/resume/deadline и пишет per-material JSON, агрегированные JSON/JSONL и CSV в UTF-8. Списки в CSV сериализуются как JSON-массивы.
+- Добавлены локальные acceptance fixtures: 8 воспроизводимых синтетических тематических случаев (ML, математика, физика, биология, гуманитарная область, длинный, недостаточный и prompt injection) и 3 аутентичных v0.3.2 EnrichedMaterial из ранее сохранённого host-run. Эталонные ожидания хранятся отдельно и не передаются модели.
+- Добавлен `scripts/benchmark_material_analysis.py`: forced model pass и cache replay, структурная/предметная/topic/evidence оценки, заполненность полей, время, токены, chunks и вызовы. Он не заявляет cold start и пишет результаты только в отдельную demo-директорию.
+- Подготовлены конфигурация `analysis` в `configs/local.yaml` и версионированные промпты `prompts/v3/material_analysis/`.
 
-- Полный pytest после изменений: **73 passed, 0 failed, 4 skipped, 5 SWIG/PyMuPDF warnings за 9.93 с**. Три media-теста и тест PPTX-видео пропущены, поскольку FFmpeg недоступен в sandbox. Все 75 прежних проверок сохранены; добавлены проверки совместимости PyAV и отсутствия фиктивных WER/CER при неуспешном ASR.
-- Регрессионные тесты проверяют, что `av 19.0.2` даёт статус `incompatible_dependency`, совместимая версия допускается, а смена PyAV инвалидирует ASR cache.
-- Проверка реального `configs/local.yaml` через ASR doctor сообщает: Faster Whisper 1.2.1 и локальная модель обнаружены, но ASR unavailable из-за PyAV 19.0.2. Реальный smoke вызов записан в [asr_decode_current.json](demo_multimodal/asr_decode_current.json); декодирование не запускалось поверх несовместимой библиотеки.
-- `uv sync --offline` не смог установить `av==18.1.1`: нужного Windows wheel нет в локальном uv cache, а сеть sandbox заблокирована. Python, модель Whisper и другие зависимости не переустанавливались; в `.venv` по-прежнему установлен PyAV 19.0.2.
+### Текущие проверки v0.3.3
 
-## Зафиксированный host benchmark v1
+- Полный suite после последней правки промптов и валидации: **87 passed, 4 skipped, 0 failed, 5 SWIG/PyMuPDF warnings за 11.17 с**. Skip: три теста FFmpeg/медиа и один PPTX-видео тест, поскольку внешние инструменты не доступны из sandbox. Четыре пропуска не относятся к Material Analysis.
+- Изолированный набор Material Analysis после дополнительных проверок resume: **14 passed, 0 failed**.
+- CLI smoke: `analyze --help` показал опции команды. Строгая валидация `configs/local.yaml` прошла.
+- `ai doctor` прочитал локальный профиль, но попытка `/api/version` завершилась `WinError 10013` при подключении к `127.0.0.1:11434`; sandbox блокирует loopback. Никакого model output или benchmark результата не создано. Реальный Ollama inference, качество subject/topic, cache replay через Ollama и live benchmark остаются непроверенными.
+- `uv lock --check --offline` с cache-каталогом по умолчанию сначала не завершился из-за запрета записи в системный sandbox cache. Повтор с `UV_CACHE_DIR=.uv-cache-check` успешно проверил lock: 58 разрешённых пакетов. `uv sync --check --offline --extra documents --extra local-ai --extra asr --extra test` подтвердил 55 установленных пакетов и `Would make no changes`. Зависимости и `pyproject.toml` для v0.3.3 не менялись.
+- Статический benchmark-скрипт и generator запускаются/импортируются тестами; фактический benchmark с qwen3.5:4b здесь не выполнялся.
 
-Не перезаписывать [benchmark_host.json](demo_multimodal/benchmark_host.json) и каталог [benchmark_host_runs](demo_multimodal/benchmark_host_runs): это исторический фактический результат пользователя.
+## Подтверждённая host-приёмка v0.3.2
 
-| Показатель | Первый проход | Повторный проход |
-|---|---:|---:|
-| Время | 293.13655 с | 3.81565 с |
-| Материалы / статус | 11; 9 success, 2 partial, 0 failed | 11; 9 success, 2 partial, 0 failed |
-| OCR | 15 success | 15 cache hits |
-| Vision | 15 success; 10 вызовов модели | 15 cache hits; 0 вызовов модели |
-| ASR | 2 failed | 2 failed |
-| Cache hits / misses | 10 / 20 | 30 / 0 |
-| WER / CER / RTF | не измерены | не измерены |
+Пользователь подтвердил результаты ниже. Исторические файлы `docs/demo_multimodal/benchmark_host.json` и `benchmark_host_v2.json` не изменять.
 
-Пользователь подтвердил, что оба запуска выполнялись без внешнего интернета. Повторный проход ускорился в 76.82 раза. Причина ASR failures — несовместимый PyAV, а не аудиозапись. Предупреждения cache miss из старых vision-результатов сохраняются как история; обновлённый benchmark классифицирует их отдельно.
+- Окружение: Tesseract 5.4.0 с `rus/eng/osd`, Faster Whisper 1.2.1, CTranslate2 4.9.2, PyAV 18.1.1 (`av>=11,<19`), multilingual Whisper Base, CPU INT8.
+- `validate_asr.py`: decode success, 16 kHz, 308352 samples, 19.272 с, 0.043958 с; transcription success, 6.00617 с, RTF 0.31144, WER 0.285714, CER 0.032967, реальные сегменты/word timestamps/probabilities, errors/warnings пусты.
+- `benchmark_host_v2.json`, первый проход: 11/11 success, 17 media artifacts, OCR 15 success, ASR 2 success, Vision 15 success, 30 hits/2 misses, Vision model calls 0; 10.3004 с, audio 27.272 с, ASR processing 8.2531 с, RTF 0.30262, ошибок/предупреждений нет. Это не cold-start: OCR/Vision были закэшированы.
+- Повтор: 11/11 success, 32 hits/0 misses (OCR 15, ASR 2, Vision 15), Vision calls 0; 1.559 с, ускорение 6.607 раза.
+- Полный host pytest: 77 passed, 0 failed, 0 skipped, 5 известных предупреждений SWIG/PyMuPDF, 10.65 с.
+- ASR использовал локальные модели и offline-переменные; физическое отключение внешней сети для этого последнего лога отдельно не зафиксировано.
 
-## Следующий шаг приёмки
+## Область критериев
 
-1. До отключения сети установить lock-зависимость и получить локальный wheel PyAV 18.1.1 (`uv sync --extra documents --extra local-ai --extra asr --extra test`). После этого отключить интернет.
-2. Офлайн проверить версии и выполнить `scripts/validate_asr.py --mode decode`, затем `--mode transcribe` для WAV. Убедиться, что есть русская транскрипция, таймкоды, длительность, processing time, RTF и provenance.
-3. Перегенерировать мультимодальные fixtures из этой WAV и выполнить inventory → extract → group → prepare.
-4. Запустить benchmark в новый файл [benchmark_host_v2.json](demo_multimodal/benchmark_host_v2.json). Проверить ASR для WAV и embedded-video audio, WER/CER по эталону, ASR cache hit на повторе и отсутствие повторных Vision model calls.
-5. Сохранить реальные выходы и выполнить полный pytest на host. Не заявлять нулевой WER; не переходить к v0.3.3 до приёмки.
+- **D9** — формирование аналитических записей реализовано структурно; реальное качество предмета/темы и аннотации требует host benchmark и ручной оценки.
+- **D16** — предусмотрены поля аналитической записи; moderation остаётся pending, связи пусты, нет полного конкурсного датасета. Критерий пока не закрыт.
+- Подготовлена техническая основа полей для D10, D18, D19, D21–D23, D25. Соответствующие модерация, значимость, граф, статистика, поиск пробелов и генерация не реализованы.
+- Другие статусы критериев находятся в [SCORING_MATRIX.md](SCORING_MATRIX.md). Наличие схемы или CLI не равно полному выполнению критерия.
 
-Точные команды находятся в [README.md](../README.md). Live ASR, host cache повтор и обновлённый интеграционный benchmark пока не выполнены в данной среде.
+## Следующая приёмка
 
-## Состояние этапов
-
-- v0.3.1 Local AI Integration — принят пользователем.
-- v0.3.2 Multimodal Understanding — OCR/Vision host-run подтверждён; ASR ждёт установки совместимого PyAV и повторного offline-run.
-- v0.3.3 и далее — не начаты.
+Запустить host acceptance из README при работающей Ollama 0.40.21 или совместимой версии, локально установленной `qwen3.5:4b`, `OLLAMA_NO_CLOUD=1`, сети отключённой по отдельному плану проверки. Сохранить benchmark в `docs/demo_material_analysis/benchmark_host_v033.json`; проверить все 11 inputs, subject/topic, фактические ответы, statuses, field evidence и cache replay. Не заменять host logs фиктивными результатами.
 
 ## История
 
-- v0.2.7 Extraction Stabilization — принят пользователем: 40 тестов, mixed_dataset и рекурсивный cache.
-- v0.2.3 Audio & Video — принят пользователем: 27 тестов.
-- v0.1.1 Core Validation — принят пользователем: 9 тестов и CLI.
+- v0.3.2 — принят пользователем; приняты host OCR/ASR/Vision orchestration, ASR fix и benchmark v2 (факты выше).
+- v0.3.1 — принят пользователем; локальный Ollama AI Foundation.
+- v0.2.7 — принят пользователем: 40 тестов, recursive cache и mixed_dataset сценарии.
+- v0.1.1 — принят пользователем: 9 тестов и CLI validation.

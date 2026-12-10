@@ -108,6 +108,35 @@ class MultimodalConfig(StrictModel):
     continue_on_error: bool = True
 
 
+class AnalysisConfig(StrictModel):
+    enabled: bool = True
+    model: str | None = None
+    output_dir: Path = Path("results/analysis")
+    cache_dir: Path = Path(".cache/eduagent/analysis")
+    cache_enabled: bool = True
+    overall_budget_seconds: int = Field(3600, ge=1, le=7200)
+    per_material_seconds: int = Field(300, ge=1, le=3600)
+    max_chunks: int = Field(6, ge=1, le=32)
+    chunk_chars: int = Field(3000, ge=500, le=12000)
+    max_aggregate_chars: int = Field(8000, ge=1000, le=20000)
+    reserve_context_tokens: int = Field(1000, ge=128, le=8192)
+    minimum_content_chars: int = Field(50, ge=0, le=10000)
+    num_predict: int = Field(512, ge=64, le=8192)
+    lesson_types: list[str] = Field(default_factory=lambda: [
+        "theory", "practice", "laboratory", "assessment", "mixed", "other", "unknown",
+    ])
+
+    @field_validator("lesson_types")
+    @classmethod
+    def lesson_types_are_unique(cls, values):
+        normalized=[value.strip().casefold() for value in values]
+        if not values or any(not value for value in normalized) or len(set(normalized))!=len(normalized):
+            raise ValueError("analysis.lesson_types must contain unique non-empty labels")
+        if "unknown" not in normalized:
+            raise ValueError("analysis.lesson_types must include 'unknown'")
+        return [value.strip() for value in values]
+
+
 class StorageConfig(StrictModel):
     dsn_env: str = "EDUAGENT_STORAGE_DSN"
     schema_name: str = Field("eduagent", alias="schema", serialization_alias="schema")
@@ -183,6 +212,7 @@ class EduAgentConfig(StrictModel):
     storage: StorageConfig = Field(default_factory=StorageConfig)
     ai: AIConfig = Field(default_factory=AIConfig)
     multimodal: MultimodalConfig = Field(default_factory=MultimodalConfig)
+    analysis: AnalysisConfig = Field(default_factory=AnalysisConfig)
 
     @field_validator("methodology_path", mode="before")
     @classmethod
@@ -215,6 +245,9 @@ def load_config(path: str | Path) -> EduAgentConfig:
         cfg.ai.cache_dir = (config_path.parent / cfg.ai.cache_dir).resolve()
     if not cfg.multimodal.cache_dir.is_absolute():
         cfg.multimodal.cache_dir = (config_path.parent / cfg.multimodal.cache_dir).resolve()
+    for field in ("output_dir", "cache_dir"):
+        value=getattr(cfg.analysis,field)
+        if not value.is_absolute():setattr(cfg.analysis,field,(config_path.parent/value).resolve())
     for section, field_name in ((cfg.multimodal.ocr, "executable"),
                                 (cfg.multimodal.ocr, "tessdata_dir"),
                                 (cfg.multimodal.asr, "model_path")):

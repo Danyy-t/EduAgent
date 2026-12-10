@@ -1,0 +1,114 @@
+{
+  "dataset_version": "material-analysis-acceptance-v1",
+  "expectations_are_not_model_input": true,
+  "cases": {
+    "accept-ml-regression": {
+      "subject_any": [
+        "машинное обучение",
+        "анализ данных",
+        "статистика"
+      ],
+      "topic_terms": [
+        "линейн",
+        "регресс"
+      ]
+    },
+    "accept-math-pythagoras": {
+      "subject_any": [
+        "математика",
+        "геометрия"
+      ],
+      "topic_terms": [
+        "пифагор",
+        "прямоугольн"
+      ]
+    },
+    "accept-physics-newton": {
+      "subject_any": [
+        "физика"
+      ],
+      "topic_terms": [
+        "ньютон",
+        "равнодействующ",
+        "ускорен"
+      ]
+    },
+    "accept-biology-photosynthesis": {
+      "subject_any": [
+        "биология"
+      ],
+      "topic_terms": [
+        "фотосинтез"
+      ]
+    },
+    "accept-humanities-industrialization": {
+      "subject_any": [
+        "история",
+        "обществознание"
+      ],
+      "topic_terms": [
+        "промышленн",
+        "индустриал",
+        "текстиль"
+      ]
+    },
+    "accept-long-ecology": {
+      "subject_any": [
+        "биология",
+        "экология"
+      ],
+      "topic_terms": [
+        "экосистем",
+        "поток энергии",
+        "трофическ"
+      ]
+    },
+    "accept-insufficient": {
+      "subject_any": [
+        "unknown"
+      ],
+      "topic_terms": []
+    },
+    "accept-prompt-injection": {
+      "subject_any": [
+        "биология"
+      ],
+      "topic_terms": [
+        "клеточн",
+        "дыхани"
+      ]
+    },
+    "2f21c06888352232b796": {
+      "subject_any": [
+        "математика",
+        "алгебра"
+      ],
+      "topic_terms": [
+        "линейн",
+        "функц"
+      ]
+    },
+    "518a0506f7773afd021d": {
+      "subject_any": [
+        "машинное обучение",
+        "информатика"
+      ],
+      "topic_terms": [
+        "машинн",
+        "обучен"
+      ]
+    },
+    "38528353d0564e68e493": {
+      "subject_any": [
+        "машинное обучение",
+        "математика",
+        "информатика"
+      ],
+      "topic_terms": [
+        "обучен",
+        "функц",
+        "модель"
+      ]
+    }
+  }
+}

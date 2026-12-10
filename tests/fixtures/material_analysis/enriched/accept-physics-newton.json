@@ -1,0 +1,57 @@
+{
+  "material_id": "accept-physics-newton",
+  "title": "Второй закон Ньютона",
+  "source_ids": [
+    "src-accept-physics-newton"
+  ],
+  "original_envelope": {
+    "material_id": "accept-physics-newton",
+    "title": "Второй закон Ньютона",
+    "grouping_mode": "file",
+    "source_ids": [
+      "src-accept-physics-newton"
+    ],
+    "source_files": [
+      {
+        "source_id": "src-accept-physics-newton",
+        "uri": "synthetic://material-analysis/accept-physics-newton.txt",
+        "sha256": "03c87ccad3b0063228fab2d4fde9231e597a83a260da74f4a55e7eac631ea5bb",
+        "size_bytes": 539,
+        "filename": "accept-physics-newton.txt"
+      }
+    ],
+    "text": "В инерциальной системе отсчёта ускорение тела зависит от равнодействующей сил и массы. Для постоянной массы второй закон Ньютона записывают как F = ma, где F — равнодействующая сила, m — масса, а — ускорение. При увеличении силы ускорение растёт, а при увеличении массы для той же силы уменьшается.",
+    "blocks": [
+      {
+        "type": "heading_and_paragraph",
+        "source_id": "src-accept-physics-newton",
+        "block_index": 0,
+        "text": "В инерциальной системе отсчёта ускорение тела зависит от равнодействующей сил и массы. Для постоянной массы второй закон Ньютона записывают как F = ma, где F — равнодействующая сила, m — масса, а — ускорение. При увеличении силы ускорение растёт, а при увеличении массы для той же силы уменьшается."
+      }
+    ],
+    "tables": [],
+    "artifacts": [],
+    "images": [],
+    "video_frames": [],
+    "audio_segments": [],
+    "subtitles": [],
+    "requires_analysis": [],
+    "processing_status": "success",
+    "errors": [],
+    "warnings": [],
+    "provenance": {
+      "fixture": "synthetic"
+    }
+  },
+  "original_text": "В инерциальной системе отсчёта ускорение тела зависит от равнодействующей сил и массы. Для постоянной массы второй закон Ньютона записывают как F = ma, где F — равнодействующая сила, m — масса, а — ускорение. При увеличении силы ускорение растёт, а при увеличении массы для той же силы уменьшается.",
+  "ocr_results": [],
+  "asr_results": [],
+  "vision_results": [],
+  "subtitles": [],
+  "merged_content": [],
+  "artifact_coverage": {},
+  "processing_status": "success",
+  "duration_seconds": 0.0,
+  "warnings": [],
+  "errors": []
+}

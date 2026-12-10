@@ -1,53 +1,99 @@
-# AI Engine contract
+# Контракт AI Engine и аналитических результатов
 
-## Runtime policy
+## Политика исполнения
 
-Production mode for this project is local Ollama only. `configs/local.yaml` selects `qwen3.5:4b` by role. Strict config validation rejects `mode: cloud`, non-loopback local URLs, cloud providers/routes, cloud fallback, and cloud-enabled Ollama. `offline` remains available for operations that must not call a model. The adapter sends requests only to `http://127.0.0.1`/`localhost`, with redirects and environment proxies disabled. It never requests model pulls.
+Рабочий провайдер — только Ollama по loopback; облачный режим, платные API, fallback, обязательные ключи, redirects/proxy для локального клиента и автоматическое скачивание моделей запрещены. Текущая конфигурация выбирает `qwen3.5:4b` и `think: false`. Для отключения облачных функций Ollama задаётся `OLLAMA_NO_CLOUD=1`. Эта переменная и проверка loopback не доказывают полную сетевую изоляцию: нужна отдельная host-проверка с отключённой внешней сетью.
 
-## MaterialEnvelope
+## Входные модели
 
-`eduagent.ai_models.MaterialEnvelope` is the current typed boundary assembled by `eduagent prepare` from `materials.json`, `extraction.json`, and an optional inventory manifest. It contains:
+`MaterialEnvelope` — результат `prepare`: material ID, source IDs/files, извлечённый текст, блоки, таблицы, вложенные артефакты и их происхождение. `EnrichedMaterial` — его расширение с OCR/ASR/Vision, timeline, coverage, statuses, errors и warnings. Бинарные медиа в JSON не встраиваются; результат указывает на artifact IDs и пути. См. фактические модели в `src/eduagent/ai_models.py` и `src/eduagent/multimodal_models.py`.
 
-- `material_id`, `title`, `grouping_mode`, `source_ids`, `source_files`;
-- extracted `text`, located `blocks`, and `tables`;
-- `artifacts` with all media, plus explicit `images`, `video_frames`, `audio_segments`, and `subtitles` projections;
-- typed `video_frames`, `audio_segments`, and `subtitles` projections;
-- `requires_analysis` artifact IDs, processing status, errors, warnings and material provenance.
+`MaterialAnalysisAgent` не повторяет техническое извлечение и multimodal inference. Он переиспользует сохранённый Vision description, OCR blocks, ASR segments, subtitles, tables и original text.
 
-Each artifact carries `artifact_id`, `source_id`, `parent_id`, `root_id`, path, SHA-256, byte size, optional start/end time, status, and origin metadata. Binary data is never embedded in the envelope. Nested objects can be anchored to a source by `root_id`; `validate_envelope` rejects orphan artifacts and missing paths. Extraction statuses and metadata remain distinct from later semantic output.
+## Аналитическая запись
 
-Actual envelopes generated from the mixed dataset are available in `docs/demo_ai_foundation/material_envelopes/`. They are extraction evidence and contain no generated subject, topic, annotation, or image description. The generated deterministic Vision input is `docs/demo_local_ai/vision_shapes.png`.
+Единственная плоская модель основного набора — `AnalyticalRecord`. Она не включает model/provider/provenance/debug поля. Неизвестные смыслы обозначаются `unknown` либо пустым значением только там, где это отражает отсутствие исходных данных.
 
-## AI operation result
+| Поле | Тип | Nullable | Формирование / источник |
+|---|---|---:|---|
+| `id` | string | нет | Детерминированный `material_id` из входного EnrichedMaterial |
+| `subject` | string | нет | LLM: дисциплина или предметная область; `unknown`, если анализа нет |
+| `topic` | string | нет | LLM: конкретная тема; отдельно от subject |
+| `content` | string | да (может быть пустым) | Детерминированное объединение source text/blocks/tables/OCR/ASR/subtitles. Исходная транскрипция сохраняется без исправления |
+| `annotation` | string | да (может быть пустым) | LLM кратко обобщает только исходное содержимое |
+| `media_description` | string | да | Сохранённые Vision descriptions; новый Vision inference не запускается |
+| `lesson_type` | string | нет | LLM по конфигурируемой таксономии: `theory`, `practice`, `laboratory`, `assessment`, `mixed`, `other`, `unknown` по умолчанию |
+| `key_concepts` | list[string] | нет | LLM; повторяющиеся и общие пустые термины удаляются детерминированно |
+| `prerequisites` | list[string] | нет | LLM; технически отдельно хранится `basis=explicit/inferred` |
+| `learning_outcomes` | list[string] | нет | LLM; формулируются как умения/знания, отдельно хранится explicit/inferred |
+| `difficulty` | enum string | нет | LLM: `basic`, `intermediate`, `advanced`, `unknown` |
+| `moderation_status` | enum string | нет | Сейчас всегда `pending`; методическая модерация ещё не реализована |
+| `moderation_score` | number/null | да | Сейчас всегда `null`; оценка не подменяется |
+| `previous_ids` | list[string] | нет | Сейчас `[]`; образовательный граф ещё не реализован |
+| `next_ids` | list[string] | нет | Сейчас `[]`; образовательный граф ещё не реализован |
+| `is_generated` | boolean | нет | Сейчас `false`; материал не создан генератором EduAgent |
 
-`AIOperationResult` stores operation ID/type, optional material ID, source and artifact IDs, provider, model and digest when available, prompt/schema versions, status (`success`, `partial`, `unavailable`, `failed`), structured and raw result, wall/model/cache durations, model call count, available usage metrics, provenance, warnings/errors and cache status/key. It distinguishes `structural_validation_status` from `quality_status` and `quality_checks`. A schema-valid but semantically rejected response has operation status `partial`, keeps its raw/structured output for review, and is not written to cache as usable. Cache hits report the current lookup duration separately, set `model_call_count=0`, and mark stored generation usage as historical. Ollama nanosecond timing fields are converted to seconds; absent usage values remain absent. Failed, malformed, incomplete, semantically rejected, or `done_reason=length` outputs are not cached as successful results.
+Качество смысла не выводится из того, что JSON прошёл схему. Для этого в metadata отдельно указывается `semantic_quality_status=not_manually_reviewed`.
 
-The structured path passes Pydantic `model_json_schema()` to Ollama `/api/chat` as `format`, sets `stream=false` and uses `think=false` by default, then validates with Pydantic. For Ollama, the operation also requires the installed model's `/api/show` response to declare the requested capability. A caller may attach bounded semantic quality checks; schema validity alone does not establish that subject and topic are correct. The small test schema is:
+## Технический результат и evidence
 
-This request shape follows Ollama's documented [chat API](https://github.com/ollama/ollama/blob/main/docs/api.md#chat-request-structured-outputs), including schema-valued `format`, image arrays and response timing fields. The user confirmed the v0.3.1 benchmark v2 on Ollama 0.40.21 with Qwen3.5:4b; this does not verify the new v0.3.2 enrichment integration.
+`MaterialAnalysisResult` содержит `{record, metadata}`. Metadata включает material/source IDs, content/config identity digest, analyzer/schema/prompt versions, provider/model/model digest, status (`success`, `partial`, `failed`, `insufficient_content`), структурную валидацию, evidence по аналитическим полям, явную/предположительную основу prerequisite/outcome, операции AI, chunk coverage, метрики, время, ошибки и предупреждения.
+
+`EvidenceReference` содержит `source_id`, необязательный `artifact_id`, kind, locator (например block/page/slide/sheet, OCR block, ASR segment/time range) и доступный SHA-256. Ссылки формирует система только из фактически существующих входов. Модель не генерирует source IDs или цитаты. Перед экспортом evidence сравниваются с исходными source/artifact IDs. Для partial результатов references относятся только к чанкам с валидным структурированным ответом.
+
+Не заполняются искусственные уверенность, moderation score, транскрипция, ответ модели, значения токенов или timings.
+
+## Cache и ошибки
+
+AI operation cache переиспользует существующий `AIOperationCache`; кэшируются только валидные успешные structured outputs. Cache key учитывает содержимое операции, source/media digests, model/digest, generation settings, prompt/schema versions и параметры chunking/rules. Повторный cache result отмечает usage как historical; текущие model calls/tokens отделены.
+
+Material resume digest включает материал и его мультимодальное содержимое, SHA-256 промпт-файлов, хеш JSON Schema, версии обработки, модель/digest и generation/chunk settings. Resume принимает только status=success; partial/failed/insufficient записываются и могут быть пересчитаны. Force принудительно обходит operation cache. Сбой одного материала не блокирует обработку следующих; CLI сохраняет per-material checkpoints.
+
+## Экспорт
+
+- отдельный `<material_id>.json` содержит record и metadata;
+- `analysis.json` содержит schema version, run summary и полные результаты;
+- `analysis.jsonl` — одна полная пара record/metadata на строку;
+- `analysis.csv` содержит только поля `AnalyticalRecord`. Списки представлены как JSON-массивы, кодировка UTF-8 BOM для Excel.
+
+## Пример результата без вымышленного model output
+
+Ниже — реальная структура контракта, а не утверждение о завершённом inference. LLM-поля оставлены неопределёнными до Ollama host-run:
 
 ```json
 {
-  "subject": "string",
-  "topic": "string",
-  "annotation": "string",
-  "key_concepts": ["string"],
-  "difficulty": "basic | intermediate | advanced"
+  "record": {
+    "id": "<material_id из EnrichedMaterial>",
+    "subject": "unknown",
+    "topic": "unknown",
+    "content": "<детерминированный исходный текст, OCR/ASR, таблицы и субтитры>",
+    "annotation": "",
+    "media_description": "<только уже сохранённые Vision descriptions>",
+    "lesson_type": "unknown",
+    "key_concepts": [],
+    "prerequisites": [],
+    "learning_outcomes": [],
+    "difficulty": "unknown",
+    "moderation_status": "pending",
+    "moderation_score": null,
+    "previous_ids": [],
+    "next_ids": [],
+    "is_generated": false
+  },
+  "metadata": {
+    "material_id": "<тот же material_id>",
+    "source_ids": ["<source_id из входа>"],
+    "status": "failed",
+    "structural_validation_status": "not_evaluated",
+    "semantic_quality_status": "not_manually_reviewed",
+    "field_evidence": {},
+    "errors": ["<реальная ошибка операции, если она произошла>"]
+  }
 }
 ```
 
-The user accepted the real v0.3.1 host benchmark v2: it used `prompts/v2/benchmark_lesson_card.txt` with three local synthetic subject/topic cases, validated the JSON structure and semantic subject/topic checks, and exercised a local Vision fixture. The real output is `docs/demo_local_ai/benchmark_v2.json`. That result does not cover the new v0.3.2 enrichment prompt or OCR/ASR. A separate v0.3.2 sandbox run is recorded under `docs/demo_multimodal/`; its Vision operations failed because sandbox loopback access to Ollama was denied, and it contains no fabricated model response.
+Полноценные фактические host records сохраняются benchmark-скриптом в `docs/demo_material_analysis/` после запуска Ollama. Текущий Codex sandbox не смог подключиться к локальному серверу, поэтому модельный output здесь не создан.
 
-## Prompt and input safety
+## Статус технических host результатов
 
-Prompt templates are separately versioned under `prompts/v1/` and `prompts/v2/`. Extracted teaching content and methodology documents are untrusted data and cannot change system policy, configuration, or tool permissions. Calls should include only the selected text blocks or locally verified image artifacts required by that operation; do not send whole envelopes or binary content wholesale.
-
-## Future analytical record
-
-The future analytical dataset's provisional attributes are `id`, `subject`, `topic`, `content`, `annotation`, `media_description`, `lesson_type`, `key_concepts`, `prerequisites`, `learning_outcomes`, `difficulty`, `moderation_status`, `moderation_score`, `previous_ids`, `next_ids`, and `is_generated`. These are not filled with placeholder semantics. Technical provenance, hashes, model/prompt versions, errors and moderation evidence belong in separate metadata records.
-
-## v0.3.2 multimodal enrichment result
-
-`EnrichedMaterial` wraps the validated original `MaterialEnvelope` and adds `ocr_results[]`, `asr_results[]`, `vision_results[]`, `transcript_timeline[]`, `artifact_coverage`, overall processing status, errors and warnings. OCR blocks carry recognized text, bounding box, confidence only when returned by Tesseract, image/page `artifact_id`, `source_id`, `root_id`, `parent_id`, and source provenance. Empty OCR is distinguished from unavailable OCR and low confidence. ASR preserves original segment and word timings and maps chunk-relative timestamps to source-video absolute timestamps; overlap deduplication retains source references, and a real repeated word is retained unless text and timestamps demonstrate it is the duplicated overlap. `no_speech`, `low_confidence`, `timeout`, `unavailable`, and `failed` are distinct states. Subtitles retain cue timing and subtitle artifact provenance when merged into the transcript timeline. Vision outputs are typed structured results keyed to the exact image/frame artifact and include model/prompt/schema metadata.
-
-No image/audio/video binary is embedded into the JSON result. Host OCR, ASR and updated Vision smoke checks are still required; mock results are not represented as real model outputs.
+v0.3.2 host benchmark принят пользователем: 11 материалов success, 15 OCR, 2 ASR, 15 Vision; повтор cache pass 32 hits/0 misses, 1.559 с. ASR reference WER 0.285714, CER 0.032967. См. [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md). Эти числа не являются v0.3.3 аналитическими результатами и не подтверждают semantic accuracy.

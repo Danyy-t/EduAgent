@@ -1,0 +1,57 @@
+{
+  "material_id": "accept-humanities-industrialization",
+  "title": "Индустриализация текстильного производства",
+  "source_ids": [
+    "src-accept-humanities-industrialization"
+  ],
+  "original_envelope": {
+    "material_id": "accept-humanities-industrialization",
+    "title": "Индустриализация текстильного производства",
+    "grouping_mode": "file",
+    "source_ids": [
+      "src-accept-humanities-industrialization"
+    ],
+    "source_files": [
+      {
+        "source_id": "src-accept-humanities-industrialization",
+        "uri": "synthetic://material-analysis/accept-humanities-industrialization.txt",
+        "sha256": "188a17e40ba02f0be89146bb05cc15b22e6c060ab430bfec40f146abd633f0be",
+        "size_bytes": 672,
+        "filename": "accept-humanities-industrialization.txt"
+      }
+    ],
+    "text": "В Британии XVIII века механические прядильные и ткацкие машины увеличили выпуск текстиля и изменили организацию труда. Производство постепенно перемещалось из домашних мастерских на фабрики, где оборудование приводилось в движение внешними источниками энергии. Эти изменения стали частью промышленной революции и повлияли на рост городов и общественные отношения.",
+    "blocks": [
+      {
+        "type": "heading_and_paragraph",
+        "source_id": "src-accept-humanities-industrialization",
+        "block_index": 0,
+        "text": "В Британии XVIII века механические прядильные и ткацкие машины увеличили выпуск текстиля и изменили организацию труда. Производство постепенно перемещалось из домашних мастерских на фабрики, где оборудование приводилось в движение внешними источниками энергии. Эти изменения стали частью промышленной революции и повлияли на рост городов и общественные отношения."
+      }
+    ],
+    "tables": [],
+    "artifacts": [],
+    "images": [],
+    "video_frames": [],
+    "audio_segments": [],
+    "subtitles": [],
+    "requires_analysis": [],
+    "processing_status": "success",
+    "errors": [],
+    "warnings": [],
+    "provenance": {
+      "fixture": "synthetic"
+    }
+  },
+  "original_text": "В Британии XVIII века механические прядильные и ткацкие машины увеличили выпуск текстиля и изменили организацию труда. Производство постепенно перемещалось из домашних мастерских на фабрики, где оборудование приводилось в движение внешними источниками энергии. Эти изменения стали частью промышленной революции и повлияли на рост городов и общественные отношения.",
+  "ocr_results": [],
+  "asr_results": [],
+  "vision_results": [],
+  "subtitles": [],
+  "merged_content": [],
+  "artifact_coverage": {},
+  "processing_status": "success",
+  "duration_seconds": 0.0,
+  "warnings": [],
+  "errors": []
+}

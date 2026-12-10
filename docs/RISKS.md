@@ -1,31 +1,27 @@
-# Technical risks and mitigations
+# Технические риски и backlog
 
-| Risk | Effect | Mitigation / fallback |
+## Актуальные риски
+
+| Риск | Последствие | Меры / резервный вариант |
 |---|---|---|
-| Ollama is unavailable or model is absent | Live Vision and AI operations cannot run | `ai doctor` reports the local connection/model issue; no download or cloud fallback; extraction/OCR/ASR outputs remain available. |
-| Full offline isolation has not yet been confirmed for this v0.3.2 host run | Runtime could attempt an unexpected network operation | Set `OLLAMA_NO_CLOUD=1` and `HF_HUB_OFFLINE=1`; run acceptance with external network disconnected. Local URL restrictions do not prove whole-system isolation. |
-| CPU model throughput is below the available task budget | Some materials remain partial | `think=false`, one request at a time, bounded context/output, operation deadline, resumable JSON and cache; measure on target hardware. |
-| Model output is invalid, truncated or semantically wrong | Unreliable structured data | JSON Schema + Pydantic, `done_reason` checks, partial/failed states, raw output/provenance and independent semantic checks. |
-| OCR has low accuracy on formulas, small fonts or unusual scans | Text may be incomplete or incorrect | Keep page/image provenance, confidence and OCR status; retain original images for review; evaluate representative contest materials. Real scan smoke passed, broader accuracy is not established. |
-| ASR transcript differs from the reference | Speech content could be misrepresented | Preserve complete transcript, timestamps and model metadata; report WER/CER only with verified matching source SHA. The requested recording and EduAgent transcription are pending. |
-| Media or image preprocessing consumes excessive time/resources | Processing may hit the 2-hour budget | Bound image dimensions, artifact count, process timeout and shared enrichment budget; inspect partial status and resume through cache. |
-| Python/model installation unavailable offline on event machine | Timed setup failure | Current `uv.lock`, wheel environment and local Whisper model are verified; stage Tesseract/Ollama installers and all assets on the target machine before the event. |
-| Benchmark is run on a different CPU/GPU from competition hardware | Timing estimate may mislead | Report measured device/model and elapsed time; benchmark the actual target system. Home results do not imply i7-8700 performance. |
-| Extraction scratch space is exceeded while writing | Disk overrun | Existing size limits and post-write cleanup; strict pre-write disk quota remains backlog. |
-| Assignment changes or shortened module | Some pipeline stages may be unnecessary | Selectable stages, grouping modes and local config; adapt to the actual task without binding to one discipline/schema. |
+| Реальная Ollama интеграция v0.3.3 не запущена в sandbox | Фактическое качество subject/topic/annotation и cache replay пока неизвестны | Host benchmark с локальной моделью; сохранять реальные ответы и вручную проверять mismatch. Нет облачного fallback |
+| Ограниченная скорость CPU Qwen | Длинные материалы могут не уложиться в бюджет | Последовательная работа, `think=false`, лимиты chunk/output, операции кэшируются, `partial` сохраняет coverage и пропуски |
+| LLM может ошибиться семантически при валидном JSON | Аналитические атрибуты могут быть неточны | Отделять structural validity от ручного semantic review; сохранять исходный контент/evidence и не заявлять validation passed для смысла |
+| Chunk aggregation теряет межфрагментный контекст или упирается в контекст | Сводка неполна | Ограниченный aggregation prompt; chunks/coverage/skipped count сохраняются; partial не маскируется |
+| Evidence система связывает результат с набором использованных блоков, а не доказывает каждую фразу | Provenance поддерживает аудит, но не гарантирует логическое следование | Сохранять field-level refs; review качества и moderation отдельным этапом; не добавлять автоматическую confidence |
+| ASR/OCR могут содержать ошибки | Анализ может повторить неверный текст | Исходные ASR/OCR неизменны, происхождение сохраняется; производная формулировка не подменяет транскрипцию; качество ASR не оптимизируется на этом этапе |
+| Ollama/cloud settings не доказывают полную offline-изоляцию | Системный процесс/ОС может иметь другие сетевые функции | `OLLAMA_NO_CLOUD=1`, `HF_HUB_OFFLINE=1`, host acceptance с отключённой сетью; local URL policy отдельно не выдаётся за air-gap proof |
+| Sandbox ограничивает системные cache каталоги | uv lock-check и loopback могут не работать в Codex | Использовать `.venv` существующего проекта и host команды PowerShell; не переустанавливать зависимости без нужды |
+| Домашний benchmark не переносится на i7-8700 | План времени может быть завышен | Замерить на целевом CPU; текущие host показатели лишь факт конкретного компьютера |
+| Материал содержит adversarial prompt text | Модель может следовать инструкциям внутри источника | Короткий system policy, маркировка содержимого как недоверенного, нет инструментов/секретов/сетевых функций в analyzer |
 
-## v0.3.2 remaining validation
+## Технический backlog
 
-- Tesseract is installed and detected; a real scan smoke passed. Measure accuracy on the provided user fixtures and inspect the saved OCR blocks.
-- Faster Whisper 1.2.1 / CTranslate2 4.9.2 and the local model are installed; user verified CPU/int8 offline model loading. Run the EduAgent pipeline on the reference WAV and review actual transcript, WER, CER and cache hit.
-- Updated v0.3.2 Vision integration still needs a live `qwen3.5:4b` request; Codex sandbox cannot connect to Ollama loopback.
-- The complete pipeline must be run with external networking physically disabled. This workspace has not completed that check.
-- Validate actual completion time on the i7-8700 competition computer; no speed promise is inferred from this machine.
+- Выполнить фактический v0.3.3 Ollama benchmark и оценить точность по 11 acceptance inputs; сохранить в `docs/demo_material_analysis/` без перезаписи multimodal benchmark history.
+- Проверить работу при физически отключённой внешней сети.
+- Собрать ручную оценку аннотаций, lesson type, difficulty, prerequisite/outcome inference.
+- Развести визуально-контекстные summary при материалах без текста в acceptance review, если текущая модель часто даёт partial/unknown.
+- В последующих версиях реализовать методическую модерацию, PostgreSQL, образовательные связи, feature importance, topic-gap detection, generation, статистику/reporting и UI.
+- В v0.9 измерить фактические runtime/memory и тонко настроить chunk budgets на конкурсном i7-8700.
 
-## Backlog
-
-- Validate actual host speech transcription and WER/CER for the user-provided phrase.
-- Complete online-disconnected OCR/ASR/Vision benchmark and verify cache reuse across process restarts.
-- Improve robust handling of malformed/animated images and test high-volume batch memory.
-- Enforce strict pre-write temporary-space quota; keep scene detection, pHash, rare formats and additional track/subtitle coverage deferred.
-- Future stages: material analysis/moderation, PostgreSQL, education graph, generation, reporting, UI and packaging.
+Ранее отмеченные scene detection, pHash, дополнительные форматы, GPU acceleration и strict pre-write disk quota не входят в v0.3.3 и не блокируют этот этап.

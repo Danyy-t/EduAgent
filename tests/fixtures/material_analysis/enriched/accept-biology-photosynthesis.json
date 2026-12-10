@@ -1,0 +1,57 @@
+{
+  "material_id": "accept-biology-photosynthesis",
+  "title": "Фотосинтез",
+  "source_ids": [
+    "src-accept-biology-photosynthesis"
+  ],
+  "original_envelope": {
+    "material_id": "accept-biology-photosynthesis",
+    "title": "Фотосинтез",
+    "grouping_mode": "file",
+    "source_ids": [
+      "src-accept-biology-photosynthesis"
+    ],
+    "source_files": [
+      {
+        "source_id": "src-accept-biology-photosynthesis",
+        "uri": "synthetic://material-analysis/accept-biology-photosynthesis.txt",
+        "sha256": "18c1c8ee208ab0a3116499a4ac7913988ff728dfaade214131e7e0ef79abe9b2",
+        "size_bytes": 619,
+        "filename": "accept-biology-photosynthesis.txt"
+      }
+    ],
+    "text": "При фотосинтезе зелёные растения используют энергию света для образования органических веществ из углекислого газа и воды. Процесс протекает в хлоропластах, содержащих хлорофилл. В качестве побочного продукта выделяется кислород. Скорость фотосинтеза зависит, в частности, от освещённости, температуры и доступности углекислого газа.",
+    "blocks": [
+      {
+        "type": "heading_and_paragraph",
+        "source_id": "src-accept-biology-photosynthesis",
+        "block_index": 0,
+        "text": "При фотосинтезе зелёные растения используют энергию света для образования органических веществ из углекислого газа и воды. Процесс протекает в хлоропластах, содержащих хлорофилл. В качестве побочного продукта выделяется кислород. Скорость фотосинтеза зависит, в частности, от освещённости, температуры и доступности углекислого газа."
+      }
+    ],
+    "tables": [],
+    "artifacts": [],
+    "images": [],
+    "video_frames": [],
+    "audio_segments": [],
+    "subtitles": [],
+    "requires_analysis": [],
+    "processing_status": "success",
+    "errors": [],
+    "warnings": [],
+    "provenance": {
+      "fixture": "synthetic"
+    }
+  },
+  "original_text": "При фотосинтезе зелёные растения используют энергию света для образования органических веществ из углекислого газа и воды. Процесс протекает в хлоропластах, содержащих хлорофилл. В качестве побочного продукта выделяется кислород. Скорость фотосинтеза зависит, в частности, от освещённости, температуры и доступности углекислого газа.",
+  "ocr_results": [],
+  "asr_results": [],
+  "vision_results": [],
+  "subtitles": [],
+  "merged_content": [],
+  "artifact_coverage": {},
+  "processing_status": "success",
+  "duration_seconds": 0.0,
+  "warnings": [],
+  "errors": []
+}
