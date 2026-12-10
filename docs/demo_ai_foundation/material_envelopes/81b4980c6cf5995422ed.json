@@ -1,0 +1,130 @@
+{
+  "material_id": "81b4980c6cf5995422ed",
+  "title": "mixed_dataset",
+  "grouping_mode": "folder",
+  "source_ids": [
+    "6b77fe52d8ca36fbdb44"
+  ],
+  "source_files": [
+    {
+      "source_id": "6b77fe52d8ca36fbdb44",
+      "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/mixed_dataset/outer.zip",
+      "sha256": "f47c65218cfefa8bc63099610d51f8d72bc05afe4a874a2a5fda57c9be7242df",
+      "size_bytes": 39317,
+      "filename": "outer.zip"
+    }
+  ],
+  "text": "Документ для интеграционного теста\nРаздел первый\nИзвестный фрагмент DOCX: учебный материал проверяется.\nТема | Часы\nВведение | 3\nПодпись: схема учебного процесса\nКолонтитул EduAgent",
+  "blocks": [
+    {
+      "source_id": "44d7978cce9a7bd25f31",
+      "type": "paragraph",
+      "text": "Документ для интеграционного теста",
+      "style": "Title"
+    },
+    {
+      "source_id": "44d7978cce9a7bd25f31",
+      "type": "paragraph",
+      "text": "Раздел первый",
+      "style": "Heading 1"
+    },
+    {
+      "source_id": "44d7978cce9a7bd25f31",
+      "type": "paragraph",
+      "text": "Известный фрагмент DOCX: учебный материал проверяется.",
+      "style": "Normal"
+    },
+    {
+      "source_id": "44d7978cce9a7bd25f31",
+      "type": "paragraph",
+      "text": "Подпись: схема учебного процесса",
+      "style": "Normal"
+    },
+    {
+      "source_id": "44d7978cce9a7bd25f31",
+      "type": "footer",
+      "text": "Колонтитул EduAgent",
+      "origin": {
+        "section": 1
+      }
+    }
+  ],
+  "tables": [
+    {
+      "source_id": "44d7978cce9a7bd25f31",
+      "rows": [
+        [
+          "Тема",
+          "Часы"
+        ],
+        [
+          "Введение",
+          "3"
+        ]
+      ],
+      "origin": {
+        "body_element": "table",
+        "index": 0
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "cdb9731819f3d28d4322",
+      "artifact_type": "image",
+      "source_id": "44d7978cce9a7bd25f31",
+      "parent_id": "44d7978cce9a7bd25f31",
+      "root_id": "6b77fe52d8ca36fbdb44",
+      "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\docs\\demo_mixed_dataset\\results\\extracted\\artifacts\\44d7978cce9a7bd25f31\\44d7978cce9a7bd25f31-docx-rId9.png",
+      "sha256": "f44e98cde1992b40863b18725a5ed04b9937cadb835f76f8b93fbb24fe151797",
+      "size_bytes": 1317,
+      "start_time_seconds": null,
+      "end_time_seconds": null,
+      "requires_analysis": true,
+      "status": "success",
+      "provenance": {
+        "relationship": "rId9",
+        "document_part": "media/image1.png"
+      }
+    },
+    {
+      "artifact_id": "f70527de3c4f1e332832",
+      "artifact_type": "normalized_image",
+      "source_id": "f44e98cde1992b40863b",
+      "parent_id": "f44e98cde1992b40863b",
+      "root_id": "6b77fe52d8ca36fbdb44",
+      "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\docs\\demo_mixed_dataset\\results\\extracted\\artifacts\\f44e98cde1992b40863b\\f44e98cde1992b40863b-normalized.png",
+      "sha256": "f44e98cde1992b40863b18725a5ed04b9937cadb835f76f8b93fbb24fe151797",
+      "size_bytes": 1317,
+      "start_time_seconds": null,
+      "end_time_seconds": null,
+      "requires_analysis": true,
+      "status": "success",
+      "provenance": {
+        "source_id": "f44e98cde1992b40863b",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/docs/demo_mixed_dataset/results/extracted/artifacts/44d7978cce9a7bd25f31/44d7978cce9a7bd25f31-docx-rId9.png"
+      }
+    }
+  ],
+  "processing_status": "success",
+  "errors": [],
+  "warnings": [
+    "OCR/visual interpretation not run; image requires analysis"
+  ],
+  "provenance": {
+    "uris": [
+      "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/mixed_dataset/outer.zip"
+    ],
+    "grouping_explanation": {
+      "rule": "folder",
+      "depth": 1
+    },
+    "members": [
+      {
+        "source_id": "6b77fe52d8ca36fbdb44",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/mixed_dataset/outer.zip",
+        "sha256": "f47c65218cfefa8bc63099610d51f8d72bc05afe4a874a2a5fda57c9be7242df"
+      }
+    ]
+  }
+}

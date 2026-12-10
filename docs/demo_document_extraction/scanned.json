@@ -1,0 +1,53 @@
+{
+  "source_id": "378888a05ad9f5af4460",
+  "text": "",
+  "metadata": {
+    "page_count": 1
+  },
+  "attachments": [],
+  "extractor": "pymupdf",
+  "blocks": [
+    {
+      "type": "page_text",
+      "page": 1,
+      "text": ""
+    }
+  ],
+  "tables": [],
+  "embedded_objects": [],
+  "media_files": [
+    {
+      "type": "image",
+      "path": "docs\\demo_document_extraction\\scanned\\378888a05ad9f5af4460-page1-image0.png",
+      "sha256": "d95a1fcb409d28df87d7b16715150cd71492e28b9bc7c69cc63ae71b93d859c9",
+      "bytes": 1159,
+      "requires_analysis": true,
+      "origin": {
+        "page": 1,
+        "xref": 5
+      }
+    },
+    {
+      "type": "page_render",
+      "path": "docs\\demo_document_extraction\\scanned\\378888a05ad9f5af4460-page1.png",
+      "sha256": "70b861ff60818b38f8cfcf56615b03923f513a9bb98c68de71917b3d9ffca358",
+      "bytes": 8402,
+      "requires_analysis": true,
+      "origin": {
+        "page": 1,
+        "reason": "scan"
+      }
+    }
+  ],
+  "warnings": [
+    "Page 1 has no/insufficient text layer; visual analysis required"
+  ],
+  "errors": [],
+  "status": "success",
+  "provenance": [
+    {
+      "source_id": "378888a05ad9f5af4460",
+      "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/documents/scanned.pdf"
+    }
+  ]
+}

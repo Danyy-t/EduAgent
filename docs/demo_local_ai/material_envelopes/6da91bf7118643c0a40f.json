@@ -1,0 +1,312 @@
+{
+  "material_id": "6da91bf7118643c0a40f",
+  "title": "Тема 1",
+  "grouping_mode": "folder",
+  "source_ids": [
+    "1c54bceed06c1068b1fc",
+    "b480a80696beb6269896",
+    "1dd3bf6de27cd89b62d9",
+    "0b1d0fd84b39d21a302b"
+  ],
+  "source_files": [
+    {
+      "source_id": "1c54bceed06c1068b1fc",
+      "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/mixed_dataset/%D0%A2%D0%B5%D0%BC%D0%B0%201/duplicate.txt",
+      "sha256": "2bbd9061491b989f31567f012cef89846bdfd4d11e3906f489098cd583baa5ad",
+      "size_bytes": 20,
+      "filename": "duplicate.txt"
+    },
+    {
+      "source_id": "b480a80696beb6269896",
+      "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/mixed_dataset/%D0%A2%D0%B5%D0%BC%D0%B0%201/fixture.docx",
+      "sha256": "3964e88f1eb551b3fb0ea5dba87f4a75f99c320ba5a7ee09c9c14d9dcaf29e78",
+      "size_bytes": 39063,
+      "filename": "fixture.docx"
+    },
+    {
+      "source_id": "1dd3bf6de27cd89b62d9",
+      "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/mixed_dataset/%D0%A2%D0%B5%D0%BC%D0%B0%201/fixture.pdf",
+      "sha256": "333c3e067ba5d55a74dfdbf4badd6b4c3a6e3c938bc2eac7d23ba0b89da376de",
+      "size_bytes": 90743,
+      "filename": "fixture.pdf"
+    },
+    {
+      "source_id": "0b1d0fd84b39d21a302b",
+      "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/mixed_dataset/%D0%A2%D0%B5%D0%BC%D0%B0%201/fixture.png",
+      "sha256": "f44e98cde1992b40863b18725a5ed04b9937cadb835f76f8b93fbb24fe151797",
+      "size_bytes": 1317,
+      "filename": "fixture.png"
+    }
+  ],
+  "text": "same bytes duplicate\nДокумент для интеграционного теста\nРаздел первый\nИзвестный фрагмент DOCX: учебный материал проверяется.\nТема | Часы\nВведение | 3\nПодпись: схема учебного процесса\nКолонтитул EduAgent\nKnown PDF fragment: first page\n\nKnown PDF fragment: second page\n",
+  "blocks": [
+    {
+      "source_id": "1c54bceed06c1068b1fc",
+      "type": "text",
+      "text": "same bytes duplicate"
+    },
+    {
+      "source_id": "b480a80696beb6269896",
+      "type": "paragraph",
+      "text": "Документ для интеграционного теста",
+      "style": "Title"
+    },
+    {
+      "source_id": "b480a80696beb6269896",
+      "type": "paragraph",
+      "text": "Раздел первый",
+      "style": "Heading 1"
+    },
+    {
+      "source_id": "b480a80696beb6269896",
+      "type": "paragraph",
+      "text": "Известный фрагмент DOCX: учебный материал проверяется.",
+      "style": "Normal"
+    },
+    {
+      "source_id": "b480a80696beb6269896",
+      "type": "paragraph",
+      "text": "Подпись: схема учебного процесса",
+      "style": "Normal"
+    },
+    {
+      "source_id": "b480a80696beb6269896",
+      "type": "footer",
+      "text": "Колонтитул EduAgent",
+      "origin": {
+        "section": 1
+      }
+    },
+    {
+      "source_id": "1dd3bf6de27cd89b62d9",
+      "type": "page_text",
+      "page": 1,
+      "text": "Known PDF fragment: first page\n"
+    },
+    {
+      "source_id": "1dd3bf6de27cd89b62d9",
+      "type": "page_text",
+      "page": 2,
+      "text": "Known PDF fragment: second page\n"
+    }
+  ],
+  "tables": [
+    {
+      "source_id": "b480a80696beb6269896",
+      "rows": [
+        [
+          "Тема",
+          "Часы"
+        ],
+        [
+          "Введение",
+          "3"
+        ]
+      ],
+      "origin": {
+        "body_element": "table",
+        "index": 0
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": "5d721f8d37621ce9e62a",
+      "artifact_type": "image",
+      "source_id": "b480a80696beb6269896",
+      "parent_id": "b480a80696beb6269896",
+      "root_id": "b480a80696beb6269896",
+      "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\docs\\demo_mixed_dataset\\results\\extracted\\artifacts\\b480a80696beb6269896\\b480a80696beb6269896-docx-rId9.png",
+      "sha256": "f44e98cde1992b40863b18725a5ed04b9937cadb835f76f8b93fbb24fe151797",
+      "size_bytes": 1317,
+      "start_time_seconds": null,
+      "end_time_seconds": null,
+      "requires_analysis": true,
+      "status": "success",
+      "provenance": {
+        "relationship": "rId9",
+        "document_part": "media/image1.png"
+      }
+    },
+    {
+      "artifact_id": "f70527de3c4f1e332832",
+      "artifact_type": "normalized_image",
+      "source_id": "f44e98cde1992b40863b",
+      "parent_id": "f44e98cde1992b40863b",
+      "root_id": "b480a80696beb6269896",
+      "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\docs\\demo_mixed_dataset\\results\\extracted\\artifacts\\f44e98cde1992b40863b\\f44e98cde1992b40863b-normalized.png",
+      "sha256": "f44e98cde1992b40863b18725a5ed04b9937cadb835f76f8b93fbb24fe151797",
+      "size_bytes": 1317,
+      "start_time_seconds": null,
+      "end_time_seconds": null,
+      "requires_analysis": true,
+      "status": "success",
+      "provenance": {
+        "source_id": "f44e98cde1992b40863b",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/docs/demo_mixed_dataset/results/extracted/artifacts/b480a80696beb6269896/b480a80696beb6269896-docx-rId9.png"
+      }
+    },
+    {
+      "artifact_id": "f0ae20b7d9501c39aca3",
+      "artifact_type": "image",
+      "source_id": "1dd3bf6de27cd89b62d9",
+      "parent_id": "1dd3bf6de27cd89b62d9",
+      "root_id": "1dd3bf6de27cd89b62d9",
+      "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\docs\\demo_mixed_dataset\\results\\extracted\\artifacts\\1dd3bf6de27cd89b62d9\\1dd3bf6de27cd89b62d9-page1-image0.png",
+      "sha256": "d95a1fcb409d28df87d7b16715150cd71492e28b9bc7c69cc63ae71b93d859c9",
+      "size_bytes": 1159,
+      "start_time_seconds": null,
+      "end_time_seconds": null,
+      "requires_analysis": true,
+      "status": "success",
+      "provenance": {
+        "page": 1,
+        "xref": 8
+      }
+    },
+    {
+      "artifact_id": "7658ab4902631d3521ea",
+      "artifact_type": "page_render",
+      "source_id": "1dd3bf6de27cd89b62d9",
+      "parent_id": "1dd3bf6de27cd89b62d9",
+      "root_id": "1dd3bf6de27cd89b62d9",
+      "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\docs\\demo_mixed_dataset\\results\\extracted\\artifacts\\1dd3bf6de27cd89b62d9\\1dd3bf6de27cd89b62d9-page1.png",
+      "sha256": "2affc5a96da0c449bb2a2ceb03ad59ea3d9d71128af4b2a3835a0fb38dedd161",
+      "size_bytes": 13384,
+      "start_time_seconds": null,
+      "end_time_seconds": null,
+      "requires_analysis": true,
+      "status": "success",
+      "provenance": {
+        "page": 1,
+        "reason": "vector_graphics"
+      }
+    },
+    {
+      "artifact_id": "8f7bfc3d5203bbdd49c9",
+      "artifact_type": "normalized_image",
+      "source_id": "d95a1fcb409d28df87d7",
+      "parent_id": "d95a1fcb409d28df87d7",
+      "root_id": "1dd3bf6de27cd89b62d9",
+      "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\docs\\demo_mixed_dataset\\results\\extracted\\artifacts\\d95a1fcb409d28df87d7\\d95a1fcb409d28df87d7-normalized.png",
+      "sha256": "f44e98cde1992b40863b18725a5ed04b9937cadb835f76f8b93fbb24fe151797",
+      "size_bytes": 1317,
+      "start_time_seconds": null,
+      "end_time_seconds": null,
+      "requires_analysis": true,
+      "status": "success",
+      "provenance": {
+        "source_id": "d95a1fcb409d28df87d7",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/docs/demo_mixed_dataset/results/extracted/artifacts/1dd3bf6de27cd89b62d9/1dd3bf6de27cd89b62d9-page1-image0.png"
+      }
+    },
+    {
+      "artifact_id": "fb2b910ed8b800db2652",
+      "artifact_type": "normalized_image",
+      "source_id": "0b1d0fd84b39d21a302b",
+      "parent_id": "0b1d0fd84b39d21a302b",
+      "root_id": "0b1d0fd84b39d21a302b",
+      "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\docs\\demo_mixed_dataset\\results\\extracted\\artifacts\\0b1d0fd84b39d21a302b\\0b1d0fd84b39d21a302b-normalized.png",
+      "sha256": "f44e98cde1992b40863b18725a5ed04b9937cadb835f76f8b93fbb24fe151797",
+      "size_bytes": 1317,
+      "start_time_seconds": null,
+      "end_time_seconds": null,
+      "requires_analysis": true,
+      "status": "success",
+      "provenance": {
+        "source_id": "0b1d0fd84b39d21a302b",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/mixed_dataset/%D0%A2%D0%B5%D0%BC%D0%B0%201/fixture.png"
+      }
+    }
+  ],
+  "images": [
+    {
+      "artifact_id": "5d721f8d37621ce9e62a",
+      "artifact_type": "image",
+      "source_id": "b480a80696beb6269896",
+      "parent_id": "b480a80696beb6269896",
+      "root_id": "b480a80696beb6269896",
+      "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\docs\\demo_mixed_dataset\\results\\extracted\\artifacts\\b480a80696beb6269896\\b480a80696beb6269896-docx-rId9.png",
+      "sha256": "f44e98cde1992b40863b18725a5ed04b9937cadb835f76f8b93fbb24fe151797",
+      "size_bytes": 1317,
+      "start_time_seconds": null,
+      "end_time_seconds": null,
+      "requires_analysis": true,
+      "status": "success",
+      "provenance": {
+        "relationship": "rId9",
+        "document_part": "media/image1.png"
+      }
+    },
+    {
+      "artifact_id": "f0ae20b7d9501c39aca3",
+      "artifact_type": "image",
+      "source_id": "1dd3bf6de27cd89b62d9",
+      "parent_id": "1dd3bf6de27cd89b62d9",
+      "root_id": "1dd3bf6de27cd89b62d9",
+      "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\docs\\demo_mixed_dataset\\results\\extracted\\artifacts\\1dd3bf6de27cd89b62d9\\1dd3bf6de27cd89b62d9-page1-image0.png",
+      "sha256": "d95a1fcb409d28df87d7b16715150cd71492e28b9bc7c69cc63ae71b93d859c9",
+      "size_bytes": 1159,
+      "start_time_seconds": null,
+      "end_time_seconds": null,
+      "requires_analysis": true,
+      "status": "success",
+      "provenance": {
+        "page": 1,
+        "xref": 8
+      }
+    }
+  ],
+  "video_frames": [],
+  "audio_segments": [],
+  "subtitles": [],
+  "requires_analysis": [
+    "5d721f8d37621ce9e62a",
+    "f70527de3c4f1e332832",
+    "f0ae20b7d9501c39aca3",
+    "7658ab4902631d3521ea",
+    "8f7bfc3d5203bbdd49c9",
+    "fb2b910ed8b800db2652"
+  ],
+  "processing_status": "success",
+  "errors": [],
+  "warnings": [
+    "OCR/visual interpretation not run; image requires analysis",
+    "OCR/visual interpretation not run; image requires analysis",
+    "OCR/visual interpretation not run; image requires analysis"
+  ],
+  "provenance": {
+    "uris": [
+      "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/mixed_dataset/%D0%A2%D0%B5%D0%BC%D0%B0%201/duplicate.txt",
+      "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/mixed_dataset/%D0%A2%D0%B5%D0%BC%D0%B0%201/fixture.docx",
+      "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/mixed_dataset/%D0%A2%D0%B5%D0%BC%D0%B0%201/fixture.pdf",
+      "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/mixed_dataset/%D0%A2%D0%B5%D0%BC%D0%B0%201/fixture.png"
+    ],
+    "grouping_explanation": {
+      "rule": "folder",
+      "depth": 1
+    },
+    "members": [
+      {
+        "source_id": "1c54bceed06c1068b1fc",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/mixed_dataset/%D0%A2%D0%B5%D0%BC%D0%B0%201/duplicate.txt",
+        "sha256": "2bbd9061491b989f31567f012cef89846bdfd4d11e3906f489098cd583baa5ad"
+      },
+      {
+        "source_id": "b480a80696beb6269896",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/mixed_dataset/%D0%A2%D0%B5%D0%BC%D0%B0%201/fixture.docx",
+        "sha256": "3964e88f1eb551b3fb0ea5dba87f4a75f99c320ba5a7ee09c9c14d9dcaf29e78"
+      },
+      {
+        "source_id": "1dd3bf6de27cd89b62d9",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/mixed_dataset/%D0%A2%D0%B5%D0%BC%D0%B0%201/fixture.pdf",
+        "sha256": "333c3e067ba5d55a74dfdbf4badd6b4c3a6e3c938bc2eac7d23ba0b89da376de"
+      },
+      {
+        "source_id": "0b1d0fd84b39d21a302b",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/mixed_dataset/%D0%A2%D0%B5%D0%BC%D0%B0%201/fixture.png",
+        "sha256": "f44e98cde1992b40863b18725a5ed04b9937cadb835f76f8b93fbb24fe151797"
+      }
+    ]
+  }
+}

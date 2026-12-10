@@ -1,0 +1,213 @@
+{
+  "provider": "ollama",
+  "model": "qwen3.5:4b",
+  "server_version": "0.40.21",
+  "scenarios": {
+    "short_russian": {
+      "status": "success",
+      "duration_seconds": 1.2546900999732316,
+      "result": {
+        "text": "Предсказание будущих событий на основе исторических данных.",
+        "operation_status": "success",
+        "usage": {
+          "prompt_eval_count": 38,
+          "eval_count": 14,
+          "total_duration_seconds": 1.2401916,
+          "load_duration_seconds": 0.0033136,
+          "prompt_eval_duration_seconds": 0.379729,
+          "eval_duration_seconds": 0.838525,
+          "tokens_per_second": 16.695984019558153,
+          "done_reason": "stop"
+        },
+        "errors": [],
+        "status": "success"
+      }
+    },
+    "topic_detection": {
+      "status": "success",
+      "duration_seconds": 2.2612699000164866,
+      "result": {
+        "text": "Тема: **Линейная регрессия** (метод машинного обучения для предсказания числовых значений).",
+        "operation_status": "success",
+        "usage": {
+          "prompt_eval_count": 49,
+          "eval_count": 28,
+          "total_duration_seconds": 2.2528277,
+          "load_duration_seconds": 0.0036482,
+          "prompt_eval_duration_seconds": 0.469417,
+          "eval_duration_seconds": 1.760595,
+          "tokens_per_second": 15.90371436928993,
+          "done_reason": "stop"
+        },
+        "errors": [],
+        "status": "success",
+        "russian_response": true,
+        "topic_relevant": true
+      }
+    },
+    "structured_json": {
+      "status": "failed",
+      "duration_seconds": 6.107123100198805,
+      "result": {
+        "status": "failed",
+        "structured_result": {
+          "subject": "Линейная регрессия",
+          "topic": "Определение и назначение",
+          "annotation": "Моделирует зависимость целевой числовой переменной от признаков.",
+          "key_concepts": [
+            "целевая числовая переменная",
+            "признаки"
+          ],
+          "difficulty": "basic"
+        },
+        "validation_checks": {
+          "russian_fields": true,
+          "regression_topic": false,
+          "enum_valid": true
+        },
+        "usage": {
+          "prompt_eval_count": 68,
+          "eval_count": 78,
+          "total_duration_seconds": 6.0919003,
+          "load_duration_seconds": 0.0047063,
+          "prompt_eval_duration_seconds": 0.662031,
+          "eval_duration_seconds": 5.402754,
+          "tokens_per_second": 14.437081532862685,
+          "done_reason": "stop"
+        },
+        "operation_status": "success",
+        "cache_status": "miss"
+      }
+    },
+    "cache_repeat": {
+      "status": "failed",
+      "duration_seconds": 0.014185499865561724,
+      "result": {
+        "status": "failed",
+        "structured_result": {
+          "subject": "Линейная регрессия",
+          "topic": "Определение и назначение",
+          "annotation": "Моделирует зависимость целевой числовой переменной от признаков.",
+          "key_concepts": [
+            "целевая числовая переменная",
+            "признаки"
+          ],
+          "difficulty": "basic"
+        },
+        "validation_checks": {
+          "russian_fields": true,
+          "regression_topic": false,
+          "enum_valid": true
+        },
+        "usage": {
+          "prompt_eval_count": 68,
+          "eval_count": 78,
+          "total_duration_seconds": 6.0919003,
+          "load_duration_seconds": 0.0047063,
+          "prompt_eval_duration_seconds": 0.662031,
+          "eval_duration_seconds": 5.402754,
+          "tokens_per_second": 14.437081532862685,
+          "done_reason": "stop"
+        },
+        "operation_status": "success",
+        "cache_status": "hit"
+      }
+    },
+    "vision": {
+      "status": "success",
+      "duration_seconds": 15.288800700102001,
+      "result": {
+        "operation_id": "387b8a8dc8e4fef9b17a",
+        "operation_type": "image_analysis",
+        "material_id": null,
+        "source_ids": [
+          "local_fixture"
+        ],
+        "artifact_ids": [
+          "vision_shapes_fixture"
+        ],
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "model_digest": null,
+        "prompt_version": "v1",
+        "schema_version": "1",
+        "status": "success",
+        "structured_result": {
+          "description": "На изображении показаны две геометрические фигуры: слева — красный круг, справа — синий прямоугольник. Под каждой фигурой есть текстовая подпись на русском языке.",
+          "red_circle": true,
+          "blue_rectangle": true
+        },
+        "duration_seconds": 15.231538999825716,
+        "usage": {
+          "prompt_eval_count": 498,
+          "eval_count": 59,
+          "total_duration_seconds": 15.2298614,
+          "load_duration_seconds": 0.0038251,
+          "prompt_eval_duration_seconds": 10.9868,
+          "eval_duration_seconds": 4.18796,
+          "tokens_per_second": 14.088004660980523
+        },
+        "warnings": [],
+        "errors": [],
+        "provenance": {
+          "artifact_id": "vision_shapes_fixture",
+          "source_id": "local_fixture",
+          "sha256": "3251cce1ca0070ebca815cc19d06881efd9fb840afeed1612d97adc00fcca6c5",
+          "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\docs\\demo_local_ai\\vision_shapes.png"
+        },
+        "cache_status": "miss",
+        "cache_key": null,
+        "partial": false,
+        "visual_checks": {
+          "red_circle": true,
+          "blue_rectangle": true
+        }
+      }
+    },
+    "output_limit": {
+      "status": "partial",
+      "duration_seconds": 0.7532080002129078,
+      "result": {
+        "text": "**",
+        "operation_status": "partial",
+        "usage": {
+          "prompt_eval_count": 46,
+          "eval_count": 1,
+          "total_duration_seconds": 0.7377408,
+          "load_duration_seconds": 0.0074044,
+          "prompt_eval_duration_seconds": 0.682262,
+          "eval_duration_seconds": 1e-06,
+          "tokens_per_second": 1000000.0,
+          "done_reason": "length"
+        },
+        "errors": [
+          "Output truncated; done_reason=length"
+        ],
+        "status": "partial"
+      }
+    }
+  },
+  "errors": [],
+  "run_id": "741a464049914321a4415d550cd1c566",
+  "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+  "declared_capabilities": [
+    "completion",
+    "vision",
+    "tools",
+    "thinking"
+  ],
+  "load_observations": {
+    "initial_request_load_duration_seconds": 0.0033136,
+    "subsequent_request_load_duration_seconds": 0.0036482,
+    "note": "First request may be cold; these values are reported from Ollama and are not assumed to be cold/warm unless duration confirms it."
+  },
+  "cache_check": {
+    "first": "miss",
+    "second": "hit",
+    "cache_hit_confirmed": true,
+    "first_run_chat_calls": 1,
+    "second_run_chat_calls": 0,
+    "no_second_model_chat": true
+  },
+  "elapsed_seconds": 25.75
+}

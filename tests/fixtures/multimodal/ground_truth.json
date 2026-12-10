@@ -1,0 +1,7 @@
+{
+  "known_russian_phrase": "Линейная модель связывает признаки с числовым результатом.",
+  "known_english_text_in_image": "A linear model maps features to a numeric output.",
+  "reference_applies_to_tts_only_if_generated": false,
+  "audio_file": null,
+  "video": "C:\\Users\\Asus\\Downloads\\EduAgent\\tests\\fixtures\\multimodal\\lesson_video.mp4"
+}

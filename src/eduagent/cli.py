@@ -1,0 +1,194 @@
+from __future__ import annotations
+import importlib.util, shutil, sys
+import os
+from pathlib import Path
+import typer
+from rich.console import Console
+from rich.table import Table
+from eduagent.config import load_config
+from eduagent.inventory import inventory_paths, load_previous_manifest, write_manifest
+from eduagent.extractors.service import ExtractionService
+from eduagent.grouping import group_files
+from eduagent.ai_envelope import build_envelopes
+from eduagent.ai_engine import make_provider
+from eduagent.enrichment import MultimodalEnrichmentEngine
+from eduagent.ai_models import MaterialEnvelope
+from eduagent.ocr import TesseractOCR
+from eduagent.asr import FasterWhisperASR
+
+app = typer.Typer(help="EduAgent — инструменты подготовки учебных материалов", no_args_is_help=True)
+config_app = typer.Typer(help="Работа с конфигурацией")
+app.add_typer(config_app, name="config")
+ai_app=typer.Typer(help='Проверки AI Engine');app.add_typer(ai_app,name='ai')
+console = Console()
+
+def config_or_default(config: Path | None):
+    return load_config(config) if config else None
+
+@config_app.command("validate")
+def validate_config(config: Path = typer.Option(..., "--config", "-c", exists=True, readable=True)):
+    """Проверить YAML-конфигурацию и типы значений."""
+    try:
+        cfg = load_config(config)
+        console.print(f"[green]Конфигурация корректна[/green]: {config}")
+        console.print(f"Провайдер: {cfg.ai.provider}; группировка: {cfg.source.grouping_mode}")
+    except Exception as exc:
+        console.print(f"[red]Ошибка конфигурации:[/red] {exc}"); raise typer.Exit(2)
+
+@app.command()
+def inventory(config: Path = typer.Option(..., "--config", "-c", exists=True, readable=True),
+              output: Path | None = typer.Option(None, "--output", "-o")):
+    """Рекурсивно инвентаризировать настроенные локальные источники."""
+    try: cfg=load_config(config)
+    except Exception as exc: console.print(f"[red]Ошибка конфигурации:[/red] {exc}"); raise typer.Exit(2)
+    roots=[]
+    for location in cfg.source.locations:
+        p=Path(location); roots.append(p if p.is_absolute() else (config.resolve().parent/p).resolve())
+    manifest_path=output or (cfg.app.results_dir / cfg.source.manifest_name)
+    files,errors=inventory_paths(roots,load_previous_manifest(manifest_path))
+    write_manifest(files,errors,manifest_path)
+    console.print(f"Файлов: {len(files)}; ошибок: {len(errors)}; манифест: {manifest_path}")
+    if errors: raise typer.Exit(1)
+
+@app.command()
+def doctor(config: Path | None = typer.Option(None, "--config", "-c")):
+    """Проверить окружение и доступность каталогов/инструментов."""
+    rows=[]
+    rows.append(("Python", sys.version.split()[0], "OK" if sys.version_info >= (3,11) else "ОШИБКА: нужен 3.11+"))
+    checks=[("python",shutil.which("python")),("ffmpeg (опционально)",shutil.which("ffmpeg")),("ffprobe (опционально)",shutil.which("ffprobe")),
+        ("tesseract OCR (опционально)",shutil.which("tesseract")),("LibreOffice (опционально)",shutil.which("soffice")),("psql (опционально)",shutil.which("psql"))]
+    for name,value in checks: rows.append((name,value or "не найден", "OK" if value or "опционально" in name else "нет"))
+    if config:
+        try:
+            cfg=load_config(config)
+            ocr=TesseractOCR(cfg.multimodal.ocr).probe()
+            rows.append(("Tesseract OCR",ocr.get("executable") or "не найден",
+                "OK" if ocr.get("available") else ("необязательный: "+str(ocr.get("error") or ocr.get("status")))))
+            asr=FasterWhisperASR(cfg.multimodal.asr).probe()
+            rows.append(("Faster Whisper ASR",asr.get("model_path") or "не настроен",
+                "OK" if asr.get("available") else ("необязательный: "+str(asr.get("error") or asr.get("status")))))
+        except Exception as exc:rows.append(("Multimodal config","unavailable",f"ОШИБКА: {exc}"))
+    for module in ("pydantic","yaml","httpx","typer"):
+        present=importlib.util.find_spec(module) is not None; rows.append((f"Python: {module}","установлен" if present else "не установлен","OK" if present else "нет"))
+    if config:
+        try:
+            cfg=load_config(config)
+            for name,path in (("Каталог результатов",cfg.app.results_dir),("Кэш",cfg.app.cache_dir),("Загрузки",cfg.source.download_dir)):
+                try:
+                    path.mkdir(parents=True,exist_ok=True)
+                    free=shutil.disk_usage(path).free
+                    rows.append((name,str(path),f"OK; свободно {free//(1024**3)} GiB"))
+                except OSError as exc: rows.append((name,str(path),f"ОШИБКА: {exc}"))
+        except Exception as exc: rows.append(("Конфигурация",str(config),f"ОШИБКА: {exc}"))
+    else:
+        drive=Path.cwd().anchor or "."
+        try: free=shutil.disk_usage(drive).free; rows.append(("Текущий диск",drive,f"свободно {free//(1024**3)} GiB"))
+        except OSError as exc: rows.append(("Текущий диск",drive,str(exc)))
+    table=Table("Проверка","Значение","Статус")
+    for row in rows: table.add_row(*row)
+    console.print(table)
+
+@app.command()
+def extract(config: Path = typer.Option(...,"--config","-c",exists=True), force: bool=typer.Option(False,"--force")):
+    """Извлечь текст и медиа, сохранив JSON результаты и кэш."""
+    cfg=load_config(config); roots=[Path(x) if Path(x).is_absolute() else (config.resolve().parent/x).resolve() for x in cfg.source.locations]
+    svc=ExtractionService(cfg.app.cache_dir,cfg.app.results_dir/'extracted',cache_enabled=cfg.app.cache_enabled,parallelism=cfg.app.parallelism,options=cfg.extraction.model_dump()|{'timeout_seconds':cfg.app.timeout_seconds,'recursive_extraction':True})
+    result=svc.run(roots,force=force);dest=cfg.app.results_dir/'extraction.json';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(__import__('json').dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
+    console.print(f"Извлечено: {len(result['results'])}; ошибок: {len(result['errors'])}; {dest}")
+    if result['errors']: raise typer.Exit(1)
+
+@app.command()
+def group(config: Path=typer.Option(...,"--config","-c",exists=True), mode: str|None=typer.Option(None,"--mode")):
+    """Сформировать группы учебных материалов по выбранному режиму."""
+    cfg=load_config(config);roots=[Path(x) if Path(x).is_absolute() else (config.resolve().parent/x).resolve() for x in cfg.source.locations]
+    files,_=inventory_paths(roots);selected=mode or cfg.source.grouping_mode
+    grouped=group_files(files,selected,depth=cfg.extraction.grouping_depth,pattern=cfg.extraction.filename_pattern);dest=cfg.app.results_dir/'materials.json';dest.parent.mkdir(parents=True,exist_ok=True)
+    dest.write_text(__import__('json').dumps([m.model_dump(mode='json') for m in grouped],ensure_ascii=False,indent=2),encoding='utf-8')
+    console.print(f"Материалов: {len(grouped)}; {dest}")
+
+@app.command()
+def prepare(config:Path=typer.Option(...,'--config','-c',exists=True)):
+    """Объединить grouping/extraction outputs в MaterialEnvelope JSON."""
+    cfg=load_config(config);base=cfg.app.results_dir
+    envelopes=build_envelopes(base/'materials.json',base/'extraction.json',base/cfg.source.manifest_name)
+    dest=base/'material_envelopes';dest.mkdir(parents=True,exist_ok=True)
+    for env in envelopes:(dest/f'{env.material_id}.json').write_text(env.model_dump_json(indent=2),encoding='utf-8')
+    console.print(f"MaterialEnvelope: {len(envelopes)}; директория: {dest}")
+
+@app.command()
+def enrich(config:Path=typer.Option(...,"--config","-c",exists=True),
+           material_id:str|None=typer.Option(None,"--material-id"),
+           envelopes_dir:Path|None=typer.Option(None,"--envelopes-dir",exists=True,file_okay=False),
+           output:Path|None=typer.Option(None,"--output","-o"),
+           force:bool=typer.Option(False,"--force"),
+           budget_seconds:int|None=typer.Option(None,"--budget-seconds",min=1,max=7200)):
+    """Выполнить доступные локальные OCR/ASR/Vision операции над MaterialEnvelope."""
+    cfg=load_config(config);base=cfg.app.results_dir
+    envelopes_dir=envelopes_dir or (base/"material_envelopes");destination=output or (base/"enriched_materials")
+    envelopes=[];invalid=[]
+    for path in sorted(envelopes_dir.glob("*.json")):
+        try:
+            envelope=MaterialEnvelope.model_validate_json(path.read_text(encoding="utf-8"))
+            if material_id is None or envelope.material_id==material_id:envelopes.append(envelope)
+        except Exception as exc:invalid.append((path.name,str(exc)))
+    if material_id and not envelopes:
+        console.print(f"[red]MaterialEnvelope не найден:[/red] {material_id} в {envelopes_dir}")
+        raise typer.Exit(2)
+    if not envelopes:
+        console.print(f"Нет MaterialEnvelope для обработки: {envelopes_dir}; повреждённых: {len(invalid)}")
+        raise typer.Exit(1 if invalid else 0)
+    engine=MultimodalEnrichmentEngine(cfg)
+    counts={};failed=[]
+    for envelope in envelopes:
+        try:
+            result=engine.enrich(envelope,output_dir=destination,force=force,budget_seconds=budget_seconds)
+            counts[result.processing_status]=counts.get(result.processing_status,0)+1
+            console.print(f"{envelope.material_id}: {result.processing_status}; OCR={len(result.ocr_results)}; ASR={len(result.asr_results)}; Vision={len(result.vision_results)}")
+        except Exception as exc:
+            failed.append((envelope.material_id,f"{type(exc).__name__}: {exc}"))
+            console.print(f"[red]{envelope.material_id}: {failed[-1][1]}[/red]")
+            if not cfg.multimodal.continue_on_error:break
+    console.print(f"Обогащено: {len(envelopes)-len(failed)}; статусы: {counts}; ошибок: {len(failed)+len(invalid)}; результаты: {destination}")
+    if failed or invalid:raise typer.Exit(1)
+
+@ai_app.command('doctor')
+def ai_doctor(config:Path=typer.Option(...,'--config','-c',exists=True),connect:bool=typer.Option(False,'--connect'),
+              test_request:bool=typer.Option(False,'--test-request')):
+    """Проверить Ollama и локальную модель; запрос выполняется только по --test-request."""
+    cfg=load_config(config)
+    if cfg.ai.mode!='local' or cfg.ai.provider!='ollama':
+        console.print(f"Provider={cfg.ai.provider}; mode={cfg.ai.mode}; cloud_enabled={cfg.ai.cloud_enabled}")
+        if cfg.ai.mode=='offline':console.print('Offline: сетевые операции запрещены')
+        return
+    try:
+        missing=[name for name in ('httpx','pydantic','PIL') if importlib.util.find_spec(name) is None]
+        if missing:raise RuntimeError('Missing local AI dependencies: '+', '.join(missing))
+        provider=make_provider(cfg.ai);model=cfg.ai.model_roles.get('text_analysis') or cfg.ai.models.get('default')
+        if not model:raise ValueError('ai.models.default is required for connection check')
+        no_cloud=os.environ.get('OLLAMA_NO_CLOUD','')
+        console.print(f"Local mode: provider=ollama; base_url={cfg.ai.base_url}; cloud_enabled=false; API key required=no; model={model}; think={cfg.ai.think}; concurrency={cfg.ai.max_concurrency}; OLLAMA_NO_CLOUD={no_cloud or 'unset'}")
+        if no_cloud!='1':console.print('[yellow]Set OLLAMA_NO_CLOUD=1 to disable Ollama cloud features.[/yellow]')
+        version=provider.version();models=provider.models()
+        console.print(f"Ollama version: {version.get('version','unknown')}")
+        console.print(f"Installed models: {', '.join(models) if models else '(none)'}")
+        if model not in models:raise ValueError(f"Selected model is not installed: {model}; no model download was attempted")
+        details=provider.show(model)
+        caps=provider.model_capabilities(model,details)
+        console.print(f"Selected model: {model}; capabilities={caps if caps is not None else 'not reported by this Ollama server'}; think={cfg.ai.think}; num_ctx={cfg.ai.num_ctx}")
+        ocr=TesseractOCR(cfg.multimodal.ocr).probe()
+        console.print(f"OCR: {'ready' if ocr.get('available') else 'optional/unavailable'}; executable={ocr.get('executable') or cfg.multimodal.ocr.executable}; languages={ocr.get('languages',[])}; issue={ocr.get('error')}")
+        asr=FasterWhisperASR(cfg.multimodal.asr).probe()
+        console.print(f"ASR: {'ready' if asr.get('available') else 'optional/unavailable'}; model={asr.get('model_path')}; issue={asr.get('error')}")
+        vision_model=cfg.multimodal.vision.model or cfg.ai.model_roles.get('image_analysis') or model
+        try:
+            vision_caps=provider.model_capabilities(vision_model)
+            console.print(f"Vision: {'ready' if vision_caps and 'vision' in vision_caps else 'capability not confirmed'}; model={vision_model}; capabilities={vision_caps}")
+        except Exception as exc:console.print(f"Vision: unavailable; model={vision_model}; {type(exc).__name__}: {exc}")
+        if test_request or connect:
+            answer=provider.generate_text('Ответь только словом ОК.',model=model,system='Короткая проверка соединения. Не анализируй данные пользователя.')
+            console.print(f"Local test request succeeded; response length={len(answer)}")
+        else:console.print('HTTP checks only; generation request was not sent')
+    except Exception as exc:
+        console.print(f"[red]AI doctor failed:[/red] {type(exc).__name__}: {exc}");raise typer.Exit(1)
+
+if __name__ == "__main__": app()

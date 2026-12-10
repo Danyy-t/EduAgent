@@ -1,0 +1,40 @@
+app:
+  name: EduAgent mixed validation
+  results_dir: ../docs/demo_mixed_dataset/results
+  cache_dir: ../docs/demo_mixed_dataset/cache
+  cache_enabled: true
+  cache_ttl_seconds: 86400
+  parallelism: 2
+  timeout_seconds: 120
+  enabled_stages: [inventory, extract, group]
+source:
+  kind: local
+  locations: [../tests/fixtures/mixed_dataset]
+  grouping_mode: folder
+  manifest_name: inventory.json
+extraction:
+  max_nesting_depth: 5
+  max_nested_objects: 500
+  max_embedded_object_bytes: 104857600
+  max_extracted_total_bytes: 1073741824
+  max_archive_files: 500
+  max_archive_expanded_bytes: 536870912
+  audio_segment_seconds: 5
+  audio_segment_overlap_seconds: 1
+  video_profile: fast
+  max_video_frames: 10
+storage:
+  schema: eduagent
+ai:
+  provider: ollama
+  mode: local
+  cloud_enabled: false
+  base_url: http://127.0.0.1:11434
+  models:
+    default: qwen3.5:4b
+  model_roles:
+    text_analysis: qwen3.5:4b
+    image_analysis: qwen3.5:4b
+    moderation: qwen3.5:4b
+    generation: qwen3.5:4b
+    embeddings: ""

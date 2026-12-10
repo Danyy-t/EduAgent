@@ -1,0 +1,15 @@
+{
+  "benchmark_version": 2,
+  "provider": "ollama",
+  "model": "qwen3.5:4b",
+  "run_id": "847436fe037e4f709b9bee65dbfd308f",
+  "prompt_version": "v2/benchmark_lesson_card",
+  "schema_version": "lesson-card-v1",
+  "force_first_generation": false,
+  "scenarios": {},
+  "errors": [
+    "ProviderError: Local Ollama /api/version request failed: ConnectError: [WinError 10013] Сделана попытка доступа к сокету методом, запрещенным правами доступа"
+  ],
+  "preflight_status": "unavailable",
+  "elapsed_seconds": 0.015999999828636646
+}

@@ -1,0 +1,80 @@
+app:
+  name: EduAgent
+  results_dir: results
+  cache_dir: .cache/eduagent
+  cache_enabled: true
+  cache_ttl_seconds: 86400
+  parallelism: 4
+  timeout_seconds: 60
+  enabled_stages: [inventory, extract, analyze, report]
+extraction:
+  ffmpeg_path: null
+  ffprobe_path: null
+  max_rows: 2000
+  max_columns: 200
+  max_pdf_pages: 500
+  render_pdf_pages: true
+  min_page_text_chars: 30
+  audio_segment_seconds: 600
+  audio_segment_overlap_seconds: 1.0
+  audio_stream_selection: all
+  audio_stream_languages: []
+  video_profile: balanced
+  video_scene_detection: true
+  video_deduplicate_frames: false
+  video_frame_interval_seconds: 10
+  max_video_frames: 100
+  max_nesting_depth: 5
+  max_embedded_object_bytes: 104857600
+  max_extracted_total_bytes: 1073741824
+  max_archive_files: 5000
+  max_archive_expanded_bytes: 536870912
+  grouping_depth: 1
+  filename_pattern: '{stem}'
+source:
+  kind: local
+  locations: [../sample_materials]
+  download_dir: downloads
+  max_download_bytes: 104857600
+  allowed_hosts: []
+  grouping_mode: auto
+  manifest_name: eduagent-manifest.json
+methodology_path: ../docs/Конспект.txt
+storage:
+  dsn_env: EDUAGENT_STORAGE_DSN
+  schema: eduagent
+  connect_timeout_seconds: 5
+ai:
+  provider: ollama
+  mode: local
+  cloud_enabled: false
+  base_url: http://127.0.0.1:11434
+  models:
+    default: qwen3.5:4b
+    vision: qwen3.5:4b
+    embedding: ""
+  model_roles:
+    text_analysis: qwen3.5:4b
+    image_analysis: qwen3.5:4b
+    moderation: qwen3.5:4b
+    generation: qwen3.5:4b
+    embeddings: ""
+  routes:
+    text_analysis: {provider: ollama, model: qwen3.5:4b}
+    image_analysis: {provider: ollama, model: qwen3.5:4b}
+    moderation: {provider: ollama, model: qwen3.5:4b}
+    generation: {provider: ollama, model: qwen3.5:4b}
+  max_retries: 1
+  max_concurrency: 1
+  allow_fallback: false
+  temperature: 0
+  max_output_tokens: 512
+  num_ctx: 4096
+  num_predict: 512
+  think: false
+  keep_alive: 10m
+  timeout_seconds: 120
+  overall_budget_seconds: 6600
+  max_input_chars: 12000
+  cache_enabled: true
+  cache_dir: .cache/eduagent/ai

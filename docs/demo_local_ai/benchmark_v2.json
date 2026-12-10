@@ -1,0 +1,445 @@
+{
+  "benchmark_version": 2,
+  "provider": "ollama",
+  "model": "qwen3.5:4b",
+  "run_id": "eaae8434207a48448209b3e00992fb08",
+  "prompt_version": "v2/benchmark_lesson_card",
+  "schema_version": "lesson-card-v1",
+  "force_fresh_calls": true,
+  "scenarios": {
+    "short_russian": {
+      "status": "success",
+      "wall_duration_seconds": 1.1086121001280844,
+      "result": {
+        "status": "success",
+        "model": "qwen3.5:4b",
+        "duration_seconds": 1.1047788001596928,
+        "model_duration_seconds": 1.0950995,
+        "cache_read_duration_seconds": null,
+        "model_call_count": 1,
+        "usage": {
+          "prompt_eval_count": 40,
+          "eval_count": 11,
+          "done_reason": "stop",
+          "total_duration_seconds": 1.0950995,
+          "load_duration_seconds": 0.0034568,
+          "prompt_eval_duration_seconds": 0.412717,
+          "eval_duration_seconds": 0.650529,
+          "tokens_per_second": 16.90931534182181,
+          "tokens_per_second_applicable": true
+        },
+        "usage_is_historical": false,
+        "cache_status": "miss",
+        "structured_result": {
+          "text": "Предсказание будущих событий на основе данных."
+        },
+        "raw_response": "Предсказание будущих событий на основе данных.",
+        "quality_status": "not_evaluated",
+        "quality_checks": {},
+        "structural_validation_status": "not_evaluated",
+        "errors": [],
+        "warnings": [],
+        "attempt_diagnostics": [
+          {
+            "attempt": 1,
+            "status": "success",
+            "done": true,
+            "done_reason": "stop"
+          }
+        ],
+        "provenance": {}
+      }
+    },
+    "text_cache_repeat": {
+      "status": "success",
+      "wall_duration_seconds": 0.012702299747616053,
+      "result": {
+        "status": "success",
+        "model": "qwen3.5:4b",
+        "duration_seconds": 0.012684099841862917,
+        "model_duration_seconds": 1.0950995,
+        "cache_read_duration_seconds": 0.005167500115931034,
+        "model_call_count": 0,
+        "usage": {
+          "prompt_eval_count": 40,
+          "eval_count": 11,
+          "done_reason": "stop",
+          "total_duration_seconds": 1.0950995,
+          "load_duration_seconds": 0.0034568,
+          "prompt_eval_duration_seconds": 0.412717,
+          "eval_duration_seconds": 0.650529,
+          "tokens_per_second": 16.90931534182181,
+          "tokens_per_second_applicable": true
+        },
+        "usage_is_historical": true,
+        "cache_status": "hit",
+        "structured_result": {
+          "text": "Предсказание будущих событий на основе данных."
+        },
+        "raw_response": "Предсказание будущих событий на основе данных.",
+        "quality_status": "not_evaluated",
+        "quality_checks": {},
+        "structural_validation_status": "not_evaluated",
+        "errors": [],
+        "warnings": [],
+        "attempt_diagnostics": [
+          {
+            "attempt": 1,
+            "status": "success",
+            "done": true,
+            "done_reason": "stop"
+          }
+        ],
+        "provenance": {}
+      }
+    },
+    "structured_linear-regression": {
+      "status": "success",
+      "wall_duration_seconds": 7.980824700091034,
+      "result": {
+        "status": "success",
+        "model": "qwen3.5:4b",
+        "duration_seconds": 7.976683800108731,
+        "model_duration_seconds": 7.9486213,
+        "cache_read_duration_seconds": null,
+        "model_call_count": 1,
+        "usage": {
+          "prompt_eval_count": 293,
+          "eval_count": 84,
+          "done_reason": "stop",
+          "total_duration_seconds": 7.9486213,
+          "load_duration_seconds": 0.0031,
+          "prompt_eval_duration_seconds": 2.508838,
+          "eval_duration_seconds": 5.408039,
+          "tokens_per_second": 15.532432365964818,
+          "tokens_per_second_applicable": true
+        },
+        "usage_is_historical": false,
+        "cache_status": "miss",
+        "structured_result": {
+          "subject": "Машинное обучение",
+          "topic": "Линейная регрессия",
+          "annotation": "Линейная регрессия моделирует зависимость числовой целевой переменной от признаков, подбирая коэффициенты линейного уравнения по обучающим данным.",
+          "key_concepts": [
+            "машинное обучение",
+            "линейная регрессия",
+            "коэффициенты"
+          ],
+          "difficulty": "intermediate"
+        },
+        "raw_response": "{\"subject\":\"Машинное обучение\",\"topic\":\"Линейная регрессия\",\"annotation\":\"Линейная регрессия моделирует зависимость числовой целевой переменной от признаков, подбирая коэффициенты линейного уравнения по обучающим данным.\",\"key_concepts\":[\"машинное обучение\",\"линейная регрессия\",\"коэффициенты\"],\"difficulty\":\"intermediate\"}",
+        "quality_status": "passed",
+        "quality_checks": {
+          "subject_matches_reference": true,
+          "topic_matches_reference": true,
+          "annotation_nonempty": true,
+          "key_concepts_nonempty": true
+        },
+        "structural_validation_status": "passed",
+        "errors": [],
+        "warnings": [],
+        "attempt_diagnostics": [
+          {
+            "attempt": 1,
+            "status": "structurally_valid",
+            "done_reason": "stop",
+            "attempt_duration_seconds": 7.950735799968243
+          }
+        ],
+        "provenance": {
+          "fixture": "C:\\Users\\Asus\\Downloads\\EduAgent\\tests\\fixtures\\ai_quality_cases.json",
+          "case_id": "linear-regression"
+        }
+      }
+    },
+    "structured_photosynthesis": {
+      "status": "success",
+      "wall_duration_seconds": 9.389200799632818,
+      "result": {
+        "status": "success",
+        "model": "qwen3.5:4b",
+        "duration_seconds": 9.385947200004011,
+        "model_duration_seconds": 9.3581171,
+        "cache_read_duration_seconds": null,
+        "model_call_count": 1,
+        "usage": {
+          "prompt_eval_count": 286,
+          "eval_count": 82,
+          "done_reason": "stop",
+          "total_duration_seconds": 9.3581171,
+          "load_duration_seconds": 0.0040904,
+          "prompt_eval_duration_seconds": 3.581189,
+          "eval_duration_seconds": 5.766231,
+          "tokens_per_second": 14.2207275428265,
+          "tokens_per_second_applicable": true
+        },
+        "usage_is_historical": false,
+        "cache_status": "miss",
+        "structured_result": {
+          "subject": "Биология",
+          "topic": "Фотосинтез",
+          "annotation": "Фотосинтез — это процесс образования органических веществ из воды и углекислого газа с использованием энергии света.",
+          "key_concepts": [
+            "фотосинтез",
+            "зелёные растения",
+            "энергия света",
+            "вода",
+            "углекислый газ",
+            "кислород"
+          ],
+          "difficulty": "intermediate"
+        },
+        "raw_response": "{\"subject\":\"Биология\",\"topic\":\"Фотосинтез\",\"annotation\":\"Фотосинтез — это процесс образования органических веществ из воды и углекислого газа с использованием энергии света.\",\"key_concepts\":[\"фотосинтез\",\"зелёные растения\",\"энергия света\",\"вода\",\"углекислый газ\",\"кислород\"],\"difficulty\":\"intermediate\"}",
+        "quality_status": "passed",
+        "quality_checks": {
+          "subject_matches_reference": true,
+          "topic_matches_reference": true,
+          "annotation_nonempty": true,
+          "key_concepts_nonempty": true
+        },
+        "structural_validation_status": "passed",
+        "errors": [],
+        "warnings": [],
+        "attempt_diagnostics": [
+          {
+            "attempt": 1,
+            "status": "structurally_valid",
+            "done_reason": "stop",
+            "attempt_duration_seconds": 9.36028979998082
+          }
+        ],
+        "provenance": {
+          "fixture": "C:\\Users\\Asus\\Downloads\\EduAgent\\tests\\fixtures\\ai_quality_cases.json",
+          "case_id": "photosynthesis"
+        }
+      }
+    },
+    "structured_newtons-second-law": {
+      "status": "success",
+      "wall_duration_seconds": 9.027075600344688,
+      "result": {
+        "status": "success",
+        "model": "qwen3.5:4b",
+        "duration_seconds": 9.022445200011134,
+        "model_duration_seconds": 8.9795477,
+        "cache_read_duration_seconds": null,
+        "model_call_count": 1,
+        "usage": {
+          "prompt_eval_count": 294,
+          "eval_count": 71,
+          "done_reason": "stop",
+          "total_duration_seconds": 8.9795477,
+          "load_duration_seconds": 0.0058965,
+          "prompt_eval_duration_seconds": 4.013821,
+          "eval_duration_seconds": 4.950284,
+          "tokens_per_second": 14.342611454211516,
+          "tokens_per_second_applicable": true
+        },
+        "usage_is_historical": false,
+        "cache_status": "miss",
+        "structured_result": {
+          "subject": "Физика",
+          "topic": "Второй закон Ньютона",
+          "annotation": "Ускорение тела прямо пропорционально равнодействующей силе и обратно пропорционально его массе.",
+          "key_concepts": [
+            "второй закон Ньютона",
+            "равнодействующая сила",
+            "масса",
+            "ускорение"
+          ],
+          "difficulty": "intermediate"
+        },
+        "raw_response": "{\"subject\":\"Физика\",\"topic\":\"Второй закон Ньютона\",\"annotation\":\"Ускорение тела прямо пропорционально равнодействующей силе и обратно пропорционально его массе.\",\"key_concepts\":[\"второй закон Ньютона\",\"равнодействующая сила\",\"масса\",\"ускорение\"],\"difficulty\":\"intermediate\"}",
+        "quality_status": "passed",
+        "quality_checks": {
+          "subject_matches_reference": true,
+          "topic_matches_reference": true,
+          "annotation_nonempty": true,
+          "key_concepts_nonempty": true
+        },
+        "structural_validation_status": "passed",
+        "errors": [],
+        "warnings": [],
+        "attempt_diagnostics": [
+          {
+            "attempt": 1,
+            "status": "structurally_valid",
+            "done_reason": "stop",
+            "attempt_duration_seconds": 8.980926499702036
+          }
+        ],
+        "provenance": {
+          "fixture": "C:\\Users\\Asus\\Downloads\\EduAgent\\tests\\fixtures\\ai_quality_cases.json",
+          "case_id": "newtons-second-law"
+        }
+      }
+    },
+    "vision_shapes": {
+      "status": "success",
+      "wall_duration_seconds": 18.14158480009064,
+      "result": {
+        "status": "success",
+        "model": "qwen3.5:4b",
+        "duration_seconds": 18.137364800088108,
+        "model_duration_seconds": 18.0367423,
+        "cache_read_duration_seconds": null,
+        "model_call_count": 1,
+        "usage": {
+          "prompt_eval_count": 495,
+          "eval_count": 86,
+          "done_reason": "stop",
+          "total_duration_seconds": 18.0367423,
+          "load_duration_seconds": 0.0052038,
+          "prompt_eval_duration_seconds": 11.791711,
+          "eval_duration_seconds": 6.174604,
+          "tokens_per_second": 13.928018703709581,
+          "tokens_per_second_applicable": true
+        },
+        "usage_is_historical": false,
+        "cache_status": "miss",
+        "structured_result": {
+          "description": "Изображение содержит два геометрических объекта на белом фоне: слева — красный круг с подписью 'КРАСНЫЙ КРУГ', справа — синий прямоугольник с подписью 'СИНИЙ ПРЯМОУГОЛЬНИК'. Оба объекта четко видны и занимают центральную часть изображения.",
+          "red_circle": true,
+          "blue_rectangle": true
+        },
+        "raw_response": "{\n  \"description\": \"Изображение содержит два геометрических объекта на белом фоне: слева — красный круг с подписью 'КРАСНЫЙ КРУГ', справа — синий прямоугольник с подписью 'СИНИЙ ПРЯМОУГОЛЬНИК'. Оба объекта четко видны и занимают центральную часть изображения.\",\"red_circle\": true, \"blue_rectangle\": true\n}",
+        "quality_status": "not_evaluated",
+        "quality_checks": {},
+        "structural_validation_status": "not_evaluated",
+        "errors": [],
+        "warnings": [],
+        "attempt_diagnostics": [],
+        "provenance": {
+          "artifact_id": "vision_shapes_fixture",
+          "source_id": "local_fixture",
+          "sha256": "1fc9b9b78c9592f3063e03b54165504d5421a2a12a1b86698354c2daaaf82309",
+          "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\docs\\demo_local_ai\\vision_shapes.png",
+          "preprocess_version": "pillow-rgb-jpeg-v2"
+        },
+        "visual_checks": {
+          "red_circle": true,
+          "blue_rectangle": true
+        }
+      }
+    },
+    "output_limit": {
+      "status": "partial",
+      "wall_duration_seconds": 0.7778034000657499,
+      "result": {
+        "status": "partial",
+        "model": "qwen3.5:4b",
+        "duration_seconds": 0.7777403998188674,
+        "model_duration_seconds": 0.7631975,
+        "cache_read_duration_seconds": null,
+        "model_call_count": 1,
+        "usage": {
+          "prompt_eval_count": 45,
+          "eval_count": 1,
+          "done_reason": "length",
+          "total_duration_seconds": 0.7631975,
+          "load_duration_seconds": 0.0051834,
+          "prompt_eval_duration_seconds": 0.718273,
+          "eval_duration_seconds": 1e-06,
+          "tokens_per_second_applicable": false,
+          "tokens_per_second_note": "insufficient generation duration/tokens or partial output"
+        },
+        "usage_is_historical": false,
+        "cache_status": null,
+        "structured_result": {
+          "text": "#"
+        },
+        "raw_response": "#",
+        "quality_status": "not_evaluated",
+        "quality_checks": {},
+        "structural_validation_status": "not_evaluated",
+        "errors": [
+          "Output truncated; done_reason=length"
+        ],
+        "warnings": [],
+        "attempt_diagnostics": [
+          {
+            "attempt": 1,
+            "status": "partial",
+            "done": true,
+            "done_reason": "length"
+          }
+        ],
+        "provenance": {},
+        "limit_hit": true
+      }
+    }
+  },
+  "errors": [],
+  "server_version": "0.40.21",
+  "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+  "declared_capabilities": [
+    "completion",
+    "vision",
+    "tools",
+    "thinking"
+  ],
+  "preflight_status": "success",
+  "text_cache_check": {
+    "first_status": "miss",
+    "repeat_status": "hit",
+    "model_calls_first": 1,
+    "model_calls_repeat": 0,
+    "no_repeat_model_call": true,
+    "repeat_elapsed_seconds": 0.012684099841862917,
+    "historical_usage_on_hit": true
+  },
+  "structured_quality_cases": [
+    {
+      "case_id": "linear-regression",
+      "structural_status": "passed",
+      "operation_status": "success",
+      "semantic_quality_status": "passed",
+      "checks": {
+        "subject_matches_reference": true,
+        "topic_matches_reference": true,
+        "annotation_nonempty": true,
+        "key_concepts_nonempty": true
+      },
+      "raw_response": "{\"subject\":\"Машинное обучение\",\"topic\":\"Линейная регрессия\",\"annotation\":\"Линейная регрессия моделирует зависимость числовой целевой переменной от признаков, подбирая коэффициенты линейного уравнения по обучающим данным.\",\"key_concepts\":[\"машинное обучение\",\"линейная регрессия\",\"коэффициенты\"],\"difficulty\":\"intermediate\"}",
+      "model_call_count": 1,
+      "cache_status": "miss"
+    },
+    {
+      "case_id": "photosynthesis",
+      "structural_status": "passed",
+      "operation_status": "success",
+      "semantic_quality_status": "passed",
+      "checks": {
+        "subject_matches_reference": true,
+        "topic_matches_reference": true,
+        "annotation_nonempty": true,
+        "key_concepts_nonempty": true
+      },
+      "raw_response": "{\"subject\":\"Биология\",\"topic\":\"Фотосинтез\",\"annotation\":\"Фотосинтез — это процесс образования органических веществ из воды и углекислого газа с использованием энергии света.\",\"key_concepts\":[\"фотосинтез\",\"зелёные растения\",\"энергия света\",\"вода\",\"углекислый газ\",\"кислород\"],\"difficulty\":\"intermediate\"}",
+      "model_call_count": 1,
+      "cache_status": "miss"
+    },
+    {
+      "case_id": "newtons-second-law",
+      "structural_status": "passed",
+      "operation_status": "success",
+      "semantic_quality_status": "passed",
+      "checks": {
+        "subject_matches_reference": true,
+        "topic_matches_reference": true,
+        "annotation_nonempty": true,
+        "key_concepts_nonempty": true
+      },
+      "raw_response": "{\"subject\":\"Физика\",\"topic\":\"Второй закон Ньютона\",\"annotation\":\"Ускорение тела прямо пропорционально равнодействующей силе и обратно пропорционально его массе.\",\"key_concepts\":[\"второй закон Ньютона\",\"равнодействующая сила\",\"масса\",\"ускорение\"],\"difficulty\":\"intermediate\"}",
+      "model_call_count": 1,
+      "cache_status": "miss"
+    }
+  ],
+  "ollama_request_counts": {
+    "GET /api/version": 1,
+    "GET /api/tags": 13,
+    "POST /api/show": 5,
+    "POST /api/chat": 6
+  },
+  "elapsed_seconds": 46.4839999997057
+}
