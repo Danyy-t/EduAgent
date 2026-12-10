@@ -1,0 +1,266 @@
+{
+  "benchmark_version": 1,
+  "config": "configs\\local.yaml",
+  "envelopes_dir": "configs\\results\\multimodal_acceptance\\material_envelopes",
+  "input_materials": 11,
+  "audio_materials": 2,
+  "invalid_envelopes": [],
+  "require_audio": true,
+  "run_artifacts_dir": "docs\\demo_multimodal\\benchmark_host_runs",
+  "runs": {
+    "first": {
+      "elapsed_seconds": 293.13655030028895,
+      "metrics": {
+        "materials": 11,
+        "statuses": {
+          "success": 9,
+          "partial": 2,
+          "failed": 0
+        },
+        "artifacts_seen": 17,
+        "operations": {
+          "ocr": 15,
+          "asr": 2,
+          "vision": 15,
+          "vision_model_calls": 10,
+          "cache_hits": 10,
+          "cache_misses": 20,
+          "by_modality": {
+            "ocr": {
+              "operations": 15,
+              "statuses": {
+                "success": 15
+              },
+              "cache_hits": 5,
+              "cache_misses": 10
+            },
+            "asr": {
+              "operations": 2,
+              "statuses": {
+                "failed": 2
+              },
+              "cache_hits": 0,
+              "cache_misses": 0
+            },
+            "vision": {
+              "operations": 15,
+              "statuses": {
+                "success": 15
+              },
+              "cache_hits": 5,
+              "cache_misses": 10
+            }
+          }
+        },
+        "cache_hits": 10,
+        "cache_misses": 20,
+        "audio_duration_seconds": 0,
+        "asr_processing_seconds": 0,
+        "asr_real_time_factor": null,
+        "coverage": {
+          "artifacts_total": 17,
+          "visual_total": 15,
+          "audio_total": 2,
+          "ocr_attempted": 15,
+          "asr_attempted": 2,
+          "vision_attempted": 15,
+          "vision_skipped_frame_limit": 0,
+          "vision_skipped_duplicate": 0,
+          "vision_skipped_budget": 0,
+          "cache_hits": 10,
+          "cache_misses": 20,
+          "ocr_status_counts": {
+            "success": 15
+          },
+          "asr_status_counts": {
+            "failed": 2
+          },
+          "vision_status_counts": {
+            "success": 15
+          },
+          "vision_model_calls": 10,
+          "transcript_overlap_duplicates_removed": 0
+        },
+        "errors": [
+          "RuntimeError: TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+          "RuntimeError: TypeError: open() got an unexpected keyword argument 'metadata_errors'"
+        ],
+        "warnings": [
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found"
+        ]
+      },
+      "material_errors": [],
+      "material_ids": [
+        "2f21c06888352232b796",
+        "38528353d0564e68e493",
+        "3faa03af338a7bf9959f",
+        "4679719961bc8cb65ca8",
+        "518a0506f7773afd021d",
+        "74101af0487a186f6c85",
+        "b5f3852d8e15ca4ee6c5",
+        "e9c0298b45ba56a79e19",
+        "ed6f7f60aacad50be503",
+        "efc76e4d3721d2b1949b",
+        "f18063f99ac0520e0cba"
+      ]
+    },
+    "repeat": {
+      "elapsed_seconds": 3.815647200215608,
+      "metrics": {
+        "materials": 11,
+        "statuses": {
+          "success": 9,
+          "partial": 2,
+          "failed": 0
+        },
+        "artifacts_seen": 17,
+        "operations": {
+          "ocr": 15,
+          "asr": 2,
+          "vision": 15,
+          "vision_model_calls": 0,
+          "cache_hits": 30,
+          "cache_misses": 0,
+          "by_modality": {
+            "ocr": {
+              "operations": 15,
+              "statuses": {
+                "success": 15
+              },
+              "cache_hits": 15,
+              "cache_misses": 0
+            },
+            "asr": {
+              "operations": 2,
+              "statuses": {
+                "failed": 2
+              },
+              "cache_hits": 0,
+              "cache_misses": 0
+            },
+            "vision": {
+              "operations": 15,
+              "statuses": {
+                "success": 15
+              },
+              "cache_hits": 15,
+              "cache_misses": 0
+            }
+          }
+        },
+        "cache_hits": 30,
+        "cache_misses": 0,
+        "audio_duration_seconds": 0,
+        "asr_processing_seconds": 0,
+        "asr_real_time_factor": null,
+        "coverage": {
+          "artifacts_total": 17,
+          "visual_total": 15,
+          "audio_total": 2,
+          "ocr_attempted": 15,
+          "asr_attempted": 2,
+          "vision_attempted": 15,
+          "vision_skipped_frame_limit": 0,
+          "vision_skipped_duplicate": 0,
+          "vision_skipped_budget": 0,
+          "cache_hits": 30,
+          "cache_misses": 0,
+          "ocr_status_counts": {
+            "success": 15
+          },
+          "asr_status_counts": {
+            "failed": 2
+          },
+          "vision_status_counts": {
+            "success": 15
+          },
+          "vision_model_calls": 0,
+          "transcript_overlap_duplicates_removed": 0
+        },
+        "errors": [
+          "RuntimeError: TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+          "RuntimeError: TypeError: open() got an unexpected keyword argument 'metadata_errors'"
+        ],
+        "warnings": [
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found"
+        ]
+      },
+      "material_errors": [],
+      "material_ids": [
+        "2f21c06888352232b796",
+        "38528353d0564e68e493",
+        "3faa03af338a7bf9959f",
+        "4679719961bc8cb65ca8",
+        "518a0506f7773afd021d",
+        "74101af0487a186f6c85",
+        "b5f3852d8e15ca4ee6c5",
+        "e9c0298b45ba56a79e19",
+        "ed6f7f60aacad50be503",
+        "efc76e4d3721d2b1949b",
+        "f18063f99ac0520e0cba"
+      ]
+    }
+  },
+  "reference_metrics": {
+    "wer": null,
+    "cer": null,
+    "status": "asr_did_not_complete_for_reference_audio"
+  },
+  "cache_comparison": {
+    "first_hits": 10,
+    "repeat_hits": 30,
+    "first_misses": 20,
+    "repeat_misses": 0,
+    "by_modality": {
+      "ocr": {
+        "first_hits": 5,
+        "first_misses": 10,
+        "repeat_hits": 15,
+        "repeat_misses": 0
+      },
+      "asr": {
+        "first_hits": 0,
+        "first_misses": 0,
+        "repeat_hits": 0,
+        "repeat_misses": 0
+      },
+      "vision": {
+        "first_hits": 5,
+        "first_misses": 10,
+        "repeat_hits": 15,
+        "repeat_misses": 0
+      }
+    },
+    "first_model_calls": 10,
+    "repeat_model_calls": 0,
+    "elapsed_speedup": 76.8248569426767
+  }
+}

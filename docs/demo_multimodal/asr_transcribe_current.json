@@ -1,0 +1,31 @@
+{
+  "status": "unavailable",
+  "audio_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\data\\host_acceptance\\known_russian_speech.wav",
+  "audio_sha256": "faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af",
+  "processing_seconds": 0.6663465001620352,
+  "audio_duration_seconds": null,
+  "real_time_factor": null,
+  "transcript": "",
+  "segments": [],
+  "provenance": {
+    "kind": "host_acceptance_reference",
+    "sha256": "faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af",
+    "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\data\\host_acceptance\\known_russian_speech.wav",
+    "root_id": "host-audio",
+    "parent_id": null,
+    "source_start_seconds": 0,
+    "source_end_seconds": null
+  },
+  "cache_status": null,
+  "errors": [
+    "PyAV 19.0.2 is incompatible with Faster Whisper 1.2.1 audio decoding; av.open no longer accepts metadata_errors. Install av>=11,<19."
+  ],
+  "warnings": [],
+  "reference_metrics": {
+    "status": "not_measured_asr_not_successful_or_empty",
+    "wer": null,
+    "cer": null
+  },
+  "mode": "transcribe",
+  "created_at_local": "2026-12-11T02:02:26+0300"
+}

@@ -1,0 +1,301 @@
+{
+  "material_id": "f18063f99ac0520e0cba",
+  "title": "d53d3134d99ab1f0fcbb",
+  "source_ids": [
+    "d53d3134d99ab1f0fcbb"
+  ],
+  "original_envelope": {
+    "material_id": "f18063f99ac0520e0cba",
+    "title": "d53d3134d99ab1f0fcbb",
+    "grouping_mode": "file",
+    "source_ids": [
+      "d53d3134d99ab1f0fcbb"
+    ],
+    "source_files": [
+      {
+        "source_id": "d53d3134d99ab1f0fcbb",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/labeled_graph.png",
+        "sha256": "8dc69ee2d5dd7d2ab02cf960e8e0b079818dc585ed98082c3a0ffa4bc93c457c",
+        "size_bytes": 18634,
+        "filename": "labeled_graph.png"
+      }
+    ],
+    "text": "",
+    "blocks": [],
+    "tables": [],
+    "artifacts": [
+      {
+        "artifact_id": "30622a153d32905710c7",
+        "artifact_type": "normalized_image",
+        "source_id": "d53d3134d99ab1f0fcbb",
+        "parent_id": "d53d3134d99ab1f0fcbb",
+        "root_id": "d53d3134d99ab1f0fcbb",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\d53d3134d99ab1f0fcbb\\d53d3134d99ab1f0fcbb-normalized.png",
+        "sha256": "8dc69ee2d5dd7d2ab02cf960e8e0b079818dc585ed98082c3a0ffa4bc93c457c",
+        "size_bytes": 18634,
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "requires_analysis": true,
+        "status": "success",
+        "provenance": {
+          "source_id": "d53d3134d99ab1f0fcbb",
+          "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/labeled_graph.png"
+        }
+      }
+    ],
+    "images": [],
+    "video_frames": [],
+    "audio_segments": [],
+    "subtitles": [],
+    "requires_analysis": [
+      "30622a153d32905710c7"
+    ],
+    "processing_status": "success",
+    "errors": [],
+    "warnings": [
+      "OCR/visual interpretation not run; image requires analysis"
+    ],
+    "provenance": {
+      "uris": [
+        "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/labeled_graph.png"
+      ],
+      "grouping_explanation": {
+        "rule": "file",
+        "depth": null
+      },
+      "members": [
+        {
+          "source_id": "d53d3134d99ab1f0fcbb",
+          "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/labeled_graph.png",
+          "sha256": "8dc69ee2d5dd7d2ab02cf960e8e0b079818dc585ed98082c3a0ffa4bc93c457c"
+        }
+      ]
+    }
+  },
+  "original_text": "",
+  "ocr_results": [
+    {
+      "operation_id": "1512ab0a454248f4afe764d7fcaa8f94",
+      "material_id": "f18063f99ac0520e0cba",
+      "source_id": "d53d3134d99ab1f0fcbb",
+      "artifact_id": "30622a153d32905710c7",
+      "root_id": "492ff59ad31a62c4c533",
+      "parent_id": "dbaa4b19820cb50d1be2",
+      "status": "success",
+      "text": "Yo\nЗависимость\ny\nOT\nX",
+      "blocks": [
+        {
+          "text": "Yo",
+          "left": 73,
+          "top": 100,
+          "width": 24,
+          "height": 37,
+          "confidence": 78.115639
+        },
+        {
+          "text": "Зависимость",
+          "left": 407,
+          "top": 39,
+          "width": 250,
+          "height": 31,
+          "confidence": 95.974503
+        },
+        {
+          "text": "y",
+          "left": 671,
+          "top": 47,
+          "width": 20,
+          "height": 31,
+          "confidence": 67.850212
+        },
+        {
+          "text": "OT",
+          "left": 704,
+          "top": 47,
+          "width": 40,
+          "height": 23,
+          "confidence": 57.06321
+        },
+        {
+          "text": "X",
+          "left": 757,
+          "top": 47,
+          "width": 20,
+          "height": 23,
+          "confidence": 57.06321
+        }
+      ],
+      "method": "tesseract",
+      "version": "tesseract v5.4.0.20240606",
+      "languages": [
+        "rus",
+        "eng"
+      ],
+      "parameters": {
+        "preprocess": "grayscale",
+        "scale": 1.5,
+        "timeout_seconds": 30,
+        "max_image_bytes": 20000000
+      },
+      "duration_seconds": 0.1676967996172607,
+      "confidence": 71.2133548,
+      "provenance": {
+        "source_id": "d53d3134d99ab1f0fcbb",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/labeled_graph.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\d53d3134d99ab1f0fcbb\\d53d3134d99ab1f0fcbb-normalized.png",
+        "sha256": "8dc69ee2d5dd7d2ab02cf960e8e0b079818dc585ed98082c3a0ffa4bc93c457c",
+        "size_bytes": 18634,
+        "artifact_type": "normalized_image",
+        "parent_id": "d53d3134d99ab1f0fcbb",
+        "root_id": "d53d3134d99ab1f0fcbb",
+        "start_time_seconds": null,
+        "end_time_seconds": null
+      },
+      "warnings": [],
+      "errors": [],
+      "cache_status": "hit"
+    }
+  ],
+  "asr_results": [],
+  "vision_results": [
+    {
+      "operation_id": "4792c8f2ebaf2c4bc908",
+      "material_id": "f18063f99ac0520e0cba",
+      "source_id": "d53d3134d99ab1f0fcbb",
+      "artifact_id": "30622a153d32905710c7",
+      "root_id": "d53d3134d99ab1f0fcbb",
+      "parent_id": "d53d3134d99ab1f0fcbb",
+      "status": "success",
+      "structural_validation_status": "passed",
+      "quality_status": "not_evaluated",
+      "image_type": "graph",
+      "description": "График зависимости y от x, показывающий линейную тенденцию с положительным наклоном.",
+      "visible_text": [
+        "Зависимость у от х",
+        "y",
+        "10",
+        "8",
+        "6",
+        "4",
+        "2",
+        "x"
+      ],
+      "educational_information": "График демонстрирует прямую зависимость между переменными x и y, где y увеличивается по мере увеличения x.",
+      "key_concepts": [
+        "линейная функция",
+        "график зависимости"
+      ],
+      "limitations": [],
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "prompt_version": "v2/educational-vision",
+      "duration_seconds": 0.0674675996415317,
+      "model_call_count": 0,
+      "usage": {
+        "prompt_eval_count": 1214,
+        "eval_count": 130,
+        "done_reason": "stop",
+        "total_duration_seconds": 9.7313981,
+        "load_duration_seconds": 0.0086114,
+        "prompt_eval_duration_seconds": 0.139025,
+        "eval_duration_seconds": 9.487431,
+        "tokens_per_second": 13.702339442574074,
+        "tokens_per_second_applicable": true
+      },
+      "raw_response": "{\n  \"image_type\": \"graph\",\n  \"description\": \"График зависимости y от x, показывающий линейную тенденцию с положительным наклоном.\",\n  \"visible_text\": [\"Зависимость у от х\", \"y\", \"10\", \"8\", \"6\", \"4\", \"2\", \"x\"],\"educational_information\": \"График демонстрирует прямую зависимость между переменными x и y, где y увеличивается по мере увеличения x.\",\"key_concepts\": [\"линейная функция\", \"график зависимости\"],\n  \"limitations\": []\n}",
+      "provenance": {
+        "source_id": "d53d3134d99ab1f0fcbb",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/labeled_graph.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\d53d3134d99ab1f0fcbb\\d53d3134d99ab1f0fcbb-normalized.png",
+        "sha256": "8dc69ee2d5dd7d2ab02cf960e8e0b079818dc585ed98082c3a0ffa4bc93c457c",
+        "size_bytes": 18634,
+        "artifact_type": "normalized_image",
+        "parent_id": "d53d3134d99ab1f0fcbb",
+        "root_id": "d53d3134d99ab1f0fcbb",
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "artifact_id": "30622a153d32905710c7",
+        "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\d53d3134d99ab1f0fcbb\\d53d3134d99ab1f0fcbb-normalized.png",
+        "preprocess_version": "pillow-exif-rgb-jpeg-v3"
+      },
+      "warnings": [
+        "ai_cache_miss:cache_not_found"
+      ],
+      "errors": [],
+      "cache_status": "hit"
+    }
+  ],
+  "subtitles": [],
+  "merged_content": [
+    {
+      "kind": "ocr_text",
+      "source_id": "d53d3134d99ab1f0fcbb",
+      "artifact_id": "30622a153d32905710c7",
+      "text": "Yo\nЗависимость\ny\nOT\nX",
+      "status": "success",
+      "provenance": {
+        "source_id": "d53d3134d99ab1f0fcbb",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/labeled_graph.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\d53d3134d99ab1f0fcbb\\d53d3134d99ab1f0fcbb-normalized.png",
+        "sha256": "8dc69ee2d5dd7d2ab02cf960e8e0b079818dc585ed98082c3a0ffa4bc93c457c",
+        "size_bytes": 18634,
+        "artifact_type": "normalized_image",
+        "parent_id": "d53d3134d99ab1f0fcbb",
+        "root_id": "d53d3134d99ab1f0fcbb",
+        "start_time_seconds": null,
+        "end_time_seconds": null
+      }
+    },
+    {
+      "kind": "vision_description",
+      "source_id": "d53d3134d99ab1f0fcbb",
+      "artifact_id": "30622a153d32905710c7",
+      "text": "График зависимости y от x, показывающий линейную тенденцию с положительным наклоном.",
+      "time_seconds": null,
+      "provenance": {
+        "source_id": "d53d3134d99ab1f0fcbb",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/labeled_graph.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\d53d3134d99ab1f0fcbb\\d53d3134d99ab1f0fcbb-normalized.png",
+        "sha256": "8dc69ee2d5dd7d2ab02cf960e8e0b079818dc585ed98082c3a0ffa4bc93c457c",
+        "size_bytes": 18634,
+        "artifact_type": "normalized_image",
+        "parent_id": "d53d3134d99ab1f0fcbb",
+        "root_id": "d53d3134d99ab1f0fcbb",
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "artifact_id": "30622a153d32905710c7",
+        "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\d53d3134d99ab1f0fcbb\\d53d3134d99ab1f0fcbb-normalized.png",
+        "preprocess_version": "pillow-exif-rgb-jpeg-v3"
+      }
+    }
+  ],
+  "artifact_coverage": {
+    "artifacts_total": 1,
+    "visual_total": 1,
+    "audio_total": 0,
+    "ocr_attempted": 1,
+    "asr_attempted": 0,
+    "vision_attempted": 1,
+    "vision_skipped_frame_limit": 0,
+    "vision_skipped_duplicate": 0,
+    "vision_skipped_budget": 0,
+    "cache_hits": 2,
+    "cache_misses": 0,
+    "ocr_status_counts": {
+      "success": 1
+    },
+    "asr_status_counts": {},
+    "vision_status_counts": {
+      "success": 1
+    },
+    "vision_model_calls": 0,
+    "transcript_overlap_duplicates_removed": 0
+  },
+  "processing_status": "success",
+  "duration_seconds": 0.0940000000409782,
+  "warnings": [
+    "OCR/visual interpretation not run; image requires analysis",
+    "ai_cache_miss:cache_not_found"
+  ],
+  "errors": []
+}

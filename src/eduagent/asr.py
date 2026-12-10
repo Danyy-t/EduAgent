@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import importlib.metadata
 import json
 import multiprocessing as mp
 import os
@@ -15,6 +16,39 @@ from .multimodal_cache import OperationCache
 from .multimodal_models import ASRResult, ASRSegment, ASRWord
 
 ASR_ADAPTER_VERSION="eduagent-faster-whisper-adapter-v1"
+PYAV_MIN_VERSION=(11,0)
+PYAV_MAX_MAJOR=19
+
+
+def pyav_compatibility(version:str)->tuple[bool,str|None]:
+    """Return whether the installed PyAV exposes the API Faster Whisper 1.2.1 needs."""
+    try:
+        parts=tuple(int(part) for part in version.split(".")[:2])
+        major,minor=(parts+(0,0))[:2]
+    except (TypeError,ValueError):
+        return False,f"Cannot determine PyAV version from {version!r}"
+    if major<PYAV_MIN_VERSION[0]:
+        return False,f"PyAV {version} is too old; install av>={PYAV_MIN_VERSION[0]},<{PYAV_MAX_MAJOR}"
+    if major>=PYAV_MAX_MAJOR:
+        return False,(f"PyAV {version} is incompatible with Faster Whisper 1.2.1 audio decoding; "
+                      f"av.open no longer accepts metadata_errors. Install av>={PYAV_MIN_VERSION[0]},<{PYAV_MAX_MAJOR}.")
+    return True,None
+
+
+def decode_audio_smoke(path:Path)->dict[str,Any]:
+    """Decode a short local audio file through Faster Whisper without loading its model."""
+    path=Path(path)
+    if not path.is_file():raise FileNotFoundError(f"Audio file does not exist: {path}")
+    import faster_whisper
+    av_version=importlib.metadata.version("av")
+    compatible,error=pyav_compatibility(av_version)
+    if not compatible:raise RuntimeError(error)
+    from faster_whisper.audio import decode_audio
+    started=time.perf_counter()
+    samples=decode_audio(str(path),sampling_rate=16000)
+    return {"status":"success","path":str(path),"faster_whisper_version":getattr(faster_whisper,"__version__","unknown"),
+        "av_version":av_version,"sample_rate":16000,"sample_count":len(samples),
+        "duration_seconds":len(samples)/16000,"processing_seconds":time.perf_counter()-started}
 
 
 def _worker(queue, model_path:str, audio_path:str, options:dict[str,Any])->None:
@@ -80,7 +114,16 @@ class FasterWhisperASR:
                     "model_path":str(self.config.model_path)}
         try:
             import faster_whisper
+            try:av_version=importlib.metadata.version("av")
+            except importlib.metadata.PackageNotFoundError:
+                return {"available":False,"status":"dependency_missing","error":"PyAV is required by Faster Whisper"}
+            compatible,error=pyav_compatibility(av_version)
+            if not compatible:
+                return {"available":False,"status":"incompatible_dependency","version":getattr(faster_whisper,"__version__","unknown"),
+                    "faster_whisper_version":getattr(faster_whisper,"__version__","unknown"),"av_version":av_version,
+                    "model_path":str(self.config.model_path),"error":error}
             return {"available":True,"status":"ready","version":getattr(faster_whisper,"__version__","unknown"),
+                    "faster_whisper_version":getattr(faster_whisper,"__version__","unknown"),"av_version":av_version,
                     "model_path":str(self.config.model_path),"model_id":self.config.model_id,
                     "compute_type":self.config.compute_type,"device":"cpu"}
         except ImportError:
@@ -104,6 +147,8 @@ class FasterWhisperASR:
         if not probe["available"]:
             status="skipped" if probe["status"]=="disabled" else "unavailable"
             return ASRResult(**base,status=status,errors=[probe["error"]],duration_seconds=time.perf_counter()-started)
+        base["parameters"].update({"faster_whisper_version":probe.get("faster_whisper_version"),
+            "av_version":probe.get("av_version")})
         try:
             if not path.is_file():raise FileNotFoundError(f"ASR audio artifact does not exist: {path}")
             operation_timeout=self.config.timeout_seconds if deadline is None else min(self.config.timeout_seconds,deadline-time.monotonic())
@@ -113,7 +158,7 @@ class FasterWhisperASR:
             if self._fingerprint is None:self._fingerprint=_model_fingerprint(self.config.model_path,deadline or (started+operation_timeout))
             package_version=probe["version"]
             key=OperationCache.key({"audio_sha256":audio_sha,"adapter":ASR_ADAPTER_VERSION,
-                "package_version":package_version,"model_id":self.config.model_id,
+                "package_version":package_version,"av_version":probe["av_version"],"model_id":self.config.model_id,
                 "model_fingerprint":self._fingerprint,"language":self.config.language,
                 "compute_type":self.config.compute_type,"beam_size":self.config.beam_size,
                 "cpu_threads":self.config.cpu_threads,"timeout_seconds":operation_timeout,

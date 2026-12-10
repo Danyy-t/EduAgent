@@ -9,7 +9,7 @@ import httpx
 from PIL import Image, ImageDraw
 
 from eduagent.ai_models import ArtifactRef, MaterialEnvelope, SourceRef
-from eduagent.asr import FasterWhisperASR
+from eduagent.asr import FasterWhisperASR, pyav_compatibility
 from eduagent.config import ASRConfig, OCRConfig, load_config
 from eduagent.enrichment import MultimodalEnrichmentEngine, merge_audio_subtitle_timeline, merge_overlapping_transcripts
 from eduagent.multimodal_models import ASRResult, ASRSegment, ASRWord
@@ -41,9 +41,16 @@ def make_envelope(path:Path,*,artifact_type="image",start=0.0,end=None):
 def test_real_local_multimodal_config_is_strict_and_typed():
     cfg=load_config("configs/local.yaml")
     assert cfg.multimodal.ocr.enabled and cfg.multimodal.ocr.languages==["rus","eng"]
+    assert str(cfg.multimodal.ocr.executable)=="C:\\Program Files\\Tesseract-OCR\\tesseract.exe"
     assert cfg.multimodal.asr.device=="cpu" and cfg.multimodal.asr.compute_type=="int8"
-    assert cfg.multimodal.asr.enabled is False
+    assert cfg.multimodal.asr.enabled is True
+    assert cfg.multimodal.asr.model_path.name=="faster-whisper-base"
+    assert cfg.multimodal.asr.language=="ru"
     assert cfg.multimodal.vision.model=="qwen3.5:4b"
+    assert cfg.multimodal.vision.enabled
+    assert cfg.source.grouping_mode=="file"
+    assert cfg.source.locations==["../tests/fixtures/multimodal"]
+    assert cfg.app.results_dir.name=="multimodal_acceptance"
     bad=cfg.model_dump(mode="python");bad["multimodal"]["asr"]["unexpected"]=True
     import pytest
     from pydantic import ValidationError
@@ -101,6 +108,19 @@ def test_asr_incomplete_local_model_is_reported(tmp_path):
     assert "tokenizer.json" in adapter.probe()["error"]
 
 
+def test_asr_doctor_rejects_pyav_19_before_model_load(tmp_path,monkeypatch):
+    model_dir=tmp_path/"whisper-base";model_dir.mkdir()
+    for name in ("config.json","model.bin","tokenizer.json"):(model_dir/name).write_bytes(b"local")
+    fake=types.ModuleType("faster_whisper");fake.__version__="1.2.1"
+    monkeypatch.setitem(sys.modules,"faster_whisper",fake)
+    monkeypatch.setattr("eduagent.asr.importlib.metadata.version",lambda name:"19.0.2")
+    probe=FasterWhisperASR(ASRConfig(enabled=True,model_path=model_dir)).probe()
+    assert probe["available"] is False and probe["status"]=="incompatible_dependency"
+    assert probe["av_version"]=="19.0.2" and "metadata_errors" in probe["error"]
+    assert pyav_compatibility("18.1.1")== (True,None)
+    assert pyav_compatibility("19.0.2")[0] is False
+
+
 def test_asr_fake_local_model_timestamps_cache_and_no_speech(tmp_path,monkeypatch):
     model_dir=tmp_path/"whisper-base";model_dir.mkdir();(model_dir/"config.json").write_text('{"model":"test"}',encoding="utf-8")
     (model_dir/"model.bin").write_bytes(b"small test weights placeholder")
@@ -116,6 +136,8 @@ def test_asr_fake_local_model_timestamps_cache_and_no_speech(tmp_path,monkeypatc
             return iter([seg]),SimpleNamespace(language="ru",language_probability=.99,duration=2.0)
     fake=types.ModuleType("faster_whisper");fake.__version__="test-version";fake.WhisperModel=FakeWhisper
     monkeypatch.setitem(sys.modules,"faster_whisper",fake)
+    av_version={"value":"18.1.1"}
+    monkeypatch.setattr("eduagent.asr.importlib.metadata.version",lambda name:av_version["value"])
     from eduagent.multimodal_cache import OperationCache
     adapter=FasterWhisperASR(ASRConfig(enabled=True,model_path=model_dir,model_id="local-base",isolate_process=False),cache=OperationCache(tmp_path/"asr-cache"))
     args=dict(material_id="m",source_id="s",artifact_id="a",root_id="root",source_start_seconds=4,source_end_seconds=6)
@@ -124,6 +146,9 @@ def test_asr_fake_local_model_timestamps_cache_and_no_speech(tmp_path,monkeypatc
     assert first.segments[0].words[0].start_seconds==4.1 and first.segments[0].words[-1].end_seconds==4.8
     assert first.audio_duration_seconds==2.0
     assert second.cache_status=="hit" and second.source_id=="s2" and FakeWhisper.calls==1
+    av_version["value"]="17.0.0"
+    third=adapter.transcribe(audio,**args)
+    assert third.cache_status=="miss" and FakeWhisper.calls==2
 
 
 def test_overlap_merge_uses_word_times_and_keeps_real_repetition():

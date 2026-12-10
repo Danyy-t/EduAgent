@@ -1,7 +1,7 @@
 app:
   name: EduAgent Local
-  results_dir: results
-  cache_dir: .cache/eduagent
+  results_dir: results/multimodal_acceptance
+  cache_dir: .cache/eduagent/multimodal_acceptance/extraction
   cache_enabled: true
   cache_ttl_seconds: 86400
   parallelism: 1
@@ -9,10 +9,10 @@ app:
   enabled_stages: [inventory, extract, prepare]
 source:
   kind: local
-  locations: [../sample_materials]
+  locations: [../tests/fixtures/multimodal]
   download_dir: downloads
   max_download_bytes: 104857600
-  grouping_mode: auto
+  grouping_mode: file
   manifest_name: eduagent-manifest.json
 ai:
   provider: ollama
@@ -47,24 +47,24 @@ ai:
   overall_budget_seconds: 6600
   max_input_chars: 12000
   cache_enabled: true
-  cache_dir: .cache/eduagent/ai
+  cache_dir: .cache/eduagent/multimodal_acceptance/ai
 multimodal:
   ocr:
     enabled: true
-    executable: null
-    tessdata_dir: null
+    executable: C:/Program Files/Tesseract-OCR/tesseract.exe
+    tessdata_dir: C:/Program Files/Tesseract-OCR/tessdata
     languages: [rus, eng]
     timeout_seconds: 30
     min_mean_confidence: 25
     preprocess: grayscale
     scale: 1.5
   asr:
-    enabled: false
+    enabled: true
     model_path: ../models/faster-whisper-base
     model_id: Systran/faster-whisper-base
     device: cpu
     compute_type: int8
-    language: null
+    language: ru
     timeout_seconds: 900
     cpu_threads: 4
     beam_size: 3
@@ -80,5 +80,5 @@ multimodal:
     near_duplicate_hash_distance: 2
   overall_budget_seconds: 5400
   cache_enabled: true
-  cache_dir: .cache/eduagent/multimodal
+  cache_dir: .cache/eduagent/multimodal_acceptance/enrichment
   continue_on_error: true

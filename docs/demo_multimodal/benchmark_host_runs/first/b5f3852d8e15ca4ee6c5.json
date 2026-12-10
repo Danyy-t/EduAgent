@@ -1,0 +1,595 @@
+{
+  "material_id": "b5f3852d8e15ca4ee6c5",
+  "title": "8c41fddd2fc7b5c3437f",
+  "source_ids": [
+    "8c41fddd2fc7b5c3437f"
+  ],
+  "original_envelope": {
+    "material_id": "b5f3852d8e15ca4ee6c5",
+    "title": "8c41fddd2fc7b5c3437f",
+    "grouping_mode": "file",
+    "source_ids": [
+      "8c41fddd2fc7b5c3437f"
+    ],
+    "source_files": [
+      {
+        "source_id": "8c41fddd2fc7b5c3437f",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/lesson_with_embedded_image.docx",
+        "sha256": "a4a174613a9544bf646569aba48fff4b4925e9e65487699661ab9bb3bf98a122",
+        "size_bytes": 47765,
+        "filename": "lesson_with_embedded_image.docx"
+      }
+    ],
+    "text": "Линейная модель\nМашинное обучение — это раздел искусственного интеллекта, который позволяет компьютерам находить закономерности в данных. Обучение с учителем использует размеченные данные. Обучение без учителя позволяет обнаруживать скрытые структуры в данных. Линейная регрессия применяется для прогнозирования числовых значений\nПризнак | Результат\n2 | 7\nПодпись: признаки поступают в модель, которая вычисляет прогноз.",
+    "blocks": [
+      {
+        "source_id": "8c41fddd2fc7b5c3437f",
+        "type": "paragraph",
+        "text": "Линейная модель",
+        "style": "Title"
+      },
+      {
+        "source_id": "8c41fddd2fc7b5c3437f",
+        "type": "paragraph",
+        "text": "Машинное обучение — это раздел искусственного интеллекта, который позволяет компьютерам находить закономерности в данных. Обучение с учителем использует размеченные данные. Обучение без учителя позволяет обнаруживать скрытые структуры в данных. Линейная регрессия применяется для прогнозирования числовых значений",
+        "style": "Normal"
+      },
+      {
+        "source_id": "8c41fddd2fc7b5c3437f",
+        "type": "paragraph",
+        "text": "Подпись: признаки поступают в модель, которая вычисляет прогноз.",
+        "style": "Normal"
+      }
+    ],
+    "tables": [
+      {
+        "source_id": "8c41fddd2fc7b5c3437f",
+        "rows": [
+          [
+            "Признак",
+            "Результат"
+          ],
+          [
+            "2",
+            "7"
+          ]
+        ],
+        "origin": {
+          "body_element": "table",
+          "index": 0
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "artifact_id": "94e0900f959879bf2420",
+        "artifact_type": "image",
+        "source_id": "8c41fddd2fc7b5c3437f",
+        "parent_id": "8c41fddd2fc7b5c3437f",
+        "root_id": "8c41fddd2fc7b5c3437f",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\8c41fddd2fc7b5c3437f\\8c41fddd2fc7b5c3437f-docx-rId9.png",
+        "sha256": "ede44cdb5c8d21ec61ae2548c613f3bef84daa04e8894d28d6488d44504b6cc5",
+        "size_bytes": 13500,
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "requires_analysis": true,
+        "status": "success",
+        "provenance": {
+          "relationship": "rId9",
+          "document_part": "media/image1.png"
+        }
+      },
+      {
+        "artifact_id": "f9808d128ff598c91db6",
+        "artifact_type": "normalized_image",
+        "source_id": "ede44cdb5c8d21ec61ae",
+        "parent_id": "ede44cdb5c8d21ec61ae",
+        "root_id": "8c41fddd2fc7b5c3437f",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\ede44cdb5c8d21ec61ae\\ede44cdb5c8d21ec61ae-normalized.png",
+        "sha256": "ede44cdb5c8d21ec61ae2548c613f3bef84daa04e8894d28d6488d44504b6cc5",
+        "size_bytes": 13500,
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "requires_analysis": true,
+        "status": "success",
+        "provenance": {
+          "source_id": "ede44cdb5c8d21ec61ae",
+          "uri": "file:///C:/Users/Asus/Downloads/EduAgent/configs/results/multimodal_acceptance/extracted/artifacts/8c41fddd2fc7b5c3437f/8c41fddd2fc7b5c3437f-docx-rId9.png"
+        }
+      }
+    ],
+    "images": [
+      {
+        "artifact_id": "94e0900f959879bf2420",
+        "artifact_type": "image",
+        "source_id": "8c41fddd2fc7b5c3437f",
+        "parent_id": "8c41fddd2fc7b5c3437f",
+        "root_id": "8c41fddd2fc7b5c3437f",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\8c41fddd2fc7b5c3437f\\8c41fddd2fc7b5c3437f-docx-rId9.png",
+        "sha256": "ede44cdb5c8d21ec61ae2548c613f3bef84daa04e8894d28d6488d44504b6cc5",
+        "size_bytes": 13500,
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "requires_analysis": true,
+        "status": "success",
+        "provenance": {
+          "relationship": "rId9",
+          "document_part": "media/image1.png"
+        }
+      }
+    ],
+    "video_frames": [],
+    "audio_segments": [],
+    "subtitles": [],
+    "requires_analysis": [
+      "94e0900f959879bf2420",
+      "f9808d128ff598c91db6"
+    ],
+    "processing_status": "success",
+    "errors": [],
+    "warnings": [
+      "OCR/visual interpretation not run; image requires analysis"
+    ],
+    "provenance": {
+      "uris": [
+        "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/lesson_with_embedded_image.docx"
+      ],
+      "grouping_explanation": {
+        "rule": "file",
+        "depth": null
+      },
+      "members": [
+        {
+          "source_id": "8c41fddd2fc7b5c3437f",
+          "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/lesson_with_embedded_image.docx",
+          "sha256": "a4a174613a9544bf646569aba48fff4b4925e9e65487699661ab9bb3bf98a122"
+        }
+      ]
+    }
+  },
+  "original_text": "Линейная модель\nМашинное обучение — это раздел искусственного интеллекта, который позволяет компьютерам находить закономерности в данных. Обучение с учителем использует размеченные данные. Обучение без учителя позволяет обнаруживать скрытые структуры в данных. Линейная регрессия применяется для прогнозирования числовых значений\nПризнак | Результат\n2 | 7\nПодпись: признаки поступают в модель, которая вычисляет прогноз.",
+  "ocr_results": [
+    {
+      "operation_id": "3fcf677e71784fff8da2ae068163f774",
+      "material_id": "b5f3852d8e15ca4ee6c5",
+      "source_id": "8c41fddd2fc7b5c3437f",
+      "artifact_id": "94e0900f959879bf2420",
+      "root_id": "c7d11ec7129b8f214880",
+      "parent_id": "c7d11ec7129b8f214880",
+      "status": "success",
+      "text": "Признаки\nx\nМодель\nf(x)\nПрогноз\nу",
+      "blocks": [
+        {
+          "text": "Признаки",
+          "left": 92,
+          "top": 283,
+          "width": 162,
+          "height": 35,
+          "confidence": 93.090439
+        },
+        {
+          "text": "x",
+          "left": 267,
+          "top": 290,
+          "width": 18,
+          "height": 20,
+          "confidence": 93.375908
+        },
+        {
+          "text": "Модель",
+          "left": 502,
+          "top": 283,
+          "width": 133,
+          "height": 33,
+          "confidence": 92.467514
+        },
+        {
+          "text": "f(x)",
+          "left": 646,
+          "top": 283,
+          "width": 53,
+          "height": 35,
+          "confidence": 95.740135
+        },
+        {
+          "text": "Прогноз",
+          "left": 927,
+          "top": 283,
+          "width": 139,
+          "height": 35,
+          "confidence": 95.747665
+        },
+        {
+          "text": "у",
+          "left": 1078,
+          "top": 290,
+          "width": 17,
+          "height": 28,
+          "confidence": 96.705818
+        }
+      ],
+      "method": "tesseract",
+      "version": "tesseract v5.4.0.20240606",
+      "languages": [
+        "rus",
+        "eng"
+      ],
+      "parameters": {
+        "preprocess": "grayscale",
+        "scale": 1.5,
+        "timeout_seconds": 30,
+        "max_image_bytes": 20000000
+      },
+      "duration_seconds": 0.15411740029230714,
+      "confidence": 94.5212465,
+      "provenance": {
+        "relationship": "rId9",
+        "document_part": "media/image1.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\8c41fddd2fc7b5c3437f\\8c41fddd2fc7b5c3437f-docx-rId9.png",
+        "sha256": "ede44cdb5c8d21ec61ae2548c613f3bef84daa04e8894d28d6488d44504b6cc5",
+        "size_bytes": 13500,
+        "artifact_type": "image",
+        "source_id": "8c41fddd2fc7b5c3437f",
+        "parent_id": "8c41fddd2fc7b5c3437f",
+        "root_id": "8c41fddd2fc7b5c3437f",
+        "start_time_seconds": null,
+        "end_time_seconds": null
+      },
+      "warnings": [],
+      "errors": [],
+      "cache_status": "hit"
+    },
+    {
+      "operation_id": "3fcf677e71784fff8da2ae068163f774",
+      "material_id": "b5f3852d8e15ca4ee6c5",
+      "source_id": "ede44cdb5c8d21ec61ae",
+      "artifact_id": "f9808d128ff598c91db6",
+      "root_id": "c7d11ec7129b8f214880",
+      "parent_id": "c7d11ec7129b8f214880",
+      "status": "success",
+      "text": "Признаки\nx\nМодель\nf(x)\nПрогноз\nу",
+      "blocks": [
+        {
+          "text": "Признаки",
+          "left": 92,
+          "top": 283,
+          "width": 162,
+          "height": 35,
+          "confidence": 93.090439
+        },
+        {
+          "text": "x",
+          "left": 267,
+          "top": 290,
+          "width": 18,
+          "height": 20,
+          "confidence": 93.375908
+        },
+        {
+          "text": "Модель",
+          "left": 502,
+          "top": 283,
+          "width": 133,
+          "height": 33,
+          "confidence": 92.467514
+        },
+        {
+          "text": "f(x)",
+          "left": 646,
+          "top": 283,
+          "width": 53,
+          "height": 35,
+          "confidence": 95.740135
+        },
+        {
+          "text": "Прогноз",
+          "left": 927,
+          "top": 283,
+          "width": 139,
+          "height": 35,
+          "confidence": 95.747665
+        },
+        {
+          "text": "у",
+          "left": 1078,
+          "top": 290,
+          "width": 17,
+          "height": 28,
+          "confidence": 96.705818
+        }
+      ],
+      "method": "tesseract",
+      "version": "tesseract v5.4.0.20240606",
+      "languages": [
+        "rus",
+        "eng"
+      ],
+      "parameters": {
+        "preprocess": "grayscale",
+        "scale": 1.5,
+        "timeout_seconds": 30,
+        "max_image_bytes": 20000000
+      },
+      "duration_seconds": 0.15411740029230714,
+      "confidence": 94.5212465,
+      "provenance": {
+        "source_id": "ede44cdb5c8d21ec61ae",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/configs/results/multimodal_acceptance/extracted/artifacts/8c41fddd2fc7b5c3437f/8c41fddd2fc7b5c3437f-docx-rId9.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\ede44cdb5c8d21ec61ae\\ede44cdb5c8d21ec61ae-normalized.png",
+        "sha256": "ede44cdb5c8d21ec61ae2548c613f3bef84daa04e8894d28d6488d44504b6cc5",
+        "size_bytes": 13500,
+        "artifact_type": "normalized_image",
+        "parent_id": "ede44cdb5c8d21ec61ae",
+        "root_id": "8c41fddd2fc7b5c3437f",
+        "start_time_seconds": null,
+        "end_time_seconds": null
+      },
+      "warnings": [],
+      "errors": [],
+      "cache_status": "hit"
+    }
+  ],
+  "asr_results": [],
+  "vision_results": [
+    {
+      "operation_id": "7d87ceefa99679bf7fa0",
+      "material_id": "b5f3852d8e15ca4ee6c5",
+      "source_id": "8c41fddd2fc7b5c3437f",
+      "artifact_id": "94e0900f959879bf2420",
+      "root_id": "8c41fddd2fc7b5c3437f",
+      "parent_id": "8c41fddd2fc7b5c3437f",
+      "status": "success",
+      "structural_validation_status": "passed",
+      "quality_status": "not_evaluated",
+      "image_type": "illustration",
+      "description": "Схема, изображающая процесс прогнозирования: входные признаки x подаются в модель f(x), которая выдает прогноз y.",
+      "visible_text": [
+        "Признаки x",
+        "Модель f(x)",
+        "Прогноз у"
+      ],
+      "educational_information": "Схема иллюстрирует базовый принцип машинного обучения или статистического прогноза: на основе входных признаков (x) с помощью модели (f(x)) вычисляется прогноз (y).",
+      "key_concepts": [
+        "Признаки x",
+        "Модель f(x)",
+        "Прогноз y"
+      ],
+      "limitations": [],
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "prompt_version": "v2/educational-vision",
+      "duration_seconds": 0.06151819974184036,
+      "model_call_count": 0,
+      "usage": {
+        "prompt_eval_count": 993,
+        "eval_count": 175,
+        "done_reason": "stop",
+        "total_duration_seconds": 29.6806607,
+        "load_duration_seconds": 0.0116368,
+        "prompt_eval_duration_seconds": 17.736303,
+        "eval_duration_seconds": 11.852627,
+        "tokens_per_second": 14.764659345139268,
+        "tokens_per_second_applicable": true
+      },
+      "raw_response": "{\n  \"image_type\": \"illustration\",\n  \"description\": \"Схема, изображающая процесс прогнозирования: входные признаки x подаются в модель f(x), которая выдает прогноз y.\",\n  \"visible_text\": [\n    \"Признаки x\",\n    \"Модель f(x)\",\n    \"Прогноз у\"\n  ],\"educational_information\": \"Схема иллюстрирует базовый принцип машинного обучения или статистического прогноза: на основе входных признаков (x) с помощью модели (f(x)) вычисляется прогноз (y).\",\n  \"key_concepts\": [\n    \"Признаки x\",\n    \"Модель f(x)\",\n    \"Прогноз y\"\n  ],\n  \"limitations\": []\n}",
+      "provenance": {
+        "relationship": "rId9",
+        "document_part": "media/image1.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\8c41fddd2fc7b5c3437f\\8c41fddd2fc7b5c3437f-docx-rId9.png",
+        "sha256": "ede44cdb5c8d21ec61ae2548c613f3bef84daa04e8894d28d6488d44504b6cc5",
+        "size_bytes": 13500,
+        "artifact_type": "image",
+        "source_id": "8c41fddd2fc7b5c3437f",
+        "parent_id": "8c41fddd2fc7b5c3437f",
+        "root_id": "8c41fddd2fc7b5c3437f",
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "artifact_id": "94e0900f959879bf2420",
+        "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\8c41fddd2fc7b5c3437f\\8c41fddd2fc7b5c3437f-docx-rId9.png",
+        "preprocess_version": "pillow-exif-rgb-jpeg-v3"
+      },
+      "warnings": [
+        "ai_cache_miss:cache_not_found"
+      ],
+      "errors": [],
+      "cache_status": "hit"
+    },
+    {
+      "operation_id": "7d87ceefa99679bf7fa0",
+      "material_id": "b5f3852d8e15ca4ee6c5",
+      "source_id": "ede44cdb5c8d21ec61ae",
+      "artifact_id": "f9808d128ff598c91db6",
+      "root_id": "8c41fddd2fc7b5c3437f",
+      "parent_id": "ede44cdb5c8d21ec61ae",
+      "status": "success",
+      "structural_validation_status": "passed",
+      "quality_status": "not_evaluated",
+      "image_type": "illustration",
+      "description": "Схема, изображающая процесс прогнозирования: входные признаки x подаются в модель f(x), которая выдает прогноз y.",
+      "visible_text": [
+        "Признаки x",
+        "Модель f(x)",
+        "Прогноз у"
+      ],
+      "educational_information": "Схема иллюстрирует базовый принцип машинного обучения или статистического прогноза: на основе входных признаков (x) с помощью модели (f(x)) вычисляется прогноз (y).",
+      "key_concepts": [
+        "Признаки x",
+        "Модель f(x)",
+        "Прогноз y"
+      ],
+      "limitations": [],
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "prompt_version": "v2/educational-vision",
+      "duration_seconds": 0.04674249980598688,
+      "model_call_count": 0,
+      "usage": {
+        "prompt_eval_count": 993,
+        "eval_count": 175,
+        "done_reason": "stop",
+        "total_duration_seconds": 29.6806607,
+        "load_duration_seconds": 0.0116368,
+        "prompt_eval_duration_seconds": 17.736303,
+        "eval_duration_seconds": 11.852627,
+        "tokens_per_second": 14.764659345139268,
+        "tokens_per_second_applicable": true
+      },
+      "raw_response": "{\n  \"image_type\": \"illustration\",\n  \"description\": \"Схема, изображающая процесс прогнозирования: входные признаки x подаются в модель f(x), которая выдает прогноз y.\",\n  \"visible_text\": [\n    \"Признаки x\",\n    \"Модель f(x)\",\n    \"Прогноз у\"\n  ],\"educational_information\": \"Схема иллюстрирует базовый принцип машинного обучения или статистического прогноза: на основе входных признаков (x) с помощью модели (f(x)) вычисляется прогноз (y).\",\n  \"key_concepts\": [\n    \"Признаки x\",\n    \"Модель f(x)\",\n    \"Прогноз y\"\n  ],\n  \"limitations\": []\n}",
+      "provenance": {
+        "source_id": "ede44cdb5c8d21ec61ae",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/configs/results/multimodal_acceptance/extracted/artifacts/8c41fddd2fc7b5c3437f/8c41fddd2fc7b5c3437f-docx-rId9.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\ede44cdb5c8d21ec61ae\\ede44cdb5c8d21ec61ae-normalized.png",
+        "sha256": "ede44cdb5c8d21ec61ae2548c613f3bef84daa04e8894d28d6488d44504b6cc5",
+        "size_bytes": 13500,
+        "artifact_type": "normalized_image",
+        "parent_id": "ede44cdb5c8d21ec61ae",
+        "root_id": "8c41fddd2fc7b5c3437f",
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "artifact_id": "f9808d128ff598c91db6",
+        "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\ede44cdb5c8d21ec61ae\\ede44cdb5c8d21ec61ae-normalized.png",
+        "preprocess_version": "pillow-exif-rgb-jpeg-v3"
+      },
+      "warnings": [
+        "ai_cache_miss:cache_not_found"
+      ],
+      "errors": [],
+      "cache_status": "hit"
+    }
+  ],
+  "subtitles": [],
+  "merged_content": [
+    {
+      "kind": "original_text",
+      "source_id": "8c41fddd2fc7b5c3437f",
+      "location": {},
+      "text": "Линейная модель"
+    },
+    {
+      "kind": "original_text",
+      "source_id": "8c41fddd2fc7b5c3437f",
+      "location": {},
+      "text": "Машинное обучение — это раздел искусственного интеллекта, который позволяет компьютерам находить закономерности в данных. Обучение с учителем использует размеченные данные. Обучение без учителя позволяет обнаруживать скрытые структуры в данных. Линейная регрессия применяется для прогнозирования числовых значений"
+    },
+    {
+      "kind": "original_text",
+      "source_id": "8c41fddd2fc7b5c3437f",
+      "location": {},
+      "text": "Подпись: признаки поступают в модель, которая вычисляет прогноз."
+    },
+    {
+      "kind": "ocr_text",
+      "source_id": "8c41fddd2fc7b5c3437f",
+      "artifact_id": "94e0900f959879bf2420",
+      "text": "Признаки\nx\nМодель\nf(x)\nПрогноз\nу",
+      "status": "success",
+      "provenance": {
+        "relationship": "rId9",
+        "document_part": "media/image1.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\8c41fddd2fc7b5c3437f\\8c41fddd2fc7b5c3437f-docx-rId9.png",
+        "sha256": "ede44cdb5c8d21ec61ae2548c613f3bef84daa04e8894d28d6488d44504b6cc5",
+        "size_bytes": 13500,
+        "artifact_type": "image",
+        "source_id": "8c41fddd2fc7b5c3437f",
+        "parent_id": "8c41fddd2fc7b5c3437f",
+        "root_id": "8c41fddd2fc7b5c3437f",
+        "start_time_seconds": null,
+        "end_time_seconds": null
+      }
+    },
+    {
+      "kind": "ocr_text",
+      "source_id": "ede44cdb5c8d21ec61ae",
+      "artifact_id": "f9808d128ff598c91db6",
+      "text": "Признаки\nx\nМодель\nf(x)\nПрогноз\nу",
+      "status": "success",
+      "provenance": {
+        "source_id": "ede44cdb5c8d21ec61ae",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/configs/results/multimodal_acceptance/extracted/artifacts/8c41fddd2fc7b5c3437f/8c41fddd2fc7b5c3437f-docx-rId9.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\ede44cdb5c8d21ec61ae\\ede44cdb5c8d21ec61ae-normalized.png",
+        "sha256": "ede44cdb5c8d21ec61ae2548c613f3bef84daa04e8894d28d6488d44504b6cc5",
+        "size_bytes": 13500,
+        "artifact_type": "normalized_image",
+        "parent_id": "ede44cdb5c8d21ec61ae",
+        "root_id": "8c41fddd2fc7b5c3437f",
+        "start_time_seconds": null,
+        "end_time_seconds": null
+      }
+    },
+    {
+      "kind": "vision_description",
+      "source_id": "8c41fddd2fc7b5c3437f",
+      "artifact_id": "94e0900f959879bf2420",
+      "text": "Схема, изображающая процесс прогнозирования: входные признаки x подаются в модель f(x), которая выдает прогноз y.",
+      "time_seconds": null,
+      "provenance": {
+        "relationship": "rId9",
+        "document_part": "media/image1.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\8c41fddd2fc7b5c3437f\\8c41fddd2fc7b5c3437f-docx-rId9.png",
+        "sha256": "ede44cdb5c8d21ec61ae2548c613f3bef84daa04e8894d28d6488d44504b6cc5",
+        "size_bytes": 13500,
+        "artifact_type": "image",
+        "source_id": "8c41fddd2fc7b5c3437f",
+        "parent_id": "8c41fddd2fc7b5c3437f",
+        "root_id": "8c41fddd2fc7b5c3437f",
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "artifact_id": "94e0900f959879bf2420",
+        "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\8c41fddd2fc7b5c3437f\\8c41fddd2fc7b5c3437f-docx-rId9.png",
+        "preprocess_version": "pillow-exif-rgb-jpeg-v3"
+      }
+    },
+    {
+      "kind": "vision_description",
+      "source_id": "ede44cdb5c8d21ec61ae",
+      "artifact_id": "f9808d128ff598c91db6",
+      "text": "Схема, изображающая процесс прогнозирования: входные признаки x подаются в модель f(x), которая выдает прогноз y.",
+      "time_seconds": null,
+      "provenance": {
+        "source_id": "ede44cdb5c8d21ec61ae",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/configs/results/multimodal_acceptance/extracted/artifacts/8c41fddd2fc7b5c3437f/8c41fddd2fc7b5c3437f-docx-rId9.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\ede44cdb5c8d21ec61ae\\ede44cdb5c8d21ec61ae-normalized.png",
+        "sha256": "ede44cdb5c8d21ec61ae2548c613f3bef84daa04e8894d28d6488d44504b6cc5",
+        "size_bytes": 13500,
+        "artifact_type": "normalized_image",
+        "parent_id": "ede44cdb5c8d21ec61ae",
+        "root_id": "8c41fddd2fc7b5c3437f",
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "artifact_id": "f9808d128ff598c91db6",
+        "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\ede44cdb5c8d21ec61ae\\ede44cdb5c8d21ec61ae-normalized.png",
+        "preprocess_version": "pillow-exif-rgb-jpeg-v3"
+      }
+    }
+  ],
+  "artifact_coverage": {
+    "artifacts_total": 2,
+    "visual_total": 2,
+    "audio_total": 0,
+    "ocr_attempted": 2,
+    "asr_attempted": 0,
+    "vision_attempted": 2,
+    "vision_skipped_frame_limit": 0,
+    "vision_skipped_duplicate": 0,
+    "vision_skipped_budget": 0,
+    "cache_hits": 4,
+    "cache_misses": 0,
+    "ocr_status_counts": {
+      "success": 2
+    },
+    "asr_status_counts": {},
+    "vision_status_counts": {
+      "success": 2
+    },
+    "vision_model_calls": 0,
+    "transcript_overlap_duplicates_removed": 0
+  },
+  "processing_status": "success",
+  "duration_seconds": 0.125,
+  "warnings": [
+    "OCR/visual interpretation not run; image requires analysis",
+    "ai_cache_miss:cache_not_found",
+    "ai_cache_miss:cache_not_found"
+  ],
+  "errors": []
+}

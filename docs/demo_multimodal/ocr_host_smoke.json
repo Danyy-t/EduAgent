@@ -1,0 +1,232 @@
+{
+  "operation_id": "65e1924a9e9645da9c681d7778cf4c6c",
+  "material_id": "ocr-smoke",
+  "source_id": "fixture-source",
+  "artifact_id": "scanned-page",
+  "root_id": "fixture-source",
+  "parent_id": null,
+  "status": "success",
+  "text": "ЛИНЕЙНАЯ\nМОДЕЛЬ\nМодель\nпрогнозирует\nзначение\nу\nпо\nвходному\nпризнаку\nх.\nФормула:\nу\n=ах+Ь\nПример:\nприх\n=\n2,\nа\n=ЗиЬ\n=\n1\nполучаему\n=\n7.",
+  "blocks": [
+    {
+      "text": "ЛИНЕЙНАЯ",
+      "left": 111,
+      "top": 111,
+      "width": 353,
+      "height": 59,
+      "confidence": 96.867012
+    },
+    {
+      "text": "МОДЕЛЬ",
+      "left": 491,
+      "top": 121,
+      "width": 266,
+      "height": 59,
+      "confidence": 96.861038
+    },
+    {
+      "text": "Модель",
+      "left": 113,
+      "top": 267,
+      "width": 133,
+      "height": 33,
+      "confidence": 96.860306
+    },
+    {
+      "text": "прогнозирует",
+      "left": 258,
+      "top": 274,
+      "width": 230,
+      "height": 27,
+      "confidence": 96.599213
+    },
+    {
+      "text": "значение",
+      "left": 500,
+      "top": 274,
+      "width": 157,
+      "height": 20,
+      "confidence": 96.437386
+    },
+    {
+      "text": "у",
+      "left": 670,
+      "top": 274,
+      "width": 17,
+      "height": 27,
+      "confidence": 96.875107
+    },
+    {
+      "text": "по",
+      "left": 700,
+      "top": 274,
+      "width": 37,
+      "height": 20,
+      "confidence": 96.693123
+    },
+    {
+      "text": "входному",
+      "left": 751,
+      "top": 274,
+      "width": 163,
+      "height": 27,
+      "confidence": 96.475533
+    },
+    {
+      "text": "признаку",
+      "left": 928,
+      "top": 274,
+      "width": 152,
+      "height": 27,
+      "confidence": 93.306244
+    },
+    {
+      "text": "х.",
+      "left": 1091,
+      "top": 274,
+      "width": 25,
+      "height": 20,
+      "confidence": 92.914612
+    },
+    {
+      "text": "Формула:",
+      "left": 111,
+      "top": 349,
+      "width": 183,
+      "height": 39,
+      "confidence": 95.744682
+    },
+    {
+      "text": "у",
+      "left": 311,
+      "top": 357,
+      "width": 20,
+      "height": 31,
+      "confidence": 87.560806
+    },
+    {
+      "text": "=ах+Ь",
+      "left": 345,
+      "top": 349,
+      "width": 162,
+      "height": 31,
+      "confidence": 69.42366
+    },
+    {
+      "text": "Пример:",
+      "left": 113,
+      "top": 456,
+      "width": 127,
+      "height": 32,
+      "confidence": 92.481758
+    },
+    {
+      "text": "прих",
+      "left": 253,
+      "top": 463,
+      "width": 51,
+      "height": 25,
+      "confidence": 92.481758
+    },
+    {
+      "text": "=",
+      "left": 344,
+      "top": 464,
+      "width": 16,
+      "height": 10,
+      "confidence": 96.019417
+    },
+    {
+      "text": "2,",
+      "left": 372,
+      "top": 456,
+      "width": 25,
+      "height": 30,
+      "confidence": 94.264755
+    },
+    {
+      "text": "а",
+      "left": 417,
+      "top": 463,
+      "width": 8,
+      "height": 19,
+      "confidence": 43.369514
+    },
+    {
+      "text": "=ЗиЬ",
+      "left": 438,
+      "top": 456,
+      "width": 72,
+      "height": 25,
+      "confidence": 0.0
+    },
+    {
+      "text": "=",
+      "left": 542,
+      "top": 456,
+      "width": 1,
+      "height": 25,
+      "confidence": 94.858231
+    },
+    {
+      "text": "1",
+      "left": 581,
+      "top": 456,
+      "width": 9,
+      "height": 25,
+      "confidence": 93.239456
+    },
+    {
+      "text": "получаему",
+      "left": 608,
+      "top": 463,
+      "width": 149,
+      "height": 25,
+      "confidence": 92.920975
+    },
+    {
+      "text": "=",
+      "left": 795,
+      "top": 464,
+      "width": 17,
+      "height": 10,
+      "confidence": 96.209877
+    },
+    {
+      "text": "7.",
+      "left": 824,
+      "top": 456,
+      "width": 25,
+      "height": 25,
+      "confidence": 72.79982
+    }
+  ],
+  "method": "tesseract",
+  "version": "tesseract v5.4.0.20240606",
+  "languages": [
+    "rus",
+    "eng"
+  ],
+  "parameters": {
+    "preprocess": "grayscale",
+    "scale": 1.5,
+    "timeout_seconds": 30,
+    "max_image_bytes": 20000000
+  },
+  "duration_seconds": 0.46600309992209077,
+  "confidence": 86.719345125,
+  "provenance": {
+    "fixture": "scanned_lesson.png",
+    "path": "tests\\fixtures\\multimodal\\scanned_lesson.png",
+    "root_id": "fixture-source",
+    "parent_id": null,
+    "sha256": "d92926c1ccb82bb924392d57a76244618124df654e5a032e7d17005ab61b8da0",
+    "dimensions": [
+      1275,
+      1650
+    ]
+  },
+  "warnings": [],
+  "errors": [],
+  "cache_status": null
+}

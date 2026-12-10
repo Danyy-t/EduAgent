@@ -85,7 +85,7 @@
   "original_text": "Existing extracted prose.",
   "ocr_results": [
     {
-      "operation_id": "e4d1b91d3ef442b2aa32d64a4eecee70",
+      "operation_id": "7693753d1e1f48069455d7bbf76dae34",
       "material_id": "material-1",
       "source_id": "source-1",
       "artifact_id": "artifact-1",
@@ -124,7 +124,7 @@
   "asr_results": [],
   "vision_results": [
     {
-      "operation_id": "0360cce332a04c9bb627eb54eda985c6",
+      "operation_id": "adf1036e6a5c4913b2c8ea2fa6e84ff1",
       "material_id": "material-1",
       "source_id": "source-1",
       "artifact_id": "artifact-1",

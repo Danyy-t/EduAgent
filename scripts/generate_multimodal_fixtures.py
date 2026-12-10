@@ -13,7 +13,10 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"tests"/"fixtures"/"multimodal"
 OUT.mkdir(parents=True,exist_ok=True)
-RUSSIAN_SENTENCE="Линейная модель связывает признаки с числовым результатом."
+RUSSIAN_SENTENCE=("Машинное обучение — это раздел искусственного интеллекта, который позволяет компьютерам "
+                  "находить закономерности в данных. Обучение с учителем использует размеченные данные. "
+                  "Обучение без учителя позволяет обнаруживать скрытые структуры в данных. "
+                  "Линейная регрессия применяется для прогнозирования числовых значений")
 ENGLISH_SENTENCE="A linear model maps features to a numeric output."
 
 
@@ -65,7 +68,9 @@ def create_images():
 def create_speech()->Path|None:
     supplied=os.getenv("EDUAGENT_TEST_SPEECH_WAV")
     if supplied and Path(supplied).is_file():
-        destination=OUT/"known_russian_speech.wav";shutil.copy2(supplied,destination);return destination
+        source=Path(supplied).resolve();destination=(OUT/"known_russian_speech.wav").resolve()
+        if source!=destination:shutil.copy2(source,destination)
+        return destination
     powershell=shutil.which("powershell") or shutil.which("pwsh")
     if not powershell:return None
     wav=OUT/"known_russian_speech.wav";script=OUT/"_sapi_tts.ps1"
@@ -129,14 +134,16 @@ def main():
     images=create_images();audio=create_speech();create_documents(images)
     video=create_video(OUT/"learning_diagram.png",audio)
     expected={"known_russian_phrase":RUSSIAN_SENTENCE,"known_english_text_in_image":ENGLISH_SENTENCE,
-              "reference_applies_to_tts_only_if_generated":bool(audio),"audio_file":str(audio) if audio else None,
+              "audio_reference_available":bool(audio),"audio_file":str(audio) if audio else None,
               "audio_sha256":hashlib.sha256(audio.read_bytes()).hexdigest() if audio else None,"video":video}
     (OUT/"ground_truth.json").write_text(json.dumps(expected,ensure_ascii=False,indent=2),encoding="utf-8")
     if not audio:
         (OUT/"recording_instructions_ru.txt").write_text(
-            "Запишите в файл known_russian_speech.wav фразу: «"+RUSSIAN_SENTENCE+"»\n"
+            "Запишите фразу: «"+RUSSIAN_SENTENCE+"»\n"
+            "Сохраните WAV: data/host_acceptance/known_russian_speech.wav относительно корня EduAgent.\n"
             "Говорите обычным темпом в тихом помещении, без музыки; сохраните PCM WAV, mono или stereo, 16 kHz либо выше.\n"
-            "Не используйте шумовой сигнал как замену речи. После записи заново запустите этот скрипт, указав путь к файлу через EDUAGENT_TEST_SPEECH_WAV, если он предусмотрен в версии скрипта.\n",
+            "После записи задайте $env:EDUAGENT_TEST_SPEECH_WAV = (Resolve-Path .\\data\\host_acceptance\\known_russian_speech.wav).Path и повторно запустите этот скрипт.\n"
+            "Скрипт копирует WAV в tests/fixtures/multimodal для инвентаризации, а ground_truth.json получает реальный SHA-256 записи.\n",
             encoding="utf-8")
     print(json.dumps({"output":str(OUT),"audio_created":bool(audio),"video":video},ensure_ascii=False,indent=2))
 

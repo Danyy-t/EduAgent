@@ -1,0 +1,172 @@
+{
+  "material_id": "518a0506f7773afd021d",
+  "title": "4d8f20c9e9ef62fc50e5",
+  "source_ids": [
+    "4d8f20c9e9ef62fc50e5"
+  ],
+  "original_envelope": {
+    "material_id": "518a0506f7773afd021d",
+    "title": "4d8f20c9e9ef62fc50e5",
+    "grouping_mode": "file",
+    "source_ids": [
+      "4d8f20c9e9ef62fc50e5"
+    ],
+    "source_files": [
+      {
+        "source_id": "4d8f20c9e9ef62fc50e5",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/known_russian_speech.wav",
+        "sha256": "faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af",
+        "size_bytes": 616782,
+        "filename": "known_russian_speech.wav"
+      }
+    ],
+    "text": "",
+    "blocks": [],
+    "tables": [],
+    "artifacts": [
+      {
+        "artifact_id": "335b15c58d32b7e9321b",
+        "artifact_type": "audio_segment",
+        "source_id": "4d8f20c9e9ef62fc50e5",
+        "parent_id": "4d8f20c9e9ef62fc50e5",
+        "root_id": "4d8f20c9e9ef62fc50e5",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\4d8f20c9e9ef62fc50e5\\4d8f20c9e9ef62fc50e5-audio-0-0000.wav",
+        "sha256": "faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af",
+        "size_bytes": 616782,
+        "start_time_seconds": null,
+        "end_time_seconds": 19.272,
+        "requires_analysis": true,
+        "status": "success",
+        "provenance": {
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/known_russian_speech.wav"
+        }
+      }
+    ],
+    "images": [],
+    "video_frames": [],
+    "audio_segments": [
+      {
+        "artifact_id": "335b15c58d32b7e9321b",
+        "artifact_type": "audio_segment",
+        "source_id": "4d8f20c9e9ef62fc50e5",
+        "parent_id": "4d8f20c9e9ef62fc50e5",
+        "root_id": "4d8f20c9e9ef62fc50e5",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\4d8f20c9e9ef62fc50e5\\4d8f20c9e9ef62fc50e5-audio-0-0000.wav",
+        "sha256": "faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af",
+        "size_bytes": 616782,
+        "start_time_seconds": null,
+        "end_time_seconds": 19.272,
+        "requires_analysis": true,
+        "status": "success",
+        "provenance": {
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/known_russian_speech.wav"
+        }
+      }
+    ],
+    "subtitles": [],
+    "requires_analysis": [
+      "335b15c58d32b7e9321b"
+    ],
+    "processing_status": "success",
+    "errors": [],
+    "warnings": [],
+    "provenance": {
+      "uris": [
+        "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/known_russian_speech.wav"
+      ],
+      "grouping_explanation": {
+        "rule": "file",
+        "depth": null
+      },
+      "members": [
+        {
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/known_russian_speech.wav",
+          "sha256": "faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af"
+        }
+      ]
+    }
+  },
+  "original_text": "",
+  "ocr_results": [],
+  "asr_results": [
+    {
+      "operation_id": "9cb5da586b16419e8cf862a2f55f9336",
+      "material_id": "518a0506f7773afd021d",
+      "source_id": "4d8f20c9e9ef62fc50e5",
+      "artifact_id": "335b15c58d32b7e9321b",
+      "root_id": "4d8f20c9e9ef62fc50e5",
+      "parent_id": "4d8f20c9e9ef62fc50e5",
+      "status": "failed",
+      "text": "",
+      "segments": [],
+      "language": null,
+      "language_probability": null,
+      "model_id": "Systran/faster-whisper-base",
+      "model_version": null,
+      "audio_duration_seconds": null,
+      "method": "faster-whisper",
+      "duration_seconds": 1.206157899927348,
+      "source_start_seconds": 0.0,
+      "source_end_seconds": 19.272,
+      "provenance": {
+        "source_id": "4d8f20c9e9ef62fc50e5",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/known_russian_speech.wav",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\4d8f20c9e9ef62fc50e5\\4d8f20c9e9ef62fc50e5-audio-0-0000.wav",
+        "sha256": "faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af",
+        "size_bytes": 616782,
+        "artifact_type": "audio_segment",
+        "parent_id": "4d8f20c9e9ef62fc50e5",
+        "root_id": "4d8f20c9e9ef62fc50e5",
+        "start_time_seconds": null,
+        "end_time_seconds": 19.272,
+        "source_start_seconds": 0,
+        "source_end_seconds": 19.272
+      },
+      "parameters": {
+        "device": "cpu",
+        "compute_type": "int8",
+        "beam_size": 3,
+        "language": "ru",
+        "timeout_seconds": 900,
+        "isolate_process": true
+      },
+      "warnings": [],
+      "errors": [
+        "RuntimeError: TypeError: open() got an unexpected keyword argument 'metadata_errors'"
+      ],
+      "cache_status": null
+    }
+  ],
+  "vision_results": [],
+  "subtitles": [],
+  "merged_content": [],
+  "artifact_coverage": {
+    "artifacts_total": 1,
+    "visual_total": 0,
+    "audio_total": 1,
+    "ocr_attempted": 0,
+    "asr_attempted": 1,
+    "vision_attempted": 0,
+    "vision_skipped_frame_limit": 0,
+    "vision_skipped_duplicate": 0,
+    "vision_skipped_budget": 0,
+    "cache_hits": 0,
+    "cache_misses": 0,
+    "ocr_status_counts": {},
+    "asr_status_counts": {
+      "failed": 1
+    },
+    "vision_status_counts": {},
+    "vision_model_calls": 0,
+    "transcript_overlap_duplicates_removed": 0
+  },
+  "processing_status": "partial",
+  "duration_seconds": 1.2029999997466803,
+  "warnings": [],
+  "errors": [
+    "RuntimeError: TypeError: open() got an unexpected keyword argument 'metadata_errors'"
+  ]
+}

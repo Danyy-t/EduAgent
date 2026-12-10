@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "mode": "decode",
+  "audio_path": "data\\host_acceptance\\known_russian_speech.wav",
+  "error_type": "RuntimeError",
+  "error": "PyAV 19.0.2 is incompatible with Faster Whisper 1.2.1 audio decoding; av.open no longer accepts metadata_errors. Install av>=11,<19."
+}

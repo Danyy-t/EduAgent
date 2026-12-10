@@ -1,0 +1,280 @@
+{
+  "status": "success",
+  "audio_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\data\\host_acceptance\\known_russian_speech.wav",
+  "audio_sha256": "faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af",
+  "processing_seconds": 6.0061711999587715,
+  "audio_duration_seconds": 19.272,
+  "real_time_factor": 0.31144357098988656,
+  "transcript": "Машинное обучение — это раздел искусственного интеллекта, который позволяет компьютером находиться кономерности в данных. Обучение сучителем используют разметочные данные. Обучение безучителя позволяет обнаружить скрытые структуры в данных. Линейная регрессия применяется для прогнозирования числовых значений.",
+  "segments": [
+    {
+      "text": "Машинное обучение — это раздел искусственного интеллекта,",
+      "start_seconds": 0.0,
+      "end_seconds": 3.7,
+      "words": [
+        {
+          "text": " Машинное",
+          "start_seconds": 0.0,
+          "end_seconds": 0.82,
+          "probability": 0.8408835083246231
+        },
+        {
+          "text": " обучение",
+          "start_seconds": 0.82,
+          "end_seconds": 1.42,
+          "probability": 0.9848490754763285
+        },
+        {
+          "text": " —",
+          "start_seconds": 1.42,
+          "end_seconds": 1.72,
+          "probability": 0.1793001890182495
+        },
+        {
+          "text": " это",
+          "start_seconds": 1.72,
+          "end_seconds": 1.74,
+          "probability": 0.9958802461624146
+        },
+        {
+          "text": " раздел",
+          "start_seconds": 1.74,
+          "end_seconds": 2.12,
+          "probability": 0.983649730682373
+        },
+        {
+          "text": " искусственного",
+          "start_seconds": 2.12,
+          "end_seconds": 3.0,
+          "probability": 0.9451982378959656
+        },
+        {
+          "text": " интеллекта,",
+          "start_seconds": 3.0,
+          "end_seconds": 3.7,
+          "probability": 0.935341477394104
+        }
+      ],
+      "avg_logprob": -0.28619091851370676,
+      "no_speech_probability": 0.00554017024114728
+    },
+    {
+      "text": "который позволяет компьютером находиться кономерности в данных.",
+      "start_seconds": 3.74,
+      "end_seconds": 7.16,
+      "words": [
+        {
+          "text": " который",
+          "start_seconds": 3.74,
+          "end_seconds": 4.0,
+          "probability": 0.9474654197692871
+        },
+        {
+          "text": " позволяет",
+          "start_seconds": 4.0,
+          "end_seconds": 4.6,
+          "probability": 0.9937013685703278
+        },
+        {
+          "text": " компьютером",
+          "start_seconds": 4.6,
+          "end_seconds": 5.28,
+          "probability": 0.7879059314727783
+        },
+        {
+          "text": " находиться",
+          "start_seconds": 5.28,
+          "end_seconds": 5.78,
+          "probability": 0.6583099514245987
+        },
+        {
+          "text": " кономерности",
+          "start_seconds": 5.78,
+          "end_seconds": 6.54,
+          "probability": 0.7659649029374123
+        },
+        {
+          "text": " в",
+          "start_seconds": 6.54,
+          "end_seconds": 6.7,
+          "probability": 0.9821009039878845
+        },
+        {
+          "text": " данных.",
+          "start_seconds": 6.7,
+          "end_seconds": 7.16,
+          "probability": 0.9954741299152374
+        }
+      ],
+      "avg_logprob": -0.28619091851370676,
+      "no_speech_probability": 0.00554017024114728
+    },
+    {
+      "text": "Обучение сучителем используют разметочные данные.",
+      "start_seconds": 7.56,
+      "end_seconds": 10.32,
+      "words": [
+        {
+          "text": " Обучение",
+          "start_seconds": 7.56,
+          "end_seconds": 8.0,
+          "probability": 0.8774139285087585
+        },
+        {
+          "text": " сучителем",
+          "start_seconds": 8.0,
+          "end_seconds": 8.64,
+          "probability": 0.6238213330507278
+        },
+        {
+          "text": " используют",
+          "start_seconds": 8.64,
+          "end_seconds": 9.18,
+          "probability": 0.827756941318512
+        },
+        {
+          "text": " разметочные",
+          "start_seconds": 9.18,
+          "end_seconds": 9.86,
+          "probability": 0.7214786484837532
+        },
+        {
+          "text": " данные.",
+          "start_seconds": 9.86,
+          "end_seconds": 10.32,
+          "probability": 0.9926998317241669
+        }
+      ],
+      "avg_logprob": -0.28619091851370676,
+      "no_speech_probability": 0.00554017024114728
+    },
+    {
+      "text": "Обучение безучителя позволяет обнаружить скрытые структуры в данных.",
+      "start_seconds": 10.74,
+      "end_seconds": 14.58,
+      "words": [
+        {
+          "text": " Обучение",
+          "start_seconds": 10.74,
+          "end_seconds": 11.22,
+          "probability": 0.9900765220324198
+        },
+        {
+          "text": " безучителя",
+          "start_seconds": 11.22,
+          "end_seconds": 11.88,
+          "probability": 0.8495997786521912
+        },
+        {
+          "text": " позволяет",
+          "start_seconds": 11.88,
+          "end_seconds": 12.48,
+          "probability": 0.9955530166625977
+        },
+        {
+          "text": " обнаружить",
+          "start_seconds": 12.48,
+          "end_seconds": 13.08,
+          "probability": 0.9913439452648163
+        },
+        {
+          "text": " скрытые",
+          "start_seconds": 13.08,
+          "end_seconds": 13.52,
+          "probability": 0.8613050729036331
+        },
+        {
+          "text": " структуры",
+          "start_seconds": 13.52,
+          "end_seconds": 13.98,
+          "probability": 0.8660455644130707
+        },
+        {
+          "text": " в",
+          "start_seconds": 13.98,
+          "end_seconds": 14.14,
+          "probability": 0.9866554737091064
+        },
+        {
+          "text": " данных.",
+          "start_seconds": 14.14,
+          "end_seconds": 14.58,
+          "probability": 0.9976938366889954
+        }
+      ],
+      "avg_logprob": -0.28619091851370676,
+      "no_speech_probability": 0.00554017024114728
+    },
+    {
+      "text": "Линейная регрессия применяется для прогнозирования числовых значений.",
+      "start_seconds": 15.18,
+      "end_seconds": 18.92,
+      "words": [
+        {
+          "text": " Линейная",
+          "start_seconds": 15.18,
+          "end_seconds": 15.64,
+          "probability": 0.8691603392362595
+        },
+        {
+          "text": " регрессия",
+          "start_seconds": 15.64,
+          "end_seconds": 16.3,
+          "probability": 0.7961750775575638
+        },
+        {
+          "text": " применяется",
+          "start_seconds": 16.3,
+          "end_seconds": 16.88,
+          "probability": 0.8393851121266683
+        },
+        {
+          "text": " для",
+          "start_seconds": 16.88,
+          "end_seconds": 17.0,
+          "probability": 0.9873431921005249
+        },
+        {
+          "text": " прогнозирования",
+          "start_seconds": 17.0,
+          "end_seconds": 17.84,
+          "probability": 0.8109074681997299
+        },
+        {
+          "text": " числовых",
+          "start_seconds": 17.84,
+          "end_seconds": 18.34,
+          "probability": 0.8483351667722067
+        },
+        {
+          "text": " значений.",
+          "start_seconds": 18.34,
+          "end_seconds": 18.92,
+          "probability": 0.9989414215087891
+        }
+      ],
+      "avg_logprob": -0.28619091851370676,
+      "no_speech_probability": 0.00554017024114728
+    }
+  ],
+  "provenance": {
+    "kind": "host_acceptance_reference",
+    "sha256": "faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af",
+    "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\data\\host_acceptance\\known_russian_speech.wav",
+    "root_id": "host-audio",
+    "parent_id": null,
+    "source_start_seconds": 0,
+    "source_end_seconds": null
+  },
+  "cache_status": null,
+  "errors": [],
+  "warnings": [],
+  "reference_metrics": {
+    "status": "measured",
+    "reference_text": "Машинное обучение — это раздел искусственного интеллекта, который позволяет компьютерам находить закономерности в данных. Обучение с учителем использует размеченные данные. Обучение без учителя позволяет обнаруживать скрытые структуры в данных. Линейная регрессия применяется для прогнозирования числовых значений",
+    "wer": 0.2857142857142857,
+    "cer": 0.03296703296703297
+  },
+  "mode": "transcribe",
+  "created_at_local": "2026-12-11T02:06:50+0300"
+}

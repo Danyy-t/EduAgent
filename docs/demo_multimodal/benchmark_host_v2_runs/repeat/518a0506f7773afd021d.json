@@ -1,0 +1,835 @@
+{
+  "material_id": "518a0506f7773afd021d",
+  "title": "4d8f20c9e9ef62fc50e5",
+  "source_ids": [
+    "4d8f20c9e9ef62fc50e5"
+  ],
+  "original_envelope": {
+    "material_id": "518a0506f7773afd021d",
+    "title": "4d8f20c9e9ef62fc50e5",
+    "grouping_mode": "file",
+    "source_ids": [
+      "4d8f20c9e9ef62fc50e5"
+    ],
+    "source_files": [
+      {
+        "source_id": "4d8f20c9e9ef62fc50e5",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/known_russian_speech.wav",
+        "sha256": "faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af",
+        "size_bytes": 616782,
+        "filename": "known_russian_speech.wav"
+      }
+    ],
+    "text": "",
+    "blocks": [],
+    "tables": [],
+    "artifacts": [
+      {
+        "artifact_id": "335b15c58d32b7e9321b",
+        "artifact_type": "audio_segment",
+        "source_id": "4d8f20c9e9ef62fc50e5",
+        "parent_id": "4d8f20c9e9ef62fc50e5",
+        "root_id": "4d8f20c9e9ef62fc50e5",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\4d8f20c9e9ef62fc50e5\\4d8f20c9e9ef62fc50e5-audio-0-0000.wav",
+        "sha256": "faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af",
+        "size_bytes": 616782,
+        "start_time_seconds": null,
+        "end_time_seconds": 19.272,
+        "requires_analysis": true,
+        "status": "success",
+        "provenance": {
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/known_russian_speech.wav"
+        }
+      }
+    ],
+    "images": [],
+    "video_frames": [],
+    "audio_segments": [
+      {
+        "artifact_id": "335b15c58d32b7e9321b",
+        "artifact_type": "audio_segment",
+        "source_id": "4d8f20c9e9ef62fc50e5",
+        "parent_id": "4d8f20c9e9ef62fc50e5",
+        "root_id": "4d8f20c9e9ef62fc50e5",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\4d8f20c9e9ef62fc50e5\\4d8f20c9e9ef62fc50e5-audio-0-0000.wav",
+        "sha256": "faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af",
+        "size_bytes": 616782,
+        "start_time_seconds": null,
+        "end_time_seconds": 19.272,
+        "requires_analysis": true,
+        "status": "success",
+        "provenance": {
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/known_russian_speech.wav"
+        }
+      }
+    ],
+    "subtitles": [],
+    "requires_analysis": [
+      "335b15c58d32b7e9321b"
+    ],
+    "processing_status": "success",
+    "errors": [],
+    "warnings": [],
+    "provenance": {
+      "uris": [
+        "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/known_russian_speech.wav"
+      ],
+      "grouping_explanation": {
+        "rule": "file",
+        "depth": null
+      },
+      "members": [
+        {
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/known_russian_speech.wav",
+          "sha256": "faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af"
+        }
+      ]
+    }
+  },
+  "original_text": "",
+  "ocr_results": [],
+  "asr_results": [
+    {
+      "operation_id": "4642f6ce9bae49ea82563f4a26e5fbe9",
+      "material_id": "518a0506f7773afd021d",
+      "source_id": "4d8f20c9e9ef62fc50e5",
+      "artifact_id": "335b15c58d32b7e9321b",
+      "root_id": "4d8f20c9e9ef62fc50e5",
+      "parent_id": "4d8f20c9e9ef62fc50e5",
+      "status": "success",
+      "text": "Машинное обучение — это раздел искусственного интеллекта, который позволяет компьютером находиться кономерности в данных. Обучение сучителем используют разметочные данные. Обучение безучителя позволяет обнаружить скрытые структуры в данных. Линейная регрессия применяется для прогнозирования числовых значений.",
+      "segments": [
+        {
+          "text": "Машинное обучение — это раздел искусственного интеллекта,",
+          "start_seconds": 0.0,
+          "end_seconds": 3.7,
+          "words": [
+            {
+              "text": " Машинное",
+              "start_seconds": 0.0,
+              "end_seconds": 0.82,
+              "probability": 0.8408835083246231
+            },
+            {
+              "text": " обучение",
+              "start_seconds": 0.82,
+              "end_seconds": 1.42,
+              "probability": 0.9848490754763285
+            },
+            {
+              "text": " —",
+              "start_seconds": 1.42,
+              "end_seconds": 1.72,
+              "probability": 0.1793001890182495
+            },
+            {
+              "text": " это",
+              "start_seconds": 1.72,
+              "end_seconds": 1.74,
+              "probability": 0.9958802461624146
+            },
+            {
+              "text": " раздел",
+              "start_seconds": 1.74,
+              "end_seconds": 2.12,
+              "probability": 0.983649730682373
+            },
+            {
+              "text": " искусственного",
+              "start_seconds": 2.12,
+              "end_seconds": 3.0,
+              "probability": 0.9451982378959656
+            },
+            {
+              "text": " интеллекта,",
+              "start_seconds": 3.0,
+              "end_seconds": 3.7,
+              "probability": 0.935341477394104
+            }
+          ],
+          "avg_logprob": -0.28619091851370676,
+          "no_speech_probability": 0.00554017024114728
+        },
+        {
+          "text": "который позволяет компьютером находиться кономерности в данных.",
+          "start_seconds": 3.74,
+          "end_seconds": 7.16,
+          "words": [
+            {
+              "text": " который",
+              "start_seconds": 3.74,
+              "end_seconds": 4.0,
+              "probability": 0.9474654197692871
+            },
+            {
+              "text": " позволяет",
+              "start_seconds": 4.0,
+              "end_seconds": 4.6,
+              "probability": 0.9937013685703278
+            },
+            {
+              "text": " компьютером",
+              "start_seconds": 4.6,
+              "end_seconds": 5.28,
+              "probability": 0.7879059314727783
+            },
+            {
+              "text": " находиться",
+              "start_seconds": 5.28,
+              "end_seconds": 5.78,
+              "probability": 0.6583099514245987
+            },
+            {
+              "text": " кономерности",
+              "start_seconds": 5.78,
+              "end_seconds": 6.54,
+              "probability": 0.7659649029374123
+            },
+            {
+              "text": " в",
+              "start_seconds": 6.54,
+              "end_seconds": 6.7,
+              "probability": 0.9821009039878845
+            },
+            {
+              "text": " данных.",
+              "start_seconds": 6.7,
+              "end_seconds": 7.16,
+              "probability": 0.9954741299152374
+            }
+          ],
+          "avg_logprob": -0.28619091851370676,
+          "no_speech_probability": 0.00554017024114728
+        },
+        {
+          "text": "Обучение сучителем используют разметочные данные.",
+          "start_seconds": 7.56,
+          "end_seconds": 10.32,
+          "words": [
+            {
+              "text": " Обучение",
+              "start_seconds": 7.56,
+              "end_seconds": 8.0,
+              "probability": 0.8774139285087585
+            },
+            {
+              "text": " сучителем",
+              "start_seconds": 8.0,
+              "end_seconds": 8.64,
+              "probability": 0.6238213330507278
+            },
+            {
+              "text": " используют",
+              "start_seconds": 8.64,
+              "end_seconds": 9.18,
+              "probability": 0.827756941318512
+            },
+            {
+              "text": " разметочные",
+              "start_seconds": 9.18,
+              "end_seconds": 9.86,
+              "probability": 0.7214786484837532
+            },
+            {
+              "text": " данные.",
+              "start_seconds": 9.86,
+              "end_seconds": 10.32,
+              "probability": 0.9926998317241669
+            }
+          ],
+          "avg_logprob": -0.28619091851370676,
+          "no_speech_probability": 0.00554017024114728
+        },
+        {
+          "text": "Обучение безучителя позволяет обнаружить скрытые структуры в данных.",
+          "start_seconds": 10.74,
+          "end_seconds": 14.58,
+          "words": [
+            {
+              "text": " Обучение",
+              "start_seconds": 10.74,
+              "end_seconds": 11.22,
+              "probability": 0.9900765220324198
+            },
+            {
+              "text": " безучителя",
+              "start_seconds": 11.22,
+              "end_seconds": 11.88,
+              "probability": 0.8495997786521912
+            },
+            {
+              "text": " позволяет",
+              "start_seconds": 11.88,
+              "end_seconds": 12.48,
+              "probability": 0.9955530166625977
+            },
+            {
+              "text": " обнаружить",
+              "start_seconds": 12.48,
+              "end_seconds": 13.08,
+              "probability": 0.9913439452648163
+            },
+            {
+              "text": " скрытые",
+              "start_seconds": 13.08,
+              "end_seconds": 13.52,
+              "probability": 0.8613050729036331
+            },
+            {
+              "text": " структуры",
+              "start_seconds": 13.52,
+              "end_seconds": 13.98,
+              "probability": 0.8660455644130707
+            },
+            {
+              "text": " в",
+              "start_seconds": 13.98,
+              "end_seconds": 14.14,
+              "probability": 0.9866554737091064
+            },
+            {
+              "text": " данных.",
+              "start_seconds": 14.14,
+              "end_seconds": 14.58,
+              "probability": 0.9976938366889954
+            }
+          ],
+          "avg_logprob": -0.28619091851370676,
+          "no_speech_probability": 0.00554017024114728
+        },
+        {
+          "text": "Линейная регрессия применяется для прогнозирования числовых значений.",
+          "start_seconds": 15.18,
+          "end_seconds": 18.92,
+          "words": [
+            {
+              "text": " Линейная",
+              "start_seconds": 15.18,
+              "end_seconds": 15.64,
+              "probability": 0.8691603392362595
+            },
+            {
+              "text": " регрессия",
+              "start_seconds": 15.64,
+              "end_seconds": 16.3,
+              "probability": 0.7961750775575638
+            },
+            {
+              "text": " применяется",
+              "start_seconds": 16.3,
+              "end_seconds": 16.88,
+              "probability": 0.8393851121266683
+            },
+            {
+              "text": " для",
+              "start_seconds": 16.88,
+              "end_seconds": 17.0,
+              "probability": 0.9873431921005249
+            },
+            {
+              "text": " прогнозирования",
+              "start_seconds": 17.0,
+              "end_seconds": 17.84,
+              "probability": 0.8109074681997299
+            },
+            {
+              "text": " числовых",
+              "start_seconds": 17.84,
+              "end_seconds": 18.34,
+              "probability": 0.8483351667722067
+            },
+            {
+              "text": " значений.",
+              "start_seconds": 18.34,
+              "end_seconds": 18.92,
+              "probability": 0.9989414215087891
+            }
+          ],
+          "avg_logprob": -0.28619091851370676,
+          "no_speech_probability": 0.00554017024114728
+        }
+      ],
+      "language": "ru",
+      "language_probability": 1.0,
+      "model_id": "Systran/faster-whisper-base",
+      "model_version": "Systran/faster-whisper-base:c7fb4be83eff02fc962246fda158281dfeeb5a4c1d1c3236d1bee9c31be1ba11",
+      "audio_duration_seconds": 19.272,
+      "method": "faster-whisper",
+      "duration_seconds": 3.9912337996065617,
+      "source_start_seconds": 0.0,
+      "source_end_seconds": 19.272,
+      "provenance": {
+        "source_id": "4d8f20c9e9ef62fc50e5",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/known_russian_speech.wav",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\4d8f20c9e9ef62fc50e5\\4d8f20c9e9ef62fc50e5-audio-0-0000.wav",
+        "sha256": "faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af",
+        "size_bytes": 616782,
+        "artifact_type": "audio_segment",
+        "parent_id": "4d8f20c9e9ef62fc50e5",
+        "root_id": "4d8f20c9e9ef62fc50e5",
+        "start_time_seconds": null,
+        "end_time_seconds": 19.272,
+        "source_start_seconds": 0,
+        "source_end_seconds": 19.272
+      },
+      "parameters": {
+        "device": "cpu",
+        "compute_type": "int8",
+        "beam_size": 3,
+        "language": "ru",
+        "timeout_seconds": 900,
+        "isolate_process": true,
+        "faster_whisper_version": "1.2.1",
+        "av_version": "18.1.1"
+      },
+      "warnings": [],
+      "errors": [],
+      "cache_status": "hit"
+    }
+  ],
+  "vision_results": [],
+  "subtitles": [],
+  "merged_content": [
+    {
+      "kind": "transcript",
+      "text": "Машинное обучение — это раздел искусственного интеллекта, который позволяет компьютером находиться кономерности в данных. Обучение сучителем используют разметочные данные. Обучение безучителя позволяет обнаружить скрытые структуры в данных. Линейная регрессия применяется для прогнозирования числовых значений.",
+      "words": [
+        {
+          "text": " Машинное",
+          "start_seconds": 0.0,
+          "end_seconds": 0.82,
+          "probability": 0.8408835083246231,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " обучение",
+          "start_seconds": 0.82,
+          "end_seconds": 1.42,
+          "probability": 0.9848490754763285,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " —",
+          "start_seconds": 1.42,
+          "end_seconds": 1.72,
+          "probability": 0.1793001890182495,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " это",
+          "start_seconds": 1.72,
+          "end_seconds": 1.74,
+          "probability": 0.9958802461624146,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " раздел",
+          "start_seconds": 1.74,
+          "end_seconds": 2.12,
+          "probability": 0.983649730682373,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " искусственного",
+          "start_seconds": 2.12,
+          "end_seconds": 3.0,
+          "probability": 0.9451982378959656,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " интеллекта,",
+          "start_seconds": 3.0,
+          "end_seconds": 3.7,
+          "probability": 0.935341477394104,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " который",
+          "start_seconds": 3.74,
+          "end_seconds": 4.0,
+          "probability": 0.9474654197692871,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " позволяет",
+          "start_seconds": 4.0,
+          "end_seconds": 4.6,
+          "probability": 0.9937013685703278,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " компьютером",
+          "start_seconds": 4.6,
+          "end_seconds": 5.28,
+          "probability": 0.7879059314727783,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " находиться",
+          "start_seconds": 5.28,
+          "end_seconds": 5.78,
+          "probability": 0.6583099514245987,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " кономерности",
+          "start_seconds": 5.78,
+          "end_seconds": 6.54,
+          "probability": 0.7659649029374123,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " в",
+          "start_seconds": 6.54,
+          "end_seconds": 6.7,
+          "probability": 0.9821009039878845,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " данных.",
+          "start_seconds": 6.7,
+          "end_seconds": 7.16,
+          "probability": 0.9954741299152374,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " Обучение",
+          "start_seconds": 7.56,
+          "end_seconds": 8.0,
+          "probability": 0.8774139285087585,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " сучителем",
+          "start_seconds": 8.0,
+          "end_seconds": 8.64,
+          "probability": 0.6238213330507278,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " используют",
+          "start_seconds": 8.64,
+          "end_seconds": 9.18,
+          "probability": 0.827756941318512,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " разметочные",
+          "start_seconds": 9.18,
+          "end_seconds": 9.86,
+          "probability": 0.7214786484837532,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " данные.",
+          "start_seconds": 9.86,
+          "end_seconds": 10.32,
+          "probability": 0.9926998317241669,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " Обучение",
+          "start_seconds": 10.74,
+          "end_seconds": 11.22,
+          "probability": 0.9900765220324198,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " безучителя",
+          "start_seconds": 11.22,
+          "end_seconds": 11.88,
+          "probability": 0.8495997786521912,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " позволяет",
+          "start_seconds": 11.88,
+          "end_seconds": 12.48,
+          "probability": 0.9955530166625977,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " обнаружить",
+          "start_seconds": 12.48,
+          "end_seconds": 13.08,
+          "probability": 0.9913439452648163,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " скрытые",
+          "start_seconds": 13.08,
+          "end_seconds": 13.52,
+          "probability": 0.8613050729036331,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " структуры",
+          "start_seconds": 13.52,
+          "end_seconds": 13.98,
+          "probability": 0.8660455644130707,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " в",
+          "start_seconds": 13.98,
+          "end_seconds": 14.14,
+          "probability": 0.9866554737091064,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " данных.",
+          "start_seconds": 14.14,
+          "end_seconds": 14.58,
+          "probability": 0.9976938366889954,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " Линейная",
+          "start_seconds": 15.18,
+          "end_seconds": 15.64,
+          "probability": 0.8691603392362595,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " регрессия",
+          "start_seconds": 15.64,
+          "end_seconds": 16.3,
+          "probability": 0.7961750775575638,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " применяется",
+          "start_seconds": 16.3,
+          "end_seconds": 16.88,
+          "probability": 0.8393851121266683,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " для",
+          "start_seconds": 16.88,
+          "end_seconds": 17.0,
+          "probability": 0.9873431921005249,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " прогнозирования",
+          "start_seconds": 17.0,
+          "end_seconds": 17.84,
+          "probability": 0.8109074681997299,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " числовых",
+          "start_seconds": 17.84,
+          "end_seconds": 18.34,
+          "probability": 0.8483351667722067,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        },
+        {
+          "text": " значений.",
+          "start_seconds": 18.34,
+          "end_seconds": 18.92,
+          "probability": 0.9989414215087891,
+          "source_id": "4d8f20c9e9ef62fc50e5",
+          "artifact_id": "335b15c58d32b7e9321b"
+        }
+      ],
+      "overlap_duplicates_removed": []
+    },
+    {
+      "kind": "speech_timeline",
+      "events": [
+        {
+          "kind": "speech",
+          "start_seconds": 0.0,
+          "end_seconds": 3.7,
+          "text": "Машинное обучение — это раздел искусственного интеллекта,",
+          "provenance_refs": [
+            {
+              "source_id": "4d8f20c9e9ef62fc50e5",
+              "artifact_id": "335b15c58d32b7e9321b",
+              "provenance": {
+                "source_id": "4d8f20c9e9ef62fc50e5",
+                "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/known_russian_speech.wav",
+                "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\4d8f20c9e9ef62fc50e5\\4d8f20c9e9ef62fc50e5-audio-0-0000.wav",
+                "sha256": "faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af",
+                "size_bytes": 616782,
+                "artifact_type": "audio_segment",
+                "parent_id": "4d8f20c9e9ef62fc50e5",
+                "root_id": "4d8f20c9e9ef62fc50e5",
+                "start_time_seconds": null,
+                "end_time_seconds": 19.272,
+                "source_start_seconds": 0,
+                "source_end_seconds": 19.272
+              }
+            }
+          ]
+        },
+        {
+          "kind": "speech",
+          "start_seconds": 3.74,
+          "end_seconds": 7.16,
+          "text": "который позволяет компьютером находиться кономерности в данных.",
+          "provenance_refs": [
+            {
+              "source_id": "4d8f20c9e9ef62fc50e5",
+              "artifact_id": "335b15c58d32b7e9321b",
+              "provenance": {
+                "source_id": "4d8f20c9e9ef62fc50e5",
+                "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/known_russian_speech.wav",
+                "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\4d8f20c9e9ef62fc50e5\\4d8f20c9e9ef62fc50e5-audio-0-0000.wav",
+                "sha256": "faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af",
+                "size_bytes": 616782,
+                "artifact_type": "audio_segment",
+                "parent_id": "4d8f20c9e9ef62fc50e5",
+                "root_id": "4d8f20c9e9ef62fc50e5",
+                "start_time_seconds": null,
+                "end_time_seconds": 19.272,
+                "source_start_seconds": 0,
+                "source_end_seconds": 19.272
+              }
+            }
+          ]
+        },
+        {
+          "kind": "speech",
+          "start_seconds": 7.56,
+          "end_seconds": 10.32,
+          "text": "Обучение сучителем используют разметочные данные.",
+          "provenance_refs": [
+            {
+              "source_id": "4d8f20c9e9ef62fc50e5",
+              "artifact_id": "335b15c58d32b7e9321b",
+              "provenance": {
+                "source_id": "4d8f20c9e9ef62fc50e5",
+                "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/known_russian_speech.wav",
+                "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\4d8f20c9e9ef62fc50e5\\4d8f20c9e9ef62fc50e5-audio-0-0000.wav",
+                "sha256": "faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af",
+                "size_bytes": 616782,
+                "artifact_type": "audio_segment",
+                "parent_id": "4d8f20c9e9ef62fc50e5",
+                "root_id": "4d8f20c9e9ef62fc50e5",
+                "start_time_seconds": null,
+                "end_time_seconds": 19.272,
+                "source_start_seconds": 0,
+                "source_end_seconds": 19.272
+              }
+            }
+          ]
+        },
+        {
+          "kind": "speech",
+          "start_seconds": 10.74,
+          "end_seconds": 14.58,
+          "text": "Обучение безучителя позволяет обнаружить скрытые структуры в данных.",
+          "provenance_refs": [
+            {
+              "source_id": "4d8f20c9e9ef62fc50e5",
+              "artifact_id": "335b15c58d32b7e9321b",
+              "provenance": {
+                "source_id": "4d8f20c9e9ef62fc50e5",
+                "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/known_russian_speech.wav",
+                "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\4d8f20c9e9ef62fc50e5\\4d8f20c9e9ef62fc50e5-audio-0-0000.wav",
+                "sha256": "faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af",
+                "size_bytes": 616782,
+                "artifact_type": "audio_segment",
+                "parent_id": "4d8f20c9e9ef62fc50e5",
+                "root_id": "4d8f20c9e9ef62fc50e5",
+                "start_time_seconds": null,
+                "end_time_seconds": 19.272,
+                "source_start_seconds": 0,
+                "source_end_seconds": 19.272
+              }
+            }
+          ]
+        },
+        {
+          "kind": "speech",
+          "start_seconds": 15.18,
+          "end_seconds": 18.92,
+          "text": "Линейная регрессия применяется для прогнозирования числовых значений.",
+          "provenance_refs": [
+            {
+              "source_id": "4d8f20c9e9ef62fc50e5",
+              "artifact_id": "335b15c58d32b7e9321b",
+              "provenance": {
+                "source_id": "4d8f20c9e9ef62fc50e5",
+                "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/known_russian_speech.wav",
+                "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\4d8f20c9e9ef62fc50e5\\4d8f20c9e9ef62fc50e5-audio-0-0000.wav",
+                "sha256": "faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af",
+                "size_bytes": 616782,
+                "artifact_type": "audio_segment",
+                "parent_id": "4d8f20c9e9ef62fc50e5",
+                "root_id": "4d8f20c9e9ef62fc50e5",
+                "start_time_seconds": null,
+                "end_time_seconds": 19.272,
+                "source_start_seconds": 0,
+                "source_end_seconds": 19.272
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "artifact_coverage": {
+    "artifacts_total": 1,
+    "visual_total": 0,
+    "audio_total": 1,
+    "ocr_attempted": 0,
+    "asr_attempted": 1,
+    "vision_attempted": 0,
+    "vision_skipped_frame_limit": 0,
+    "vision_skipped_duplicate": 0,
+    "vision_skipped_budget": 0,
+    "cache_hits": 1,
+    "cache_misses": 0,
+    "ocr_status_counts": {},
+    "asr_status_counts": {
+      "success": 1
+    },
+    "vision_status_counts": {},
+    "vision_model_calls": 0,
+    "transcript_overlap_duplicates_removed": 0
+  },
+  "processing_status": "success",
+  "duration_seconds": 0.015999999828636646,
+  "warnings": [],
+  "errors": []
+}

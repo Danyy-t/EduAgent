@@ -1,8 +1,8 @@
 {
-  "known_russian_phrase": "Линейная модель связывает признаки с числовым результатом.",
+  "known_russian_phrase": "Машинное обучение — это раздел искусственного интеллекта, который позволяет компьютерам находить закономерности в данных. Обучение с учителем использует размеченные данные. Обучение без учителя позволяет обнаруживать скрытые структуры в данных. Линейная регрессия применяется для прогнозирования числовых значений",
   "known_english_text_in_image": "A linear model maps features to a numeric output.",
-  "reference_applies_to_tts_only_if_generated": false,
-  "audio_file": null,
-  "audio_sha256": null,
+  "audio_reference_available": true,
+  "audio_file": "C:\\Users\\Asus\\Downloads\\EduAgent\\tests\\fixtures\\multimodal\\known_russian_speech.wav",
+  "audio_sha256": "faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af",
   "video": "C:\\Users\\Asus\\Downloads\\EduAgent\\tests\\fixtures\\multimodal\\lesson_video.mp4"
 }

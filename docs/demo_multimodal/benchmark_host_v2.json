@@ -1,0 +1,264 @@
+{
+  "benchmark_version": 1,
+  "config": "configs\\local.yaml",
+  "envelopes_dir": "configs\\results\\multimodal_acceptance\\material_envelopes",
+  "input_materials": 11,
+  "audio_materials": 2,
+  "invalid_envelopes": [],
+  "require_audio": true,
+  "run_artifacts_dir": "docs\\demo_multimodal\\benchmark_host_v2_runs",
+  "runs": {
+    "first": {
+      "elapsed_seconds": 10.300400899723172,
+      "metrics": {
+        "materials": 11,
+        "statuses": {
+          "success": 11,
+          "partial": 0,
+          "failed": 0
+        },
+        "artifacts_seen": 17,
+        "operations": {
+          "ocr": 15,
+          "asr": 2,
+          "vision": 15,
+          "vision_model_calls": 0,
+          "cache_hits": 30,
+          "cache_misses": 2,
+          "by_modality": {
+            "ocr": {
+              "operations": 15,
+              "statuses": {
+                "success": 15
+              },
+              "cache_hits": 15,
+              "cache_misses": 0
+            },
+            "asr": {
+              "operations": 2,
+              "statuses": {
+                "success": 2
+              },
+              "cache_hits": 0,
+              "cache_misses": 2
+            },
+            "vision": {
+              "operations": 15,
+              "statuses": {
+                "success": 15
+              },
+              "cache_hits": 15,
+              "cache_misses": 0
+            }
+          }
+        },
+        "cache_hits": 30,
+        "cache_misses": 2,
+        "audio_duration_seconds": 27.272,
+        "asr_processing_seconds": 8.253103099763393,
+        "asr_real_time_factor": 0.3026218502406642,
+        "coverage": {
+          "artifacts_total": 17,
+          "visual_total": 15,
+          "audio_total": 2,
+          "ocr_attempted": 15,
+          "asr_attempted": 2,
+          "vision_attempted": 15,
+          "vision_skipped_frame_limit": 0,
+          "vision_skipped_duplicate": 0,
+          "vision_skipped_budget": 0,
+          "cache_hits": 30,
+          "cache_misses": 2,
+          "ocr_status_counts": {
+            "success": 15
+          },
+          "asr_status_counts": {
+            "success": 2
+          },
+          "vision_status_counts": {
+            "success": 15
+          },
+          "vision_model_calls": 0,
+          "transcript_overlap_duplicates_removed": 0
+        },
+        "errors": [],
+        "warnings": [],
+        "cached_historical_warnings": [
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found"
+        ]
+      },
+      "material_errors": [],
+      "material_ids": [
+        "2f21c06888352232b796",
+        "38528353d0564e68e493",
+        "3faa03af338a7bf9959f",
+        "4679719961bc8cb65ca8",
+        "518a0506f7773afd021d",
+        "74101af0487a186f6c85",
+        "b5f3852d8e15ca4ee6c5",
+        "e9c0298b45ba56a79e19",
+        "ed6f7f60aacad50be503",
+        "efc76e4d3721d2b1949b",
+        "f18063f99ac0520e0cba"
+      ]
+    },
+    "repeat": {
+      "elapsed_seconds": 1.559000900015235,
+      "metrics": {
+        "materials": 11,
+        "statuses": {
+          "success": 11,
+          "partial": 0,
+          "failed": 0
+        },
+        "artifacts_seen": 17,
+        "operations": {
+          "ocr": 15,
+          "asr": 2,
+          "vision": 15,
+          "vision_model_calls": 0,
+          "cache_hits": 32,
+          "cache_misses": 0,
+          "by_modality": {
+            "ocr": {
+              "operations": 15,
+              "statuses": {
+                "success": 15
+              },
+              "cache_hits": 15,
+              "cache_misses": 0
+            },
+            "asr": {
+              "operations": 2,
+              "statuses": {
+                "success": 2
+              },
+              "cache_hits": 2,
+              "cache_misses": 0
+            },
+            "vision": {
+              "operations": 15,
+              "statuses": {
+                "success": 15
+              },
+              "cache_hits": 15,
+              "cache_misses": 0
+            }
+          }
+        },
+        "cache_hits": 32,
+        "cache_misses": 0,
+        "audio_duration_seconds": 27.272,
+        "asr_processing_seconds": 8.253103099763393,
+        "asr_real_time_factor": 0.3026218502406642,
+        "coverage": {
+          "artifacts_total": 17,
+          "visual_total": 15,
+          "audio_total": 2,
+          "ocr_attempted": 15,
+          "asr_attempted": 2,
+          "vision_attempted": 15,
+          "vision_skipped_frame_limit": 0,
+          "vision_skipped_duplicate": 0,
+          "vision_skipped_budget": 0,
+          "cache_hits": 32,
+          "cache_misses": 0,
+          "ocr_status_counts": {
+            "success": 15
+          },
+          "asr_status_counts": {
+            "success": 2
+          },
+          "vision_status_counts": {
+            "success": 15
+          },
+          "vision_model_calls": 0,
+          "transcript_overlap_duplicates_removed": 0
+        },
+        "errors": [],
+        "warnings": [],
+        "cached_historical_warnings": [
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found",
+          "ai_cache_miss:cache_not_found"
+        ]
+      },
+      "material_errors": [],
+      "material_ids": [
+        "2f21c06888352232b796",
+        "38528353d0564e68e493",
+        "3faa03af338a7bf9959f",
+        "4679719961bc8cb65ca8",
+        "518a0506f7773afd021d",
+        "74101af0487a186f6c85",
+        "b5f3852d8e15ca4ee6c5",
+        "e9c0298b45ba56a79e19",
+        "ed6f7f60aacad50be503",
+        "efc76e4d3721d2b1949b",
+        "f18063f99ac0520e0cba"
+      ]
+    }
+  },
+  "reference_metrics": {
+    "wer": 0.2857142857142857,
+    "cer": 0.03296703296703297,
+    "reference_text": "Машинное обучение — это раздел искусственного интеллекта, который позволяет компьютерам находить закономерности в данных. Обучение с учителем использует размеченные данные. Обучение без учителя позволяет обнаруживать скрытые структуры в данных. Линейная регрессия применяется для прогнозирования числовых значений",
+    "hypothesis_text": "Машинное обучение — это раздел искусственного интеллекта, который позволяет компьютером находиться кономерности в данных. Обучение сучителем используют разметочные данные. Обучение безучителя позволяет обнаружить скрытые структуры в данных. Линейная регрессия применяется для прогнозирования числовых значений.",
+    "status": "measured"
+  },
+  "cache_comparison": {
+    "first_hits": 30,
+    "repeat_hits": 32,
+    "first_misses": 2,
+    "repeat_misses": 0,
+    "by_modality": {
+      "ocr": {
+        "first_hits": 15,
+        "first_misses": 0,
+        "repeat_hits": 15,
+        "repeat_misses": 0
+      },
+      "asr": {
+        "first_hits": 0,
+        "first_misses": 2,
+        "repeat_hits": 2,
+        "repeat_misses": 0
+      },
+      "vision": {
+        "first_hits": 15,
+        "first_misses": 0,
+        "repeat_hits": 15,
+        "repeat_misses": 0
+      }
+    },
+    "first_model_calls": 0,
+    "repeat_model_calls": 0,
+    "elapsed_speedup": 6.607052567848109
+  }
+}

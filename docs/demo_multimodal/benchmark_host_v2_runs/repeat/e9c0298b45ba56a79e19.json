@@ -1,0 +1,111 @@
+{
+  "material_id": "e9c0298b45ba56a79e19",
+  "title": "4c34002da72274f77a35",
+  "source_ids": [
+    "4c34002da72274f77a35"
+  ],
+  "original_envelope": {
+    "material_id": "e9c0298b45ba56a79e19",
+    "title": "4c34002da72274f77a35",
+    "grouping_mode": "file",
+    "source_ids": [
+      "4c34002da72274f77a35"
+    ],
+    "source_files": [
+      {
+        "source_id": "4c34002da72274f77a35",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/ground_truth.json",
+        "sha256": "eedba851eb07495a6cf8370cc9d7a134b4a41486154cb62fa33a1a45fe96aec6",
+        "size_bytes": 1045,
+        "filename": "ground_truth.json"
+      }
+    ],
+    "text": "{\n  \"known_russian_phrase\": \"Машинное обучение — это раздел искусственного интеллекта, который позволяет компьютерам находить закономерности в данных. Обучение с учителем использует размеченные данные. Обучение без учителя позволяет обнаруживать скрытые структуры в данных. Линейная регрессия применяется для прогнозирования числовых значений\",\n  \"known_english_text_in_image\": \"A linear model maps features to a numeric output.\",\n  \"audio_reference_available\": true,\n  \"audio_file\": \"C:\\\\Users\\\\Asus\\\\Downloads\\\\EduAgent\\\\tests\\\\fixtures\\\\multimodal\\\\known_russian_speech.wav\",\n  \"audio_sha256\": \"faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af\",\n  \"video\": \"C:\\\\Users\\\\Asus\\\\Downloads\\\\EduAgent\\\\tests\\\\fixtures\\\\multimodal\\\\lesson_video.mp4\"\n}",
+    "blocks": [
+      {
+        "source_id": "4c34002da72274f77a35",
+        "type": "json",
+        "value": {
+          "known_russian_phrase": "Машинное обучение — это раздел искусственного интеллекта, который позволяет компьютерам находить закономерности в данных. Обучение с учителем использует размеченные данные. Обучение без учителя позволяет обнаруживать скрытые структуры в данных. Линейная регрессия применяется для прогнозирования числовых значений",
+          "known_english_text_in_image": "A linear model maps features to a numeric output.",
+          "audio_reference_available": true,
+          "audio_file": "C:\\Users\\Asus\\Downloads\\EduAgent\\tests\\fixtures\\multimodal\\known_russian_speech.wav",
+          "audio_sha256": "faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af",
+          "video": "C:\\Users\\Asus\\Downloads\\EduAgent\\tests\\fixtures\\multimodal\\lesson_video.mp4"
+        }
+      },
+      {
+        "source_id": "4c34002da72274f77a35",
+        "type": "text",
+        "text": "{\n  \"known_russian_phrase\": \"Машинное обучение — это раздел искусственного интеллекта, который позволяет компьютерам находить закономерности в данных. Обучение с учителем использует размеченные данные. Обучение без учителя позволяет обнаруживать скрытые структуры в данных. Линейная регрессия применяется для прогнозирования числовых значений\",\n  \"known_english_text_in_image\": \"A linear model maps features to a numeric output.\",\n  \"audio_reference_available\": true,\n  \"audio_file\": \"C:\\\\Users\\\\Asus\\\\Downloads\\\\EduAgent\\\\tests\\\\fixtures\\\\multimodal\\\\known_russian_speech.wav\",\n  \"audio_sha256\": \"faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af\",\n  \"video\": \"C:\\\\Users\\\\Asus\\\\Downloads\\\\EduAgent\\\\tests\\\\fixtures\\\\multimodal\\\\lesson_video.mp4\"\n}"
+      }
+    ],
+    "tables": [],
+    "artifacts": [],
+    "images": [],
+    "video_frames": [],
+    "audio_segments": [],
+    "subtitles": [],
+    "requires_analysis": [],
+    "processing_status": "success",
+    "errors": [],
+    "warnings": [],
+    "provenance": {
+      "uris": [
+        "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/ground_truth.json"
+      ],
+      "grouping_explanation": {
+        "rule": "file",
+        "depth": null
+      },
+      "members": [
+        {
+          "source_id": "4c34002da72274f77a35",
+          "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/ground_truth.json",
+          "sha256": "eedba851eb07495a6cf8370cc9d7a134b4a41486154cb62fa33a1a45fe96aec6"
+        }
+      ]
+    }
+  },
+  "original_text": "{\n  \"known_russian_phrase\": \"Машинное обучение — это раздел искусственного интеллекта, который позволяет компьютерам находить закономерности в данных. Обучение с учителем использует размеченные данные. Обучение без учителя позволяет обнаруживать скрытые структуры в данных. Линейная регрессия применяется для прогнозирования числовых значений\",\n  \"known_english_text_in_image\": \"A linear model maps features to a numeric output.\",\n  \"audio_reference_available\": true,\n  \"audio_file\": \"C:\\\\Users\\\\Asus\\\\Downloads\\\\EduAgent\\\\tests\\\\fixtures\\\\multimodal\\\\known_russian_speech.wav\",\n  \"audio_sha256\": \"faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af\",\n  \"video\": \"C:\\\\Users\\\\Asus\\\\Downloads\\\\EduAgent\\\\tests\\\\fixtures\\\\multimodal\\\\lesson_video.mp4\"\n}",
+  "ocr_results": [],
+  "asr_results": [],
+  "vision_results": [],
+  "subtitles": [],
+  "merged_content": [
+    {
+      "kind": "original_text",
+      "source_id": "4c34002da72274f77a35",
+      "location": {},
+      "text": ""
+    },
+    {
+      "kind": "original_text",
+      "source_id": "4c34002da72274f77a35",
+      "location": {},
+      "text": "{\n  \"known_russian_phrase\": \"Машинное обучение — это раздел искусственного интеллекта, который позволяет компьютерам находить закономерности в данных. Обучение с учителем использует размеченные данные. Обучение без учителя позволяет обнаруживать скрытые структуры в данных. Линейная регрессия применяется для прогнозирования числовых значений\",\n  \"known_english_text_in_image\": \"A linear model maps features to a numeric output.\",\n  \"audio_reference_available\": true,\n  \"audio_file\": \"C:\\\\Users\\\\Asus\\\\Downloads\\\\EduAgent\\\\tests\\\\fixtures\\\\multimodal\\\\known_russian_speech.wav\",\n  \"audio_sha256\": \"faa1315d2fdd1e8e507115d3d0a75f6590ca7e65befd39782e12d3c4910d59af\",\n  \"video\": \"C:\\\\Users\\\\Asus\\\\Downloads\\\\EduAgent\\\\tests\\\\fixtures\\\\multimodal\\\\lesson_video.mp4\"\n}"
+    }
+  ],
+  "artifact_coverage": {
+    "artifacts_total": 0,
+    "visual_total": 0,
+    "audio_total": 0,
+    "ocr_attempted": 0,
+    "asr_attempted": 0,
+    "vision_attempted": 0,
+    "vision_skipped_frame_limit": 0,
+    "vision_skipped_duplicate": 0,
+    "vision_skipped_budget": 0,
+    "cache_hits": 0,
+    "cache_misses": 0,
+    "ocr_status_counts": {},
+    "asr_status_counts": {},
+    "vision_status_counts": {},
+    "vision_model_calls": 0,
+    "transcript_overlap_duplicates_removed": 0
+  },
+  "processing_status": "success",
+  "duration_seconds": 0.0,
+  "warnings": [],
+  "errors": []
+}

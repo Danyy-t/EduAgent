@@ -10,9 +10,9 @@ This document records current choices and distinguishes implemented components f
 | Local LLM | Ollama HTTP API on loopback; configured model `qwen3.5:4b` | User accepted real v0.3.1 host benchmark v2 (text, structured JSON, semantic subject/topic checks and Vision fixture). v0.3.2 enrichment integration still requires its own live host run. No model auto-download. |
 | AI response validation | Pydantic model validation against native Ollama JSON Schema output | Mock-transport-tested. `done=false` or token-limit completion is not accepted as success. |
 | AI cache | SHA-256 content-addressed, atomic JSON, validated results only | Includes operation inputs, schema/prompt versions, model/digest and generation parameters. Ollama cache is bypassed if digest is unknown. Optional quality checks prevent semantic failures from being treated as usable cached results. Image cache additionally hashes the original artifact and preprocessing settings. |
-| Local vision preparation | Pillow, in-memory RGB/JPEG normalization, size/pixel limits | API payload covered by tests. Semantic recognition by real model remains unverified in this environment. |
+| Local vision preparation | Pillow, in-memory RGB/JPEG normalization, size/pixel limits | API payload covered by tests. User previously confirmed v0.3.1 live Vision; the v0.3.2 enrichment run still awaits loopback access outside the sandbox. |
 | Database | PostgreSQL + SQLAlchemy + psycopg | Later v0.4; not installed for this stage. |
-| ASR/OCR | Faster Whisper / Tesseract | v0.3.2; intentionally not installed now. |
+| ASR/OCR | Faster Whisper / Tesseract | Installed and locally detected for v0.3.2: Faster Whisper 1.2.1, CTranslate2 4.9.2, Tesseract 5.4.0 with rus/eng/osd (user-confirmed). The model directory is present; speech transcription is pending the reference recording. |
 | Education graph | NetworkX or equivalent | v0.5. |
 | UI | Streamlit | v0.8. |
 
@@ -30,8 +30,8 @@ Do not redownload installed model weights. On another host, install Ollama in ad
 
 ## v0.3.2 additions and validation state
 
-- OCR: local Tesseract adapter with language-data checks, TSV word boxes/confidence, preprocessing, bounded input/time and content-addressed cache. Real OCR is not yet verified here because Tesseract is absent.
-- ASR: optional `faster-whisper==1.2.1`, local-only model directory and CPU/int8 path. The model is never downloaded; startup checks `config.json`, `model.bin` and `tokenizer.json` to avoid tokenizer lookup. Real ASR is not verified: package/model and speech reference are absent. Windows CPython 3.12 wheel installation must be host-verified.
+- OCR: local Tesseract adapter with language-data checks, TSV word boxes/confidence, preprocessing, bounded input/time and content-addressed cache. Tesseract 5.4.0 with rus/eng is ready; a real scan smoke passed, broader recognition quality remains to be evaluated.
+- ASR: `faster-whisper==1.2.1`, local-only model directory and CPU/int8 path. The model is never downloaded; startup checks `config.json`, `model.bin` and `tokenizer.json` to avoid tokenizer lookup. User confirmed local model loading; real EduAgent transcription and WER/CER await the reference recording.
 - Vision: existing Ollama provider and structured response/cache path; selected artifacts are hash-checked and normalized with Pillow. The updated v0.3.2 prompt path is mocked in tests; the live loopback service was inaccessible in this sandbox.
 - `configs/local.yaml` strictly validates nested OCR/ASR/Vision limits. `eduagent enrich` and `scripts/benchmark_multimodal.py` are available.
 - Latest complete automated tests: see [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md). Benchmark is intended for target-host timing and must not be interpreted as a speed guarantee for the i7-8700.

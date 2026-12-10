@@ -1,0 +1,1228 @@
+{
+  "material_id": "ed6f7f60aacad50be503",
+  "title": "492ff59ad31a62c4c533",
+  "source_ids": [
+    "492ff59ad31a62c4c533"
+  ],
+  "original_envelope": {
+    "material_id": "ed6f7f60aacad50be503",
+    "title": "492ff59ad31a62c4c533",
+    "grouping_mode": "file",
+    "source_ids": [
+      "492ff59ad31a62c4c533"
+    ],
+    "source_files": [
+      {
+        "source_id": "492ff59ad31a62c4c533",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/lesson_with_graph_and_diagram.pdf",
+        "sha256": "264be124bb48919bcec64586e9a3c2be45318fd0629e13207728fd0383b5742e",
+        "size_bytes": 5044562,
+        "filename": "lesson_with_graph_and_diagram.pdf"
+      }
+    ],
+    "text": "Linear models: features and numeric predictions\nA linear model estimates y from x.\n\n",
+    "blocks": [
+      {
+        "source_id": "492ff59ad31a62c4c533",
+        "type": "page_text",
+        "page": 1,
+        "text": "Linear models: features and numeric predictions\nA linear model estimates y from x.\n"
+      },
+      {
+        "source_id": "492ff59ad31a62c4c533",
+        "type": "page_text",
+        "page": 2,
+        "text": ""
+      }
+    ],
+    "tables": [],
+    "artifacts": [
+      {
+        "artifact_id": "fa7973300142417bfd89",
+        "artifact_type": "image",
+        "source_id": "492ff59ad31a62c4c533",
+        "parent_id": "492ff59ad31a62c4c533",
+        "root_id": "492ff59ad31a62c4c533",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page1-image0.png",
+        "sha256": "dbaa4b19820cb50d1be23c9dc5d188d5460d6d2aa2f29f6ac90ebf081418d811",
+        "size_bytes": 17964,
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "requires_analysis": true,
+        "status": "success",
+        "provenance": {
+          "page": 1,
+          "xref": 8
+        }
+      },
+      {
+        "artifact_id": "85dea3164a052a56a051",
+        "artifact_type": "image",
+        "source_id": "492ff59ad31a62c4c533",
+        "parent_id": "492ff59ad31a62c4c533",
+        "root_id": "492ff59ad31a62c4c533",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page2-image0.png",
+        "sha256": "31ab907703cd97f4ea854d30ec620ff00725985dc0cf19fdc193b749bc19cff4",
+        "size_bytes": 13980,
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "requires_analysis": true,
+        "status": "success",
+        "provenance": {
+          "page": 2,
+          "xref": 14
+        }
+      },
+      {
+        "artifact_id": "98326828a3e33e7bb651",
+        "artifact_type": "page_render",
+        "source_id": "492ff59ad31a62c4c533",
+        "parent_id": "492ff59ad31a62c4c533",
+        "root_id": "492ff59ad31a62c4c533",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page2.png",
+        "sha256": "a9ef63b4af4d5503eb4650eaddd631c0148d392b107cc42b6668771657498a21",
+        "size_bytes": 19929,
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "requires_analysis": true,
+        "status": "success",
+        "provenance": {
+          "page": 2,
+          "reason": "scan"
+        }
+      },
+      {
+        "artifact_id": "ac2d8609592e7d05def9",
+        "artifact_type": "normalized_image",
+        "source_id": "dbaa4b19820cb50d1be2",
+        "parent_id": "dbaa4b19820cb50d1be2",
+        "root_id": "492ff59ad31a62c4c533",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\dbaa4b19820cb50d1be2\\dbaa4b19820cb50d1be2-normalized.png",
+        "sha256": "8dc69ee2d5dd7d2ab02cf960e8e0b079818dc585ed98082c3a0ffa4bc93c457c",
+        "size_bytes": 18634,
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "requires_analysis": true,
+        "status": "success",
+        "provenance": {
+          "source_id": "dbaa4b19820cb50d1be2",
+          "uri": "file:///C:/Users/Asus/Downloads/EduAgent/configs/results/multimodal_acceptance/extracted/artifacts/492ff59ad31a62c4c533/492ff59ad31a62c4c533-page1-image0.png"
+        }
+      },
+      {
+        "artifact_id": "20cea047f4497871c5c5",
+        "artifact_type": "normalized_image",
+        "source_id": "31ab907703cd97f4ea85",
+        "parent_id": "31ab907703cd97f4ea85",
+        "root_id": "492ff59ad31a62c4c533",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\31ab907703cd97f4ea85\\31ab907703cd97f4ea85-normalized.png",
+        "sha256": "ede44cdb5c8d21ec61ae2548c613f3bef84daa04e8894d28d6488d44504b6cc5",
+        "size_bytes": 13500,
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "requires_analysis": true,
+        "status": "success",
+        "provenance": {
+          "source_id": "31ab907703cd97f4ea85",
+          "uri": "file:///C:/Users/Asus/Downloads/EduAgent/configs/results/multimodal_acceptance/extracted/artifacts/492ff59ad31a62c4c533/492ff59ad31a62c4c533-page2-image0.png"
+        }
+      }
+    ],
+    "images": [
+      {
+        "artifact_id": "fa7973300142417bfd89",
+        "artifact_type": "image",
+        "source_id": "492ff59ad31a62c4c533",
+        "parent_id": "492ff59ad31a62c4c533",
+        "root_id": "492ff59ad31a62c4c533",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page1-image0.png",
+        "sha256": "dbaa4b19820cb50d1be23c9dc5d188d5460d6d2aa2f29f6ac90ebf081418d811",
+        "size_bytes": 17964,
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "requires_analysis": true,
+        "status": "success",
+        "provenance": {
+          "page": 1,
+          "xref": 8
+        }
+      },
+      {
+        "artifact_id": "85dea3164a052a56a051",
+        "artifact_type": "image",
+        "source_id": "492ff59ad31a62c4c533",
+        "parent_id": "492ff59ad31a62c4c533",
+        "root_id": "492ff59ad31a62c4c533",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page2-image0.png",
+        "sha256": "31ab907703cd97f4ea854d30ec620ff00725985dc0cf19fdc193b749bc19cff4",
+        "size_bytes": 13980,
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "requires_analysis": true,
+        "status": "success",
+        "provenance": {
+          "page": 2,
+          "xref": 14
+        }
+      }
+    ],
+    "video_frames": [],
+    "audio_segments": [],
+    "subtitles": [],
+    "requires_analysis": [
+      "fa7973300142417bfd89",
+      "85dea3164a052a56a051",
+      "98326828a3e33e7bb651",
+      "ac2d8609592e7d05def9",
+      "20cea047f4497871c5c5"
+    ],
+    "processing_status": "success",
+    "errors": [],
+    "warnings": [
+      "Page 2 has no/insufficient text layer; visual analysis required",
+      "OCR/visual interpretation not run; image requires analysis",
+      "OCR/visual interpretation not run; image requires analysis"
+    ],
+    "provenance": {
+      "uris": [
+        "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/lesson_with_graph_and_diagram.pdf"
+      ],
+      "grouping_explanation": {
+        "rule": "file",
+        "depth": null
+      },
+      "members": [
+        {
+          "source_id": "492ff59ad31a62c4c533",
+          "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/lesson_with_graph_and_diagram.pdf",
+          "sha256": "264be124bb48919bcec64586e9a3c2be45318fd0629e13207728fd0383b5742e"
+        }
+      ]
+    }
+  },
+  "original_text": "Linear models: features and numeric predictions\nA linear model estimates y from x.\n\n",
+  "ocr_results": [
+    {
+      "operation_id": "de6f21dbd210465a9b67d5bd4936a262",
+      "material_id": "ed6f7f60aacad50be503",
+      "source_id": "492ff59ad31a62c4c533",
+      "artifact_id": "fa7973300142417bfd89",
+      "root_id": "492ff59ad31a62c4c533",
+      "parent_id": "492ff59ad31a62c4c533",
+      "status": "success",
+      "text": "Yo\nЗависимость\ny\nOT\nX",
+      "blocks": [
+        {
+          "text": "Yo",
+          "left": 73,
+          "top": 100,
+          "width": 24,
+          "height": 37,
+          "confidence": 78.115639
+        },
+        {
+          "text": "Зависимость",
+          "left": 407,
+          "top": 39,
+          "width": 250,
+          "height": 31,
+          "confidence": 95.974503
+        },
+        {
+          "text": "y",
+          "left": 671,
+          "top": 47,
+          "width": 20,
+          "height": 31,
+          "confidence": 67.850212
+        },
+        {
+          "text": "OT",
+          "left": 704,
+          "top": 47,
+          "width": 40,
+          "height": 23,
+          "confidence": 57.06321
+        },
+        {
+          "text": "X",
+          "left": 757,
+          "top": 47,
+          "width": 20,
+          "height": 23,
+          "confidence": 57.06321
+        }
+      ],
+      "method": "tesseract",
+      "version": "tesseract v5.4.0.20240606",
+      "languages": [
+        "rus",
+        "eng"
+      ],
+      "parameters": {
+        "preprocess": "grayscale",
+        "scale": 1.5,
+        "timeout_seconds": 30,
+        "max_image_bytes": 20000000
+      },
+      "duration_seconds": 0.18241889961063862,
+      "confidence": 71.2133548,
+      "provenance": {
+        "page": 1,
+        "xref": 8,
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page1-image0.png",
+        "sha256": "dbaa4b19820cb50d1be23c9dc5d188d5460d6d2aa2f29f6ac90ebf081418d811",
+        "size_bytes": 17964,
+        "artifact_type": "image",
+        "source_id": "492ff59ad31a62c4c533",
+        "parent_id": "492ff59ad31a62c4c533",
+        "root_id": "492ff59ad31a62c4c533",
+        "start_time_seconds": null,
+        "end_time_seconds": null
+      },
+      "warnings": [],
+      "errors": [],
+      "cache_status": "hit"
+    },
+    {
+      "operation_id": "696e1563c8fd40a1a7a4a03ad630df8f",
+      "material_id": "ed6f7f60aacad50be503",
+      "source_id": "492ff59ad31a62c4c533",
+      "artifact_id": "85dea3164a052a56a051",
+      "root_id": "492ff59ad31a62c4c533",
+      "parent_id": "492ff59ad31a62c4c533",
+      "status": "success",
+      "text": "Признаки\nx\nМодель\nf(x)\nПрогноз\nу",
+      "blocks": [
+        {
+          "text": "Признаки",
+          "left": 92,
+          "top": 283,
+          "width": 162,
+          "height": 35,
+          "confidence": 93.090439
+        },
+        {
+          "text": "x",
+          "left": 267,
+          "top": 290,
+          "width": 18,
+          "height": 20,
+          "confidence": 93.375908
+        },
+        {
+          "text": "Модель",
+          "left": 502,
+          "top": 283,
+          "width": 133,
+          "height": 33,
+          "confidence": 92.467514
+        },
+        {
+          "text": "f(x)",
+          "left": 646,
+          "top": 283,
+          "width": 53,
+          "height": 35,
+          "confidence": 95.740135
+        },
+        {
+          "text": "Прогноз",
+          "left": 927,
+          "top": 283,
+          "width": 139,
+          "height": 35,
+          "confidence": 95.747665
+        },
+        {
+          "text": "у",
+          "left": 1078,
+          "top": 290,
+          "width": 17,
+          "height": 28,
+          "confidence": 96.705818
+        }
+      ],
+      "method": "tesseract",
+      "version": "tesseract v5.4.0.20240606",
+      "languages": [
+        "rus",
+        "eng"
+      ],
+      "parameters": {
+        "preprocess": "grayscale",
+        "scale": 1.5,
+        "timeout_seconds": 30,
+        "max_image_bytes": 20000000
+      },
+      "duration_seconds": 0.1420959997922182,
+      "confidence": 94.5212465,
+      "provenance": {
+        "page": 2,
+        "xref": 14,
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page2-image0.png",
+        "sha256": "31ab907703cd97f4ea854d30ec620ff00725985dc0cf19fdc193b749bc19cff4",
+        "size_bytes": 13980,
+        "artifact_type": "image",
+        "source_id": "492ff59ad31a62c4c533",
+        "parent_id": "492ff59ad31a62c4c533",
+        "root_id": "492ff59ad31a62c4c533",
+        "start_time_seconds": null,
+        "end_time_seconds": null
+      },
+      "warnings": [],
+      "errors": [],
+      "cache_status": "hit"
+    },
+    {
+      "operation_id": "b4df8a9b640d4c11b34bec17cc1bea25",
+      "material_id": "ed6f7f60aacad50be503",
+      "source_id": "492ff59ad31a62c4c533",
+      "artifact_id": "98326828a3e33e7bb651",
+      "root_id": "492ff59ad31a62c4c533",
+      "parent_id": "492ff59ad31a62c4c533",
+      "status": "success",
+      "text": "Признаки\nx\nМодель\nf(x)\nПрогноз\nу",
+      "blocks": [
+        {
+          "text": "Признаки",
+          "left": 114,
+          "top": 579,
+          "width": 110,
+          "height": 24,
+          "confidence": 93.132965
+        },
+        {
+          "text": "x",
+          "left": 234,
+          "top": 583,
+          "width": 11,
+          "height": 14,
+          "confidence": 96.766891
+        },
+        {
+          "text": "Модель",
+          "left": 392,
+          "top": 579,
+          "width": 91,
+          "height": 23,
+          "confidence": 89.916077
+        },
+        {
+          "text": "f(x)",
+          "left": 490,
+          "top": 579,
+          "width": 37,
+          "height": 24,
+          "confidence": 96.32795
+        },
+        {
+          "text": "Прогноз",
+          "left": 681,
+          "top": 579,
+          "width": 94,
+          "height": 24,
+          "confidence": 96.192802
+        },
+        {
+          "text": "у",
+          "left": 783,
+          "top": 583,
+          "width": 12,
+          "height": 19,
+          "confidence": 96.084763
+        }
+      ],
+      "method": "tesseract",
+      "version": "tesseract v5.4.0.20240606",
+      "languages": [
+        "rus",
+        "eng"
+      ],
+      "parameters": {
+        "preprocess": "grayscale",
+        "scale": 1.5,
+        "timeout_seconds": 30,
+        "max_image_bytes": 20000000
+      },
+      "duration_seconds": 0.15757390018552542,
+      "confidence": 94.73690800000001,
+      "provenance": {
+        "page": 2,
+        "reason": "scan",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page2.png",
+        "sha256": "a9ef63b4af4d5503eb4650eaddd631c0148d392b107cc42b6668771657498a21",
+        "size_bytes": 19929,
+        "artifact_type": "page_render",
+        "source_id": "492ff59ad31a62c4c533",
+        "parent_id": "492ff59ad31a62c4c533",
+        "root_id": "492ff59ad31a62c4c533",
+        "start_time_seconds": null,
+        "end_time_seconds": null
+      },
+      "warnings": [],
+      "errors": [],
+      "cache_status": "hit"
+    },
+    {
+      "operation_id": "1512ab0a454248f4afe764d7fcaa8f94",
+      "material_id": "ed6f7f60aacad50be503",
+      "source_id": "dbaa4b19820cb50d1be2",
+      "artifact_id": "ac2d8609592e7d05def9",
+      "root_id": "492ff59ad31a62c4c533",
+      "parent_id": "dbaa4b19820cb50d1be2",
+      "status": "success",
+      "text": "Yo\nЗависимость\ny\nOT\nX",
+      "blocks": [
+        {
+          "text": "Yo",
+          "left": 73,
+          "top": 100,
+          "width": 24,
+          "height": 37,
+          "confidence": 78.115639
+        },
+        {
+          "text": "Зависимость",
+          "left": 407,
+          "top": 39,
+          "width": 250,
+          "height": 31,
+          "confidence": 95.974503
+        },
+        {
+          "text": "y",
+          "left": 671,
+          "top": 47,
+          "width": 20,
+          "height": 31,
+          "confidence": 67.850212
+        },
+        {
+          "text": "OT",
+          "left": 704,
+          "top": 47,
+          "width": 40,
+          "height": 23,
+          "confidence": 57.06321
+        },
+        {
+          "text": "X",
+          "left": 757,
+          "top": 47,
+          "width": 20,
+          "height": 23,
+          "confidence": 57.06321
+        }
+      ],
+      "method": "tesseract",
+      "version": "tesseract v5.4.0.20240606",
+      "languages": [
+        "rus",
+        "eng"
+      ],
+      "parameters": {
+        "preprocess": "grayscale",
+        "scale": 1.5,
+        "timeout_seconds": 30,
+        "max_image_bytes": 20000000
+      },
+      "duration_seconds": 0.1676967996172607,
+      "confidence": 71.2133548,
+      "provenance": {
+        "source_id": "dbaa4b19820cb50d1be2",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/configs/results/multimodal_acceptance/extracted/artifacts/492ff59ad31a62c4c533/492ff59ad31a62c4c533-page1-image0.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\dbaa4b19820cb50d1be2\\dbaa4b19820cb50d1be2-normalized.png",
+        "sha256": "8dc69ee2d5dd7d2ab02cf960e8e0b079818dc585ed98082c3a0ffa4bc93c457c",
+        "size_bytes": 18634,
+        "artifact_type": "normalized_image",
+        "parent_id": "dbaa4b19820cb50d1be2",
+        "root_id": "492ff59ad31a62c4c533",
+        "start_time_seconds": null,
+        "end_time_seconds": null
+      },
+      "warnings": [],
+      "errors": [],
+      "cache_status": "hit"
+    },
+    {
+      "operation_id": "3fcf677e71784fff8da2ae068163f774",
+      "material_id": "ed6f7f60aacad50be503",
+      "source_id": "31ab907703cd97f4ea85",
+      "artifact_id": "20cea047f4497871c5c5",
+      "root_id": "c7d11ec7129b8f214880",
+      "parent_id": "c7d11ec7129b8f214880",
+      "status": "success",
+      "text": "Признаки\nx\nМодель\nf(x)\nПрогноз\nу",
+      "blocks": [
+        {
+          "text": "Признаки",
+          "left": 92,
+          "top": 283,
+          "width": 162,
+          "height": 35,
+          "confidence": 93.090439
+        },
+        {
+          "text": "x",
+          "left": 267,
+          "top": 290,
+          "width": 18,
+          "height": 20,
+          "confidence": 93.375908
+        },
+        {
+          "text": "Модель",
+          "left": 502,
+          "top": 283,
+          "width": 133,
+          "height": 33,
+          "confidence": 92.467514
+        },
+        {
+          "text": "f(x)",
+          "left": 646,
+          "top": 283,
+          "width": 53,
+          "height": 35,
+          "confidence": 95.740135
+        },
+        {
+          "text": "Прогноз",
+          "left": 927,
+          "top": 283,
+          "width": 139,
+          "height": 35,
+          "confidence": 95.747665
+        },
+        {
+          "text": "у",
+          "left": 1078,
+          "top": 290,
+          "width": 17,
+          "height": 28,
+          "confidence": 96.705818
+        }
+      ],
+      "method": "tesseract",
+      "version": "tesseract v5.4.0.20240606",
+      "languages": [
+        "rus",
+        "eng"
+      ],
+      "parameters": {
+        "preprocess": "grayscale",
+        "scale": 1.5,
+        "timeout_seconds": 30,
+        "max_image_bytes": 20000000
+      },
+      "duration_seconds": 0.15411740029230714,
+      "confidence": 94.5212465,
+      "provenance": {
+        "source_id": "31ab907703cd97f4ea85",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/configs/results/multimodal_acceptance/extracted/artifacts/492ff59ad31a62c4c533/492ff59ad31a62c4c533-page2-image0.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\31ab907703cd97f4ea85\\31ab907703cd97f4ea85-normalized.png",
+        "sha256": "ede44cdb5c8d21ec61ae2548c613f3bef84daa04e8894d28d6488d44504b6cc5",
+        "size_bytes": 13500,
+        "artifact_type": "normalized_image",
+        "parent_id": "31ab907703cd97f4ea85",
+        "root_id": "492ff59ad31a62c4c533",
+        "start_time_seconds": null,
+        "end_time_seconds": null
+      },
+      "warnings": [],
+      "errors": [],
+      "cache_status": "hit"
+    }
+  ],
+  "asr_results": [],
+  "vision_results": [
+    {
+      "operation_id": "4b6e4f3aff4e987495c2",
+      "material_id": "ed6f7f60aacad50be503",
+      "source_id": "492ff59ad31a62c4c533",
+      "artifact_id": "fa7973300142417bfd89",
+      "root_id": "492ff59ad31a62c4c533",
+      "parent_id": "492ff59ad31a62c4c533",
+      "status": "success",
+      "structural_validation_status": "passed",
+      "quality_status": "not_evaluated",
+      "image_type": "graph",
+      "description": "График зависимости y от x, показывающий линейную тенденцию с положительным наклоном.",
+      "visible_text": [
+        "Зависимость у от х",
+        "y",
+        "10",
+        "8",
+        "6",
+        "4",
+        "2",
+        "x"
+      ],
+      "educational_information": "График демонстрирует прямую зависимость между переменными x и y, где y увеличивается по мере увеличения x.",
+      "key_concepts": [
+        "линейная функция",
+        "график зависимости"
+      ],
+      "limitations": [],
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "prompt_version": "v2/educational-vision",
+      "duration_seconds": 0.07485530013218522,
+      "model_call_count": 0,
+      "usage": {
+        "prompt_eval_count": 1214,
+        "eval_count": 130,
+        "done_reason": "stop",
+        "total_duration_seconds": 32.8176629,
+        "load_duration_seconds": 0.0063213,
+        "prompt_eval_duration_seconds": 23.615345,
+        "eval_duration_seconds": 9.10821,
+        "tokens_per_second": 14.272837363214068,
+        "tokens_per_second_applicable": true
+      },
+      "raw_response": "{\n  \"image_type\": \"graph\",\n  \"description\": \"График зависимости y от x, показывающий линейную тенденцию с положительным наклоном.\",\n  \"visible_text\": [\"Зависимость у от х\", \"y\", \"10\", \"8\", \"6\", \"4\", \"2\", \"x\"],\"educational_information\": \"График демонстрирует прямую зависимость между переменными x и y, где y увеличивается по мере увеличения x.\",\"key_concepts\": [\"линейная функция\", \"график зависимости\"],\n  \"limitations\": []\n}",
+      "provenance": {
+        "page": 1,
+        "xref": 8,
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page1-image0.png",
+        "sha256": "dbaa4b19820cb50d1be23c9dc5d188d5460d6d2aa2f29f6ac90ebf081418d811",
+        "size_bytes": 17964,
+        "artifact_type": "image",
+        "source_id": "492ff59ad31a62c4c533",
+        "parent_id": "492ff59ad31a62c4c533",
+        "root_id": "492ff59ad31a62c4c533",
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "artifact_id": "fa7973300142417bfd89",
+        "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page1-image0.png",
+        "preprocess_version": "pillow-exif-rgb-jpeg-v3"
+      },
+      "warnings": [
+        "ai_cache_miss:cache_not_found"
+      ],
+      "errors": [],
+      "cache_status": "hit"
+    },
+    {
+      "operation_id": "da0afb7b08d73ac7febb",
+      "material_id": "ed6f7f60aacad50be503",
+      "source_id": "492ff59ad31a62c4c533",
+      "artifact_id": "85dea3164a052a56a051",
+      "root_id": "492ff59ad31a62c4c533",
+      "parent_id": "492ff59ad31a62c4c533",
+      "status": "success",
+      "structural_validation_status": "passed",
+      "quality_status": "not_evaluated",
+      "image_type": "illustration",
+      "description": "Схема, изображающая процесс прогнозирования: входные признаки x подаются в модель f(x), которая выдает прогноз y.",
+      "visible_text": [
+        "Признаки x",
+        "Модель f(x)",
+        "Прогноз у"
+      ],
+      "educational_information": "Схема иллюстрирует базовый принцип машинного обучения или статистического прогноза: на основе входных признаков (x) с помощью модели (f(x)) вычисляется прогноз (y).",
+      "key_concepts": [
+        "Признаки x",
+        "Модель f(x)",
+        "Прогноз y"
+      ],
+      "limitations": [],
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "prompt_version": "v2/educational-vision",
+      "duration_seconds": 0.08553070016205311,
+      "model_call_count": 0,
+      "usage": {
+        "prompt_eval_count": 993,
+        "eval_count": 175,
+        "done_reason": "stop",
+        "total_duration_seconds": 12.1606202,
+        "load_duration_seconds": 0.0095228,
+        "prompt_eval_duration_seconds": 0.1433,
+        "eval_duration_seconds": 11.935124,
+        "tokens_per_second": 14.662604259494916,
+        "tokens_per_second_applicable": true
+      },
+      "raw_response": "{\n  \"image_type\": \"illustration\",\n  \"description\": \"Схема, изображающая процесс прогнозирования: входные признаки x подаются в модель f(x), которая выдает прогноз y.\",\n  \"visible_text\": [\n    \"Признаки x\",\n    \"Модель f(x)\",\n    \"Прогноз у\"\n  ],\"educational_information\": \"Схема иллюстрирует базовый принцип машинного обучения или статистического прогноза: на основе входных признаков (x) с помощью модели (f(x)) вычисляется прогноз (y).\",\n  \"key_concepts\": [\n    \"Признаки x\",\n    \"Модель f(x)\",\n    \"Прогноз y\"\n  ],\n  \"limitations\": []\n}",
+      "provenance": {
+        "page": 2,
+        "xref": 14,
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page2-image0.png",
+        "sha256": "31ab907703cd97f4ea854d30ec620ff00725985dc0cf19fdc193b749bc19cff4",
+        "size_bytes": 13980,
+        "artifact_type": "image",
+        "source_id": "492ff59ad31a62c4c533",
+        "parent_id": "492ff59ad31a62c4c533",
+        "root_id": "492ff59ad31a62c4c533",
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "artifact_id": "85dea3164a052a56a051",
+        "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page2-image0.png",
+        "preprocess_version": "pillow-exif-rgb-jpeg-v3"
+      },
+      "warnings": [
+        "ai_cache_miss:cache_not_found"
+      ],
+      "errors": [],
+      "cache_status": "hit"
+    },
+    {
+      "operation_id": "80d2a09bc4f8f691f2da",
+      "material_id": "ed6f7f60aacad50be503",
+      "source_id": "492ff59ad31a62c4c533",
+      "artifact_id": "98326828a3e33e7bb651",
+      "root_id": "492ff59ad31a62c4c533",
+      "parent_id": "492ff59ad31a62c4c533",
+      "status": "success",
+      "structural_validation_status": "passed",
+      "quality_status": "not_evaluated",
+      "image_type": "illustration",
+      "description": "Схема, изображающая последовательность из трех блоков, соединенных стрелками слева направо.",
+      "visible_text": [
+        "Признаки x",
+        "Модель f(x)",
+        "Прогноз y"
+      ],
+      "educational_information": "Схема иллюстрирует процесс прогнозирования: входные признаки (x) подаются в модель (f(x)), которая выдает прогнозируемый результат (y).",
+      "key_concepts": [
+        "прогнозирование",
+        "моделирование",
+        "входные данные",
+        "выходные данные"
+      ],
+      "limitations": [],
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "prompt_version": "v2/educational-vision",
+      "duration_seconds": 0.08502119965851307,
+      "model_call_count": 0,
+      "usage": {
+        "prompt_eval_count": 1344,
+        "eval_count": 154,
+        "done_reason": "stop",
+        "total_duration_seconds": 38.6827173,
+        "load_duration_seconds": 0.0088466,
+        "prompt_eval_duration_seconds": 27.653131,
+        "eval_duration_seconds": 10.923823,
+        "tokens_per_second": 14.097628641547926,
+        "tokens_per_second_applicable": true
+      },
+      "raw_response": "{\n  \"image_type\": \"illustration\",\n  \"description\": \"Схема, изображающая последовательность из трех блоков, соединенных стрелками слева направо.\",\n  \"visible_text\": [\n    \"Признаки x\",\n    \"Модель f(x)\",\n    \"Прогноз y\"\n  ],\"educational_information\": \"Схема иллюстрирует процесс прогнозирования: входные признаки (x) подаются в модель (f(x)), которая выдает прогнозируемый результат (y).\",\"key_concepts\": [\"прогнозирование\", \"моделирование\", \"входные данные\", \"выходные данные\"],\n  \"limitations\": []\n}",
+      "provenance": {
+        "page": 2,
+        "reason": "scan",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page2.png",
+        "sha256": "a9ef63b4af4d5503eb4650eaddd631c0148d392b107cc42b6668771657498a21",
+        "size_bytes": 19929,
+        "artifact_type": "page_render",
+        "source_id": "492ff59ad31a62c4c533",
+        "parent_id": "492ff59ad31a62c4c533",
+        "root_id": "492ff59ad31a62c4c533",
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "artifact_id": "98326828a3e33e7bb651",
+        "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page2.png",
+        "preprocess_version": "pillow-exif-rgb-jpeg-v3"
+      },
+      "warnings": [
+        "ai_cache_miss:cache_not_found"
+      ],
+      "errors": [],
+      "cache_status": "hit"
+    },
+    {
+      "operation_id": "4792c8f2ebaf2c4bc908",
+      "material_id": "ed6f7f60aacad50be503",
+      "source_id": "dbaa4b19820cb50d1be2",
+      "artifact_id": "ac2d8609592e7d05def9",
+      "root_id": "492ff59ad31a62c4c533",
+      "parent_id": "dbaa4b19820cb50d1be2",
+      "status": "success",
+      "structural_validation_status": "passed",
+      "quality_status": "not_evaluated",
+      "image_type": "graph",
+      "description": "График зависимости y от x, показывающий линейную тенденцию с положительным наклоном.",
+      "visible_text": [
+        "Зависимость у от х",
+        "y",
+        "10",
+        "8",
+        "6",
+        "4",
+        "2",
+        "x"
+      ],
+      "educational_information": "График демонстрирует прямую зависимость между переменными x и y, где y увеличивается по мере увеличения x.",
+      "key_concepts": [
+        "линейная функция",
+        "график зависимости"
+      ],
+      "limitations": [],
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "prompt_version": "v2/educational-vision",
+      "duration_seconds": 0.07513240026310086,
+      "model_call_count": 0,
+      "usage": {
+        "prompt_eval_count": 1214,
+        "eval_count": 130,
+        "done_reason": "stop",
+        "total_duration_seconds": 9.7313981,
+        "load_duration_seconds": 0.0086114,
+        "prompt_eval_duration_seconds": 0.139025,
+        "eval_duration_seconds": 9.487431,
+        "tokens_per_second": 13.702339442574074,
+        "tokens_per_second_applicable": true
+      },
+      "raw_response": "{\n  \"image_type\": \"graph\",\n  \"description\": \"График зависимости y от x, показывающий линейную тенденцию с положительным наклоном.\",\n  \"visible_text\": [\"Зависимость у от х\", \"y\", \"10\", \"8\", \"6\", \"4\", \"2\", \"x\"],\"educational_information\": \"График демонстрирует прямую зависимость между переменными x и y, где y увеличивается по мере увеличения x.\",\"key_concepts\": [\"линейная функция\", \"график зависимости\"],\n  \"limitations\": []\n}",
+      "provenance": {
+        "source_id": "dbaa4b19820cb50d1be2",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/configs/results/multimodal_acceptance/extracted/artifacts/492ff59ad31a62c4c533/492ff59ad31a62c4c533-page1-image0.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\dbaa4b19820cb50d1be2\\dbaa4b19820cb50d1be2-normalized.png",
+        "sha256": "8dc69ee2d5dd7d2ab02cf960e8e0b079818dc585ed98082c3a0ffa4bc93c457c",
+        "size_bytes": 18634,
+        "artifact_type": "normalized_image",
+        "parent_id": "dbaa4b19820cb50d1be2",
+        "root_id": "492ff59ad31a62c4c533",
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "artifact_id": "ac2d8609592e7d05def9",
+        "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\dbaa4b19820cb50d1be2\\dbaa4b19820cb50d1be2-normalized.png",
+        "preprocess_version": "pillow-exif-rgb-jpeg-v3"
+      },
+      "warnings": [
+        "ai_cache_miss:cache_not_found"
+      ],
+      "errors": [],
+      "cache_status": "hit"
+    },
+    {
+      "operation_id": "7d87ceefa99679bf7fa0",
+      "material_id": "ed6f7f60aacad50be503",
+      "source_id": "31ab907703cd97f4ea85",
+      "artifact_id": "20cea047f4497871c5c5",
+      "root_id": "492ff59ad31a62c4c533",
+      "parent_id": "31ab907703cd97f4ea85",
+      "status": "success",
+      "structural_validation_status": "passed",
+      "quality_status": "not_evaluated",
+      "image_type": "illustration",
+      "description": "Схема, изображающая процесс прогнозирования: входные признаки x подаются в модель f(x), которая выдает прогноз y.",
+      "visible_text": [
+        "Признаки x",
+        "Модель f(x)",
+        "Прогноз у"
+      ],
+      "educational_information": "Схема иллюстрирует базовый принцип машинного обучения или статистического прогноза: на основе входных признаков (x) с помощью модели (f(x)) вычисляется прогноз (y).",
+      "key_concepts": [
+        "Признаки x",
+        "Модель f(x)",
+        "Прогноз y"
+      ],
+      "limitations": [],
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "prompt_version": "v2/educational-vision",
+      "duration_seconds": 0.07483719987794757,
+      "model_call_count": 0,
+      "usage": {
+        "prompt_eval_count": 993,
+        "eval_count": 175,
+        "done_reason": "stop",
+        "total_duration_seconds": 29.6806607,
+        "load_duration_seconds": 0.0116368,
+        "prompt_eval_duration_seconds": 17.736303,
+        "eval_duration_seconds": 11.852627,
+        "tokens_per_second": 14.764659345139268,
+        "tokens_per_second_applicable": true
+      },
+      "raw_response": "{\n  \"image_type\": \"illustration\",\n  \"description\": \"Схема, изображающая процесс прогнозирования: входные признаки x подаются в модель f(x), которая выдает прогноз y.\",\n  \"visible_text\": [\n    \"Признаки x\",\n    \"Модель f(x)\",\n    \"Прогноз у\"\n  ],\"educational_information\": \"Схема иллюстрирует базовый принцип машинного обучения или статистического прогноза: на основе входных признаков (x) с помощью модели (f(x)) вычисляется прогноз (y).\",\n  \"key_concepts\": [\n    \"Признаки x\",\n    \"Модель f(x)\",\n    \"Прогноз y\"\n  ],\n  \"limitations\": []\n}",
+      "provenance": {
+        "source_id": "31ab907703cd97f4ea85",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/configs/results/multimodal_acceptance/extracted/artifacts/492ff59ad31a62c4c533/492ff59ad31a62c4c533-page2-image0.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\31ab907703cd97f4ea85\\31ab907703cd97f4ea85-normalized.png",
+        "sha256": "ede44cdb5c8d21ec61ae2548c613f3bef84daa04e8894d28d6488d44504b6cc5",
+        "size_bytes": 13500,
+        "artifact_type": "normalized_image",
+        "parent_id": "31ab907703cd97f4ea85",
+        "root_id": "492ff59ad31a62c4c533",
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "artifact_id": "20cea047f4497871c5c5",
+        "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\31ab907703cd97f4ea85\\31ab907703cd97f4ea85-normalized.png",
+        "preprocess_version": "pillow-exif-rgb-jpeg-v3"
+      },
+      "warnings": [
+        "ai_cache_miss:cache_not_found"
+      ],
+      "errors": [],
+      "cache_status": "hit"
+    }
+  ],
+  "subtitles": [],
+  "merged_content": [
+    {
+      "kind": "original_text",
+      "source_id": "492ff59ad31a62c4c533",
+      "location": {
+        "page": 1
+      },
+      "text": "Linear models: features and numeric predictions\nA linear model estimates y from x.\n"
+    },
+    {
+      "kind": "original_text",
+      "source_id": "492ff59ad31a62c4c533",
+      "location": {
+        "page": 2
+      },
+      "text": ""
+    },
+    {
+      "kind": "ocr_text",
+      "source_id": "492ff59ad31a62c4c533",
+      "artifact_id": "fa7973300142417bfd89",
+      "text": "Yo\nЗависимость\ny\nOT\nX",
+      "status": "success",
+      "provenance": {
+        "page": 1,
+        "xref": 8,
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page1-image0.png",
+        "sha256": "dbaa4b19820cb50d1be23c9dc5d188d5460d6d2aa2f29f6ac90ebf081418d811",
+        "size_bytes": 17964,
+        "artifact_type": "image",
+        "source_id": "492ff59ad31a62c4c533",
+        "parent_id": "492ff59ad31a62c4c533",
+        "root_id": "492ff59ad31a62c4c533",
+        "start_time_seconds": null,
+        "end_time_seconds": null
+      }
+    },
+    {
+      "kind": "ocr_text",
+      "source_id": "492ff59ad31a62c4c533",
+      "artifact_id": "85dea3164a052a56a051",
+      "text": "Признаки\nx\nМодель\nf(x)\nПрогноз\nу",
+      "status": "success",
+      "provenance": {
+        "page": 2,
+        "xref": 14,
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page2-image0.png",
+        "sha256": "31ab907703cd97f4ea854d30ec620ff00725985dc0cf19fdc193b749bc19cff4",
+        "size_bytes": 13980,
+        "artifact_type": "image",
+        "source_id": "492ff59ad31a62c4c533",
+        "parent_id": "492ff59ad31a62c4c533",
+        "root_id": "492ff59ad31a62c4c533",
+        "start_time_seconds": null,
+        "end_time_seconds": null
+      }
+    },
+    {
+      "kind": "ocr_text",
+      "source_id": "492ff59ad31a62c4c533",
+      "artifact_id": "98326828a3e33e7bb651",
+      "text": "Признаки\nx\nМодель\nf(x)\nПрогноз\nу",
+      "status": "success",
+      "provenance": {
+        "page": 2,
+        "reason": "scan",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page2.png",
+        "sha256": "a9ef63b4af4d5503eb4650eaddd631c0148d392b107cc42b6668771657498a21",
+        "size_bytes": 19929,
+        "artifact_type": "page_render",
+        "source_id": "492ff59ad31a62c4c533",
+        "parent_id": "492ff59ad31a62c4c533",
+        "root_id": "492ff59ad31a62c4c533",
+        "start_time_seconds": null,
+        "end_time_seconds": null
+      }
+    },
+    {
+      "kind": "ocr_text",
+      "source_id": "dbaa4b19820cb50d1be2",
+      "artifact_id": "ac2d8609592e7d05def9",
+      "text": "Yo\nЗависимость\ny\nOT\nX",
+      "status": "success",
+      "provenance": {
+        "source_id": "dbaa4b19820cb50d1be2",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/configs/results/multimodal_acceptance/extracted/artifacts/492ff59ad31a62c4c533/492ff59ad31a62c4c533-page1-image0.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\dbaa4b19820cb50d1be2\\dbaa4b19820cb50d1be2-normalized.png",
+        "sha256": "8dc69ee2d5dd7d2ab02cf960e8e0b079818dc585ed98082c3a0ffa4bc93c457c",
+        "size_bytes": 18634,
+        "artifact_type": "normalized_image",
+        "parent_id": "dbaa4b19820cb50d1be2",
+        "root_id": "492ff59ad31a62c4c533",
+        "start_time_seconds": null,
+        "end_time_seconds": null
+      }
+    },
+    {
+      "kind": "ocr_text",
+      "source_id": "31ab907703cd97f4ea85",
+      "artifact_id": "20cea047f4497871c5c5",
+      "text": "Признаки\nx\nМодель\nf(x)\nПрогноз\nу",
+      "status": "success",
+      "provenance": {
+        "source_id": "31ab907703cd97f4ea85",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/configs/results/multimodal_acceptance/extracted/artifacts/492ff59ad31a62c4c533/492ff59ad31a62c4c533-page2-image0.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\31ab907703cd97f4ea85\\31ab907703cd97f4ea85-normalized.png",
+        "sha256": "ede44cdb5c8d21ec61ae2548c613f3bef84daa04e8894d28d6488d44504b6cc5",
+        "size_bytes": 13500,
+        "artifact_type": "normalized_image",
+        "parent_id": "31ab907703cd97f4ea85",
+        "root_id": "492ff59ad31a62c4c533",
+        "start_time_seconds": null,
+        "end_time_seconds": null
+      }
+    },
+    {
+      "kind": "vision_description",
+      "source_id": "492ff59ad31a62c4c533",
+      "artifact_id": "fa7973300142417bfd89",
+      "text": "График зависимости y от x, показывающий линейную тенденцию с положительным наклоном.",
+      "time_seconds": null,
+      "provenance": {
+        "page": 1,
+        "xref": 8,
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page1-image0.png",
+        "sha256": "dbaa4b19820cb50d1be23c9dc5d188d5460d6d2aa2f29f6ac90ebf081418d811",
+        "size_bytes": 17964,
+        "artifact_type": "image",
+        "source_id": "492ff59ad31a62c4c533",
+        "parent_id": "492ff59ad31a62c4c533",
+        "root_id": "492ff59ad31a62c4c533",
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "artifact_id": "fa7973300142417bfd89",
+        "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page1-image0.png",
+        "preprocess_version": "pillow-exif-rgb-jpeg-v3"
+      }
+    },
+    {
+      "kind": "vision_description",
+      "source_id": "492ff59ad31a62c4c533",
+      "artifact_id": "85dea3164a052a56a051",
+      "text": "Схема, изображающая процесс прогнозирования: входные признаки x подаются в модель f(x), которая выдает прогноз y.",
+      "time_seconds": null,
+      "provenance": {
+        "page": 2,
+        "xref": 14,
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page2-image0.png",
+        "sha256": "31ab907703cd97f4ea854d30ec620ff00725985dc0cf19fdc193b749bc19cff4",
+        "size_bytes": 13980,
+        "artifact_type": "image",
+        "source_id": "492ff59ad31a62c4c533",
+        "parent_id": "492ff59ad31a62c4c533",
+        "root_id": "492ff59ad31a62c4c533",
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "artifact_id": "85dea3164a052a56a051",
+        "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page2-image0.png",
+        "preprocess_version": "pillow-exif-rgb-jpeg-v3"
+      }
+    },
+    {
+      "kind": "vision_description",
+      "source_id": "492ff59ad31a62c4c533",
+      "artifact_id": "98326828a3e33e7bb651",
+      "text": "Схема, изображающая последовательность из трех блоков, соединенных стрелками слева направо.",
+      "time_seconds": null,
+      "provenance": {
+        "page": 2,
+        "reason": "scan",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page2.png",
+        "sha256": "a9ef63b4af4d5503eb4650eaddd631c0148d392b107cc42b6668771657498a21",
+        "size_bytes": 19929,
+        "artifact_type": "page_render",
+        "source_id": "492ff59ad31a62c4c533",
+        "parent_id": "492ff59ad31a62c4c533",
+        "root_id": "492ff59ad31a62c4c533",
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "artifact_id": "98326828a3e33e7bb651",
+        "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\492ff59ad31a62c4c533\\492ff59ad31a62c4c533-page2.png",
+        "preprocess_version": "pillow-exif-rgb-jpeg-v3"
+      }
+    },
+    {
+      "kind": "vision_description",
+      "source_id": "dbaa4b19820cb50d1be2",
+      "artifact_id": "ac2d8609592e7d05def9",
+      "text": "График зависимости y от x, показывающий линейную тенденцию с положительным наклоном.",
+      "time_seconds": null,
+      "provenance": {
+        "source_id": "dbaa4b19820cb50d1be2",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/configs/results/multimodal_acceptance/extracted/artifacts/492ff59ad31a62c4c533/492ff59ad31a62c4c533-page1-image0.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\dbaa4b19820cb50d1be2\\dbaa4b19820cb50d1be2-normalized.png",
+        "sha256": "8dc69ee2d5dd7d2ab02cf960e8e0b079818dc585ed98082c3a0ffa4bc93c457c",
+        "size_bytes": 18634,
+        "artifact_type": "normalized_image",
+        "parent_id": "dbaa4b19820cb50d1be2",
+        "root_id": "492ff59ad31a62c4c533",
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "artifact_id": "ac2d8609592e7d05def9",
+        "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\dbaa4b19820cb50d1be2\\dbaa4b19820cb50d1be2-normalized.png",
+        "preprocess_version": "pillow-exif-rgb-jpeg-v3"
+      }
+    },
+    {
+      "kind": "vision_description",
+      "source_id": "31ab907703cd97f4ea85",
+      "artifact_id": "20cea047f4497871c5c5",
+      "text": "Схема, изображающая процесс прогнозирования: входные признаки x подаются в модель f(x), которая выдает прогноз y.",
+      "time_seconds": null,
+      "provenance": {
+        "source_id": "31ab907703cd97f4ea85",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/configs/results/multimodal_acceptance/extracted/artifacts/492ff59ad31a62c4c533/492ff59ad31a62c4c533-page2-image0.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\31ab907703cd97f4ea85\\31ab907703cd97f4ea85-normalized.png",
+        "sha256": "ede44cdb5c8d21ec61ae2548c613f3bef84daa04e8894d28d6488d44504b6cc5",
+        "size_bytes": 13500,
+        "artifact_type": "normalized_image",
+        "parent_id": "31ab907703cd97f4ea85",
+        "root_id": "492ff59ad31a62c4c533",
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "artifact_id": "20cea047f4497871c5c5",
+        "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\31ab907703cd97f4ea85\\31ab907703cd97f4ea85-normalized.png",
+        "preprocess_version": "pillow-exif-rgb-jpeg-v3"
+      }
+    }
+  ],
+  "artifact_coverage": {
+    "artifacts_total": 5,
+    "visual_total": 5,
+    "audio_total": 0,
+    "ocr_attempted": 5,
+    "asr_attempted": 0,
+    "vision_attempted": 5,
+    "vision_skipped_frame_limit": 0,
+    "vision_skipped_duplicate": 0,
+    "vision_skipped_budget": 0,
+    "cache_hits": 10,
+    "cache_misses": 0,
+    "ocr_status_counts": {
+      "success": 5
+    },
+    "asr_status_counts": {},
+    "vision_status_counts": {
+      "success": 5
+    },
+    "vision_model_calls": 0,
+    "transcript_overlap_duplicates_removed": 0
+  },
+  "processing_status": "success",
+  "duration_seconds": 0.42199999978765845,
+  "warnings": [
+    "Page 2 has no/insufficient text layer; visual analysis required",
+    "OCR/visual interpretation not run; image requires analysis",
+    "OCR/visual interpretation not run; image requires analysis",
+    "ai_cache_miss:cache_not_found",
+    "ai_cache_miss:cache_not_found",
+    "ai_cache_miss:cache_not_found",
+    "ai_cache_miss:cache_not_found",
+    "ai_cache_miss:cache_not_found"
+  ],
+  "errors": []
+}

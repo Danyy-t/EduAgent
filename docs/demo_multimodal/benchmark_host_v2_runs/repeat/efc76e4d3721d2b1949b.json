@@ -1,0 +1,93 @@
+{
+  "material_id": "efc76e4d3721d2b1949b",
+  "title": "e7fedb63ceba78fdf98b",
+  "source_ids": [
+    "e7fedb63ceba78fdf98b"
+  ],
+  "original_envelope": {
+    "material_id": "efc76e4d3721d2b1949b",
+    "title": "e7fedb63ceba78fdf98b",
+    "grouping_mode": "file",
+    "source_ids": [
+      "e7fedb63ceba78fdf98b"
+    ],
+    "source_files": [
+      {
+        "source_id": "e7fedb63ceba78fdf98b",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/recording_instructions_ru.txt",
+        "sha256": "8da62923922003c9608ac82b6d31b6daea399fc4b7bb7c959cf756f11c821009",
+        "size_bytes": 1280,
+        "filename": "recording_instructions_ru.txt"
+      }
+    ],
+    "text": "Запишите фразу:\n«Машинное обучение — это раздел искусственного интеллекта, который позволяет компьютерам находить закономерности в данных. Обучение с учителем использует размеченные данные. Обучение без учителя позволяет обнаруживать скрытые структуры в данных. Линейная регрессия применяется для прогнозирования числовых значений»\n\nСохраните PCM WAV, mono или stereo, 16 kHz либо выше, в файл:\nC:\\Users\\Asus\\Downloads\\EduAgent\\data\\host_acceptance\\known_russian_speech.wav\n\nПосле записи выполните в PowerShell:\n$env:EDUAGENT_TEST_SPEECH_WAV = (Resolve-Path .\\data\\host_acceptance\\known_russian_speech.wav).Path\nЗатем повторно запустите scripts\\generate_multimodal_fixtures.py. Скрипт скопирует WAV в тестовый набор, посчитает SHA-256 и создаст короткое видео с этой аудиодорожкой. Личная запись в Git не добавляется.\r\n",
+    "blocks": [
+      {
+        "source_id": "e7fedb63ceba78fdf98b",
+        "type": "text",
+        "text": "Запишите фразу:\n«Машинное обучение — это раздел искусственного интеллекта, который позволяет компьютерам находить закономерности в данных. Обучение с учителем использует размеченные данные. Обучение без учителя позволяет обнаруживать скрытые структуры в данных. Линейная регрессия применяется для прогнозирования числовых значений»\n\nСохраните PCM WAV, mono или stereo, 16 kHz либо выше, в файл:\nC:\\Users\\Asus\\Downloads\\EduAgent\\data\\host_acceptance\\known_russian_speech.wav\n\nПосле записи выполните в PowerShell:\n$env:EDUAGENT_TEST_SPEECH_WAV = (Resolve-Path .\\data\\host_acceptance\\known_russian_speech.wav).Path\nЗатем повторно запустите scripts\\generate_multimodal_fixtures.py. Скрипт скопирует WAV в тестовый набор, посчитает SHA-256 и создаст короткое видео с этой аудиодорожкой. Личная запись в Git не добавляется.\r\n"
+      }
+    ],
+    "tables": [],
+    "artifacts": [],
+    "images": [],
+    "video_frames": [],
+    "audio_segments": [],
+    "subtitles": [],
+    "requires_analysis": [],
+    "processing_status": "success",
+    "errors": [],
+    "warnings": [],
+    "provenance": {
+      "uris": [
+        "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/recording_instructions_ru.txt"
+      ],
+      "grouping_explanation": {
+        "rule": "file",
+        "depth": null
+      },
+      "members": [
+        {
+          "source_id": "e7fedb63ceba78fdf98b",
+          "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/recording_instructions_ru.txt",
+          "sha256": "8da62923922003c9608ac82b6d31b6daea399fc4b7bb7c959cf756f11c821009"
+        }
+      ]
+    }
+  },
+  "original_text": "Запишите фразу:\n«Машинное обучение — это раздел искусственного интеллекта, который позволяет компьютерам находить закономерности в данных. Обучение с учителем использует размеченные данные. Обучение без учителя позволяет обнаруживать скрытые структуры в данных. Линейная регрессия применяется для прогнозирования числовых значений»\n\nСохраните PCM WAV, mono или stereo, 16 kHz либо выше, в файл:\nC:\\Users\\Asus\\Downloads\\EduAgent\\data\\host_acceptance\\known_russian_speech.wav\n\nПосле записи выполните в PowerShell:\n$env:EDUAGENT_TEST_SPEECH_WAV = (Resolve-Path .\\data\\host_acceptance\\known_russian_speech.wav).Path\nЗатем повторно запустите scripts\\generate_multimodal_fixtures.py. Скрипт скопирует WAV в тестовый набор, посчитает SHA-256 и создаст короткое видео с этой аудиодорожкой. Личная запись в Git не добавляется.\r\n",
+  "ocr_results": [],
+  "asr_results": [],
+  "vision_results": [],
+  "subtitles": [],
+  "merged_content": [
+    {
+      "kind": "original_text",
+      "source_id": "e7fedb63ceba78fdf98b",
+      "location": {},
+      "text": "Запишите фразу:\n«Машинное обучение — это раздел искусственного интеллекта, который позволяет компьютерам находить закономерности в данных. Обучение с учителем использует размеченные данные. Обучение без учителя позволяет обнаруживать скрытые структуры в данных. Линейная регрессия применяется для прогнозирования числовых значений»\n\nСохраните PCM WAV, mono или stereo, 16 kHz либо выше, в файл:\nC:\\Users\\Asus\\Downloads\\EduAgent\\data\\host_acceptance\\known_russian_speech.wav\n\nПосле записи выполните в PowerShell:\n$env:EDUAGENT_TEST_SPEECH_WAV = (Resolve-Path .\\data\\host_acceptance\\known_russian_speech.wav).Path\nЗатем повторно запустите scripts\\generate_multimodal_fixtures.py. Скрипт скопирует WAV в тестовый набор, посчитает SHA-256 и создаст короткое видео с этой аудиодорожкой. Личная запись в Git не добавляется.\r\n"
+    }
+  ],
+  "artifact_coverage": {
+    "artifacts_total": 0,
+    "visual_total": 0,
+    "audio_total": 0,
+    "ocr_attempted": 0,
+    "asr_attempted": 0,
+    "vision_attempted": 0,
+    "vision_skipped_frame_limit": 0,
+    "vision_skipped_duplicate": 0,
+    "vision_skipped_budget": 0,
+    "cache_hits": 0,
+    "cache_misses": 0,
+    "ocr_status_counts": {},
+    "asr_status_counts": {},
+    "vision_status_counts": {},
+    "vision_model_calls": 0,
+    "transcript_overlap_duplicates_removed": 0
+  },
+  "processing_status": "success",
+  "duration_seconds": 0.0,
+  "warnings": [],
+  "errors": []
+}

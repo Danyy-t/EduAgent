@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import re
 import time
 from pathlib import Path
 
@@ -10,6 +12,13 @@ from eduagent.ai_models import MaterialEnvelope
 from eduagent.config import load_config
 from eduagent.enrichment import MultimodalEnrichmentEngine
 from eduagent.enrichment import merge_overlapping_transcripts
+
+
+def sha256_file(path:Path)->str:
+    digest=hashlib.sha256()
+    with path.open("rb") as stream:
+        while chunk:=stream.read(1024*1024):digest.update(chunk)
+    return digest.hexdigest()
 
 
 def load_envelopes(directory:Path,limit:int|None):
@@ -23,6 +32,12 @@ def load_envelopes(directory:Path,limit:int|None):
 
 def aggregate(records):
     ops=[item for record in records for item in [*record.ocr_results,*record.asr_results,*record.vision_results]]
+    warnings=[];cached_historical_warnings=[]
+    for item in ops:
+        for warning in item.warnings:
+            if item.cache_status=="hit" and warning.startswith("ai_cache_miss:"):
+                cached_historical_warnings.append(warning)
+            else:warnings.append(warning)
     asr=[item for item in ops if hasattr(item,"audio_duration_seconds") and item.status in {"success","low_confidence"}]
     audio_seconds=sum(item.audio_duration_seconds or 0 for item in asr)
     asr_seconds=sum(item.duration_seconds for item in asr)
@@ -33,15 +48,25 @@ def aggregate(records):
                 aggregate=coverage.setdefault(key,{})
                 for status,count in value.items():aggregate[status]=aggregate.get(status,0)+count
             elif isinstance(value,int):coverage[key]=coverage.get(key,0)+value
+    by_modality={}
+    for key,items in (("ocr",[x for record in records for x in record.ocr_results]),
+                      ("asr",[x for record in records for x in record.asr_results]),
+                      ("vision",[x for record in records for x in record.vision_results])):
+        by_modality[key]={"operations":len(items),
+            "statuses":{status:sum(item.status==status for item in items)
+                        for status in sorted({item.status for item in items})},
+            "cache_hits":sum(item.cache_status=="hit" for item in items),
+            "cache_misses":sum(item.cache_status=="miss" for item in items)}
     return {"materials":len(records),"statuses":{name:sum(x.processing_status==name for x in records) for name in ("success","partial","failed")},
         "artifacts_seen":coverage.get("artifacts_total",0),"operations":{"ocr":len([x for x in ops if x.__class__.__name__=="OCRResult"]),
         "asr":len([x for x in ops if x.__class__.__name__=="ASRResult"]),"vision":len([x for x in ops if x.__class__.__name__=="VisionResult"]),
-        "vision_model_calls":coverage.get("vision_model_calls",0),"cache_hits":coverage.get("cache_hits",0),"cache_misses":coverage.get("cache_misses",0)},
+        "vision_model_calls":coverage.get("vision_model_calls",0),"cache_hits":coverage.get("cache_hits",0),"cache_misses":coverage.get("cache_misses",0),
+        "by_modality":by_modality},
         "cache_hits":coverage.get("cache_hits",0),"cache_misses":coverage.get("cache_misses",0),
         "audio_duration_seconds":audio_seconds,"asr_processing_seconds":asr_seconds,
         "asr_real_time_factor":asr_seconds/audio_seconds if audio_seconds>0 else None,
         "coverage":coverage,"errors":[error for item in ops for error in item.errors],
-        "warnings":[warning for item in ops for warning in item.warnings]}
+        "warnings":warnings,"cached_historical_warnings":cached_historical_warnings}
 
 
 def _edit_distance(reference:list[str],hypothesis:list[str])->int:
@@ -69,7 +94,8 @@ def reference_metrics(records):
     if not any(item.status in {"success","no_speech","low_confidence"} for item in transcripts):
         return {"wer":None,"cer":None,"status":"asr_did_not_complete_for_reference_audio"}
     hypothesis=merge_overlapping_transcripts(transcripts)["text"]
-    ref_words=reference.casefold().split();hyp_words=hypothesis.casefold().split()
+    ref_words=re.findall(r"\w+",reference.casefold(),flags=re.UNICODE)
+    hyp_words=re.findall(r"\w+",hypothesis.casefold(),flags=re.UNICODE)
     ref_chars=[char for char in reference.casefold() if char.isalnum()]
     hyp_chars=[char for char in hypothesis.casefold() if char.isalnum()]
     return {"wer":_edit_distance(ref_words,hyp_words)/len(ref_words) if ref_words else None,
@@ -77,13 +103,37 @@ def reference_metrics(records):
         "reference_text":reference,"hypothesis_text":hypothesis,"status":"measured"}
 
 
-def run(config_path:Path,envelopes_dir:Path,output:Path,*,limit:int|None=None,budget_seconds:int|None=None,force:bool=False):
-    cfg=load_config(config_path);envelopes,invalid=load_envelopes(envelopes_dir,limit)
+def run(config_path:Path,envelopes_dir:Path,output:Path,*,limit:int|None=None,budget_seconds:int|None=None,
+        force:bool=False,require_audio:bool=False):
+    cfg=load_config(config_path)
+    # Audio-required runs inspect the complete input directory; a numeric limit
+    # must not accidentally hide the speech envelope due to filename ordering.
+    envelopes,invalid=load_envelopes(envelopes_dir,None if require_audio else limit)
+    audio_types={"audio","audio_segment"}
+    audio_materials=[env for env in envelopes if any(a.artifact_type in audio_types for a in env.artifacts)]
+    if require_audio and not audio_materials:
+        raise ValueError(f"No envelope with audio/audio_segment artifacts found under {envelopes_dir}")
+    if require_audio and not cfg.multimodal.asr.enabled:
+        raise ValueError("--require-audio was set, but multimodal.asr.enabled is false")
+    if require_audio:
+        fixture=Path("tests/fixtures/multimodal/ground_truth.json")
+        ground=json.loads(fixture.read_text(encoding="utf-8-sig"))
+        reference_path=Path(ground.get("audio_file") or "")
+        reference_hash=ground.get("audio_sha256")
+        if not reference_hash or not reference_path.is_file():
+            raise ValueError("Audio-required benchmark needs a real reference WAV recorded/generated and hashed in ground_truth.json")
+        digest=sha256_file(reference_path)
+        if digest.lower()!=reference_hash.lower():
+            raise ValueError("Reference WAV SHA-256 does not match ground_truth.json; regenerate fixtures after recording")
+        if not any(source.sha256 and source.sha256.lower()==reference_hash.lower()
+                   for env in audio_materials for source in env.source_files):
+            raise ValueError("No selected audio material source matches the ground-truth WAV SHA-256; rerun inventory/extract/group/prepare")
     # Enrichment writes per-material JSON files under its output directory. Keep
     # those files separate from the benchmark summary JSON itself.
     run_output_dir=output.with_name(f"{output.stem}_runs")
     result={"benchmark_version":1,"config":str(config_path),"envelopes_dir":str(envelopes_dir),
-        "input_materials":len(envelopes),"invalid_envelopes":invalid,
+        "input_materials":len(envelopes),"audio_materials":len(audio_materials),
+        "invalid_envelopes":invalid,"require_audio":require_audio,
         "run_artifacts_dir":str(run_output_dir),"runs":{},"reference_metrics":{}}
     engine=MultimodalEnrichmentEngine(cfg)
     first_records=[]
@@ -100,6 +150,11 @@ def run(config_path:Path,envelopes_dir:Path,output:Path,*,limit:int|None=None,bu
     first=result["runs"]["first"]["metrics"];repeat=result["runs"]["repeat"]["metrics"]
     result["cache_comparison"]={"first_hits":first["cache_hits"],"repeat_hits":repeat["cache_hits"],
         "first_misses":first["cache_misses"],"repeat_misses":repeat["cache_misses"],
+        "by_modality":{name:{"first_hits":first["operations"]["by_modality"][name]["cache_hits"],
+            "first_misses":first["operations"]["by_modality"][name]["cache_misses"],
+            "repeat_hits":repeat["operations"]["by_modality"][name]["cache_hits"],
+            "repeat_misses":repeat["operations"]["by_modality"][name]["cache_misses"]}
+            for name in ("ocr","asr","vision")},
         "first_model_calls":first["operations"]["vision_model_calls"],
         "repeat_model_calls":repeat["operations"]["vision_model_calls"],
         "elapsed_speedup":(result["runs"]["first"]["elapsed_seconds"]/result["runs"]["repeat"]["elapsed_seconds"]
@@ -118,5 +173,8 @@ if __name__=="__main__":
     parser.add_argument("--limit",type=int)
     parser.add_argument("--budget-seconds",type=int)
     parser.add_argument("--force",action="store_true")
+    parser.add_argument("--require-audio",action="store_true",
+                        help="Fail unless loaded envelopes contain an audio/audio_segment artifact and ASR is enabled")
     args=parser.parse_args()
-    run(args.config,args.envelopes_dir,args.output,limit=args.limit,budget_seconds=args.budget_seconds,force=args.force)
+    run(args.config,args.envelopes_dir,args.output,limit=args.limit,budget_seconds=args.budget_seconds,
+        force=args.force,require_audio=args.require_audio)

@@ -1,0 +1,434 @@
+{
+  "material_id": "2f21c06888352232b796",
+  "title": "64c7ce4e9554c2e67e82",
+  "source_ids": [
+    "64c7ce4e9554c2e67e82"
+  ],
+  "original_envelope": {
+    "material_id": "2f21c06888352232b796",
+    "title": "64c7ce4e9554c2e67e82",
+    "grouping_mode": "file",
+    "source_ids": [
+      "64c7ce4e9554c2e67e82"
+    ],
+    "source_files": [
+      {
+        "source_id": "64c7ce4e9554c2e67e82",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/scanned_lesson.png",
+        "sha256": "b9102d2600135f72b7309bfe2b1cb298c2f0274d12471885b1148ea3ce6ae8d9",
+        "size_bytes": 40233,
+        "filename": "scanned_lesson.png"
+      }
+    ],
+    "text": "",
+    "blocks": [],
+    "tables": [],
+    "artifacts": [
+      {
+        "artifact_id": "959fc6f06203a94df5fd",
+        "artifact_type": "normalized_image",
+        "source_id": "64c7ce4e9554c2e67e82",
+        "parent_id": "64c7ce4e9554c2e67e82",
+        "root_id": "64c7ce4e9554c2e67e82",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\64c7ce4e9554c2e67e82\\64c7ce4e9554c2e67e82-normalized.png",
+        "sha256": "b9102d2600135f72b7309bfe2b1cb298c2f0274d12471885b1148ea3ce6ae8d9",
+        "size_bytes": 40233,
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "requires_analysis": true,
+        "status": "success",
+        "provenance": {
+          "source_id": "64c7ce4e9554c2e67e82",
+          "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/scanned_lesson.png"
+        }
+      }
+    ],
+    "images": [],
+    "video_frames": [],
+    "audio_segments": [],
+    "subtitles": [],
+    "requires_analysis": [
+      "959fc6f06203a94df5fd"
+    ],
+    "processing_status": "success",
+    "errors": [],
+    "warnings": [
+      "OCR/visual interpretation not run; image requires analysis"
+    ],
+    "provenance": {
+      "uris": [
+        "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/scanned_lesson.png"
+      ],
+      "grouping_explanation": {
+        "rule": "file",
+        "depth": null
+      },
+      "members": [
+        {
+          "source_id": "64c7ce4e9554c2e67e82",
+          "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/scanned_lesson.png",
+          "sha256": "b9102d2600135f72b7309bfe2b1cb298c2f0274d12471885b1148ea3ce6ae8d9"
+        }
+      ]
+    }
+  },
+  "original_text": "",
+  "ocr_results": [
+    {
+      "operation_id": "ba6b4bc27abe4ebb94a75e161ad20919",
+      "material_id": "2f21c06888352232b796",
+      "source_id": "64c7ce4e9554c2e67e82",
+      "artifact_id": "959fc6f06203a94df5fd",
+      "root_id": "64c7ce4e9554c2e67e82",
+      "parent_id": "64c7ce4e9554c2e67e82",
+      "status": "success",
+      "text": "ЛИНЕЙНАЯ\nМОДЕЛЬ\nМодель\nпрогнозирует\nзначение\nу\nпо\nвходному\nпризнаку\nх.\nФормула:\ny=axtb\nПример:\nприх\n=\n2,a=3\nub\n=\n1\nполучаему\n=\n7.",
+      "blocks": [
+        {
+          "text": "ЛИНЕЙНАЯ",
+          "left": 111,
+          "top": 111,
+          "width": 353,
+          "height": 59,
+          "confidence": 96.846039
+        },
+        {
+          "text": "МОДЕЛЬ",
+          "left": 491,
+          "top": 121,
+          "width": 265,
+          "height": 59,
+          "confidence": 96.708221
+        },
+        {
+          "text": "Модель",
+          "left": 113,
+          "top": 267,
+          "width": 129,
+          "height": 33,
+          "confidence": 96.347252
+        },
+        {
+          "text": "прогнозирует",
+          "left": 255,
+          "top": 274,
+          "width": 225,
+          "height": 27,
+          "confidence": 96.316505
+        },
+        {
+          "text": "значение",
+          "left": 492,
+          "top": 274,
+          "width": 156,
+          "height": 20,
+          "confidence": 96.787994
+        },
+        {
+          "text": "у",
+          "left": 661,
+          "top": 274,
+          "width": 17,
+          "height": 27,
+          "confidence": 96.536736
+        },
+        {
+          "text": "по",
+          "left": 691,
+          "top": 274,
+          "width": 37,
+          "height": 20,
+          "confidence": 96.536736
+        },
+        {
+          "text": "входному",
+          "left": 742,
+          "top": 274,
+          "width": 161,
+          "height": 27,
+          "confidence": 96.458794
+        },
+        {
+          "text": "признаку",
+          "left": 916,
+          "top": 274,
+          "width": 152,
+          "height": 27,
+          "confidence": 93.306183
+        },
+        {
+          "text": "х.",
+          "left": 1079,
+          "top": 274,
+          "width": 25,
+          "height": 20,
+          "confidence": 91.985741
+        },
+        {
+          "text": "Формула:",
+          "left": 111,
+          "top": 349,
+          "width": 183,
+          "height": 39,
+          "confidence": 96.251465
+        },
+        {
+          "text": "y=axtb",
+          "left": 344,
+          "top": 349,
+          "width": 160,
+          "height": 31,
+          "confidence": 76.358818
+        },
+        {
+          "text": "Пример:",
+          "left": 113,
+          "top": 456,
+          "width": 128,
+          "height": 32,
+          "confidence": 93.281708
+        },
+        {
+          "text": "прих",
+          "left": 254,
+          "top": 463,
+          "width": 53,
+          "height": 25,
+          "confidence": 92.56765
+        },
+        {
+          "text": "=",
+          "left": 347,
+          "top": 464,
+          "width": 16,
+          "height": 10,
+          "confidence": 96.36235
+        },
+        {
+          "text": "2,a=3",
+          "left": 375,
+          "top": 456,
+          "width": 111,
+          "height": 30,
+          "confidence": 84.987801
+        },
+        {
+          "text": "ub",
+          "left": 500,
+          "top": 456,
+          "width": 43,
+          "height": 25,
+          "confidence": 59.067951
+        },
+        {
+          "text": "=",
+          "left": 545,
+          "top": 453,
+          "width": 16,
+          "height": 37,
+          "confidence": 96.395721
+        },
+        {
+          "text": "1",
+          "left": 587,
+          "top": 456,
+          "width": 9,
+          "height": 25,
+          "confidence": 92.971298
+        },
+        {
+          "text": "получаему",
+          "left": 614,
+          "top": 463,
+          "width": 148,
+          "height": 25,
+          "confidence": 92.877975
+        },
+        {
+          "text": "=",
+          "left": 797,
+          "top": 463,
+          "width": 1,
+          "height": 25,
+          "confidence": 95.416092
+        },
+        {
+          "text": "7.",
+          "left": 831,
+          "top": 456,
+          "width": 24,
+          "height": 25,
+          "confidence": 71.175995
+        }
+      ],
+      "method": "tesseract",
+      "version": "tesseract v5.4.0.20240606",
+      "languages": [
+        "rus",
+        "eng"
+      ],
+      "parameters": {
+        "preprocess": "grayscale",
+        "scale": 1.5,
+        "timeout_seconds": 30,
+        "max_image_bytes": 20000000
+      },
+      "duration_seconds": 0.5542175001464784,
+      "confidence": 91.16113750000001,
+      "provenance": {
+        "source_id": "64c7ce4e9554c2e67e82",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/scanned_lesson.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\64c7ce4e9554c2e67e82\\64c7ce4e9554c2e67e82-normalized.png",
+        "sha256": "b9102d2600135f72b7309bfe2b1cb298c2f0274d12471885b1148ea3ce6ae8d9",
+        "size_bytes": 40233,
+        "artifact_type": "normalized_image",
+        "parent_id": "64c7ce4e9554c2e67e82",
+        "root_id": "64c7ce4e9554c2e67e82",
+        "start_time_seconds": null,
+        "end_time_seconds": null
+      },
+      "warnings": [],
+      "errors": [],
+      "cache_status": "hit"
+    }
+  ],
+  "asr_results": [],
+  "vision_results": [
+    {
+      "operation_id": "3b21ac163b59e9196a1c",
+      "material_id": "2f21c06888352232b796",
+      "source_id": "64c7ce4e9554c2e67e82",
+      "artifact_id": "959fc6f06203a94df5fd",
+      "root_id": "64c7ce4e9554c2e67e82",
+      "parent_id": "64c7ce4e9554c2e67e82",
+      "status": "success",
+      "structural_validation_status": "passed",
+      "quality_status": "not_evaluated",
+      "image_type": "scan",
+      "description": "Скан документа с заголовком 'ЛИНЕЙНАЯ МОДЕЛЬ'. Содержит описание модели, формулу y = ax + b и пример расчета.",
+      "visible_text": [
+        "ЛИНЕЙНАЯ МОДЕЛЬ",
+        "Модель прогнозирует значение у по входному признаку х.",
+        "Формула: y = a x + b",
+        "Пример: при x = 2, a = 3 и b = 1 получаем y = 7."
+      ],
+      "educational_information": "Описывает линейную модель прогнозирования. Формула модели: y = ax + b. Пример расчета: при x=2, a=3, b=1, то y=7.",
+      "key_concepts": [
+        "линейная модель",
+        "прогнозирование",
+        "формула y=ax+b"
+      ],
+      "limitations": [],
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "prompt_version": "v2/educational-vision",
+      "duration_seconds": 0.1304039997048676,
+      "model_call_count": 0,
+      "usage": {
+        "prompt_eval_count": 1565,
+        "eval_count": 210,
+        "done_reason": "stop",
+        "total_duration_seconds": 43.579499,
+        "load_duration_seconds": 0.0116424,
+        "prompt_eval_duration_seconds": 28.606609,
+        "eval_duration_seconds": 14.827233,
+        "tokens_per_second": 14.163128076560206,
+        "tokens_per_second_applicable": true
+      },
+      "raw_response": "{\n  \"image_type\": \"scan\",\n  \"description\": \"Скан документа с заголовком 'ЛИНЕЙНАЯ МОДЕЛЬ'. Содержит описание модели, формулу y = ax + b и пример расчета.\",\n  \"visible_text\": [\n    \"ЛИНЕЙНАЯ МОДЕЛЬ\",\n    \"Модель прогнозирует значение у по входному признаку х.\",\n    \"Формула: y = a x + b\",\n    \"Пример: при x = 2, a = 3 и b = 1 получаем y = 7.\"\n  ],\"educational_information\": \"Описывает линейную модель прогнозирования. Формула модели: y = ax + b. Пример расчета: при x=2, a=3, b=1, то y=7.\",\"key_concepts\": [\"линейная модель\", \"прогнозирование\", \"формула y=ax+b\"],\n  \"limitations\": []}",
+      "provenance": {
+        "source_id": "64c7ce4e9554c2e67e82",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/scanned_lesson.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\64c7ce4e9554c2e67e82\\64c7ce4e9554c2e67e82-normalized.png",
+        "sha256": "b9102d2600135f72b7309bfe2b1cb298c2f0274d12471885b1148ea3ce6ae8d9",
+        "size_bytes": 40233,
+        "artifact_type": "normalized_image",
+        "parent_id": "64c7ce4e9554c2e67e82",
+        "root_id": "64c7ce4e9554c2e67e82",
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "artifact_id": "959fc6f06203a94df5fd",
+        "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\64c7ce4e9554c2e67e82\\64c7ce4e9554c2e67e82-normalized.png",
+        "preprocess_version": "pillow-exif-rgb-jpeg-v3"
+      },
+      "warnings": [
+        "ai_cache_miss:cache_not_found"
+      ],
+      "errors": [],
+      "cache_status": "hit"
+    }
+  ],
+  "subtitles": [],
+  "merged_content": [
+    {
+      "kind": "ocr_text",
+      "source_id": "64c7ce4e9554c2e67e82",
+      "artifact_id": "959fc6f06203a94df5fd",
+      "text": "ЛИНЕЙНАЯ\nМОДЕЛЬ\nМодель\nпрогнозирует\nзначение\nу\nпо\nвходному\nпризнаку\nх.\nФормула:\ny=axtb\nПример:\nприх\n=\n2,a=3\nub\n=\n1\nполучаему\n=\n7.",
+      "status": "success",
+      "provenance": {
+        "source_id": "64c7ce4e9554c2e67e82",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/scanned_lesson.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\64c7ce4e9554c2e67e82\\64c7ce4e9554c2e67e82-normalized.png",
+        "sha256": "b9102d2600135f72b7309bfe2b1cb298c2f0274d12471885b1148ea3ce6ae8d9",
+        "size_bytes": 40233,
+        "artifact_type": "normalized_image",
+        "parent_id": "64c7ce4e9554c2e67e82",
+        "root_id": "64c7ce4e9554c2e67e82",
+        "start_time_seconds": null,
+        "end_time_seconds": null
+      }
+    },
+    {
+      "kind": "vision_description",
+      "source_id": "64c7ce4e9554c2e67e82",
+      "artifact_id": "959fc6f06203a94df5fd",
+      "text": "Скан документа с заголовком 'ЛИНЕЙНАЯ МОДЕЛЬ'. Содержит описание модели, формулу y = ax + b и пример расчета.",
+      "time_seconds": null,
+      "provenance": {
+        "source_id": "64c7ce4e9554c2e67e82",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/scanned_lesson.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\64c7ce4e9554c2e67e82\\64c7ce4e9554c2e67e82-normalized.png",
+        "sha256": "b9102d2600135f72b7309bfe2b1cb298c2f0274d12471885b1148ea3ce6ae8d9",
+        "size_bytes": 40233,
+        "artifact_type": "normalized_image",
+        "parent_id": "64c7ce4e9554c2e67e82",
+        "root_id": "64c7ce4e9554c2e67e82",
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "artifact_id": "959fc6f06203a94df5fd",
+        "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\64c7ce4e9554c2e67e82\\64c7ce4e9554c2e67e82-normalized.png",
+        "preprocess_version": "pillow-exif-rgb-jpeg-v3"
+      }
+    }
+  ],
+  "artifact_coverage": {
+    "artifacts_total": 1,
+    "visual_total": 1,
+    "audio_total": 0,
+    "ocr_attempted": 1,
+    "asr_attempted": 0,
+    "vision_attempted": 1,
+    "vision_skipped_frame_limit": 0,
+    "vision_skipped_duplicate": 0,
+    "vision_skipped_budget": 0,
+    "cache_hits": 2,
+    "cache_misses": 0,
+    "ocr_status_counts": {
+      "success": 1
+    },
+    "asr_status_counts": {},
+    "vision_status_counts": {
+      "success": 1
+    },
+    "vision_model_calls": 0,
+    "transcript_overlap_duplicates_removed": 0
+  },
+  "processing_status": "success",
+  "duration_seconds": 0.125,
+  "warnings": [
+    "OCR/visual interpretation not run; image requires analysis",
+    "ai_cache_miss:cache_not_found"
+  ],
+  "errors": []
+}

@@ -1,62 +1,58 @@
 # EduAgent — состояние разработки
 
-Обновлено: 2026-12-11. **Принятый этап: v0.3.1 Local AI Integration. Текущий этап: v0.3.2 Multimodal Understanding, реализация готова к проверке на целевом Windows host.**
+Обновлено: 2026-12-11. **v0.3.1 принят. v0.3.2 ожидает повторной host-приёмки ASR после установки совместимой PyAV. v0.3.3 не начат.**
 
-## Актуальное состояние
+## Текущее состояние v0.3.2
 
-### v0.3.1 Local AI Integration — принято пользователем
+- OCR, Vision и их cache подтверждены пользователем в офлайн-проверке.
+- Подготовлена запись `data/host_acceptance/known_russian_speech.wav`: PCM S16, mono, 16 kHz, 19.27 с, 616,782 байта. Она локальная, не включается в Git.
+- Причина обоих ASR failures установлена: Faster Whisper 1.2.1 вызывает `av.open(..., metadata_errors=...)`, а установленный PyAV 19.0.2 больше не принимает этот параметр. Это совпадает с [issue #1589 Faster Whisper](https://github.com/SYSTRAN/faster-whisper/issues/1589); описанный там workaround — `av < 19`.
+- В `pyproject.toml` для extra `asr` задано `av>=11,<19`; `uv.lock` обновлён до PyAV 18.1.1 для поддерживаемого Python, сохраняя остальные разрешённые версии. `uv lock --check --offline` успешно проверил lock: 58 пакетов.
+- ASR doctor теперь отвергает несовместимую версию PyAV до запуска модели и сообщает версию PyAV, Faster Whisper и причину. Версия PyAV включена в ключ ASR cache.
+- Добавлен `scripts/validate_asr.py`: режим `decode` проверяет реальный путь декодирования Faster Whisper без загрузки модели; режим `transcribe` сохраняет реальные сегменты/таймкоды, транскрипцию, длительность, время, RTF, provenance, ошибки и WER/CER при совпадении аудио с эталоном.
+- Benchmark теперь отделяет сохранённые в cache предупреждения `ai_cache_miss:*` от предупреждений текущего вызова: они попадают в `cached_historical_warnings`, не выдаются за новую ошибку или новый miss.
 
-- Пользовательский офлайн-прогон: 61 passed, 0 failed, 0 skipped, 5 предупреждений SWIG/PyMuPDF, 5.16 с.
-- Ollama 0.40.21 и `qwen3.5:4b` проверены пользователем: русскоязычный текстовый запрос, структурированный JSON, локальный Vision, cache hit без повторного вызова и корректный partial на лимите генерации.
-- Пользовательский benchmark v2: 46.484 с. Фактический результат [benchmark_v2.json](demo_local_ai/benchmark_v2.json), SHA-256 `4C93F042C54F211639836E732D0A1091AA804DFED2A8314033FD8F3B928E6333`. Этот принятый результат сохранён без изменений.
+## Последние проверки в рабочей среде
 
-### v0.3.2 Multimodal Understanding — реализовано, host inference не подтверждён
+- Полный pytest после изменений: **73 passed, 0 failed, 4 skipped, 5 SWIG/PyMuPDF warnings за 9.93 с**. Три media-теста и тест PPTX-видео пропущены, поскольку FFmpeg недоступен в sandbox. Все 75 прежних проверок сохранены; добавлены проверки совместимости PyAV и отсутствия фиктивных WER/CER при неуспешном ASR.
+- Регрессионные тесты проверяют, что `av 19.0.2` даёт статус `incompatible_dependency`, совместимая версия допускается, а смена PyAV инвалидирует ASR cache.
+- Проверка реального `configs/local.yaml` через ASR doctor сообщает: Faster Whisper 1.2.1 и локальная модель обнаружены, но ASR unavailable из-за PyAV 19.0.2. Реальный smoke вызов записан в [asr_decode_current.json](demo_multimodal/asr_decode_current.json); декодирование не запускалось поверх несовместимой библиотеки.
+- `uv sync --offline` не смог установить `av==18.1.1`: нужного Windows wheel нет в локальном uv cache, а сеть sandbox заблокирована. Python, модель Whisper и другие зависимости не переустанавливались; в `.venv` по-прежнему установлен PyAV 19.0.2.
 
-- Добавлены типизированные результаты OCR, ASR, Vision и EnrichedMaterial; обогащение сохраняет исходный envelope и происхождение source/root/parent/artifact, страницу, frame и временные отметки.
-- Добавлен Tesseract адаптер: локальный executable, проверка `rus`/`eng` traineddata, TSV-блоки и координаты, confidence, Pillow preprocessing, размер/таймаут, атомарное кэширование.
-- Добавлен Faster Whisper адаптер: только CPU/int8, исключительно локальный каталог модели, `local_files_only=True`, проверка `config.json` и `model.bin`, временные метки слов, overlap merge, worker timeout/terminate; автоматической загрузки модели нет.
-- Vision использует локальный Ollama provider, существующий структурированный JSON контракт и AI cache; исходники не перезаписываются. Проверяется хеш, формат, размеры и лимиты кадров/объектов. Кэшируемая операция сохраняет provenance.
-- Оркестратор применяет общий бюджет, различает unavailable/skipped/empty/low_quality и partial, продолжает обработку материалов после единичных ошибок.
-- Добавлены локальный генератор воспроизводимых image/PDF/DOCX/video fixtures, benchmark OCR/ASR/Vision, русская инструкция записи речи и integration-contract тесты.
-- Benchmark скрипт пишет summary JSON отдельно от каталогов first/repeat; smoke-запуск обнаружил и исправил прежнюю коллизию пути summary с артефактами прогонов.
+## Зафиксированный host benchmark v1
 
-## Проверки текущего рабочего окружения
+Не перезаписывать [benchmark_host.json](demo_multimodal/benchmark_host.json) и каталог [benchmark_host_runs](demo_multimodal/benchmark_host_runs): это исторический фактический результат пользователя.
 
-- Python 3.12.10, существующий `.venv`; `compileall` прошёл.
-- Полный pytest после реализации: **73 passed, 0 failed, 0 skipped, 5 предупреждений SWIG/PyMuPDF за 7.18 с.**
-- CLI `config validate`, `doctor`, `enrich --help`, benchmark `--help` и генератор fixtures запускаются. `doctor` обнаруживает Python и конфигурацию; Tesseract отсутствует, Faster Whisper ASR выключен, оба компонента диагностируются как необязательные.
-- Реальный sandbox benchmark на одном envelope завершился за 0.367 с в первом и 0.096 с в повторном прогоне; материал partial. Пять OCR операций получили `unavailable` (Tesseract не найден), пять Vision операций `failed` (Ollama loopback заблокирован, capabilities не подтверждены), ASR не запускался. Cache hit/miss = 0/0, model calls = 0. WER/CER недоступны: тестовый speech WAV не создан. Это не benchmark модели и не подтверждение OCR/ASR/Vision inference. JSON: [codex_environment_run.json](demo_multimodal/codex_environment_run.json); операции сохранены в соседней папке `_runs`.
-- Локальная Ollama в sandbox недоступна (`WinError 10013`); повторный v0.3.2 Vision smoke на реальной модели не выполнен. Ранее подтверждённые v0.3.1 результаты остаются в сохранённом benchmark выше.
-- Tesseract, Faster Whisper пакет и Whisper веса не устанавливались. Генератор не нашёл доступный русскоязычный Windows SAPI голос, поэтому видео fixture без звука и не годится для проверки распознавания речи.
-- Попытка обновить `uv.lock` не удалась из-за отсутствующих offline package index metadata и заблокированной сети PyPI. После добавления optional `asr` extra lock нужно пересоздать на host с доступом к индексу.
+| Показатель | Первый проход | Повторный проход |
+|---|---:|---:|
+| Время | 293.13655 с | 3.81565 с |
+| Материалы / статус | 11; 9 success, 2 partial, 0 failed | 11; 9 success, 2 partial, 0 failed |
+| OCR | 15 success | 15 cache hits |
+| Vision | 15 success; 10 вызовов модели | 15 cache hits; 0 вызовов модели |
+| ASR | 2 failed | 2 failed |
+| Cache hits / misses | 10 / 20 | 30 / 0 |
+| WER / CER / RTF | не измерены | не измерены |
 
-## Команды целевого Windows host
+Пользователь подтвердил, что оба запуска выполнялись без внешнего интернета. Повторный проход ускорился в 76.82 раза. Причина ASR failures — несовместимый PyAV, а не аудиозапись. Предупреждения cache miss из старых vision-результатов сохраняются как история; обновлённый benchmark классифицирует их отдельно.
 
-```powershell
-$env:OLLAMA_NO_CLOUD = "1"
-$env:EDUAGENT_FFMPEG = (Get-Command ffmpeg).Source
-$env:EDUAGENT_FFPROBE = (Get-Command ffprobe).Source
-.\.venv\Scripts\python.exe -m pytest -v --basetemp .pytest-tmp
-.\.venv\Scripts\eduagent.exe config validate --config configs\local.yaml
-.\.venv\Scripts\eduagent.exe doctor --config configs\local.yaml
-.\.venv\Scripts\eduagent.exe ai doctor --config configs\local.yaml --test-request
-.\.venv\Scripts\python.exe scripts\generate_multimodal_fixtures.py
-.\.venv\Scripts\python.exe scripts\benchmark_multimodal.py --config configs\local.yaml --envelopes-dir docs\demo_ai_foundation\material_envelopes --output docs\demo_multimodal\benchmark_host.json --limit 4 --budget-seconds 5400
-.\.venv\Scripts\eduagent.exe enrich --config configs\local.yaml --envelopes-dir docs\demo_ai_foundation\material_envelopes --output docs\demo_multimodal\enriched_host
-```
+## Следующий шаг приёмки
 
-Для реального OCR установить Tesseract 5 с `rus` и `eng` traineddata. Для ASR сначала `uv lock`, затем `uv sync --extra documents --extra local-ai --extra asr --extra test`; предварительно сохранить multilingual модель `Systran/faster-whisper-base` в `models/faster-whisper-base`, включить `multimodal.asr.enabled: true`, проверить наличие `config.json`, `model.bin` и `tokenizer.json`. Задать SHA-совместимый локальный speech reference для WER/CER. Не использовать тишину как ASR подтверждение.
+1. До отключения сети установить lock-зависимость и получить локальный wheel PyAV 18.1.1 (`uv sync --extra documents --extra local-ai --extra asr --extra test`). После этого отключить интернет.
+2. Офлайн проверить версии и выполнить `scripts/validate_asr.py --mode decode`, затем `--mode transcribe` для WAV. Убедиться, что есть русская транскрипция, таймкоды, длительность, processing time, RTF и provenance.
+3. Перегенерировать мультимодальные fixtures из этой WAV и выполнить inventory → extract → group → prepare.
+4. Запустить benchmark в новый файл [benchmark_host_v2.json](demo_multimodal/benchmark_host_v2.json). Проверить ASR для WAV и embedded-video audio, WER/CER по эталону, ASR cache hit на повторе и отсутствие повторных Vision model calls.
+5. Сохранить реальные выходы и выполнить полный pytest на host. Не заявлять нулевой WER; не переходить к v0.3.3 до приёмки.
 
-## Ограничения и критерий перехода
+Точные команды находятся в [README.md](../README.md). Live ASR, host cache повтор и обновлённый интеграционный benchmark пока не выполнены в данной среде.
 
-v0.3.2 проходит модульные и mock/contract проверки, но реальный host OCR, ASR, обновлённый Vision запрос и полный benchmark ещё должны быть проверены пользователем. Не считать текущий этап принятым до реального host результата для установленных компонентов. Следующий этап v0.3.3 не начат.
+## Состояние этапов
+
+- v0.3.1 Local AI Integration — принят пользователем.
+- v0.3.2 Multimodal Understanding — OCR/Vision host-run подтверждён; ASR ждёт установки совместимого PyAV и повторного offline-run.
+- v0.3.3 и далее — не начаты.
 
 ## История
 
-- v0.3.1 принят; результаты Ollama хранятся в `docs/demo_local_ai/benchmark_v2.json`.
-- v0.2.7 принят; 40 тестов, рекурсивный кэш и mixed_dataset подтверждены пользователем.
-- v0.2.3 принят; пользователь подтвердил видео 8 с, 9 кадров, 2 аудиосегмента; pytest 27 passed.
-- v0.1.1 принят; 9 тестов, CLI и uv.lock.
-
-
-
+- v0.2.7 Extraction Stabilization — принят пользователем: 40 тестов, mixed_dataset и рекурсивный cache.
+- v0.2.3 Audio & Video — принят пользователем: 27 тестов.
+- v0.1.1 Core Validation — принят пользователем: 9 тестов и CLI.

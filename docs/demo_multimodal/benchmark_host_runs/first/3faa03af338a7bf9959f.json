@@ -1,0 +1,444 @@
+{
+  "material_id": "3faa03af338a7bf9959f",
+  "title": "3c5436c1c334e8b6c2d4",
+  "source_ids": [
+    "3c5436c1c334e8b6c2d4"
+  ],
+  "original_envelope": {
+    "material_id": "3faa03af338a7bf9959f",
+    "title": "3c5436c1c334e8b6c2d4",
+    "grouping_mode": "file",
+    "source_ids": [
+      "3c5436c1c334e8b6c2d4"
+    ],
+    "source_files": [
+      {
+        "source_id": "3c5436c1c334e8b6c2d4",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/bilingual_text.png",
+        "sha256": "c387696d8a0047c413eca1890e6b811bf4c50b8bd2848764ac4d9b14efc84662",
+        "size_bytes": 30626,
+        "filename": "bilingual_text.png"
+      }
+    ],
+    "text": "",
+    "blocks": [],
+    "tables": [],
+    "artifacts": [
+      {
+        "artifact_id": "0561694f7a667d4e4456",
+        "artifact_type": "normalized_image",
+        "source_id": "3c5436c1c334e8b6c2d4",
+        "parent_id": "3c5436c1c334e8b6c2d4",
+        "root_id": "3c5436c1c334e8b6c2d4",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\3c5436c1c334e8b6c2d4\\3c5436c1c334e8b6c2d4-normalized.png",
+        "sha256": "c387696d8a0047c413eca1890e6b811bf4c50b8bd2848764ac4d9b14efc84662",
+        "size_bytes": 30626,
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "requires_analysis": true,
+        "status": "success",
+        "provenance": {
+          "source_id": "3c5436c1c334e8b6c2d4",
+          "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/bilingual_text.png"
+        }
+      }
+    ],
+    "images": [],
+    "video_frames": [],
+    "audio_segments": [],
+    "subtitles": [],
+    "requires_analysis": [
+      "0561694f7a667d4e4456"
+    ],
+    "processing_status": "success",
+    "errors": [],
+    "warnings": [
+      "OCR/visual interpretation not run; image requires analysis"
+    ],
+    "provenance": {
+      "uris": [
+        "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/bilingual_text.png"
+      ],
+      "grouping_explanation": {
+        "rule": "file",
+        "depth": null
+      },
+      "members": [
+        {
+          "source_id": "3c5436c1c334e8b6c2d4",
+          "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/bilingual_text.png",
+          "sha256": "c387696d8a0047c413eca1890e6b811bf4c50b8bd2848764ac4d9b14efc84662"
+        }
+      ]
+    }
+  },
+  "original_text": "",
+  "ocr_results": [
+    {
+      "operation_id": "5f8da5ad9f944716abd2d9d04f0a34fe",
+      "material_id": "3faa03af338a7bf9959f",
+      "source_id": "3c5436c1c334e8b6c2d4",
+      "artifact_id": "0561694f7a667d4e4456",
+      "root_id": "3c5436c1c334e8b6c2d4",
+      "parent_id": "3c5436c1c334e8b6c2d4",
+      "status": "success",
+      "text": "Учебный\nматериал\n/\nStudy\nmaterial\nМашинное\nобучение\n—\nэго\nраздел\nискусственного\nинтеллекта,\nKOT\nA\nlinear\nmodel\nmaps\nfeatures\nto\na\nnumeric\noutput.",
+      "blocks": [
+        {
+          "text": "Учебный",
+          "left": 51,
+          "top": 58,
+          "width": 185,
+          "height": 34,
+          "confidence": 96.873444
+        },
+        {
+          "text": "материал",
+          "left": 255,
+          "top": 68,
+          "width": 200,
+          "height": 33,
+          "confidence": 92.769501
+        },
+        {
+          "text": "/",
+          "left": 470,
+          "top": 59,
+          "width": 13,
+          "height": 33,
+          "confidence": 91.319267
+        },
+        {
+          "text": "Study",
+          "left": 498,
+          "top": 59,
+          "width": 115,
+          "height": 43,
+          "confidence": 95.979401
+        },
+        {
+          "text": "material",
+          "left": 629,
+          "top": 59,
+          "width": 159,
+          "height": 33,
+          "confidence": 96.565147
+        },
+        {
+          "text": "Машинное",
+          "left": 58,
+          "top": 157,
+          "width": 180,
+          "height": 27,
+          "confidence": 96.793816
+        },
+        {
+          "text": "обучение",
+          "left": 251,
+          "top": 156,
+          "width": 158,
+          "height": 35,
+          "confidence": 96.767159
+        },
+        {
+          "text": "—",
+          "left": 421,
+          "top": 173,
+          "width": 37,
+          "height": 3,
+          "confidence": 85.310471
+        },
+        {
+          "text": "эго",
+          "left": 469,
+          "top": 164,
+          "width": 53,
+          "height": 20,
+          "confidence": 68.834145
+        },
+        {
+          "text": "раздел",
+          "left": 536,
+          "top": 164,
+          "width": 114,
+          "height": 27,
+          "confidence": 95.885414
+        },
+        {
+          "text": "искусственного",
+          "left": 665,
+          "top": 164,
+          "width": 259,
+          "height": 27,
+          "confidence": 95.885414
+        },
+        {
+          "text": "интеллекта,",
+          "left": 938,
+          "top": 164,
+          "width": 199,
+          "height": 25,
+          "confidence": 96.270515
+        },
+        {
+          "text": "KOT",
+          "left": 1153,
+          "top": 164,
+          "width": 47,
+          "height": 20,
+          "confidence": 96.359795
+        },
+        {
+          "text": "A",
+          "left": 55,
+          "top": 237,
+          "width": 24,
+          "height": 27,
+          "confidence": 95.626541
+        },
+        {
+          "text": "linear",
+          "left": 90,
+          "top": 237,
+          "width": 89,
+          "height": 27,
+          "confidence": 95.626541
+        },
+        {
+          "text": "model",
+          "left": 191,
+          "top": 237,
+          "width": 95,
+          "height": 27,
+          "confidence": 96.247948
+        },
+        {
+          "text": "maps",
+          "left": 302,
+          "top": 244,
+          "width": 87,
+          "height": 27,
+          "confidence": 96.650902
+        },
+        {
+          "text": "features",
+          "left": 401,
+          "top": 237,
+          "width": 132,
+          "height": 27,
+          "confidence": 96.819702
+        },
+        {
+          "text": "to",
+          "left": 545,
+          "top": 238,
+          "width": 29,
+          "height": 26,
+          "confidence": 96.319344
+        },
+        {
+          "text": "a",
+          "left": 596,
+          "top": 244,
+          "width": 9,
+          "height": 20,
+          "confidence": 96.789062
+        },
+        {
+          "text": "numeric",
+          "left": 619,
+          "top": 237,
+          "width": 129,
+          "height": 27,
+          "confidence": 96.352005
+        },
+        {
+          "text": "output.",
+          "left": 759,
+          "top": 238,
+          "width": 109,
+          "height": 33,
+          "confidence": 94.479576
+        }
+      ],
+      "method": "tesseract",
+      "version": "tesseract v5.4.0.20240606",
+      "languages": [
+        "rus",
+        "eng"
+      ],
+      "parameters": {
+        "preprocess": "grayscale",
+        "scale": 1.5,
+        "timeout_seconds": 30,
+        "max_image_bytes": 20000000
+      },
+      "duration_seconds": 0.2819495997391641,
+      "confidence": 94.11477772727272,
+      "provenance": {
+        "source_id": "3c5436c1c334e8b6c2d4",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/bilingual_text.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\3c5436c1c334e8b6c2d4\\3c5436c1c334e8b6c2d4-normalized.png",
+        "sha256": "c387696d8a0047c413eca1890e6b811bf4c50b8bd2848764ac4d9b14efc84662",
+        "size_bytes": 30626,
+        "artifact_type": "normalized_image",
+        "parent_id": "3c5436c1c334e8b6c2d4",
+        "root_id": "3c5436c1c334e8b6c2d4",
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "dimensions": [
+          1200,
+          650
+        ]
+      },
+      "warnings": [],
+      "errors": [],
+      "cache_status": "miss"
+    }
+  ],
+  "asr_results": [],
+  "vision_results": [
+    {
+      "operation_id": "e0161e56f25c87a80137",
+      "material_id": "3faa03af338a7bf9959f",
+      "source_id": "3c5436c1c334e8b6c2d4",
+      "artifact_id": "0561694f7a667d4e4456",
+      "root_id": "3c5436c1c334e8b6c2d4",
+      "parent_id": "3c5436c1c334e8b6c2d4",
+      "status": "success",
+      "structural_validation_status": "passed",
+      "quality_status": "not_evaluated",
+      "image_type": "scan",
+      "description": "Скан страницы с текстом на русском и английском языках.",
+      "visible_text": [
+        "Учебный материал / Study material",
+        "Машинное обучение — это раздел искусственного интеллекта, кот",
+        "A linear model maps features to a numeric output."
+      ],
+      "educational_information": "Текст содержит определение машинного обучения как раздела искусственного интеллекта и упоминает линейную модель для отображения признаков на числовой выход.",
+      "key_concepts": [
+        "Машинное обучение",
+        "Искусственный интеллект",
+        "Линейная модель"
+      ],
+      "limitations": [
+        "Текст на русском языке обрывается на слове 'кот' (вероятно, 'которое'), что делает предложение неполным.",
+        "В английском тексте нет видимых ошибок, но он не связан с предыдущим русским предложением."
+      ],
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "prompt_version": "v2/educational-vision",
+      "duration_seconds": 35.0157353002578,
+      "model_call_count": 1,
+      "usage": {
+        "prompt_eval_count": 1073,
+        "eval_count": 231,
+        "done_reason": "stop",
+        "total_duration_seconds": 34.9303153,
+        "load_duration_seconds": 0.0281313,
+        "prompt_eval_duration_seconds": 19.060582,
+        "eval_duration_seconds": 15.741858,
+        "tokens_per_second": 14.674252556464427,
+        "tokens_per_second_applicable": true
+      },
+      "raw_response": "{\n  \"image_type\": \"scan\",\n  \"description\": \"Скан страницы с текстом на русском и английском языках.\",\n  \"visible_text\": [\n    \"Учебный материал / Study material\",\n    \"Машинное обучение — это раздел искусственного интеллекта, кот\",\n    \"A linear model maps features to a numeric output.\"\n  ],\n  \"educational_information\": \"Текст содержит определение машинного обучения как раздела искусственного интеллекта и упоминает линейную модель для отображения признаков на числовой выход.\",\n  \"key_concepts\": [\n    \"Машинное обучение\",\n    \"Искусственный интеллект\",\n    \"Линейная модель\"\n  ],\n  \"limitations\": [\n    \"Текст на русском языке обрывается на слове 'кот' (вероятно, 'которое'), что делает предложение неполным.\",\n    \"В английском тексте нет видимых ошибок, но он не связан с предыдущим русским предложением.\"\n  ]\n}",
+      "provenance": {
+        "source_id": "3c5436c1c334e8b6c2d4",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/bilingual_text.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\3c5436c1c334e8b6c2d4\\3c5436c1c334e8b6c2d4-normalized.png",
+        "sha256": "c387696d8a0047c413eca1890e6b811bf4c50b8bd2848764ac4d9b14efc84662",
+        "size_bytes": 30626,
+        "artifact_type": "normalized_image",
+        "parent_id": "3c5436c1c334e8b6c2d4",
+        "root_id": "3c5436c1c334e8b6c2d4",
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "artifact_id": "0561694f7a667d4e4456",
+        "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\3c5436c1c334e8b6c2d4\\3c5436c1c334e8b6c2d4-normalized.png",
+        "preprocess_version": "pillow-exif-rgb-jpeg-v3"
+      },
+      "warnings": [
+        "ai_cache_miss:cache_not_found"
+      ],
+      "errors": [],
+      "cache_status": "miss"
+    }
+  ],
+  "subtitles": [],
+  "merged_content": [
+    {
+      "kind": "ocr_text",
+      "source_id": "3c5436c1c334e8b6c2d4",
+      "artifact_id": "0561694f7a667d4e4456",
+      "text": "Учебный\nматериал\n/\nStudy\nmaterial\nМашинное\nобучение\n—\nэго\nраздел\nискусственного\nинтеллекта,\nKOT\nA\nlinear\nmodel\nmaps\nfeatures\nto\na\nnumeric\noutput.",
+      "status": "success",
+      "provenance": {
+        "source_id": "3c5436c1c334e8b6c2d4",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/bilingual_text.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\3c5436c1c334e8b6c2d4\\3c5436c1c334e8b6c2d4-normalized.png",
+        "sha256": "c387696d8a0047c413eca1890e6b811bf4c50b8bd2848764ac4d9b14efc84662",
+        "size_bytes": 30626,
+        "artifact_type": "normalized_image",
+        "parent_id": "3c5436c1c334e8b6c2d4",
+        "root_id": "3c5436c1c334e8b6c2d4",
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "dimensions": [
+          1200,
+          650
+        ]
+      }
+    },
+    {
+      "kind": "vision_description",
+      "source_id": "3c5436c1c334e8b6c2d4",
+      "artifact_id": "0561694f7a667d4e4456",
+      "text": "Скан страницы с текстом на русском и английском языках.",
+      "time_seconds": null,
+      "provenance": {
+        "source_id": "3c5436c1c334e8b6c2d4",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/multimodal/bilingual_text.png",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\3c5436c1c334e8b6c2d4\\3c5436c1c334e8b6c2d4-normalized.png",
+        "sha256": "c387696d8a0047c413eca1890e6b811bf4c50b8bd2848764ac4d9b14efc84662",
+        "size_bytes": 30626,
+        "artifact_type": "normalized_image",
+        "parent_id": "3c5436c1c334e8b6c2d4",
+        "root_id": "3c5436c1c334e8b6c2d4",
+        "start_time_seconds": null,
+        "end_time_seconds": null,
+        "artifact_id": "0561694f7a667d4e4456",
+        "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\extracted\\artifacts\\3c5436c1c334e8b6c2d4\\3c5436c1c334e8b6c2d4-normalized.png",
+        "preprocess_version": "pillow-exif-rgb-jpeg-v3"
+      }
+    }
+  ],
+  "artifact_coverage": {
+    "artifacts_total": 1,
+    "visual_total": 1,
+    "audio_total": 0,
+    "ocr_attempted": 1,
+    "asr_attempted": 0,
+    "vision_attempted": 1,
+    "vision_skipped_frame_limit": 0,
+    "vision_skipped_duplicate": 0,
+    "vision_skipped_budget": 0,
+    "cache_hits": 0,
+    "cache_misses": 2,
+    "ocr_status_counts": {
+      "success": 1
+    },
+    "asr_status_counts": {},
+    "vision_status_counts": {
+      "success": 1
+    },
+    "vision_model_calls": 1,
+    "transcript_overlap_duplicates_removed": 0
+  },
+  "processing_status": "success",
+  "duration_seconds": 35.29699999978766,
+  "warnings": [
+    "OCR/visual interpretation not run; image requires analysis",
+    "ai_cache_miss:cache_not_found"
+  ],
+  "errors": []
+}

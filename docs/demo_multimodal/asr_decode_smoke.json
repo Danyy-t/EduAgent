@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\data\\host_acceptance\\known_russian_speech.wav",
+  "faster_whisper_version": "1.2.1",
+  "av_version": "18.1.1",
+  "sample_rate": 16000,
+  "sample_count": 308352,
+  "duration_seconds": 19.272,
+  "processing_seconds": 0.0439579002559185,
+  "mode": "decode",
+  "created_at_local": "2026-12-11T02:06:36+0300"
+}
