@@ -1,0 +1,294 @@
+{
+  "record": {
+    "id": "accept-math-pythagoras",
+    "subject": "математика",
+    "topic": "теорема Пифагора и вычисление сторон прямоугольного треугольника",
+    "content": "В прямоугольном треугольнике квадрат длины гипотенузы равен сумме квадратов катетов. Если катеты имеют длины a и b, а гипотенуза — c, то выполняется равенство a² + b² = c². По двум известным сторонам можно вычислить третью, предварительно убедившись, что стороны относятся к прямоугольному треугольнику.",
+    "annotation": "Описывается формулировка теоремы о связи квадратов гипотенузы и катетов, а также алгоритм нахождения третьей стороны при известных двух.",
+    "media_description": "",
+    "lesson_type": "theory",
+    "key_concepts": [
+      "прямоугольный треугольник",
+      "гипотенуза",
+      "катет",
+      "теорема Пифагора"
+    ],
+    "prerequisites": [
+      "знание определений прямоугольного треугольника, гипотенузы и катета",
+      "умение выполнять возведение в квадрат и сложение чисел"
+    ],
+    "learning_outcomes": [
+      "составление формулы a² + b² = c² для прямоугольного треугольника",
+      "вычисление длины третьей стороны по двум известным сторонам"
+    ],
+    "difficulty": "basic",
+    "moderation_status": "pending",
+    "moderation_score": null,
+    "previous_ids": [],
+    "next_ids": [],
+    "is_generated": false
+  },
+  "metadata": {
+    "material_id": "accept-math-pythagoras",
+    "source_ids": [
+      "src-accept-math-pythagoras"
+    ],
+    "input_digest": "ded097ebf48027403ef2be7cfef1693f8639b376f65d09d0b326f436fa56f7f7",
+    "analyzer_version": "material-analysis-v1",
+    "schema_version": "analytical-record-v1",
+    "prompt_version": "v3/material-analysis-1",
+    "provider": "ollama",
+    "model": "qwen3.5:4b",
+    "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "status": "success",
+    "structural_validation_status": "passed",
+    "semantic_quality_status": "not_manually_reviewed",
+    "field_evidence": {
+      "subject": [
+        {
+          "source_id": "src-accept-math-pythagoras",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "topic": [
+        {
+          "source_id": "src-accept-math-pythagoras",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "annotation": [
+        {
+          "source_id": "src-accept-math-pythagoras",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "lesson_type": [
+        {
+          "source_id": "src-accept-math-pythagoras",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "key_concepts": [
+        {
+          "source_id": "src-accept-math-pythagoras",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "prerequisites": [
+        {
+          "source_id": "src-accept-math-pythagoras",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "learning_outcomes": [
+        {
+          "source_id": "src-accept-math-pythagoras",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "difficulty": [
+        {
+          "source_id": "src-accept-math-pythagoras",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "content": [
+        {
+          "source_id": "src-accept-math-pythagoras",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ]
+    },
+    "explicit_and_inferred": {
+      "prerequisites": [
+        {
+          "text": "знание определений прямоугольного треугольника, гипотенузы и катета",
+          "basis": "explicit"
+        },
+        {
+          "text": "умение выполнять возведение в квадрат и сложение чисел",
+          "basis": "inferred"
+        }
+      ],
+      "learning_outcomes": [
+        {
+          "text": "составление формулы a² + b² = c² для прямоугольного треугольника",
+          "basis": "explicit"
+        },
+        {
+          "text": "вычисление длины третьей стороны по двум известным сторонам",
+          "basis": "explicit"
+        }
+      ]
+    },
+    "operations": [
+      {
+        "operation_id": "5ef08dd79383e5970bc3",
+        "operation_type": "material_analysis",
+        "material_id": "accept-math-pythagoras",
+        "source_ids": [
+          "src-accept-math-pythagoras"
+        ],
+        "artifact_ids": [],
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": "v3/material-analysis-1",
+        "schema_version": "analytical-record-v1",
+        "status": "success",
+        "structured_result": {
+          "subject": "математика",
+          "topic": "теорема Пифагора и вычисление сторон прямоугольного треугольника",
+          "annotation": "Описывается формулировка теоремы о связи квадратов гипотенузы и катетов, а также алгоритм нахождения третьей стороны при известных двух.",
+          "lesson_type": "theory",
+          "key_concepts": [
+            "прямоугольный треугольник",
+            "гипотенуза",
+            "катет",
+            "теорема Пифагора"
+          ],
+          "prerequisites": [
+            {
+              "text": "знание определений прямоугольного треугольника, гипотенузы и катета",
+              "basis": "explicit"
+            },
+            {
+              "text": "умение выполнять возведение в квадрат и сложение чисел",
+              "basis": "inferred"
+            }
+          ],
+          "learning_outcomes": [
+            {
+              "text": "составление формулы a² + b² = c² для прямоугольного треугольника",
+              "basis": "explicit"
+            },
+            {
+              "text": "вычисление длины третьей стороны по двум известным сторонам",
+              "basis": "explicit"
+            }
+          ],
+          "difficulty": "basic"
+        },
+        "raw_response": "{\n  \"subject\": \"математика\",\n  \"topic\": \"теорема Пифагора и вычисление сторон прямоугольного треугольника\",\n  \"annotation\": \"Описывается формулировка теоремы о связи квадратов гипотенузы и катетов, а также алгоритм нахождения третьей стороны при известных двух.\",\n  \"lesson_type\": \"theory\",\n  \"key_concepts\": [\n    \"прямоугольный треугольник\",\n    \"гипотенуза\",\n    \"катет\",\n    \"теорема Пифагора\"\n  ],\n  \"prerequisites\": [\n    {\n      \"text\": \"знание определений прямоугольного треугольника, гипотенузы и катета\",\n      \"basis\": \"explicit\"\n    },\n    {\n      \"text\": \"умение выполнять возведение в квадрат и сложение чисел\",\n      \"basis\": \"inferred\"\n    }\n  ],\n  \"learning_outcomes\": [\n    {\n      \"text\": \"составление формулы a² + b² = c² для прямоугольного треугольника\",\n      \"basis\": \"explicit\"\n    },\n    {\n      \"text\": \"вычисление длины третьей стороны по двум известным сторонам\",\n      \"basis\": \"explicit\"\n    }\n  ],\n  \"difficulty\": \"basic\"\n}",
+        "duration_seconds": 24.240933899767697,
+        "model_duration_seconds": 24.2055168,
+        "cache_read_duration_seconds": null,
+        "model_call_count": 1,
+        "usage_is_historical": false,
+        "usage": {
+          "prompt_eval_count": 783,
+          "eval_count": 310,
+          "done_reason": "stop",
+          "total_duration_seconds": 24.2055168,
+          "load_duration_seconds": 0.0055557,
+          "prompt_eval_duration_seconds": 2.177689,
+          "eval_duration_seconds": 21.921927,
+          "tokens_per_second": 14.141092614714026,
+          "tokens_per_second_applicable": true
+        },
+        "quality_status": "not_evaluated",
+        "structural_validation_status": "passed",
+        "quality_checks": {},
+        "attempt_diagnostics": [
+          {
+            "attempt": 1,
+            "status": "structurally_valid",
+            "done_reason": "stop",
+            "attempt_duration_seconds": 24.207636599894613
+          }
+        ],
+        "failure_stage": null,
+        "warnings": [],
+        "errors": [],
+        "provenance": {
+          "material_id": "accept-math-pythagoras",
+          "input_digest": "ded097ebf48027403ef2be7cfef1693f8639b376f65d09d0b326f436fa56f7f7",
+          "evidence_refs": [
+            {
+              "source_id": "src-accept-math-pythagoras",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "block_index": 0
+              },
+              "sha256": null
+            }
+          ]
+        },
+        "cache_status": "miss",
+        "cache_key": "7ce83e4f1a5d13a6343eddf20e7fc8fb71ba18708bafb81a932c9f2828c0bdf5",
+        "partial": false
+      }
+    ],
+    "chunking": {
+      "chunks_total": 1,
+      "chunks_processed": 1,
+      "chunks_skipped": 0,
+      "chunk_chars": 3000,
+      "max_chunks": 6,
+      "coverage": 0.0
+    },
+    "metrics": {
+      "duration_seconds": 24.24837560020387,
+      "model_duration_seconds_current": 24.2055168,
+      "model_calls_current": 1,
+      "tokens_current": 1093,
+      "tokens_from_cached_operations_historical": 0,
+      "cache_hits": 0,
+      "cache_misses": 1,
+      "input_chars": 303,
+      "chunk_count": 1,
+      "coverage": 1.0
+    },
+    "started_at": "2026-12-11T00:02:56.991526Z",
+    "finished_at": "2026-12-11T00:03:21.240007Z",
+    "duration_seconds": 24.248389000073075,
+    "errors": [],
+    "warnings": []
+  }
+}

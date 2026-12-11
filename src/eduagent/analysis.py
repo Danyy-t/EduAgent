@@ -9,7 +9,7 @@ import re
 import tempfile
 import time
 import uuid
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Literal
@@ -108,6 +108,14 @@ class AnalysisMetadata(StrictRecord):
     status: Literal["success", "partial", "failed", "insufficient_content"]
     structural_validation_status: Literal["passed", "failed", "not_evaluated"] = "not_evaluated"
     semantic_quality_status: Literal["not_manually_reviewed", "manual_review_required"] = "not_manually_reviewed"
+    # References describe input provenance and context; they do not prove each model field.
+    content_provenance: list[EvidenceReference] = Field(default_factory=list)
+    context_considered: list[EvidenceReference] = Field(default_factory=list)
+    field_level_support_status: Literal["not_evaluated"] = "not_evaluated"
+    manual_quality_review_status: Literal["not_reviewed", "reviewed"] = "not_reviewed"
+    evidence_reference_integrity: Literal["passed", "failed", "not_evaluated"] = "not_evaluated"
+    completeness: dict[str, Any] = Field(default_factory=dict)
+    # Kept for parsing older result files; new results leave this empty.
     field_evidence: dict[str, list[EvidenceReference]] = Field(default_factory=dict)
     explicit_and_inferred: dict[str, list[LearningStatement]] = Field(default_factory=dict)
     operations: list[AIOperationResult] = Field(default_factory=list)
@@ -132,16 +140,97 @@ class MaterialAnalysisResult(StrictRecord):
 
 
 def validate_evidence_references(result: MaterialAnalysisResult, enriched: EnrichedMaterial) -> list[str]:
-    source_ids = set(enriched.source_ids)
-    artifact_ids = {item.get("artifact_id") for item in enriched.original_envelope.get("artifacts", [])}
-    errors = []
-    for field_name, refs in result.metadata.field_evidence.items():
-        for ref in refs:
-            if ref.source_id not in source_ids:
-                errors.append(f"{field_name}:unknown_source_id:{ref.source_id}")
-            if ref.artifact_id and ref.artifact_id not in artifact_ids:
-                errors.append(f"{field_name}:unknown_artifact_id:{ref.artifact_id}")
-    return errors
+    """Check reference integrity only; this does not establish semantic field support."""
+    source_ids = set(enriched.original_envelope.get("source_ids") or enriched.source_ids)
+    artifacts = {item.get("artifact_id"): item for item in enriched.original_envelope.get("artifacts", [])}
+    errors: list[str] = []
+    blocks = enriched.original_envelope.get("blocks") or []
+    tables = enriched.original_envelope.get("tables") or []
+    named_refs=[(None,ref) for ref in result.metadata.content_provenance+result.metadata.context_considered]
+    named_refs.extend((field,ref) for field,items in result.metadata.field_evidence.items() for ref in items)
+    seen=set()
+    for field,ref in named_refs:
+        ref_key=json.dumps(ref.model_dump(mode="json"),ensure_ascii=False,sort_keys=True)
+        if ref_key in seen:continue
+        seen.add(ref_key)
+        label=f"{field}:" if field else f"{ref.kind}:{ref.source_id}:{ref.artifact_id or ''}:"
+        invalid_owner=False
+        if ref.source_id not in source_ids:
+            errors.append(f"{label}unknown_source_id:{ref.source_id}")
+            invalid_owner=True
+        if ref.artifact_id:
+            artifact = artifacts.get(ref.artifact_id)
+            if artifact is None:
+                errors.append(f"{label}unknown_artifact_id:{ref.artifact_id}")
+                invalid_owner=True
+            elif artifact.get("source_id") != ref.source_id:
+                errors.append(f"{label}artifact_source_mismatch:{ref.source_id}:{ref.artifact_id}")
+                invalid_owner=True
+        if invalid_owner:
+            continue
+        locator = ref.locator
+        if ref.kind == "text_block":
+            index = locator.get("array_index")
+            if not isinstance(index, int) or index < 0 or index >= len(blocks):
+                errors.append(f"{label}invalid_block_locator")
+            elif blocks[index].get("source_id") not in (None, ref.source_id):
+                errors.append(f"{label}block_source_mismatch")
+            elif "block_index" in locator and blocks[index].get("block_index") not in (None, locator["block_index"]):
+                errors.append(f"{label}block_index_mismatch")
+            elif any(key in locator and blocks[index].get(key) not in (None, locator[key])
+                     for key in ("page", "slide", "sheet")):
+                errors.append(f"{label}block_locator_mismatch")
+        elif ref.kind == "table":
+            index = locator.get("table_index")
+            if not isinstance(index, int) or index < 0 or index >= len(tables):
+                errors.append(f"{label}invalid_table_locator")
+            elif tables[index].get("source_id") not in (None, ref.source_id):
+                errors.append(f"{label}table_source_mismatch")
+            elif any(key in locator and locator[key] is not None and tables[index].get(key) not in (None, locator[key])
+                     for key in ("name", "sheet", "page")):
+                errors.append(f"{label}table_locator_mismatch")
+        elif ref.kind == "source_text":
+            paragraphs = [part for part in re.split(r"\n\s*\n|\n+", enriched.original_text) if part.strip()]
+            index = locator.get("paragraph_index")
+            if not isinstance(index, int) or index < 0 or index >= len(paragraphs):
+                errors.append(f"{label}invalid_source_text_locator")
+        elif ref.kind == "ocr":
+            match = next((item for item in enriched.ocr_results if item.operation_id == locator.get("ocr_result_id")
+                          or (item.source_id == ref.source_id and item.artifact_id == ref.artifact_id)), None)
+            if match is None:
+                errors.append(f"{label}unknown_ocr_locator")
+            elif "block_index" in locator and (not isinstance(locator["block_index"], int)
+                                                or not (0 <= locator["block_index"] < len(match.blocks))):
+                errors.append(f"{label}invalid_ocr_block_locator")
+            elif "block_index" in locator and "bbox" in locator:
+                block=match.blocks[locator["block_index"]]
+                actual=[block.left,block.top,block.width,block.height]
+                if list(locator["bbox"])!=actual:
+                    errors.append(f"{label}ocr_bbox_mismatch")
+        elif ref.kind == "asr":
+            match = next((item for item in enriched.asr_results if item.source_id == ref.source_id
+                          and item.artifact_id == ref.artifact_id), None)
+            index = locator.get("segment_index")
+            if match is None or not isinstance(index, int) or not (0 <= index < len(match.segments)):
+                errors.append(f"{label}invalid_asr_locator")
+            elif (locator.get("start_seconds") != match.segments[index].start_seconds
+                  or locator.get("end_seconds") != match.segments[index].end_seconds):
+                errors.append(f"{label}asr_timestamp_mismatch")
+        elif ref.kind == "subtitle":
+            index = locator.get("cue_index")
+            if not isinstance(index, int) or index < 0 or index >= len(enriched.subtitles):
+                errors.append(f"{label}invalid_subtitle_locator")
+            elif enriched.subtitles[index].get("source_id") not in (None, ref.source_id):
+                errors.append(f"{label}subtitle_source_mismatch")
+            elif (locator.get("start_seconds") != enriched.subtitles[index].get("start_seconds")
+                  or locator.get("end_seconds") != enriched.subtitles[index].get("end_seconds")):
+                errors.append(f"{label}subtitle_timestamp_mismatch")
+        elif ref.kind == "vision":
+            if not any(item.operation_id == locator.get("vision_result_id")
+                       and item.source_id == ref.source_id and item.artifact_id == ref.artifact_id
+                       for item in enriched.vision_results):
+                errors.append(f"{label}invalid_vision_locator")
+    return list(dict.fromkeys(errors))
 
 
 @dataclass(frozen=True)
@@ -150,6 +239,16 @@ class _Segment:
     kind: Literal["text_block", "table", "ocr", "asr", "subtitle", "vision", "source_text"]
     evidence: tuple[EvidenceReference, ...]
     in_content: bool = True
+
+
+@dataclass(frozen=True)
+class _Chunk:
+    index: int
+    text: str
+    evidence: tuple[EvidenceReference, ...]
+    source_indices: tuple[int, ...]
+    content_chars: int
+    importance_score: int
 
 
 def _norm(value: str) -> str:
@@ -214,27 +313,41 @@ class MaterialAnalysisAgent:
                   source_ids: set[str], artifacts: dict[str, Any]) -> EvidenceReference | None:
         if not source_id or source_id not in source_ids:
             return None
-        if artifact_id and artifact_id not in artifacts:
-            return None
+        if artifact_id:
+            artifact = artifacts.get(artifact_id)
+            if artifact is None or artifact.get("source_id") != source_id:
+                return None
         return EvidenceReference(source_id=source_id, artifact_id=artifact_id, kind=kind,
                                  locator=locator or {}, sha256=sha256)
 
-    def _collect(self, enriched: EnrichedMaterial) -> tuple[list[_Segment], str, list[str]]:
+    def _collect(self, enriched: EnrichedMaterial) -> tuple[list[_Segment], str, list[str], str]:
         envelope = enriched.original_envelope
-        source_ids = set(envelope.get("source_ids") or enriched.source_ids)
+        source_id_list = list(dict.fromkeys(envelope.get("source_ids") or enriched.source_ids))
+        source_ids = set(source_id_list)
         artifacts = {item.get("artifact_id"): item for item in envelope.get("artifacts", [])}
         warnings: list[str] = []
         segments: list[_Segment] = []
+        content_parts: list[str] = []
+        content_seen: set[str] = set()
 
-        def append(text: str, kind: str, evidence: EvidenceReference | None, *, in_content: bool = True):
+        def append(text: str, kind: str, evidence: EvidenceReference | None, *, in_content: bool = True,
+                   preserve_source_repeat: bool = False):
             if not text or not text.strip():
                 return
             if evidence is None:
-                warnings.append(f"evidence_reference_unavailable:{kind}")
+                warnings.append(f"provenance_unavailable_or_ambiguous:{kind}")
             normalized = _norm(text)
-            for existing in segments:
-                if _norm(existing.text) == normalized:
-                    return
+            if in_content and (preserve_source_repeat or normalized not in content_seen):
+                content_parts.append(text.strip())
+                content_seen.add(normalized)
+            existing_index = next((index for index, existing in enumerate(segments)
+                                   if _norm(existing.text) == normalized), None)
+            if existing_index is not None:
+                existing = segments[existing_index]
+                evidence_refs = _unique_evidence((*existing.evidence, *((evidence,) if evidence else ())))
+                segments[existing_index] = replace(existing, evidence=tuple(evidence_refs),
+                    in_content=existing.in_content or in_content)
+                return
             segments.append(_Segment(text=text.strip(), kind=kind,
                 evidence=(evidence,) if evidence is not None else (), in_content=in_content))
 
@@ -243,26 +356,42 @@ class MaterialAnalysisAgent:
             text = str(block.get("text") or "")
             sid = block.get("source_id")
             if not sid and len(source_ids) == 1:
-                sid = next(iter(source_ids))
+                sid = source_id_list[0]
+            elif not sid and len(source_ids) > 1:
+                warnings.append("ambiguous_source_for_text_block")
+            locator = {key: block[key] for key in ("page", "slide", "sheet", "block_index") if key in block}
+            locator["array_index"] = index
             ev = self._evidence(source_id=sid, artifact_id=block.get("artifact_id"), kind="text_block",
-                locator={key: block[key] for key in ("page", "slide", "sheet", "block_index") if key in block} | {"block_index": index},
+                locator=locator,
                 source_ids=source_ids, artifacts=artifacts)
-            append(text, "text_block", ev)
+            append(text, "text_block", ev, preserve_source_repeat=True)
 
         if not segments and enriched.original_text:
-            for index, paragraph in enumerate(re.split(r"\n\s*\n", enriched.original_text)):
-                sid = next(iter(source_ids), None)
-                ev = self._evidence(source_id=sid, artifact_id=None, kind="source_text",
-                    locator={"paragraph_index": index}, source_ids=source_ids, artifacts=artifacts)
-                append(paragraph, "source_text", ev)
-        elif enriched.original_text:
-            known = {_norm(s.text) for s in segments}
             for index, paragraph in enumerate(part for part in re.split(r"\n+", enriched.original_text) if part.strip()):
-                if _norm(paragraph) in known:continue
-                sid = next(iter(source_ids), None)
+                sid = source_id_list[0] if len(source_id_list) == 1 else None
+                if sid is None and len(source_id_list) > 1:
+                    warnings.append("ambiguous_source_for_unlocated_original_text")
                 ev = self._evidence(source_id=sid, artifact_id=None, kind="source_text",
                     locator={"paragraph_index": index}, source_ids=source_ids, artifacts=artifacts)
-                append(paragraph, "source_text", ev)
+                append(paragraph, "source_text", ev, preserve_source_repeat=True)
+        elif enriched.original_text:
+            blocks_text = "\n".join(str(item.get("text") or "") for item in blocks)
+            block_norm = _norm(blocks_text)
+            original_norm = _norm(enriched.original_text)
+            if original_norm == block_norm:
+                paragraphs = []
+            else:
+                paragraphs = [part for part in re.split(r"\n+", enriched.original_text) if part.strip()]
+            for index, paragraph in enumerate(paragraphs):
+                paragraph_norm = _norm(paragraph)
+                if paragraph_norm in {_norm(segment.text) for segment in segments} or paragraph_norm in block_norm:
+                    continue
+                sid = source_id_list[0] if len(source_id_list) == 1 else None
+                if sid is None and len(source_id_list) > 1:
+                    warnings.append("ambiguous_source_for_unlocated_original_text")
+                ev = self._evidence(source_id=sid, artifact_id=None, kind="source_text",
+                    locator={"paragraph_index": index}, source_ids=source_ids, artifacts=artifacts)
+                append(paragraph, "source_text", ev, preserve_source_repeat=True)
 
         for table_index, table in enumerate(envelope.get("tables") or []):
             rows = table.get("rows") or table.get("data") or table.get("values") or []
@@ -277,11 +406,15 @@ class MaterialAnalysisAgent:
                     rendered.append(" | ".join(str(value) for value in row))
                 else:
                     rendered.append(str(row))
-            sid = table.get("source_id") or next(iter(source_ids), None)
+            sid = table.get("source_id")
+            if not sid and len(source_id_list) == 1:
+                sid = source_id_list[0]
+            elif not sid and len(source_id_list) > 1:
+                warnings.append("ambiguous_source_for_table")
             ev = self._evidence(source_id=sid, artifact_id=table.get("artifact_id"), kind="table",
                 locator={"table_index": table_index, "name": table.get("name"), "sheet": table.get("sheet"), "page": table.get("page")},
                 source_ids=source_ids, artifacts=artifacts)
-            append("\n".join(rendered), "table", ev)
+            append("\n".join(rendered), "table", ev, preserve_source_repeat=True)
 
         for result in enriched.ocr_results:
             if result.status not in {"success", "low_quality"}:
@@ -313,6 +446,10 @@ class MaterialAnalysisAgent:
         for index, cue in enumerate(enriched.subtitles):
             text = str(cue.get("text") or "")
             sid = cue.get("source_id")
+            if not sid and len(source_id_list) == 1:
+                sid = source_id_list[0]
+            elif not sid and len(source_id_list) > 1:
+                warnings.append("ambiguous_source_for_subtitle")
             aid = cue.get("artifact_id")
             ev = self._evidence(source_id=sid, artifact_id=aid, kind="subtitle",
                 locator={"cue_index": index, "start_seconds": cue.get("start_seconds"), "end_seconds": cue.get("end_seconds")},
@@ -340,12 +477,9 @@ class MaterialAnalysisAgent:
                     source_ids=source_ids, artifacts=artifacts)
                 append(visible, "vision", ev, in_content=False)
 
-        content_segments = [item.text for item in segments if item.in_content]
-        content = "\n\n".join(content_segments)
+        content = "\n\n".join(content_parts)
         media_description = "\n".join(_unique(media_lines))
-        if not media_description and envelope.get("requires_analysis"):
-            warnings.append("media_requires_analysis_without_existing_vision_result")
-        return segments, media_description, list(dict.fromkeys(warnings))
+        return segments, media_description, list(dict.fromkeys(warnings)), content
 
     def _model_digest(self) -> str | None:
         """Resolve the local model digest once per agent run for resume identity."""
@@ -358,13 +492,13 @@ class MaterialAnalysisAgent:
                 self._resolved_model_digest = None
         return self._resolved_model_digest if isinstance(self._resolved_model_digest, str) else None
 
-    def _input_digest(self, enriched: EnrichedMaterial) -> tuple[str, list[_Segment], str, list[str]]:
-        segments, media_description, warnings = self._collect(enriched)
+    def _input_digest(self, enriched: EnrichedMaterial) -> tuple[str, list[_Segment], str, list[str], str]:
+        segments, media_description, warnings, content = self._collect(enriched)
         # Exclude paths, timestamps, cache state and runtime metrics; hash semantic data and stable provenance.
         prompt_root = Path(__file__).resolve().parents[2] / "prompts" / "v3" / "material_analysis"
         prompt_hashes = {name: hashlib.sha256((prompt_root / name).read_bytes()).hexdigest()
                          for name in ("system.txt", "short.txt", "long_chunk.txt", "aggregate.txt", "examples.txt")}
-        candidate_text = "\n".join(item.text for item in segments) + "\n" + media_description
+        candidate_text = content + "\n" + media_description
         has_analyzable_content = len(_norm(candidate_text)) >= self.analysis_config.minimum_content_chars
         stable = {
             "analyzer_version": ANALYZER_VERSION,
@@ -389,7 +523,8 @@ class MaterialAnalysisAgent:
                                     "lesson_types": self.analysis_config.lesson_types,
                                     "per_material_seconds": self.analysis_config.per_material_seconds},
             "material_id": enriched.material_id,
-            "source_ids": enriched.source_ids,
+            "source_ids": list(dict.fromkeys(enriched.original_envelope.get("source_ids") or enriched.source_ids)),
+            "content": content,
             "source_hashes": sorted((item.get("source_id"), item.get("sha256"))
                                      for item in enriched.original_envelope.get("source_files", [])),
             "segments": [{"text": item.text, "kind": item.kind,
@@ -411,7 +546,7 @@ class MaterialAnalysisAgent:
             "subtitles": [{key: value for key, value in item.items()
                            if key not in {"provenance", "path"}} for item in enriched.subtitles],
         }
-        return _sha(stable), segments, media_description, warnings
+        return _sha(stable), segments, media_description, warnings, content
 
     @staticmethod
     def _render_segment(segment: _Segment) -> str:
@@ -419,54 +554,129 @@ class MaterialAnalysisAgent:
                           for ref in segment.evidence)
         return f"[source context: {refs}]\n{segment.text}"
 
-    def _chunks(self, segments: list[_Segment]) -> tuple[list[tuple[str, list[EvidenceReference]]], int]:
-        limit = self.analysis_config.chunk_chars
-        chunks: list[tuple[str, list[EvidenceReference]]] = []
-        current: list[str] = []
-        refs: list[EvidenceReference] = []
-        length = 0
+    def _prompt_context_budget_chars(self) -> int:
+        # Character-to-token conversion is deliberately conservative; it is a bound,
+        # not a claim that character count equals token count.
+        input_tokens = max(128, self.config.ai.num_ctx - self.analysis_config.reserve_context_tokens
+                           - min(self.config.ai.num_predict, self.analysis_config.num_predict))
+        token_bound = int(input_tokens * 1.5)
+        schema_text=json.dumps(AnalysisPayload.model_json_schema(),ensure_ascii=False,separators=(",",":"))
+        fixed_chars = (len(_load_prompt("system.txt")) + len(_load_prompt("examples.txt"))
+                       + len(schema_text) + 600)
+        api_bound = max(256, self.config.ai.max_input_chars - fixed_chars)
+        return max(256, min(token_bound, api_bound))
 
-        def flush():
-            nonlocal current, refs, length
-            if current:
-                chunks.append(("\n\n".join(current), _unique_evidence(refs)))
-            current, refs, length = [], [], 0
+    def _effective_context_chars(self) -> int:
+        return max(256,min(self.analysis_config.chunk_chars,self._prompt_context_budget_chars()))
 
-        for segment in segments:
-            rendered = self._render_segment(segment)
-            # Keep source structures intact when possible; split oversized blocks at sentence/word boundaries.
-            parts = [rendered]
-            if len(rendered) > limit:
-                body = segment.text
-                sentences = re.split(r"(?<=[.!?。؟])\s+|\n+", body)
-                parts = []
-                body_part = ""
-                for sentence in sentences:
-                    if len(sentence) > limit // 2:
-                        words = sentence.split()
-                        fragments: list[str] = []
-                        frag = ""
-                        for word in words:
-                            if frag and len(frag) + len(word) + 1 > limit // 2:
-                                fragments.append(frag); frag = word
-                            else: frag = f"{frag} {word}".strip()
-                        if frag: fragments.append(frag)
-                        sentence_parts = fragments
-                    else: sentence_parts = [sentence]
-                    for sentence_part in sentence_parts:
-                        candidate = f"{body_part} {sentence_part}".strip()
-                        if body_part and len(candidate) > limit // 2:
-                            parts.append(f"[source context: {self._render_segment(segment).splitlines()[0]}]\n{body_part}")
-                            body_part = sentence_part
-                        else: body_part = candidate
-                if body_part: parts.append(f"[source context: {self._render_segment(segment).splitlines()[0]}]\n{body_part}")
-            for part in parts:
-                if current and length + len(part) + 2 > limit:
-                    flush()
-                current.append(part); refs.extend(segment.evidence); length += len(part) + 2
+    @staticmethod
+    def _split_ranges(text: str, max_chars: int) -> list[tuple[int, int]]:
+        if not text:
+            return []
+        ranges: list[tuple[int, int]] = []
+        start = 0
+        max_chars = max(1, max_chars)
+        while start < len(text):
+            end = min(len(text), start + max_chars)
+            if end < len(text):
+                window = text[start:end]
+                boundaries = list(re.finditer(r"[.!?。؟](?:\s+|$)|\n+|\s+", window))
+                if boundaries:
+                    end = start + boundaries[-1].end()
+            if end <= start:
+                end = min(len(text), start + max_chars)
+            ranges.append((start, end))
+            start = end
+        return ranges
+
+    @staticmethod
+    def _importance(text: str, index: int, total: int) -> int:
+        body = text.split("\n", 1)[-1].strip()
+        lines = [line.strip() for line in body.splitlines() if line.strip()]
+        first = lines[0] if lines else body
+        score = 0
+        if first and len(first) <= 120 and (first.endswith(":") or not re.search(r"[.!?]$", first)):
+            score += 2
+        if re.search(r"\b(определяется|называется|представляет собой|это|формулируется как)\b", body, re.I):
+            score += 3
+        if re.search(r"\b(вывод|итог|таким образом|следовательно|результат обучения|цель урока)\b", body, re.I):
+            score += 3
+        if re.search(r"(?:=|≈|≤|≥|∑|∫|√|\b[A-Za-zА-Яа-я]\s*=)", body):
+            score += 2
+        if re.search(r"\b(ключевые понятия|основные понятия|задачи|применение|пример)\b", body, re.I):
+            score += 1
+        return score
+
+    def _chunks(self, segments: list[_Segment]) -> list[_Chunk]:
+        limit = self._effective_context_chars()
+        atoms: list[tuple[str, tuple[EvidenceReference, ...], int, int]] = []
+        for segment_index, segment in enumerate(segments):
+            refs = _unique_evidence(segment.evidence)
+            prefix = self._render_segment(segment).split("\n", 1)[0]
+            body_limit = max(64, limit - len(prefix) - 2)
+            for start, end in self._split_ranges(segment.text, body_limit):
+                body = segment.text[start:end].strip()
+                if not body:
+                    continue
+                rendered = f"{prefix}\n{body}"
+                content_chars = (end - start) if segment.in_content else 0
+                atoms.append((rendered, tuple(refs), segment_index, content_chars))
+
+        chunks: list[_Chunk] = []
+        current_text: list[str] = []
+        current_refs: list[EvidenceReference] = []
+        current_sources: list[int] = []
+        current_content_chars = 0
+        current_length = 0
+
+        def flush() -> None:
+            nonlocal current_text, current_refs, current_sources, current_content_chars, current_length
+            if current_text:
+                index = len(chunks)
+                text = "\n\n".join(current_text)
+                chunks.append(_Chunk(index=index, text=text,
+                    evidence=tuple(_unique_evidence(current_refs)),
+                    source_indices=tuple(dict.fromkeys(current_sources)),
+                    content_chars=current_content_chars,
+                    importance_score=self._importance(text, index, 0)))
+            current_text, current_refs, current_sources = [], [], []
+            current_content_chars = current_length = 0
+
+        for text, refs, source_index, content_chars in atoms:
+            if current_text and current_length + len(text) + 2 > limit:
+                flush()
+            current_text.append(text)
+            current_refs.extend(refs)
+            current_sources.append(source_index)
+            current_content_chars += content_chars
+            current_length += len(text) + 2
         flush()
-        allowed = self.analysis_config.max_chunks
-        return chunks[:allowed], max(0, len(chunks) - allowed)
+        count = len(chunks)
+        return [replace(item, importance_score=self._importance(item.text, item.index, count)) for item in chunks]
+
+    def _select_chunks(self, chunks: list[_Chunk]) -> tuple[list[_Chunk], list[int]]:
+        limit = self.analysis_config.max_chunks
+        if len(chunks) <= limit:
+            return chunks, []
+        if limit == 1:
+            center = (len(chunks) - 1) / 2
+            selected = max(chunks, key=lambda item: (item.importance_score, -abs(item.index-center), -item.index))
+        else:
+            selected_indices = {0, len(chunks) - 1}
+            slots = limit - 2
+            interior_count = max(0, len(chunks) - 2)
+            for slot in range(slots):
+                left = 1 + (slot * interior_count // slots)
+                right = 1 + ((slot + 1) * interior_count // slots) - 1
+                candidates = chunks[left:max(left, right) + 1]
+                if candidates:
+                    center = (left + right) / 2
+                    selected_indices.add(max(candidates,
+                        key=lambda item: (item.importance_score, -abs(item.index-center), -item.index)).index)
+            selected = [chunks[index] for index in sorted(selected_indices)]
+        selected_list = [selected] if isinstance(selected, _Chunk) else selected
+        selected_ids = {item.index for item in selected_list}
+        return selected_list, [item.index for item in chunks if item.index not in selected_ids]
 
     @staticmethod
     def _dedupe_statements(values: list[LearningStatement]) -> list[LearningStatement]:
@@ -505,12 +715,42 @@ class MaterialAnalysisAgent:
             cache=self.cache, cache_context={"input_digest": input_digest, "rules_version": RULES_VERSION,
                                              "chunking": {"chunk_chars": self.analysis_config.chunk_chars,
                                                           "max_chunks": self.analysis_config.max_chunks,
-                                                          "reserve_context_tokens": self.analysis_config.reserve_context_tokens}, **context},
+                                                          "reserve_context_tokens": self.analysis_config.reserve_context_tokens,
+                                                          "effective_context_chars": self._effective_context_chars(),
+                                                          "selection_strategy": "stratified_importance_v1"}, **context},
             material_id=material_id, source_ids=source_ids, artifact_ids=artifact_ids,
             provenance={"material_id": material_id, "input_digest": input_digest,
                         "evidence_refs": [ref.model_dump(mode="json") for ref in evidence]},
             force=force, prompt_version=PROMPT_VERSION, schema_version=ANALYSIS_SCHEMA_VERSION,
             deadline=deadline)
+
+    @staticmethod
+    def _input_completeness(enriched: EnrichedMaterial) -> dict[str, Any]:
+        envelope=enriched.original_envelope
+        artifacts={item.get("artifact_id"):item for item in envelope.get("artifacts",[])}
+        required=list(dict.fromkeys(envelope.get("requires_analysis") or []))
+        vision={item.artifact_id for item in enriched.vision_results if item.status in {"success","partial"}}
+        ocr={item.artifact_id for item in enriched.ocr_results if item.status in {"success","low_quality","empty"}}
+        asr={item.artifact_id for item in enriched.asr_results if item.status in {"success","low_confidence","no_speech"}}
+        subtitles={item.get("artifact_id") for item in enriched.subtitles if item.get("artifact_id")}
+        unresolved=[];covered=[]
+        for artifact_id in required:
+            artifact=artifacts.get(artifact_id)
+            kind=str((artifact or {}).get("artifact_type") or "").casefold()
+            if kind in {"image","embedded_image","image_page","page_render","normalized_image","video_frame"}:
+                is_covered=artifact_id in vision; expected="vision"
+            elif kind in {"audio","audio_segment","video_audio","embedded_audio"}:
+                is_covered=artifact_id in asr; expected="asr"
+            elif "subtitle" in kind:
+                is_covered=artifact_id in subtitles; expected="subtitle extraction"
+            else:
+                is_covered=artifact_id in (vision|ocr|asr|subtitles); expected="applicable local enrichment"
+            if is_covered:covered.append(artifact_id)
+            else:unresolved.append({"artifact_id":str(artifact_id),"expected_operation":expected,
+                "reason":"artifact_missing" if artifact is None else "required_enrichment_unavailable"})
+        return {"status":"partial" if unresolved or enriched.processing_status!="success" else "complete",
+            "required_media_count":len(required),"covered_media_count":len(covered),
+            "unresolved_artifacts":unresolved,"enrichment_status":enriched.processing_status}
 
     def input_digest(self, enriched: EnrichedMaterial) -> str:
         return self._input_digest(enriched)[0]
@@ -528,176 +768,294 @@ class MaterialAnalysisAgent:
 
     def analyze(self, enriched: EnrichedMaterial, *, force: bool = False,
                 deadline: float | None = None) -> MaterialAnalysisResult:
-        started = time.perf_counter(); started_at = datetime.now(timezone.utc)
+        started = time.perf_counter()
+        started_at = datetime.now(timezone.utc)
         material_deadline = min(deadline or float("inf"), started + self.analysis_config.per_material_seconds)
-        input_digest, segments, media_description, warnings = self._input_digest(enriched)
-        source_ids = list(dict.fromkeys(enriched.source_ids))
-        content = "\n\n".join(segment.text for segment in segments if segment.in_content)
-        analysis_segments = list(segments)
-        prompt_material = content
-        if media_description:
-            prompt_material += "\n\n[Existing Vision descriptions; do not infer beyond them]\n" + media_description
-        payload: AnalysisPayload | None = None
+        input_digest, segments, media_description, warnings, content = self._input_digest(enriched)
+        source_ids = list(dict.fromkeys(enriched.original_envelope.get("source_ids") or enriched.source_ids))
+        prompt_material = content + ("\n\n" + media_description if media_description else "")
+        completeness = self._input_completeness(enriched)
         operations: list[AIOperationResult] = []
-        chunking: dict[str, Any] = {"chunks_total": 0, "chunks_processed": 0, "chunks_skipped": 0,
-                                    "chunk_chars": self.analysis_config.chunk_chars,
-                                    "max_chunks": self.analysis_config.max_chunks,
-                                    "coverage": 0.0}
-        chunk_refs: list[list[EvidenceReference]] = []
-        skipped_by_budget = 0
+        operation_errors: list[str] = []
+        semantic_issues: list[str] = []
+        attempted_indices: list[int] = []
+        processed_indices: list[int] = []
+        failed_indices: list[int] = []
+        attempted_refs: list[EvidenceReference] = []
+        chunk_payloads: list[AnalysisPayload] = []
+        all_chunks: list[_Chunk] = []
+        selected_chunks: list[_Chunk] = []
+        payload: AnalysisPayload | None = None
+        aggregate_failed = False
+        status: Literal["success", "partial", "failed", "insufficient_content"]
+
         if len(_norm(prompt_material)) < self.analysis_config.minimum_content_chars:
+            status = "insufficient_content"
             warnings.append("insufficient_educational_content_to_analyze")
-            status: Literal["success", "partial", "failed", "insufficient_content"] = "insufficient_content"
         else:
-            chunks, truncated_count = self._chunks(analysis_segments)
-            # Vision prose is context for visual-only materials; add it as one sourced segment.
-            if media_description and not any(segment.kind == "vision" for segment in analysis_segments):
-                vision_refs = [ref for segment in segments if segment.kind == "vision" for ref in segment.evidence]
-                if vision_refs:
-                    extra = _Segment(media_description, "vision", tuple(vision_refs), False)
-                    chunks, truncated_count = self._chunks(analysis_segments + [extra])
-            chunking["chunks_total"] = len(chunks) + truncated_count
-            chunking["chunks_skipped"] = truncated_count
-            chunk_payloads: list[AnalysisPayload] = []
-            for index, (chunk_text, refs) in enumerate(chunks):
+            all_chunks = self._chunks(segments)
+            selected_chunks, _selection_skips = self._select_chunks(all_chunks)
+            for chunk in selected_chunks:
                 if time.monotonic() >= material_deadline:
-                    skipped_by_budget = len(chunks) - index
-                    chunking["chunks_skipped"] += skipped_by_budget
                     warnings.append("analysis_budget_exhausted_before_chunk")
                     break
-                filename = "short.txt" if len(chunks) == 1 else "long_chunk.txt"
-                template = _load_prompt(filename)
-                vision_in_chunk = any(ref.kind == "vision" for ref in refs)
-                extra_media = "(included in the sourced context above)" if vision_in_chunk else (media_description or "(no separate media description)")
-                prompt = template.format(content=chunk_text, media_description=extra_media,
-                                         examples=_load_prompt("examples.txt"),
-                                         lesson_types=", ".join(self.analysis_config.lesson_types))
-                operation = self._call(prompt, operation_type="material_analysis" if len(chunks) == 1 else "material_analysis_chunk",
-                    material_id=enriched.material_id, source_ids=source_ids, evidence=refs,
-                    input_digest=input_digest, context={"chunk_index": index, "chunks_total": len(chunks),
-                        "chunk_text_digest": _sha(chunk_text)}, deadline=deadline, force=force)
+                attempted_indices.append(chunk.index)
+                attempted_refs.extend(chunk.evidence)
+                template_name = "short.txt" if len(all_chunks) == 1 else "long_chunk.txt"
+                vision_in_chunk = any(ref.kind == "vision" for ref in chunk.evidence)
+                if media_description and not vision_in_chunk:
+                    # Vision segments already participate in the sampled source context;
+                    # do not append the same potentially large prose to every chunk.
+                    extra_media = "(existing Vision description is another sourced context segment)"
+                else:
+                    extra_media = "(included in the sourced context above)" if vision_in_chunk else "(no separate media description)"
+                prompt = _load_prompt(template_name).format(
+                    content=chunk.text,
+                    media_description=extra_media,
+                    examples=_load_prompt("examples.txt"),
+                    lesson_types=", ".join(self.analysis_config.lesson_types),
+                )
+                try:
+                    operation = self._call(
+                        prompt,
+                        operation_type="material_analysis" if len(all_chunks) == 1 else "material_analysis_chunk",
+                        material_id=enriched.material_id,
+                        source_ids=source_ids,
+                        evidence=list(chunk.evidence),
+                        input_digest=input_digest,
+                        context={"chunk_index": chunk.index, "chunks_total": len(all_chunks),
+                                 "source_indices": list(chunk.source_indices),
+                                 "chunk_text_digest": _sha(chunk.text)},
+                        deadline=deadline,
+                        force=force,
+                    )
+                except Exception as exc:
+                    failed_indices.append(chunk.index)
+                    message=f"analysis_chunk_{chunk.index}_exception:{type(exc).__name__}:{exc}"
+                    warnings.append(message); operation_errors.append(message)
+                    continue
                 operations.append(operation)
                 if time.monotonic() >= material_deadline:
                     warnings.append("per_material_budget_exceeded_during_backend_operation")
                 if operation.status == "success" and operation.structured_result is not None:
                     try:
-                        parsed, semantic_warnings = self._validate_semantics(AnalysisPayload.model_validate(operation.structured_result))
-                        chunk_payloads.append(parsed); chunk_refs.append(refs); warnings.extend(semantic_warnings)
-                        chunking["chunks_processed"] += 1
+                        parsed, semantic_warnings = self._validate_semantics(
+                            AnalysisPayload.model_validate(operation.structured_result))
+                        chunk_payloads.append(parsed)
+                        processed_indices.append(chunk.index)
+                        warnings.extend(semantic_warnings)
+                        semantic_issues.extend(item for item in semantic_warnings if item in {
+                            "lesson_type_outside_configured_taxonomy",
+                            "annotation_repeats_topic_without_explanation",
+                            "subject_topic_not_distinguished",
+                        })
                     except ValidationError as exc:
-                        warnings.append(f"analysis_semantic_validation_failed:{exc}")
+                        failed_indices.append(chunk.index)
+                        message=f"analysis_chunk_{chunk.index}_validation_failed:{exc}"
+                        warnings.append(message); operation_errors.append(message)
                 else:
-                    warnings.extend(operation.errors or [f"analysis_operation_{operation.status}"])
-            if len(chunks) == 1 and chunk_payloads:
-                payload = chunk_payloads[0]
-                status = "success" if not warnings and enriched.processing_status == "success" else "partial"
+                    failed_indices.append(chunk.index)
+                    reasons=operation.errors or [f"analysis_operation_{operation.status}"]
+                    warnings.extend(reasons); operation_errors.extend(reasons)
+
+            if len(all_chunks) == 1 and chunk_payloads:
+                payload=chunk_payloads[0]
             elif len(chunk_payloads) >= 2 and time.monotonic() < material_deadline:
-                compact = [{"chunk": index, **value.model_dump(mode="json")}
-                           for index, value in enumerate(chunk_payloads)]
-                aggregate_json = json.dumps(compact, ensure_ascii=False, separators=(",", ":"))
-                aggregate_limit = min(self.analysis_config.max_aggregate_chars, self.config.ai.max_input_chars - 1024)
+                compact=[{"chunk":chunk_index, **result.model_dump(mode="json")}
+                         for chunk_index, result in zip(processed_indices, chunk_payloads)]
+                aggregate_json=json.dumps(compact, ensure_ascii=False, separators=(",", ":"))
+                aggregate_limit=min(self.analysis_config.max_aggregate_chars,
+                    self._prompt_context_budget_chars()-len(_load_prompt("aggregate.txt"))-200)
                 if len(aggregate_json) <= aggregate_limit:
-                    prompt = _load_prompt("aggregate.txt").format(chunk_results=aggregate_json)
-                    refs = _unique_evidence([ref for items in chunk_refs for ref in items])
-                    operation = self._call(prompt, operation_type="material_analysis_aggregate",
-                        material_id=enriched.material_id, source_ids=source_ids, evidence=refs,
-                        input_digest=input_digest, context={"chunk_results_digest": _sha(compact),
-                            "chunks_total": len(chunks)}, deadline=deadline, force=force)
-                    operations.append(operation)
-                    if time.monotonic() >= material_deadline:
-                        warnings.append("per_material_budget_exceeded_during_aggregation")
-                    if operation.status == "success" and operation.structured_result is not None:
-                        try:
-                            payload, semantic_warnings = self._validate_semantics(AnalysisPayload.model_validate(operation.structured_result))
-                            warnings.extend(semantic_warnings)
-                        except ValidationError as exc:
-                            warnings.append(f"analysis_aggregate_validation_failed:{exc}")
-                    else:
-                        warnings.extend(operation.errors or [f"analysis_aggregate_{operation.status}"])
+                    refs=_unique_evidence(attempted_refs)
+                    aggregate_prompt=_load_prompt("aggregate.txt").format(chunk_results=aggregate_json)
+                    try:
+                        operation=self._call(
+                            aggregate_prompt,
+                            operation_type="material_analysis_aggregate",
+                            material_id=enriched.material_id,
+                            source_ids=source_ids,
+                            evidence=refs,
+                            input_digest=input_digest,
+                            context={"chunk_results_digest":_sha(compact),
+                                     "chunks_total":len(all_chunks),
+                                     "context_budget_chars":aggregate_limit},
+                            deadline=deadline,
+                            force=force,
+                        )
+                        operations.append(operation)
+                        attempted_refs.extend(refs)
+                        if operation.status == "success" and operation.structured_result is not None:
+                            try:
+                                payload, semantic_warnings=self._validate_semantics(
+                                    AnalysisPayload.model_validate(operation.structured_result))
+                                warnings.extend(semantic_warnings)
+                                semantic_issues.extend(item for item in semantic_warnings if item in {
+                                    "lesson_type_outside_configured_taxonomy",
+                                    "annotation_repeats_topic_without_explanation",
+                                    "subject_topic_not_distinguished",
+                                })
+                            except ValidationError as exc:
+                                aggregate_failed=True
+                                message=f"analysis_aggregate_validation_failed:{exc}"
+                                warnings.append(message); operation_errors.append(message)
+                        else:
+                            aggregate_failed=True
+                            reasons=operation.errors or [f"analysis_aggregate_{operation.status}"]
+                            warnings.extend(reasons); operation_errors.extend(reasons)
+                    except Exception as exc:
+                        aggregate_failed=True
+                        message=f"analysis_aggregate_exception:{type(exc).__name__}:{exc}"
+                        warnings.append(message); operation_errors.append(message)
                 else:
-                    warnings.append("aggregate_input_exceeds_configured_context_limit")
+                    aggregate_failed=True
+                    warnings.append("aggregate_input_exceeds_context_budget")
             elif chunk_payloads:
-                # Partial deterministic fallback only combines returned model fields; it does not invent semantics.
-                payload = chunk_payloads[0].model_copy(update={
-                    "key_concepts": _unique([concept for part in chunk_payloads for concept in part.key_concepts])[:12],
-                    "prerequisites": self._dedupe_statements([item for part in chunk_payloads for item in part.prerequisites])[:8],
-                    "learning_outcomes": self._dedupe_statements([item for part in chunk_payloads for item in part.learning_outcomes])[:8],
-                    "annotation": " ".join(_unique([part.annotation for part in chunk_payloads]))[:400],
+                aggregate_failed=True
+                warnings.append("aggregation_skipped_due_to_budget_or_single_selected_chunk")
+
+            if payload is None and chunk_payloads:
+                # Preserve useful, already validated chunk results when aggregation fails.
+                payload=chunk_payloads[0].model_copy(update={
+                    "key_concepts":_unique([value for item in chunk_payloads for value in item.key_concepts])[:12],
+                    "prerequisites":self._dedupe_statements([value for item in chunk_payloads for value in item.prerequisites])[:8],
+                    "learning_outcomes":self._dedupe_statements([value for item in chunk_payloads for value in item.learning_outcomes])[:8],
+                    "annotation":" ".join(_unique([item.annotation for item in chunk_payloads]))[:400],
                 })
                 warnings.append("aggregation_not_completed; partial deterministic merge used")
+
             if payload is None:
-                status = "partial" if chunking["chunks_skipped"] or skipped_by_budget else ("failed" if not chunk_payloads else "partial")
-            elif (chunking["chunks_skipped"] or skipped_by_budget or len(chunk_payloads) < len(chunks)
-                  or enriched.processing_status != "success" or any(item.errors for item in operations)):
-                status = "partial"
+                status="failed" if failed_indices and not processed_indices else "partial"
             else:
-                status = "partial" if warnings else "success"
+                status="success"
 
         if payload is None:
-            payload = AnalysisPayload.model_construct(subject="unknown", topic="unknown", annotation="",
+            payload=AnalysisPayload.model_construct(subject="unknown", topic="unknown", annotation="",
                 lesson_type="unknown", key_concepts=[], prerequisites=[], learning_outcomes=[], difficulty="unknown")
-        valid_lesson_types = {item.casefold(): item for item in self.analysis_config.lesson_types}
-        lesson_type = valid_lesson_types.get(payload.lesson_type.casefold(), "unknown")
+        lesson_types={item.casefold():item for item in self.analysis_config.lesson_types}
+        lesson_type=lesson_types.get(payload.lesson_type.casefold(), "unknown")
         if lesson_type == "unknown" and payload.lesson_type.casefold() != "unknown":
-            warnings.append("lesson_type_outside_configured_taxonomy")
+            message="lesson_type_outside_configured_taxonomy"
+            warnings.append(message); semantic_issues.append(message)
 
-        # Evidence only covers chunks that returned validated payloads; skipped/failed
-        # input blocks must not be presented as evidence used by the analytical fields.
-        all_evidence = _unique_evidence([ref for refs in chunk_refs for ref in refs])
-        field_evidence: dict[str, list[EvidenceReference]] = {}
-        selected_fields = {"subject": payload.subject, "topic": payload.topic, "annotation": payload.annotation,
-            "lesson_type": payload.lesson_type, "key_concepts": payload.key_concepts,
-            "prerequisites": payload.prerequisites, "learning_outcomes": payload.learning_outcomes,
-            "difficulty": payload.difficulty, "media_description": media_description}
-        for field_name, value in selected_fields.items():
-            if value and value not in ("unknown", [], ""):
-                field_evidence[field_name] = all_evidence
-        content_evidence = _unique_evidence([ref for segment in segments if segment.in_content for ref in segment.evidence])
-        if content and content_evidence:
-            field_evidence["content"] = content_evidence
-        vision_evidence = _unique_evidence([ref for segment in segments if segment.kind == "vision" for ref in segment.evidence])
-        if media_description and vision_evidence:
-            field_evidence["media_description"] = vision_evidence
-        evidence_errors = []
-        for refs in field_evidence.values():
-            for ref in refs:
-                if ref.source_id not in source_ids or (ref.artifact_id and ref.artifact_id not in {item.get("artifact_id") for item in enriched.original_envelope.get("artifacts", [])}):
-                    evidence_errors.append(f"invalid_evidence_reference:{ref.source_id}:{ref.artifact_id}")
+        total_chunks=len(all_chunks)
+        attempted_set=set(attempted_indices)
+        skipped_indices=[item.index for item in all_chunks if item.index not in attempted_set]
+        processed_set=set(processed_indices)
+        total_unique_content_chars=sum(len(item.text) for item in segments if item.in_content)
+        processed_content_chars=sum(item.content_chars for item in selected_chunks if item.index in processed_set)
+        coverage_by_chunks=len(processed_indices)/total_chunks if total_chunks else 0.0
+        coverage_by_chars=processed_content_chars/total_unique_content_chars if total_unique_content_chars else 0.0
+        chunking={
+            "chunks_total":total_chunks,
+            "chunks_selected":len(selected_chunks),
+            "chunks_attempted":len(attempted_indices),
+            "chunks_processed":len(processed_indices),
+            "chunks_failed":len(failed_indices),
+            "chunks_skipped":len(skipped_indices),
+            "coverage_by_chunks":coverage_by_chunks,
+            "coverage_by_chars":coverage_by_chars,
+            "coverage":coverage_by_chunks,
+            "total_unique_content_chars":total_unique_content_chars,
+            "processed_content_chars":processed_content_chars,
+            "chunk_chars":self._effective_context_chars(),
+            "configured_chunk_chars":self.analysis_config.chunk_chars,
+            "max_chunks":self.analysis_config.max_chunks,
+            "selection_strategy":"stratified_importance_v1",
+            "selected_indices":[item.index for item in selected_chunks],
+            "attempted_indices":attempted_indices,
+            "processed_indices":processed_indices,
+            "failed_indices":failed_indices,
+            "skipped_indices":skipped_indices,
+            "source_indices_by_chunk":{str(item.index):list(item.source_indices) for item in all_chunks},
+        }
+        if status != "insufficient_content":
+            incomplete=(chunking["chunks_skipped"]>0 or chunking["chunks_failed"]>0
+                or completeness["status"]=="partial" or enriched.processing_status!="success"
+                or bool(semantic_issues) or bool(operation_errors) or aggregate_failed)
+            provenance_warnings=[warning for warning in warnings
+                if warning.startswith("provenance_unavailable_or_ambiguous:")
+                or warning.startswith("ambiguous_source_")]
+            if content and (not any(segment.evidence for segment in segments if segment.in_content)
+                            or provenance_warnings):
+                if not any(warning == "content_has_missing_or_ambiguous_provenance" for warning in warnings):
+                    warnings.append("content_has_missing_or_ambiguous_provenance")
+                incomplete=True
+            if incomplete and status != "failed":
+                status="partial"
+
+        record=AnalyticalRecord(
+            id=enriched.material_id,
+            subject=payload.subject or "unknown",
+            topic=payload.topic or "unknown",
+            content=content,
+            annotation=payload.annotation,
+            media_description=media_description,
+            lesson_type=lesson_type,
+            key_concepts=payload.key_concepts,
+            prerequisites=[item.text for item in payload.prerequisites],
+            learning_outcomes=[item.text for item in payload.learning_outcomes],
+            difficulty=payload.difficulty,
+            moderation_status="pending", moderation_score=None,
+            previous_ids=[], next_ids=[], is_generated=False,
+        )
+        content_provenance=_unique_evidence([ref for item in segments if item.in_content for ref in item.evidence])
+        context_considered=_unique_evidence(attempted_refs)
+        now=datetime.now(timezone.utc)
+        current=[item for item in operations if not item.usage_is_historical]
+        historical=[item for item in operations if item.usage_is_historical]
+        tokens_current=sum(int((item.usage or {}).get("prompt_eval_count",0) or 0)
+                           +int((item.usage or {}).get("eval_count",0) or 0) for item in current)
+        tokens_historical=sum(int((item.usage or {}).get("prompt_eval_count",0) or 0)
+                              +int((item.usage or {}).get("eval_count",0) or 0) for item in historical)
+        metrics={
+            "duration_seconds":time.perf_counter()-started,
+            "model_duration_seconds_current":sum(item.model_duration_seconds or 0 for item in current),
+            "model_calls_current":sum(item.model_call_count for item in current),
+            "tokens_current":tokens_current,
+            "tokens_from_cached_operations_historical":tokens_historical,
+            "cache_hits":sum(item.cache_status=="hit" for item in operations),
+            "cache_misses":sum(item.cache_status=="miss" for item in operations),
+            "input_chars":len(prompt_material),
+            "coverage_by_chunks":coverage_by_chunks,
+            "coverage_by_chars":coverage_by_chars,
+            "coverage":coverage_by_chunks,
+        }
+        metadata=AnalysisMetadata(
+            material_id=enriched.material_id,
+            source_ids=source_ids,
+            input_digest=input_digest,
+            model=self.model,
+            model_digest=next((item.model_digest for item in operations if item.model_digest),None),
+            status=status,
+            structural_validation_status="passed" if operations and all(item.status=="success" for item in operations) else ("failed" if operations else "not_evaluated"),
+            content_provenance=content_provenance,
+            context_considered=context_considered,
+            evidence_reference_integrity="passed" if content_provenance or context_considered else "not_evaluated",
+            completeness=completeness,
+            explicit_and_inferred={"prerequisites":payload.prerequisites,"learning_outcomes":payload.learning_outcomes},
+            operations=operations,
+            chunking=chunking,
+            metrics=metrics,
+            started_at=started_at,
+            finished_at=now,
+            duration_seconds=time.perf_counter()-started,
+            errors=list(enriched.errors)+operation_errors+[error for item in operations for error in item.errors],
+            warnings=list(dict.fromkeys(warnings+enriched.warnings)),
+        )
+        result=MaterialAnalysisResult(record=record,metadata=metadata)
+        evidence_errors=validate_evidence_references(result,enriched)
         if evidence_errors:
-            warnings.extend(evidence_errors); status = "partial"
-
-        record = AnalyticalRecord(id=enriched.material_id, subject=payload.subject or "unknown",
-            topic=payload.topic or "unknown", content=content, annotation=payload.annotation,
-            media_description=media_description, lesson_type=lesson_type,
-            key_concepts=payload.key_concepts, prerequisites=[item.text for item in payload.prerequisites],
-            learning_outcomes=[item.text for item in payload.learning_outcomes], difficulty=payload.difficulty,
-            moderation_status="pending", moderation_score=None, previous_ids=[], next_ids=[], is_generated=False)
-        now = datetime.now(timezone.utc)
-        usage_current = [item for item in operations if not item.usage_is_historical]
-        usage_historical = [item for item in operations if item.usage_is_historical]
-        tokens_current = sum(int((item.usage or {}).get("prompt_eval_count", 0) or 0) +
-                             int((item.usage or {}).get("eval_count", 0) or 0) for item in usage_current)
-        tokens_historical = sum(int((item.usage or {}).get("prompt_eval_count", 0) or 0) +
-                                int((item.usage or {}).get("eval_count", 0) or 0) for item in usage_historical)
-        model_calls = sum(item.model_call_count for item in operations if not item.usage_is_historical)
-        metrics = {"duration_seconds": time.perf_counter() - started,
-            "model_duration_seconds_current": sum(item.model_duration_seconds or 0 for item in usage_current),
-            "model_calls_current": model_calls, "tokens_current": tokens_current,
-            "tokens_from_cached_operations_historical": tokens_historical,
-            "cache_hits": sum(item.cache_status == "hit" for item in operations),
-            "cache_misses": sum(item.cache_status == "miss" for item in operations),
-            "input_chars": len(prompt_material), "chunk_count": chunking["chunks_total"],
-            "coverage": chunking["chunks_processed"] / chunking["chunks_total"] if chunking["chunks_total"] else 0.0}
-        errors = list(enriched.errors) + [error for operation in operations for error in operation.errors]
-        metadata = AnalysisMetadata(material_id=enriched.material_id, source_ids=source_ids,
-            input_digest=input_digest, model=self.model, model_digest=next((item.model_digest for item in operations if item.model_digest), None),
-            status=status, structural_validation_status="passed" if operations and all(item.status == "success" for item in operations) else ("failed" if operations else "not_evaluated"),
-            field_evidence=field_evidence, explicit_and_inferred={
-                "prerequisites": payload.prerequisites, "learning_outcomes": payload.learning_outcomes},
-            operations=operations, chunking=chunking, metrics=metrics, started_at=started_at,
-            finished_at=now, duration_seconds=time.perf_counter() - started, errors=errors,
-            warnings=list(dict.fromkeys(warnings + enriched.warnings)))
-        return MaterialAnalysisResult(record=record, metadata=metadata)
+            metadata=metadata.model_copy(update={
+                "evidence_reference_integrity":"failed",
+                "warnings":list(dict.fromkeys(metadata.warnings+evidence_errors)),
+                "status":"partial" if status!="failed" else status,
+            })
+            result=MaterialAnalysisResult(record=record,metadata=metadata)
+        elif not (content_provenance or context_considered):
+            metadata=metadata.model_copy(update={"evidence_reference_integrity":"not_evaluated"})
+            result=MaterialAnalysisResult(record=record,metadata=metadata)
+        return result
 
 
 def _atomic_write(path: Path, data: str) -> None:

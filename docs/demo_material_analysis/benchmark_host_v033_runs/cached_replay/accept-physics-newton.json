@@ -1,0 +1,294 @@
+{
+  "record": {
+    "id": "accept-physics-newton",
+    "subject": "физика",
+    "topic": "второй закон Ньютона в инерциальной системе отсчёта",
+    "content": "В инерциальной системе отсчёта ускорение тела зависит от равнодействующей сил и массы. Для постоянной массы второй закон Ньютона записывают как F = ma, где F — равнодействующая сила, m — масса, а — ускорение. При увеличении силы ускорение растёт, а при увеличении массы для той же силы уменьшается.",
+    "annotation": "зависимость ускорения тела от равнодействующей сил и массы, записанная формулой F = ma с описанием влияния изменения силы или массы на ускорение",
+    "media_description": "",
+    "lesson_type": "theory",
+    "key_concepts": [
+      "инерциальная система отсчёта",
+      "равнодействующая сила",
+      "второй закон Ньютона",
+      "зависимость ускорения от силы и массы"
+    ],
+    "prerequisites": [
+      "понимание понятия инерциальной системы отсчёта",
+      "знание формул для вычисления ускорения и массы"
+    ],
+    "learning_outcomes": [
+      "умение записывать второй закон Ньютона в виде F = ma",
+      "понимание того, что при увеличении силы ускорение растёт, а при увеличении массы для той же силы оно уменьшается"
+    ],
+    "difficulty": "basic",
+    "moderation_status": "pending",
+    "moderation_score": null,
+    "previous_ids": [],
+    "next_ids": [],
+    "is_generated": false
+  },
+  "metadata": {
+    "material_id": "accept-physics-newton",
+    "source_ids": [
+      "src-accept-physics-newton"
+    ],
+    "input_digest": "3c84ac48ac26146f007c45c7a473e6c930171b8956b2781e3c2fab56597aeb1c",
+    "analyzer_version": "material-analysis-v1",
+    "schema_version": "analytical-record-v1",
+    "prompt_version": "v3/material-analysis-1",
+    "provider": "ollama",
+    "model": "qwen3.5:4b",
+    "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "status": "success",
+    "structural_validation_status": "passed",
+    "semantic_quality_status": "not_manually_reviewed",
+    "field_evidence": {
+      "subject": [
+        {
+          "source_id": "src-accept-physics-newton",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "topic": [
+        {
+          "source_id": "src-accept-physics-newton",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "annotation": [
+        {
+          "source_id": "src-accept-physics-newton",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "lesson_type": [
+        {
+          "source_id": "src-accept-physics-newton",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "key_concepts": [
+        {
+          "source_id": "src-accept-physics-newton",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "prerequisites": [
+        {
+          "source_id": "src-accept-physics-newton",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "learning_outcomes": [
+        {
+          "source_id": "src-accept-physics-newton",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "difficulty": [
+        {
+          "source_id": "src-accept-physics-newton",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "content": [
+        {
+          "source_id": "src-accept-physics-newton",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ]
+    },
+    "explicit_and_inferred": {
+      "prerequisites": [
+        {
+          "text": "понимание понятия инерциальной системы отсчёта",
+          "basis": "inferred"
+        },
+        {
+          "text": "знание формул для вычисления ускорения и массы",
+          "basis": "inferred"
+        }
+      ],
+      "learning_outcomes": [
+        {
+          "text": "умение записывать второй закон Ньютона в виде F = ma",
+          "basis": "explicit"
+        },
+        {
+          "text": "понимание того, что при увеличении силы ускорение растёт, а при увеличении массы для той же силы оно уменьшается",
+          "basis": "explicit"
+        }
+      ]
+    },
+    "operations": [
+      {
+        "operation_id": "81ef766399806c928784",
+        "operation_type": "material_analysis",
+        "material_id": "accept-physics-newton",
+        "source_ids": [
+          "src-accept-physics-newton"
+        ],
+        "artifact_ids": [],
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": "v3/material-analysis-1",
+        "schema_version": "analytical-record-v1",
+        "status": "success",
+        "structured_result": {
+          "subject": "физика",
+          "topic": "второй закон Ньютона в инерциальной системе отсчёта",
+          "annotation": "зависимость ускорения тела от равнодействующей сил и массы, записанная формулой F = ma с описанием влияния изменения силы или массы на ускорение",
+          "lesson_type": "theory",
+          "key_concepts": [
+            "инерциальная система отсчёта",
+            "равнодействующая сила",
+            "второй закон Ньютона",
+            "зависимость ускорения от силы и массы"
+          ],
+          "prerequisites": [
+            {
+              "text": "понимание понятия инерциальной системы отсчёта",
+              "basis": "inferred"
+            },
+            {
+              "text": "знание формул для вычисления ускорения и массы",
+              "basis": "inferred"
+            }
+          ],
+          "learning_outcomes": [
+            {
+              "text": "умение записывать второй закон Ньютона в виде F = ma",
+              "basis": "explicit"
+            },
+            {
+              "text": "понимание того, что при увеличении силы ускорение растёт, а при увеличении массы для той же силы оно уменьшается",
+              "basis": "explicit"
+            }
+          ],
+          "difficulty": "basic"
+        },
+        "raw_response": "{\n  \"subject\": \"физика\",\n  \"topic\": \"второй закон Ньютона в инерциальной системе отсчёта\",\n  \"annotation\": \"зависимость ускорения тела от равнодействующей сил и массы, записанная формулой F = ma с описанием влияния изменения силы или массы на ускорение\",\n  \"lesson_type\": \"theory\",\n  \"key_concepts\": [\n    \"инерциальная система отсчёта\",\n    \"равнодействующая сила\",\n    \"второй закон Ньютона\",\n    \"зависимость ускорения от силы и массы\"\n  ],\n  \"prerequisites\": [\n    {\n      \"text\": \"понимание понятия инерциальной системы отсчёта\",\n      \"basis\": \"inferred\"\n    },\n    {\n      \"text\": \"знание формул для вычисления ускорения и массы\",\n      \"basis\": \"inferred\"\n    }\n  ],\n  \"learning_outcomes\": [\n    {\n      \"text\": \"умение записывать второй закон Ньютона в виде F = ma\",\n      \"basis\": \"explicit\"\n    },\n    {\n      \"text\": \"понимание того, что при увеличении силы ускорение растёт, а при увеличении массы для той же силы оно уменьшается\",\n      \"basis\": \"explicit\"\n    }\n  ],\n  \"difficulty\": \"basic\"\n}",
+        "duration_seconds": 0.022781300358474255,
+        "model_duration_seconds": 25.2176228,
+        "cache_read_duration_seconds": 0.004275300074368715,
+        "model_call_count": 0,
+        "usage_is_historical": true,
+        "usage": {
+          "prompt_eval_count": 779,
+          "eval_count": 328,
+          "done_reason": "stop",
+          "total_duration_seconds": 25.2176228,
+          "load_duration_seconds": 0.0052388,
+          "prompt_eval_duration_seconds": 2.139712,
+          "eval_duration_seconds": 23.055735,
+          "tokens_per_second": 14.226395298176355,
+          "tokens_per_second_applicable": true
+        },
+        "quality_status": "not_evaluated",
+        "structural_validation_status": "passed",
+        "quality_checks": {},
+        "attempt_diagnostics": [
+          {
+            "attempt": 1,
+            "status": "structurally_valid",
+            "done_reason": "stop",
+            "attempt_duration_seconds": 25.219643299933523
+          }
+        ],
+        "failure_stage": null,
+        "warnings": [],
+        "errors": [],
+        "provenance": {
+          "material_id": "accept-physics-newton",
+          "input_digest": "3c84ac48ac26146f007c45c7a473e6c930171b8956b2781e3c2fab56597aeb1c",
+          "evidence_refs": [
+            {
+              "source_id": "src-accept-physics-newton",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "block_index": 0
+              },
+              "sha256": null
+            }
+          ]
+        },
+        "cache_status": "hit",
+        "cache_key": "0a77fd86d52f940666fbf7e568fa1b1bffc80bf2d0bf02707e6f1976e4065f4e",
+        "partial": false
+      }
+    ],
+    "chunking": {
+      "chunks_total": 1,
+      "chunks_processed": 1,
+      "chunks_skipped": 0,
+      "chunk_chars": 3000,
+      "max_chunks": 6,
+      "coverage": 0.0
+    },
+    "metrics": {
+      "duration_seconds": 0.02468220004811883,
+      "model_duration_seconds_current": 0,
+      "model_calls_current": 0,
+      "tokens_current": 0,
+      "tokens_from_cached_operations_historical": 1107,
+      "cache_hits": 1,
+      "cache_misses": 0,
+      "input_chars": 298,
+      "chunk_count": 1,
+      "coverage": 1.0
+    },
+    "started_at": "2026-12-11T00:04:37.949846Z",
+    "finished_at": "2026-12-11T00:04:37.974154Z",
+    "duration_seconds": 0.024690099991858006,
+    "errors": [],
+    "warnings": []
+  }
+}

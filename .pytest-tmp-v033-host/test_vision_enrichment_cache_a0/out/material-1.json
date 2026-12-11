@@ -1,0 +1,248 @@
+{
+  "material_id": "material-1",
+  "title": "Test lesson",
+  "source_ids": [
+    "source-1"
+  ],
+  "original_envelope": {
+    "material_id": "material-1",
+    "title": "Test lesson",
+    "grouping_mode": "file",
+    "source_ids": [
+      "source-1"
+    ],
+    "source_files": [
+      {
+        "source_id": "source-1",
+        "uri": "local://lesson",
+        "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "size_bytes": 12,
+        "filename": "lesson"
+      }
+    ],
+    "text": "Existing extracted prose.",
+    "blocks": [
+      {
+        "type": "page_text",
+        "page": 2,
+        "text": "Existing page text."
+      }
+    ],
+    "tables": [],
+    "artifacts": [
+      {
+        "artifact_id": "artifact-1",
+        "artifact_type": "image",
+        "source_id": "source-1",
+        "parent_id": "source-1",
+        "root_id": "source-1",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\.pytest-tmp-v033-host\\test_vision_enrichment_cache_a0\\diagram.png",
+        "sha256": "ffb5d17b1bc6fa4fc5c8cb3992cd37e03827387b70b60a9c113e054032c09ed2",
+        "size_bytes": 1809,
+        "start_time_seconds": 0.0,
+        "end_time_seconds": null,
+        "requires_analysis": true,
+        "status": "success",
+        "provenance": {
+          "page": 2,
+          "slide": null,
+          "source_path": "lesson.pdf"
+        }
+      }
+    ],
+    "images": [
+      {
+        "artifact_id": "artifact-1",
+        "artifact_type": "image",
+        "source_id": "source-1",
+        "parent_id": "source-1",
+        "root_id": "source-1",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\.pytest-tmp-v033-host\\test_vision_enrichment_cache_a0\\diagram.png",
+        "sha256": "ffb5d17b1bc6fa4fc5c8cb3992cd37e03827387b70b60a9c113e054032c09ed2",
+        "size_bytes": 1809,
+        "start_time_seconds": 0.0,
+        "end_time_seconds": null,
+        "requires_analysis": true,
+        "status": "success",
+        "provenance": {
+          "page": 2,
+          "slide": null,
+          "source_path": "lesson.pdf"
+        }
+      }
+    ],
+    "video_frames": [],
+    "audio_segments": [],
+    "subtitles": [],
+    "requires_analysis": [
+      "artifact-1"
+    ],
+    "processing_status": "success",
+    "errors": [],
+    "warnings": [],
+    "provenance": {}
+  },
+  "original_text": "Existing extracted prose.",
+  "ocr_results": [
+    {
+      "operation_id": "0b46213f762646f7b939365e776bde64",
+      "material_id": "material-1",
+      "source_id": "source-1",
+      "artifact_id": "artifact-1",
+      "root_id": "source-1",
+      "parent_id": "source-1",
+      "status": "skipped",
+      "text": "",
+      "blocks": [],
+      "method": "tesseract",
+      "version": null,
+      "languages": [],
+      "parameters": {},
+      "duration_seconds": 0.0,
+      "confidence": null,
+      "provenance": {
+        "page": 2,
+        "slide": null,
+        "source_path": "lesson.pdf",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\.pytest-tmp-v033-host\\test_vision_enrichment_cache_a0\\diagram.png",
+        "sha256": "ffb5d17b1bc6fa4fc5c8cb3992cd37e03827387b70b60a9c113e054032c09ed2",
+        "size_bytes": 1809,
+        "artifact_type": "image",
+        "source_id": "source-1",
+        "parent_id": "source-1",
+        "root_id": "source-1",
+        "start_time_seconds": 0.0,
+        "end_time_seconds": null
+      },
+      "warnings": [
+        "OCR is disabled in configuration"
+      ],
+      "errors": [],
+      "cache_status": null
+    }
+  ],
+  "asr_results": [],
+  "vision_results": [
+    {
+      "operation_id": "eb34173ce16b02bbbe06",
+      "material_id": "material-1",
+      "source_id": "source-1",
+      "artifact_id": "artifact-1",
+      "root_id": "source-1",
+      "parent_id": "source-1",
+      "status": "success",
+      "structural_validation_status": "passed",
+      "quality_status": "not_evaluated",
+      "image_type": "diagram",
+      "description": "Схема линейной модели.",
+      "visible_text": [
+        "linear model"
+      ],
+      "educational_information": "Показана связь входных признаков и результата.",
+      "key_concepts": [
+        "признак",
+        "модель"
+      ],
+      "limitations": [],
+      "model": "qwen3.5:4b",
+      "model_digest": "fixture-digest",
+      "prompt_version": "v2/educational-vision",
+      "duration_seconds": 0.010130800306797028,
+      "model_call_count": 0,
+      "usage": {
+        "eval_count": 20,
+        "done_reason": "stop",
+        "eval_duration_seconds": 1.0,
+        "tokens_per_second": 20.0,
+        "tokens_per_second_applicable": true
+      },
+      "raw_response": "{\"image_type\": \"diagram\", \"description\": \"Схема линейной модели.\", \"visible_text\": [\"linear model\"], \"educational_information\": \"Показана связь входных признаков и результата.\", \"key_concepts\": [\"признак\", \"модель\"], \"limitations\": []}",
+      "provenance": {
+        "page": 2,
+        "slide": null,
+        "source_path": "lesson.pdf",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\.pytest-tmp-v033-host\\test_vision_enrichment_cache_a0\\diagram.png",
+        "sha256": "ffb5d17b1bc6fa4fc5c8cb3992cd37e03827387b70b60a9c113e054032c09ed2",
+        "size_bytes": 1809,
+        "artifact_type": "image",
+        "source_id": "source-1",
+        "parent_id": "source-1",
+        "root_id": "source-1",
+        "start_time_seconds": 0.0,
+        "end_time_seconds": null,
+        "artifact_id": "artifact-1",
+        "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\.pytest-tmp-v033-host\\test_vision_enrichment_cache_a0\\diagram.png",
+        "preprocess_version": "pillow-exif-rgb-jpeg-v3"
+      },
+      "warnings": [
+        "ai_cache_miss:cache_not_found"
+      ],
+      "errors": [],
+      "cache_status": "hit"
+    }
+  ],
+  "subtitles": [],
+  "merged_content": [
+    {
+      "kind": "original_text",
+      "source_id": null,
+      "location": {
+        "page": 2
+      },
+      "text": "Existing page text."
+    },
+    {
+      "kind": "vision_description",
+      "source_id": "source-1",
+      "artifact_id": "artifact-1",
+      "text": "Схема линейной модели.",
+      "time_seconds": 0.0,
+      "provenance": {
+        "page": 2,
+        "slide": null,
+        "source_path": "lesson.pdf",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\.pytest-tmp-v033-host\\test_vision_enrichment_cache_a0\\diagram.png",
+        "sha256": "ffb5d17b1bc6fa4fc5c8cb3992cd37e03827387b70b60a9c113e054032c09ed2",
+        "size_bytes": 1809,
+        "artifact_type": "image",
+        "source_id": "source-1",
+        "parent_id": "source-1",
+        "root_id": "source-1",
+        "start_time_seconds": 0.0,
+        "end_time_seconds": null,
+        "artifact_id": "artifact-1",
+        "original_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\.pytest-tmp-v033-host\\test_vision_enrichment_cache_a0\\diagram.png",
+        "preprocess_version": "pillow-exif-rgb-jpeg-v3"
+      }
+    }
+  ],
+  "artifact_coverage": {
+    "artifacts_total": 1,
+    "visual_total": 1,
+    "audio_total": 0,
+    "ocr_attempted": 0,
+    "asr_attempted": 0,
+    "vision_attempted": 1,
+    "vision_skipped_frame_limit": 0,
+    "vision_skipped_duplicate": 0,
+    "vision_skipped_budget": 0,
+    "cache_hits": 1,
+    "cache_misses": 0,
+    "ocr_status_counts": {
+      "skipped": 1
+    },
+    "asr_status_counts": {},
+    "vision_status_counts": {
+      "success": 1
+    },
+    "vision_model_calls": 0,
+    "transcript_overlap_duplicates_removed": 0
+  },
+  "processing_status": "partial",
+  "duration_seconds": 0.016000000294297934,
+  "warnings": [
+    "OCR is disabled in configuration",
+    "ai_cache_miss:cache_not_found"
+  ],
+  "errors": []
+}

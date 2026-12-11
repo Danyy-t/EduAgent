@@ -1,0 +1,602 @@
+{
+  "record": {
+    "id": "38528353d0564e68e493",
+    "subject": "машинное обучение",
+    "topic": "процесс прогнозирования на основе признаков и математической модели",
+    "content": "Признаки\n\nx\n\nМодель\n\nf(x)\n\nПрогноз\n\nу\n\nМашинное обучение — это раздел искусственного интеллекта,\n\nкоторый позволяет компьютером находиться кономерности в данных обучения.",
+    "annotation": "описание механизма, при котором входные признаки (x) подаются в математическую модель (f(x)) для получения прогнозной величины (y), иллюстрирующее базовый принцип регрессионного анализа.",
+    "media_description": "Схема, изображающая процесс прогнозирования: входные признаки x подаются в модель f(x), которая выдает прогноз y.\nСхема иллюстрирует базовый принцип машинного обучения или регрессионного анализа: на основе входных признаков (x) с помощью математической модели (f(x)) вычисляется прогнозная величина (y).",
+    "lesson_type": "theory",
+    "key_concepts": [
+      "машинное обучение",
+      "искусственный интеллект",
+      "прогноз",
+      "математическая модель",
+      "регрессионный анализ"
+    ],
+    "prerequisites": [
+      "понимание базовых понятий искусственного интеллекта и компьютерной обработки данных"
+    ],
+    "learning_outcomes": [
+      "понимать принцип прогнозирования через применение математической модели к входным признакам"
+    ],
+    "difficulty": "basic",
+    "moderation_status": "pending",
+    "moderation_score": null,
+    "previous_ids": [],
+    "next_ids": [],
+    "is_generated": false
+  },
+  "metadata": {
+    "material_id": "38528353d0564e68e493",
+    "source_ids": [
+      "88f2048b590639a32e9e"
+    ],
+    "input_digest": "c192fd002a365352ff9cfb945464a60852639f239c47f88c9f34b78e399cbaa4",
+    "analyzer_version": "material-analysis-v1",
+    "schema_version": "analytical-record-v1",
+    "prompt_version": "v3/material-analysis-1",
+    "provider": "ollama",
+    "model": "qwen3.5:4b",
+    "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "status": "success",
+    "structural_validation_status": "passed",
+    "semantic_quality_status": "not_manually_reviewed",
+    "content_provenance": [
+      {
+        "source_id": "88f2048b590639a32e9e",
+        "artifact_id": "e5e4885a6298a67711e7",
+        "kind": "ocr",
+        "locator": {
+          "block_index": 0,
+          "bbox": [
+            92,
+            283,
+            162,
+            35
+          ]
+        },
+        "sha256": null
+      },
+      {
+        "source_id": "88f2048b590639a32e9e",
+        "artifact_id": "e5e4885a6298a67711e7",
+        "kind": "ocr",
+        "locator": {
+          "block_index": 1,
+          "bbox": [
+            267,
+            290,
+            18,
+            20
+          ]
+        },
+        "sha256": null
+      },
+      {
+        "source_id": "88f2048b590639a32e9e",
+        "artifact_id": "e5e4885a6298a67711e7",
+        "kind": "ocr",
+        "locator": {
+          "block_index": 2,
+          "bbox": [
+            502,
+            283,
+            133,
+            33
+          ]
+        },
+        "sha256": null
+      },
+      {
+        "source_id": "88f2048b590639a32e9e",
+        "artifact_id": "e5e4885a6298a67711e7",
+        "kind": "ocr",
+        "locator": {
+          "block_index": 3,
+          "bbox": [
+            646,
+            283,
+            53,
+            35
+          ]
+        },
+        "sha256": null
+      },
+      {
+        "source_id": "88f2048b590639a32e9e",
+        "artifact_id": "e5e4885a6298a67711e7",
+        "kind": "ocr",
+        "locator": {
+          "block_index": 4,
+          "bbox": [
+            927,
+            283,
+            139,
+            35
+          ]
+        },
+        "sha256": null
+      },
+      {
+        "source_id": "88f2048b590639a32e9e",
+        "artifact_id": "e5e4885a6298a67711e7",
+        "kind": "ocr",
+        "locator": {
+          "block_index": 5,
+          "bbox": [
+            1078,
+            290,
+            17,
+            28
+          ]
+        },
+        "sha256": null
+      },
+      {
+        "source_id": "88f2048b590639a32e9e",
+        "artifact_id": "2cd4daab44d6b3b418c5",
+        "kind": "asr",
+        "locator": {
+          "segment_index": 0,
+          "start_seconds": 0.0,
+          "end_seconds": 3.7
+        },
+        "sha256": null
+      },
+      {
+        "source_id": "88f2048b590639a32e9e",
+        "artifact_id": "2cd4daab44d6b3b418c5",
+        "kind": "asr",
+        "locator": {
+          "segment_index": 1,
+          "start_seconds": 3.92,
+          "end_seconds": 7.96
+        },
+        "sha256": null
+      }
+    ],
+    "context_considered": [
+      {
+        "source_id": "88f2048b590639a32e9e",
+        "artifact_id": "e5e4885a6298a67711e7",
+        "kind": "ocr",
+        "locator": {
+          "block_index": 0,
+          "bbox": [
+            92,
+            283,
+            162,
+            35
+          ]
+        },
+        "sha256": null
+      },
+      {
+        "source_id": "88f2048b590639a32e9e",
+        "artifact_id": "e5e4885a6298a67711e7",
+        "kind": "ocr",
+        "locator": {
+          "block_index": 1,
+          "bbox": [
+            267,
+            290,
+            18,
+            20
+          ]
+        },
+        "sha256": null
+      },
+      {
+        "source_id": "88f2048b590639a32e9e",
+        "artifact_id": "e5e4885a6298a67711e7",
+        "kind": "ocr",
+        "locator": {
+          "block_index": 2,
+          "bbox": [
+            502,
+            283,
+            133,
+            33
+          ]
+        },
+        "sha256": null
+      },
+      {
+        "source_id": "88f2048b590639a32e9e",
+        "artifact_id": "e5e4885a6298a67711e7",
+        "kind": "ocr",
+        "locator": {
+          "block_index": 3,
+          "bbox": [
+            646,
+            283,
+            53,
+            35
+          ]
+        },
+        "sha256": null
+      },
+      {
+        "source_id": "88f2048b590639a32e9e",
+        "artifact_id": "e5e4885a6298a67711e7",
+        "kind": "ocr",
+        "locator": {
+          "block_index": 4,
+          "bbox": [
+            927,
+            283,
+            139,
+            35
+          ]
+        },
+        "sha256": null
+      },
+      {
+        "source_id": "88f2048b590639a32e9e",
+        "artifact_id": "e5e4885a6298a67711e7",
+        "kind": "ocr",
+        "locator": {
+          "block_index": 5,
+          "bbox": [
+            1078,
+            290,
+            17,
+            28
+          ]
+        },
+        "sha256": null
+      },
+      {
+        "source_id": "88f2048b590639a32e9e",
+        "artifact_id": "2cd4daab44d6b3b418c5",
+        "kind": "asr",
+        "locator": {
+          "segment_index": 0,
+          "start_seconds": 0.0,
+          "end_seconds": 3.7
+        },
+        "sha256": null
+      },
+      {
+        "source_id": "88f2048b590639a32e9e",
+        "artifact_id": "2cd4daab44d6b3b418c5",
+        "kind": "asr",
+        "locator": {
+          "segment_index": 1,
+          "start_seconds": 3.92,
+          "end_seconds": 7.96
+        },
+        "sha256": null
+      },
+      {
+        "source_id": "88f2048b590639a32e9e",
+        "artifact_id": "e5e4885a6298a67711e7",
+        "kind": "vision",
+        "locator": {
+          "vision_result_id": "485eaa4b006828469f74",
+          "image_type": "illustration"
+        },
+        "sha256": null
+      },
+      {
+        "source_id": "88f2048b590639a32e9e",
+        "artifact_id": "e5e4885a6298a67711e7",
+        "kind": "vision",
+        "locator": {
+          "vision_result_id": "485eaa4b006828469f74",
+          "visible_text": true
+        },
+        "sha256": null
+      }
+    ],
+    "field_level_support_status": "not_evaluated",
+    "manual_quality_review_status": "not_reviewed",
+    "evidence_reference_integrity": "passed",
+    "completeness": {
+      "status": "complete",
+      "required_media_count": 2,
+      "covered_media_count": 2,
+      "unresolved_artifacts": [],
+      "enrichment_status": "success"
+    },
+    "field_evidence": {},
+    "explicit_and_inferred": {
+      "prerequisites": [
+        {
+          "text": "понимание базовых понятий искусственного интеллекта и компьютерной обработки данных",
+          "basis": "inferred"
+        }
+      ],
+      "learning_outcomes": [
+        {
+          "text": "понимать принцип прогнозирования через применение математической модели к входным признакам",
+          "basis": "explicit"
+        }
+      ]
+    },
+    "operations": [
+      {
+        "operation_id": "3eb827a2a559cd72306d",
+        "operation_type": "material_analysis",
+        "material_id": "38528353d0564e68e493",
+        "source_ids": [
+          "88f2048b590639a32e9e"
+        ],
+        "artifact_ids": [
+          "e5e4885a6298a67711e7",
+          "2cd4daab44d6b3b418c5"
+        ],
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": "v3/material-analysis-1",
+        "schema_version": "analytical-record-v1",
+        "status": "success",
+        "structured_result": {
+          "subject": "машинное обучение",
+          "topic": "процесс прогнозирования на основе признаков и математической модели",
+          "annotation": "описание механизма, при котором входные признаки (x) подаются в математическую модель (f(x)) для получения прогнозной величины (y), иллюстрирующее базовый принцип регрессионного анализа.",
+          "lesson_type": "theory",
+          "key_concepts": [
+            "машинное обучение",
+            "искусственный интеллект",
+            "прогноз",
+            "математическая модель",
+            "регрессионный анализ"
+          ],
+          "prerequisites": [
+            {
+              "text": "понимание базовых понятий искусственного интеллекта и компьютерной обработки данных",
+              "basis": "inferred"
+            }
+          ],
+          "learning_outcomes": [
+            {
+              "text": "понимать принцип прогнозирования через применение математической модели к входным признакам",
+              "basis": "explicit"
+            }
+          ],
+          "difficulty": "basic"
+        },
+        "raw_response": "{\n  \"subject\": \"машинное обучение\",\n  \"topic\": \"процесс прогнозирования на основе признаков и математической модели\",\n  \"annotation\": \"описание механизма, при котором входные признаки (x) подаются в математическую модель (f(x)) для получения прогнозной величины (y), иллюстрирующее базовый принцип регрессионного анализа.\",\n  \"lesson_type\": \"theory\",\n  \"key_concepts\": [\n    \"машинное обучение\",\n    \"искусственный интеллект\",\n    \"прогноз\",\n    \"математическая модель\",\n    \"регрессионный анализ\"\n  ],\n  \"prerequisites\": [\n    {\n      \"text\": \"понимание базовых понятий искусственного интеллекта и компьютерной обработки данных\",\n      \"basis\": \"inferred\"\n    }\n  ],\n  \"learning_outcomes\": [\n    {\n      \"text\": \"понимать принцип прогнозирования через применение математической модели к входным признакам\",\n      \"basis\": \"explicit\"\n    }\n  ],\n  \"difficulty\": \"basic\"\n}",
+        "duration_seconds": 0.06629710039123893,
+        "model_duration_seconds": 50.5690375,
+        "cache_read_duration_seconds": 0.011217799969017506,
+        "model_call_count": 0,
+        "usage_is_historical": true,
+        "usage": {
+          "prompt_eval_count": 1924,
+          "eval_count": 261,
+          "done_reason": "stop",
+          "total_duration_seconds": 50.5690375,
+          "load_duration_seconds": 0.0124498,
+          "prompt_eval_duration_seconds": 24.374453,
+          "eval_duration_seconds": 26.097774,
+          "tokens_per_second": 10.000852946308754,
+          "tokens_per_second_applicable": true
+        },
+        "quality_status": "not_evaluated",
+        "structural_validation_status": "passed",
+        "quality_checks": {},
+        "attempt_diagnostics": [
+          {
+            "attempt": 1,
+            "status": "structurally_valid",
+            "done_reason": "stop",
+            "attempt_duration_seconds": 50.570748100057244
+          }
+        ],
+        "failure_stage": null,
+        "warnings": [],
+        "errors": [],
+        "provenance": {
+          "material_id": "38528353d0564e68e493",
+          "input_digest": "c192fd002a365352ff9cfb945464a60852639f239c47f88c9f34b78e399cbaa4",
+          "evidence_refs": [
+            {
+              "source_id": "88f2048b590639a32e9e",
+              "artifact_id": "e5e4885a6298a67711e7",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 0,
+                "bbox": [
+                  92,
+                  283,
+                  162,
+                  35
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "88f2048b590639a32e9e",
+              "artifact_id": "e5e4885a6298a67711e7",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 1,
+                "bbox": [
+                  267,
+                  290,
+                  18,
+                  20
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "88f2048b590639a32e9e",
+              "artifact_id": "e5e4885a6298a67711e7",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 2,
+                "bbox": [
+                  502,
+                  283,
+                  133,
+                  33
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "88f2048b590639a32e9e",
+              "artifact_id": "e5e4885a6298a67711e7",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 3,
+                "bbox": [
+                  646,
+                  283,
+                  53,
+                  35
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "88f2048b590639a32e9e",
+              "artifact_id": "e5e4885a6298a67711e7",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 4,
+                "bbox": [
+                  927,
+                  283,
+                  139,
+                  35
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "88f2048b590639a32e9e",
+              "artifact_id": "e5e4885a6298a67711e7",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 5,
+                "bbox": [
+                  1078,
+                  290,
+                  17,
+                  28
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "88f2048b590639a32e9e",
+              "artifact_id": "2cd4daab44d6b3b418c5",
+              "kind": "asr",
+              "locator": {
+                "segment_index": 0,
+                "start_seconds": 0.0,
+                "end_seconds": 3.7
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "88f2048b590639a32e9e",
+              "artifact_id": "2cd4daab44d6b3b418c5",
+              "kind": "asr",
+              "locator": {
+                "segment_index": 1,
+                "start_seconds": 3.92,
+                "end_seconds": 7.96
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "88f2048b590639a32e9e",
+              "artifact_id": "e5e4885a6298a67711e7",
+              "kind": "vision",
+              "locator": {
+                "vision_result_id": "485eaa4b006828469f74",
+                "image_type": "illustration"
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "88f2048b590639a32e9e",
+              "artifact_id": "e5e4885a6298a67711e7",
+              "kind": "vision",
+              "locator": {
+                "vision_result_id": "485eaa4b006828469f74",
+                "visible_text": true
+              },
+              "sha256": null
+            }
+          ]
+        },
+        "cache_status": "hit",
+        "cache_key": "eafc35d64a6d01791b2ac50006961cbe4873039eb8bc452d6056eda069fe3065",
+        "partial": false
+      }
+    ],
+    "chunking": {
+      "chunks_total": 1,
+      "chunks_selected": 1,
+      "chunks_attempted": 1,
+      "chunks_processed": 1,
+      "chunks_failed": 0,
+      "chunks_skipped": 0,
+      "coverage_by_chunks": 1.0,
+      "coverage_by_chars": 1.0,
+      "coverage": 1.0,
+      "total_unique_content_chars": 156,
+      "processed_content_chars": 156,
+      "chunk_chars": 3000,
+      "configured_chunk_chars": 3000,
+      "max_chunks": 6,
+      "selection_strategy": "stratified_importance_v1",
+      "selected_indices": [
+        0
+      ],
+      "attempted_indices": [
+        0
+      ],
+      "processed_indices": [
+        0
+      ],
+      "failed_indices": [],
+      "skipped_indices": [],
+      "source_indices_by_chunk": {
+        "0": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    "metrics": {
+      "duration_seconds": 0.07606110023334622,
+      "model_duration_seconds_current": 0,
+      "model_calls_current": 0,
+      "tokens_current": 0,
+      "tokens_from_cached_operations_historical": 2185,
+      "cache_hits": 1,
+      "cache_misses": 0,
+      "input_chars": 475,
+      "coverage_by_chunks": 1.0,
+      "coverage_by_chars": 1.0,
+      "coverage": 1.0
+    },
+    "started_at": "2026-12-11T00:49:37.930113Z",
+    "finished_at": "2026-12-11T00:49:38.006988Z",
+    "duration_seconds": 0.07607050007209182,
+    "errors": [],
+    "warnings": [
+      "Scene detection enabled; inspect FFmpeg diagnostic log for scene timestamps",
+      "ai_cache_miss:cache_not_found"
+    ]
+  }
+}

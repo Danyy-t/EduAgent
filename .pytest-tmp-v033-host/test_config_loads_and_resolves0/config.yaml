@@ -1,0 +1,5 @@
+source:
+  grouping_mode: folder
+  locations: ['данные с пробелами']
+app:
+  parallelism: 2

@@ -1,0 +1,242 @@
+{
+  "schema_version": "analytical-record-v1",
+  "run_summary": {
+    "materials": 1
+  },
+  "results": [
+    {
+      "record": {
+        "id": "m1",
+        "subject": "Физика",
+        "topic": "Второй закон Ньютона",
+        "content": "In an inertial frame, net force determines the acceleration of an object with a given mass.",
+        "annotation": "Связь силы, массы и ускорения задаётся вторым законом Ньютона.",
+        "media_description": "",
+        "lesson_type": "theory",
+        "key_concepts": [
+          "сила",
+          "масса",
+          "ускорение"
+        ],
+        "prerequisites": [
+          "Понимание векторных величин"
+        ],
+        "learning_outcomes": [
+          "Записывать зависимость F = ma"
+        ],
+        "difficulty": "intermediate",
+        "moderation_status": "pending",
+        "moderation_score": null,
+        "previous_ids": [],
+        "next_ids": [],
+        "is_generated": false
+      },
+      "metadata": {
+        "material_id": "m1",
+        "source_ids": [
+          "src-m1"
+        ],
+        "input_digest": "7b79fdb66b93628b05fca28fcd9c7631634bd0447d8e4543f0fee1f421f1b255",
+        "analyzer_version": "material-analysis-v1",
+        "schema_version": "analytical-record-v1",
+        "prompt_version": "v3/material-analysis-1",
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "model_digest": "fixture-model-digest",
+        "status": "success",
+        "structural_validation_status": "passed",
+        "semantic_quality_status": "not_manually_reviewed",
+        "content_provenance": [
+          {
+            "source_id": "src-m1",
+            "artifact_id": null,
+            "kind": "text_block",
+            "locator": {
+              "block_index": 0,
+              "array_index": 0
+            },
+            "sha256": null
+          }
+        ],
+        "context_considered": [
+          {
+            "source_id": "src-m1",
+            "artifact_id": null,
+            "kind": "text_block",
+            "locator": {
+              "block_index": 0,
+              "array_index": 0
+            },
+            "sha256": null
+          }
+        ],
+        "field_level_support_status": "not_evaluated",
+        "manual_quality_review_status": "not_reviewed",
+        "evidence_reference_integrity": "passed",
+        "completeness": {
+          "status": "complete",
+          "required_media_count": 0,
+          "covered_media_count": 0,
+          "unresolved_artifacts": [],
+          "enrichment_status": "success"
+        },
+        "field_evidence": {},
+        "explicit_and_inferred": {
+          "prerequisites": [
+            {
+              "text": "Понимание векторных величин",
+              "basis": "inferred"
+            }
+          ],
+          "learning_outcomes": [
+            {
+              "text": "Записывать зависимость F = ma",
+              "basis": "explicit"
+            }
+          ]
+        },
+        "operations": [
+          {
+            "operation_id": "d3d662f97cf76464e058",
+            "operation_type": "material_analysis",
+            "material_id": "m1",
+            "source_ids": [
+              "src-m1"
+            ],
+            "artifact_ids": [],
+            "provider": "test-provider",
+            "model": "qwen3.5:4b",
+            "model_digest": "fixture-model-digest",
+            "prompt_version": "v3/material-analysis-1",
+            "schema_version": "analytical-record-v1",
+            "status": "success",
+            "structured_result": {
+              "subject": "Физика",
+              "topic": "Второй закон Ньютона",
+              "annotation": "Связь силы, массы и ускорения задаётся вторым законом Ньютона.",
+              "lesson_type": "theory",
+              "key_concepts": [
+                "сила",
+                "масса",
+                "ускорение"
+              ],
+              "prerequisites": [
+                {
+                  "text": "Понимание векторных величин",
+                  "basis": "inferred"
+                }
+              ],
+              "learning_outcomes": [
+                {
+                  "text": "Записывать зависимость F = ma",
+                  "basis": "explicit"
+                }
+              ],
+              "difficulty": "intermediate"
+            },
+            "raw_response": "{\"subject\": \"Физика\", \"topic\": \"Второй закон Ньютона\", \"annotation\": \"Связь силы, массы и ускорения задаётся вторым законом Ньютона.\", \"lesson_type\": \"theory\", \"key_concepts\": [\"сила\", \"масса\", \"ускорение\"], \"prerequisites\": [{\"text\": \"Понимание векторных величин\", \"basis\": \"inferred\"}], \"learning_outcomes\": [{\"text\": \"Записывать зависимость F = ma\", \"basis\": \"explicit\"}], \"difficulty\": \"intermediate\"}",
+            "duration_seconds": 0.0014986000023782253,
+            "model_duration_seconds": 0.5,
+            "cache_read_duration_seconds": null,
+            "model_call_count": 1,
+            "usage_is_historical": false,
+            "usage": {
+              "prompt_eval_count": 180,
+              "eval_count": 80,
+              "done_reason": "stop",
+              "total_duration_seconds": 0.5,
+              "tokens_per_second_applicable": false,
+              "tokens_per_second_note": "insufficient generation duration/tokens or partial output"
+            },
+            "quality_status": "not_evaluated",
+            "structural_validation_status": "passed",
+            "quality_checks": {},
+            "attempt_diagnostics": [
+              {
+                "attempt": 1,
+                "status": "structurally_valid",
+                "done_reason": "stop",
+                "attempt_duration_seconds": 0.0006466996856033802
+              }
+            ],
+            "failure_stage": null,
+            "warnings": [
+              "ai_cache_miss:cache_not_found"
+            ],
+            "errors": [],
+            "provenance": {
+              "material_id": "m1",
+              "input_digest": "7b79fdb66b93628b05fca28fcd9c7631634bd0447d8e4543f0fee1f421f1b255",
+              "evidence_refs": [
+                {
+                  "source_id": "src-m1",
+                  "artifact_id": null,
+                  "kind": "text_block",
+                  "locator": {
+                    "block_index": 0,
+                    "array_index": 0
+                  },
+                  "sha256": null
+                }
+              ]
+            },
+            "cache_status": "miss",
+            "cache_key": "539ea28e9c3934a041a631c5551d893810abd566abf5e5389871a1259a5f93c4",
+            "partial": false
+          }
+        ],
+        "chunking": {
+          "chunks_total": 1,
+          "chunks_selected": 1,
+          "chunks_attempted": 1,
+          "chunks_processed": 1,
+          "chunks_failed": 0,
+          "chunks_skipped": 0,
+          "coverage_by_chunks": 1.0,
+          "coverage_by_chars": 1.0,
+          "coverage": 1.0,
+          "total_unique_content_chars": 91,
+          "processed_content_chars": 91,
+          "chunk_chars": 3000,
+          "configured_chunk_chars": 3000,
+          "max_chunks": 6,
+          "selection_strategy": "stratified_importance_v1",
+          "selected_indices": [
+            0
+          ],
+          "attempted_indices": [
+            0
+          ],
+          "processed_indices": [
+            0
+          ],
+          "failed_indices": [],
+          "skipped_indices": [],
+          "source_indices_by_chunk": {
+            "0": [
+              0
+            ]
+          }
+        },
+        "metrics": {
+          "duration_seconds": 0.0137062999419868,
+          "model_duration_seconds_current": 0.5,
+          "model_calls_current": 1,
+          "tokens_current": 260,
+          "tokens_from_cached_operations_historical": 0,
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "input_chars": 91,
+          "coverage_by_chunks": 1.0,
+          "coverage_by_chars": 1.0,
+          "coverage": 1.0
+        },
+        "started_at": "2026-12-11T00:53:02.389674Z",
+        "finished_at": "2026-12-11T00:53:02.403704Z",
+        "duration_seconds": 0.013721200171858072,
+        "errors": [],
+        "warnings": []
+      }
+    }
+  ]
+}

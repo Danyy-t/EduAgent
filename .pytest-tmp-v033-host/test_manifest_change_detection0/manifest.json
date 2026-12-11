@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-11T00:52:53.832171+00:00",
+  "files": [
+    {
+      "source_id": "8b2aa58e64fd7ae82b9e",
+      "uri": "file:///C:/Users/Asus/Downloads/EduAgent/.pytest-tmp-v033-host/test_manifest_change_detection0/src/a.txt",
+      "local_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\.pytest-tmp-v033-host\\test_manifest_change_detection0\\src\\a.txt",
+      "filename": "a.txt",
+      "media_type": "text/plain",
+      "size_bytes": 3,
+      "sha256": "7692c3ad3540bb803c020b3aee66cd8887123234ea0c6e7143c0add73ff431ed",
+      "modified_at": "2026-12-11T00:52:53.832171Z",
+      "discovered_at": "2026-12-11T00:52:53.832171Z",
+      "origin": {
+        "root": "C:\\Users\\Asus\\Downloads\\EduAgent\\.pytest-tmp-v033-host\\test_manifest_change_detection0\\src",
+        "relative_path": "a.txt"
+      },
+      "duplicate_of": null,
+      "changed_since_previous": false,
+      "status": "ok",
+      "error": null
+    }
+  ],
+  "errors": []
+}

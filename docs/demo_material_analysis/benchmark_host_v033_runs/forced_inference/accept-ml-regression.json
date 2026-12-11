@@ -1,0 +1,296 @@
+{
+  "record": {
+    "id": "accept-ml-regression",
+    "subject": "математика",
+    "topic": "линейная регрессия и метод минимизации суммы квадратов ошибок",
+    "content": "Линейная регрессия описывает зависимость числового отклика от одного или нескольких признаков. В простой модели прогноз вычисляется как y = ax + b. Коэффициенты a и b подбирают по обучающим наблюдениям, обычно минимизируя сумму квадратов ошибок. Модель применяют для прогноза числовых значений, а качество проверяют на данных, не использованных при обучении.",
+    "annotation": "описание вычисления прогноза через уравнение y = ax + b, подбора коэффициентов на обучающих данных и проверки качества модели на тестовых наблюдениях",
+    "media_description": "",
+    "lesson_type": "theory",
+    "key_concepts": [
+      "линейная регрессия",
+      "числовой отклик",
+      "признаки",
+      "коэффициенты",
+      "сумма квадратов ошибок"
+    ],
+    "prerequisites": [
+      "понимание базовых математических операций и представления уравнений линейной зависимости"
+    ],
+    "learning_outcomes": [
+      "умение описывать зависимость числового отклика от признаков с помощью модели y = ax + b",
+      "знание метода подбора коэффициентов через минимизацию суммы квадратов ошибок",
+      "понимание необходимости проверки качества прогноза на данных, не использованных при обучении"
+    ],
+    "difficulty": "intermediate",
+    "moderation_status": "pending",
+    "moderation_score": null,
+    "previous_ids": [],
+    "next_ids": [],
+    "is_generated": false
+  },
+  "metadata": {
+    "material_id": "accept-ml-regression",
+    "source_ids": [
+      "src-accept-ml-regression"
+    ],
+    "input_digest": "f209504f70080ce6ef600bf384f7563c63b1d7b1f5d7621d5cf942b1f9536f4f",
+    "analyzer_version": "material-analysis-v1",
+    "schema_version": "analytical-record-v1",
+    "prompt_version": "v3/material-analysis-1",
+    "provider": "ollama",
+    "model": "qwen3.5:4b",
+    "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "status": "success",
+    "structural_validation_status": "passed",
+    "semantic_quality_status": "not_manually_reviewed",
+    "field_evidence": {
+      "subject": [
+        {
+          "source_id": "src-accept-ml-regression",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "topic": [
+        {
+          "source_id": "src-accept-ml-regression",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "annotation": [
+        {
+          "source_id": "src-accept-ml-regression",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "lesson_type": [
+        {
+          "source_id": "src-accept-ml-regression",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "key_concepts": [
+        {
+          "source_id": "src-accept-ml-regression",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "prerequisites": [
+        {
+          "source_id": "src-accept-ml-regression",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "learning_outcomes": [
+        {
+          "source_id": "src-accept-ml-regression",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "difficulty": [
+        {
+          "source_id": "src-accept-ml-regression",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "content": [
+        {
+          "source_id": "src-accept-ml-regression",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ]
+    },
+    "explicit_and_inferred": {
+      "prerequisites": [
+        {
+          "text": "понимание базовых математических операций и представления уравнений линейной зависимости",
+          "basis": "inferred"
+        }
+      ],
+      "learning_outcomes": [
+        {
+          "text": "умение описывать зависимость числового отклика от признаков с помощью модели y = ax + b",
+          "basis": "explicit"
+        },
+        {
+          "text": "знание метода подбора коэффициентов через минимизацию суммы квадратов ошибок",
+          "basis": "explicit"
+        },
+        {
+          "text": "понимание необходимости проверки качества прогноза на данных, не использованных при обучении",
+          "basis": "explicit"
+        }
+      ]
+    },
+    "operations": [
+      {
+        "operation_id": "a0ecb04a8d550637bda5",
+        "operation_type": "material_analysis",
+        "material_id": "accept-ml-regression",
+        "source_ids": [
+          "src-accept-ml-regression"
+        ],
+        "artifact_ids": [],
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": "v3/material-analysis-1",
+        "schema_version": "analytical-record-v1",
+        "status": "success",
+        "structured_result": {
+          "subject": "математика",
+          "topic": "линейная регрессия и метод минимизации суммы квадратов ошибок",
+          "annotation": "описание вычисления прогноза через уравнение y = ax + b, подбора коэффициентов на обучающих данных и проверки качества модели на тестовых наблюдениях",
+          "lesson_type": "theory",
+          "key_concepts": [
+            "линейная регрессия",
+            "числовой отклик",
+            "признаки",
+            "коэффициенты",
+            "сумма квадратов ошибок"
+          ],
+          "prerequisites": [
+            {
+              "text": "понимание базовых математических операций и представления уравнений линейной зависимости",
+              "basis": "inferred"
+            }
+          ],
+          "learning_outcomes": [
+            {
+              "text": "умение описывать зависимость числового отклика от признаков с помощью модели y = ax + b",
+              "basis": "explicit"
+            },
+            {
+              "text": "знание метода подбора коэффициентов через минимизацию суммы квадратов ошибок",
+              "basis": "explicit"
+            },
+            {
+              "text": "понимание необходимости проверки качества прогноза на данных, не использованных при обучении",
+              "basis": "explicit"
+            }
+          ],
+          "difficulty": "intermediate"
+        },
+        "raw_response": "{\n  \"subject\": \"математика\",\n  \"topic\": \"линейная регрессия и метод минимизации суммы квадратов ошибок\",\n  \"annotation\": \"описание вычисления прогноза через уравнение y = ax + b, подбора коэффициентов на обучающих данных и проверки качества модели на тестовых наблюдениях\",\n  \"lesson_type\": \"theory\",\n  \"key_concepts\": [\n    \"линейная регрессия\",\n    \"числовой отклик\",\n    \"признаки\",\n    \"коэффициенты\",\n    \"сумма квадратов ошибок\"\n  ],\n  \"prerequisites\": [\n    {\n      \"text\": \"понимание базовых математических операций и представления уравнений линейной зависимости\",\n      \"basis\": \"inferred\"\n    }\n  ],\n  \"learning_outcomes\": [\n    {\n      \"text\": \"умение описывать зависимость числового отклика от признаков с помощью модели y = ax + b\",\n      \"basis\": \"explicit\"\n    },\n    {\n      \"text\": \"знание метода подбора коэффициентов через минимизацию суммы квадратов ошибок\",\n      \"basis\": \"explicit\"\n    },\n    {\n      \"text\": \"понимание необходимости проверки качества прогноза на данных, не использованных при обучении\",\n      \"basis\": \"explicit\"\n    }\n  ],\n  \"difficulty\": \"intermediate\"\n}",
+        "duration_seconds": 25.360291100107133,
+        "model_duration_seconds": 25.3197398,
+        "cache_read_duration_seconds": null,
+        "model_call_count": 1,
+        "usage_is_historical": false,
+        "usage": {
+          "prompt_eval_count": 784,
+          "eval_count": 328,
+          "done_reason": "stop",
+          "total_duration_seconds": 25.3197398,
+          "load_duration_seconds": 0.0055719,
+          "prompt_eval_duration_seconds": 2.205035,
+          "eval_duration_seconds": 23.091329,
+          "tokens_per_second": 14.204466100673546,
+          "tokens_per_second_applicable": true
+        },
+        "quality_status": "not_evaluated",
+        "structural_validation_status": "passed",
+        "quality_checks": {},
+        "attempt_diagnostics": [
+          {
+            "attempt": 1,
+            "status": "structurally_valid",
+            "done_reason": "stop",
+            "attempt_duration_seconds": 25.32224000012502
+          }
+        ],
+        "failure_stage": null,
+        "warnings": [],
+        "errors": [],
+        "provenance": {
+          "material_id": "accept-ml-regression",
+          "input_digest": "f209504f70080ce6ef600bf384f7563c63b1d7b1f5d7621d5cf942b1f9536f4f",
+          "evidence_refs": [
+            {
+              "source_id": "src-accept-ml-regression",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "block_index": 0
+              },
+              "sha256": null
+            }
+          ]
+        },
+        "cache_status": "miss",
+        "cache_key": "d8cee5df8473f7df7b7237f863dacdf4a610809f831d12547dd86b4fa296984b",
+        "partial": false
+      }
+    ],
+    "chunking": {
+      "chunks_total": 1,
+      "chunks_processed": 1,
+      "chunks_skipped": 0,
+      "chunk_chars": 3000,
+      "max_chunks": 6,
+      "coverage": 0.0
+    },
+    "metrics": {
+      "duration_seconds": 25.36829899996519,
+      "model_duration_seconds_current": 25.3197398,
+      "model_calls_current": 1,
+      "tokens_current": 1112,
+      "tokens_from_cached_operations_historical": 0,
+      "cache_hits": 0,
+      "cache_misses": 1,
+      "input_chars": 358,
+      "chunk_count": 1,
+      "coverage": 1.0
+    },
+    "started_at": "2026-12-11T00:03:21.261215Z",
+    "finished_at": "2026-12-11T00:03:46.630388Z",
+    "duration_seconds": 25.368316899985075,
+    "errors": [],
+    "warnings": []
+  }
+}

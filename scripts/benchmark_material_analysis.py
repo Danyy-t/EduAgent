@@ -25,6 +25,17 @@ def load_inputs(directory:Path,limit:int|None=None):
     return inputs,errors
 
 
+def select_inputs(inputs, cases:list[str]|None):
+    if not cases:return inputs
+    requested=set(cases)
+    selected=[(path,item) for path,item in inputs
+              if path.stem in requested or item.material_id in requested]
+    found={path.stem for path,_ in selected}|{item.material_id for _,item in selected}
+    missing=sorted(requested-found)
+    if missing:raise ValueError(f"Acceptance cases not found: {', '.join(missing)}")
+    return selected
+
+
 def evaluate(results:list[MaterialAnalysisResult],inputs:dict[str,EnrichedMaterial],expectations:dict[str,Any]):
     statuses={name:sum(item.metadata.status==name for item in results)
               for name in ("success","partial","failed","insufficient_content")}
@@ -35,7 +46,8 @@ def evaluate(results:list[MaterialAnalysisResult],inputs:dict[str,EnrichedMateri
             "prerequisites","learning_outcomes","difficulty")
     filled={field:sum(bool(getattr(result.record,field)) and getattr(result.record,field)!="unknown"
         and getattr(result.record,field)!=[] for result in results) for field in fields}
-    subject_checks=[];topic_checks=[];evidence_errors={};per_material={}
+    subject_checks=[];topic_checks=[];subject_sufficient=[];topic_sufficient=[]
+    evidence_errors={};integrity_by_id={};per_material={};media_applicable=[];media_described=[]
     for result in results:
         expected=expectations.get(result.record.id,{})
         subject_options=expected.get("subject_any",[])
@@ -45,14 +57,30 @@ def evaluate(results:list[MaterialAnalysisResult],inputs:dict[str,EnrichedMateri
         topic_ok=(any(norm(item) in topic for item in topic_terms) if topic_terms else None)
         if subject_ok is not None:subject_checks.append(subject_ok)
         if topic_ok is not None:topic_checks.append(topic_ok)
+        sufficient=result.metadata.status!="insufficient_content"
+        if sufficient and subject_ok is not None:subject_sufficient.append(subject_ok)
+        if sufficient and topic_ok is not None:topic_sufficient.append(topic_ok)
+        visual_kinds={"image","embedded_image","image_page","page_render","normalized_image","video_frame"}
+        artifacts=inputs[result.record.id].original_envelope.get("artifacts",[])
+        needs_visual=any(item.get("artifact_type") in visual_kinds and
+                         item.get("artifact_id") in (inputs[result.record.id].original_envelope.get("requires_analysis") or [])
+                         for item in artifacts)
+        if needs_visual:
+            media_applicable.append(result.record.id)
+            if bool(result.record.media_description.strip()):media_described.append(result.record.id)
         errors=validate_evidence_references(result,inputs[result.record.id])
         if errors:evidence_errors[result.record.id]=errors
+        integrity_by_id[result.record.id]="failed" if errors else result.metadata.evidence_reference_integrity
         per_material[result.record.id]={"status":result.metadata.status,"subject":result.record.subject,
             "topic":result.record.topic,"subject_correct":subject_ok,"topic_correct":topic_ok,
             "field_count":sum(bool(getattr(result.record,field)) and getattr(result.record,field)!="unknown"
                 and getattr(result.record,field)!=[] for field in fields),
             "structural_validation_status":result.metadata.structural_validation_status,
-            "evidence_valid":not errors,"duration_seconds":result.metadata.duration_seconds,
+            "evidence_reference_integrity":("failed" if errors else result.metadata.evidence_reference_integrity),
+            "field_level_support_status":result.metadata.field_level_support_status,
+            "manual_quality_review_status":result.metadata.manual_quality_review_status,
+            "completeness":result.metadata.completeness,
+            "duration_seconds":result.metadata.duration_seconds,
             "model_calls_current":result.metadata.metrics["model_calls_current"],
             "cache_hits":result.metadata.metrics["cache_hits"],"cache_misses":result.metadata.metrics["cache_misses"],
             "chunks":result.metadata.chunking,"errors":result.metadata.errors,"warnings":result.metadata.warnings}
@@ -66,24 +94,48 @@ def evaluate(results:list[MaterialAnalysisResult],inputs:dict[str,EnrichedMateri
         "cache_misses":sum(op.cache_status=="miss" for op in model_operations),
         "chunks_processed":sum(result.metadata.chunking["chunks_processed"] for result in results),
         "chunks_skipped":sum(result.metadata.chunking["chunks_skipped"] for result in results),
+        "chunks_total":sum(result.metadata.chunking["chunks_total"] for result in results),
+        "coverage_by_chunks_weighted":(sum(result.metadata.chunking["chunks_processed"] for result in results)
+            /sum(result.metadata.chunking["chunks_total"] for result in results)
+            if sum(result.metadata.chunking["chunks_total"] for result in results) else 0.0),
+        "coverage_by_chars_weighted":(sum(result.metadata.chunking.get("processed_content_chars",0) for result in results)
+            /sum(result.metadata.chunking.get("total_unique_content_chars",0) for result in results)
+            if sum(result.metadata.chunking.get("total_unique_content_chars",0) for result in results) else 0.0),
         "structurally_valid":sum(result.metadata.structural_validation_status=="passed" for result in results),
-        "evidence_valid_records":len(results)-len(evidence_errors),"evidence_errors":evidence_errors,
-        "filled_fields":filled,"field_fill_rates":{key:(value/len(results) if results else 0) for key,value in filled.items()},
+        "evidence_reference_integrity_records":sum(status=="passed" for status in integrity_by_id.values()),
+        "evidence_reference_integrity_status_counts":{
+            name:sum(status==name for status in integrity_by_id.values())
+            for name in ("passed","failed","not_evaluated")},
+        "field_level_support":"not_evaluated; requires separate semantic or manual review",
+        "evidence_errors":evidence_errors,
+        "filled_fields":filled,
+        "field_fill_rates_descriptive_only":{key:(value/len(results) if results else 0) for key,value in filled.items()},
+        "prerequisites_descriptive_only":True,
+        "media_description_applicable_materials":len(media_applicable),
+        "media_description_filled_when_applicable":len(media_described),
+        "media_description_fill_rate_when_applicable":len(media_described)/len(media_applicable) if media_applicable else None,
         "subject_accuracy":sum(subject_checks)/len(subject_checks) if subject_checks else None,
         "subject_cases_scored":len(subject_checks),"topic_accuracy":sum(topic_checks)/len(topic_checks) if topic_checks else None,
-        "topic_cases_scored":len(topic_checks),"per_material":per_material}
+        "topic_cases_scored":len(topic_checks),
+        "subject_accuracy_sufficient_content":sum(subject_sufficient)/len(subject_sufficient) if subject_sufficient else None,
+        "subject_sufficient_cases_scored":len(subject_sufficient),
+        "topic_accuracy_sufficient_content":sum(topic_sufficient)/len(topic_sufficient) if topic_sufficient else None,
+        "topic_sufficient_cases_scored":len(topic_sufficient),
+        "field_quality_assessment":"not_evaluated_by_subject_topic_string_match",
+        "per_material":per_material}
 
 
 def run(config_path:Path,enriched_dir:Path,expectations_path:Path,output:Path,*,limit:int|None=None,
-        budget_seconds:int|None=None,force_first:bool=True):
+        budget_seconds:int|None=None,force_first:bool=True,cases:list[str]|None=None):
     cfg=load_config(config_path);inputs,invalid=load_inputs(enriched_dir,limit)
+    inputs=select_inputs(inputs,cases)
     expectations=json.loads(expectations_path.read_text(encoding="utf-8"))["cases"]
     input_map={item.material_id:item for _,item in inputs}
     run_dir=output.with_name(output.stem+"_runs")
     agent=MaterialAnalysisAgent(cfg)
-    report={"benchmark_version":1,"benchmark_kind":"forced_model_calls_then_cached_replay",
+    report={"benchmark_version":2,"benchmark_kind":"forced_model_calls_then_cached_replay",
         "cold_start_claimed":False,"config":str(config_path),"inputs_dir":str(enriched_dir),
-        "input_count":len(inputs),"invalid_inputs":invalid,"expectations_path":str(expectations_path),
+        "input_count":len(inputs),"selected_cases":cases or [],"invalid_inputs":invalid,"expectations_path":str(expectations_path),
         "run_artifacts_dir":str(run_dir),"passes":{},"force_first":force_first}
     overall_deadline=time.monotonic()+(budget_seconds or cfg.analysis.overall_budget_seconds)
     for label,force in (("forced_inference",force_first),("cached_replay",False)):
@@ -124,6 +176,7 @@ if __name__=="__main__":
     parser.add_argument("--limit",type=int)
     parser.add_argument("--budget-seconds",type=int)
     parser.add_argument("--no-force-first",action="store_true",help="Allow successful AI operation cache hits in the first pass")
+    parser.add_argument("--case",action="append",dest="cases",help="Run a selected material ID or fixture filename stem; repeatable")
     args=parser.parse_args()
     run(args.config,args.enriched_dir,args.expectations,args.output,limit=args.limit,
-        budget_seconds=args.budget_seconds,force_first=not args.no_force_first)
+        budget_seconds=args.budget_seconds,force_first=not args.no_force_first,cases=args.cases)

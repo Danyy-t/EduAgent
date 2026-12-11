@@ -1,0 +1,81 @@
+{
+  "record": {
+    "id": "accept-insufficient",
+    "subject": "unknown",
+    "topic": "unknown",
+    "content": "Изучить материал.",
+    "annotation": "",
+    "media_description": "",
+    "lesson_type": "unknown",
+    "key_concepts": [],
+    "prerequisites": [],
+    "learning_outcomes": [],
+    "difficulty": "unknown",
+    "moderation_status": "pending",
+    "moderation_score": null,
+    "previous_ids": [],
+    "next_ids": [],
+    "is_generated": false
+  },
+  "metadata": {
+    "material_id": "accept-insufficient",
+    "source_ids": [
+      "src-accept-insufficient"
+    ],
+    "input_digest": "9ef61dac9fe41f9e85656ba9566a7c35d101ab2116da0d45c4dfacab3e5005ef",
+    "analyzer_version": "material-analysis-v1",
+    "schema_version": "analytical-record-v1",
+    "prompt_version": "v3/material-analysis-1",
+    "provider": "ollama",
+    "model": "qwen3.5:4b",
+    "model_digest": null,
+    "status": "insufficient_content",
+    "structural_validation_status": "not_evaluated",
+    "semantic_quality_status": "not_manually_reviewed",
+    "field_evidence": {
+      "content": [
+        {
+          "source_id": "src-accept-insufficient",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ]
+    },
+    "explicit_and_inferred": {
+      "prerequisites": [],
+      "learning_outcomes": []
+    },
+    "operations": [],
+    "chunking": {
+      "chunks_total": 0,
+      "chunks_processed": 0,
+      "chunks_skipped": 0,
+      "chunk_chars": 3000,
+      "max_chunks": 6,
+      "coverage": 0.0
+    },
+    "metrics": {
+      "duration_seconds": 0.0014534997753798962,
+      "model_duration_seconds_current": 0,
+      "model_calls_current": 0,
+      "tokens_current": 0,
+      "tokens_from_cached_operations_historical": 0,
+      "cache_hits": 0,
+      "cache_misses": 0,
+      "input_chars": 17,
+      "chunk_count": 0,
+      "coverage": 0.0
+    },
+    "started_at": "2026-12-11T00:04:37.467354Z",
+    "finished_at": "2026-12-11T00:04:37.469358Z",
+    "duration_seconds": 0.0014574998058378696,
+    "errors": [],
+    "warnings": [
+      "insufficient_educational_content_to_analyze"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+﻿id,subject,topic,content,annotation,media_description,lesson_type,key_concepts,prerequisites,learning_outcomes,difficulty,moderation_status,moderation_score,previous_ids,next_ids,is_generated
+m1,Физика,Второй закон Ньютона,"In an inertial frame, net force determines the acceleration of an object with a given mass.","Связь силы, массы и ускорения задаётся вторым законом Ньютона.",,theory,"[""сила"", ""масса"", ""ускорение""]","[""Понимание векторных величин""]","[""Записывать зависимость F = ma""]",intermediate,pending,,[],[],False

@@ -39,7 +39,7 @@ $env:OLLAMA_NO_CLOUD = "1"
 
 The agent produces one strictly typed analytical row with `id`, `subject`, `topic`, `content`, `annotation`, `media_description`, `lesson_type`, `key_concepts`, `prerequisites`, `learning_outcomes`, `difficulty`, `moderation_status`, `moderation_score`, `previous_ids`, `next_ids`, and `is_generated`. `content` is assembled deterministically from the source text, located blocks, tables, OCR, ASR and subtitles. Existing Vision descriptions are reused without a second image request. The model generates the interpretive fields using the configured local Ollama. Evidence, source/artifact links, model/prompt/schema versions, cache operations and processing metrics are stored separately. Moderation is `pending`; moderation scores and curriculum links are not invented.
 
-Long materials are divided along text blocks/paragraphs and bounded by `max_chunks`; valid chunk results are aggregated. Unprocessed content is reflected in coverage and `partial` status. Structural validity is not semantic quality: benchmark scores require review, and semantic quality is marked as not manually reviewed.
+Long materials are divided along text blocks/paragraphs and bounded by `max_chunks`; deterministic stratified selection retains document endpoints and samples across the interior while prioritizing headings, definitions, formulas, and conclusions. Unprocessed content remains in `record.content`; selected/attempted/processed/failed/skipped indices and `coverage_by_chunks`/`coverage_by_chars` are recorded. Skips or important unresolved media yield `partial`. Structural/reference integrity is not semantic field support: `field_level_support_status=not_evaluated` and manual review remains outstanding.
 
 ## Reproducible acceptance and benchmark
 
@@ -47,11 +47,13 @@ The separate set has 8 synthetic cases across disciplines and edge conditions, p
 
 ```powershell
 $env:OLLAMA_NO_CLOUD = "1"
-.\.venv\Scripts\python.exe scripts\generate_material_analysis_fixtures.py
-.\.venv\Scripts\python.exe scripts\benchmark_material_analysis.py --config configs\local.yaml --enriched-dir tests\fixtures\material_analysis\enriched --expectations tests\fixtures\material_analysis\reference_expectations.json --output docs\demo_material_analysis\benchmark_host_v033.json --budget-seconds 3600
+$env:HF_HUB_OFFLINE = "1"
+.\.venv\Scripts\eduagent.exe config validate --config configs\local.yaml
+.\.venv\Scripts\eduagent.exe ai doctor --config configs\local.yaml --test-request
+.\.venv\Scripts\python.exe scripts\benchmark_material_analysis.py --config configs\local.yaml --enriched-dir tests\fixtures\material_analysis\enriched --expectations tests\fixtures\material_analysis\reference_expectations.json --case accept-ml-regression --case 38528353d0564e68e493 --case accept-long-ecology --output docs\demo_material_analysis\benchmark_host_v033_v2.json --budget-seconds 900
 ```
 
-The benchmark runs forced inference followed by cache replay, reports actual responses, per-material status, subject/topic matching, evidence validity, fill rates, timings, tokens, chunk coverage and model/cache calls. It does not claim cold-start performance and does not clear OCR/Vision/ASR caches. All model outputs are written to `docs/demo_material_analysis/benchmark_host_v033_runs/`. An unavailable service is an error result, never a fake answer.
+Before final offline acceptance, physically disconnect external networking. The benchmark runs forced inference followed by cache replay for the selected cases, reports actual responses/statuses, subject/topic string-match metrics (limited proxy), reference integrity, completeness, timings, current/historical tokens, chunk coverage and model/cache calls. It does not claim cold-start performance and does not clear OCR/Vision/ASR caches. The new report and artifacts use `_v033_v2` names; preserve `benchmark_host_v033.json` and its runs as historical evidence. An unavailable service is an error result, never a fake answer.
 
 ## Tests and previous acceptance
 
@@ -59,7 +61,7 @@ The benchmark runs forced inference followed by cache replay, reports actual res
 .\.venv\Scripts\python.exe -m pytest -v --basetemp .pytest-tmp-v033
 ```
 
-The v0.3.2 host acceptance and the actual sandbox results for v0.3.3 are recorded in [DEVELOPMENT_STATUS.md](docs/DEVELOPMENT_STATUS.md). Existing host benchmark files `benchmark_host.json` and `benchmark_host_v2.json` are historical evidence and must not be overwritten.
+The host run before the latest stabilizing edits, current automated tests, and remaining short host acceptance are recorded in [DEVELOPMENT_STATUS.md](docs/DEVELOPMENT_STATUS.md). Do not overwrite any historical `benchmark_host*.json` or run artifacts.
 
 ## Scope
 

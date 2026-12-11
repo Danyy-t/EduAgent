@@ -1,0 +1,206 @@
+{
+  "material_id": "material-1",
+  "title": "Test lesson",
+  "source_ids": [
+    "source-1"
+  ],
+  "original_envelope": {
+    "material_id": "material-1",
+    "title": "Test lesson",
+    "grouping_mode": "file",
+    "source_ids": [
+      "source-1"
+    ],
+    "source_files": [
+      {
+        "source_id": "source-1",
+        "uri": "local://lesson",
+        "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "size_bytes": 12,
+        "filename": "lesson"
+      }
+    ],
+    "text": "Existing extracted prose.",
+    "blocks": [
+      {
+        "type": "page_text",
+        "page": 2,
+        "text": "Existing page text."
+      }
+    ],
+    "tables": [],
+    "artifacts": [
+      {
+        "artifact_id": "artifact-1",
+        "artifact_type": "image",
+        "source_id": "source-1",
+        "parent_id": "source-1",
+        "root_id": "source-1",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\.pytest-tmp-v033-host\\test_partial_enrichment_on_mis0\\broken.png",
+        "sha256": "f1234d75178d892a133a410355a5a990cf75d2f33eba25d575943d4df632f3a4",
+        "size_bytes": 7,
+        "start_time_seconds": 0.0,
+        "end_time_seconds": null,
+        "requires_analysis": true,
+        "status": "success",
+        "provenance": {
+          "page": 2,
+          "slide": null,
+          "source_path": "lesson.pdf"
+        }
+      }
+    ],
+    "images": [
+      {
+        "artifact_id": "artifact-1",
+        "artifact_type": "image",
+        "source_id": "source-1",
+        "parent_id": "source-1",
+        "root_id": "source-1",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\.pytest-tmp-v033-host\\test_partial_enrichment_on_mis0\\broken.png",
+        "sha256": "f1234d75178d892a133a410355a5a990cf75d2f33eba25d575943d4df632f3a4",
+        "size_bytes": 7,
+        "start_time_seconds": 0.0,
+        "end_time_seconds": null,
+        "requires_analysis": true,
+        "status": "success",
+        "provenance": {
+          "page": 2,
+          "slide": null,
+          "source_path": "lesson.pdf"
+        }
+      }
+    ],
+    "video_frames": [],
+    "audio_segments": [],
+    "subtitles": [],
+    "requires_analysis": [
+      "artifact-1"
+    ],
+    "processing_status": "success",
+    "errors": [],
+    "warnings": [],
+    "provenance": {}
+  },
+  "original_text": "Existing extracted prose.",
+  "ocr_results": [
+    {
+      "operation_id": "7b662e26df3148e288c37557b59de168",
+      "material_id": "material-1",
+      "source_id": "source-1",
+      "artifact_id": "artifact-1",
+      "root_id": "source-1",
+      "parent_id": "source-1",
+      "status": "skipped",
+      "text": "",
+      "blocks": [],
+      "method": "tesseract",
+      "version": null,
+      "languages": [],
+      "parameters": {},
+      "duration_seconds": 0.0,
+      "confidence": null,
+      "provenance": {
+        "page": 2,
+        "slide": null,
+        "source_path": "lesson.pdf",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\.pytest-tmp-v033-host\\test_partial_enrichment_on_mis0\\broken.png",
+        "sha256": "f1234d75178d892a133a410355a5a990cf75d2f33eba25d575943d4df632f3a4",
+        "size_bytes": 7,
+        "artifact_type": "image",
+        "source_id": "source-1",
+        "parent_id": "source-1",
+        "root_id": "source-1",
+        "start_time_seconds": 0.0,
+        "end_time_seconds": null
+      },
+      "warnings": [
+        "OCR is disabled in configuration"
+      ],
+      "errors": [],
+      "cache_status": null
+    }
+  ],
+  "asr_results": [],
+  "vision_results": [
+    {
+      "operation_id": "756bcbd089bf4ea4a48f3127a5db40d2",
+      "material_id": "material-1",
+      "source_id": "source-1",
+      "artifact_id": "artifact-1",
+      "root_id": "source-1",
+      "parent_id": "source-1",
+      "status": "skipped",
+      "structural_validation_status": "not_evaluated",
+      "quality_status": "not_evaluated",
+      "image_type": "unknown",
+      "description": "",
+      "visible_text": [],
+      "educational_information": "",
+      "key_concepts": [],
+      "limitations": [
+        "Vision is disabled in configuration"
+      ],
+      "model": null,
+      "model_digest": null,
+      "prompt_version": "v2/educational-vision",
+      "duration_seconds": null,
+      "model_call_count": 0,
+      "usage": null,
+      "raw_response": null,
+      "provenance": {
+        "page": 2,
+        "slide": null,
+        "source_path": "lesson.pdf",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\.pytest-tmp-v033-host\\test_partial_enrichment_on_mis0\\broken.png",
+        "start_time_seconds": 0.0,
+        "end_time_seconds": null
+      },
+      "warnings": [
+        "Vision is disabled in configuration"
+      ],
+      "errors": [],
+      "cache_status": null
+    }
+  ],
+  "subtitles": [],
+  "merged_content": [
+    {
+      "kind": "original_text",
+      "source_id": null,
+      "location": {
+        "page": 2
+      },
+      "text": "Existing page text."
+    }
+  ],
+  "artifact_coverage": {
+    "artifacts_total": 1,
+    "visual_total": 1,
+    "audio_total": 0,
+    "ocr_attempted": 0,
+    "asr_attempted": 0,
+    "vision_attempted": 0,
+    "vision_skipped_frame_limit": 0,
+    "vision_skipped_duplicate": 0,
+    "vision_skipped_budget": 0,
+    "cache_hits": 0,
+    "cache_misses": 0,
+    "ocr_status_counts": {
+      "skipped": 1
+    },
+    "asr_status_counts": {},
+    "vision_status_counts": {
+      "skipped": 1
+    },
+    "vision_model_calls": 0,
+    "transcript_overlap_duplicates_removed": 0
+  },
+  "processing_status": "partial",
+  "duration_seconds": 0.0,
+  "warnings": [
+    "OCR is disabled in configuration",
+    "Vision is disabled in configuration"
+  ],
+  "errors": []
+}

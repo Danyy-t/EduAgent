@@ -1,0 +1,678 @@
+{
+  "benchmark_version": 2,
+  "benchmark_kind": "forced_model_calls_then_cached_replay",
+  "cold_start_claimed": false,
+  "config": "configs\\local.yaml",
+  "inputs_dir": "tests\\fixtures\\material_analysis\\enriched",
+  "input_count": 3,
+  "selected_cases": [
+    "accept-ml-regression",
+    "38528353d0564e68e493",
+    "accept-long-ecology"
+  ],
+  "invalid_inputs": [],
+  "expectations_path": "tests\\fixtures\\material_analysis\\reference_expectations.json",
+  "run_artifacts_dir": "docs\\demo_material_analysis\\benchmark_host_v033_v2_runs",
+  "passes": {
+    "forced_inference": {
+      "elapsed_seconds": 316.3910362999886,
+      "cache_semantics": "forced inference; no model cold-load claim",
+      "metrics": {
+        "materials": 3,
+        "statuses": {
+          "success": 2,
+          "partial": 1,
+          "failed": 0,
+          "insufficient_content": 0
+        },
+        "analysis_records": 3,
+        "model_calls": 8,
+        "tokens_current": 12206,
+        "tokens_historical_from_cache": 0,
+        "analysis_seconds": 316.32346450025216,
+        "cache_hits": 0,
+        "cache_misses": 8,
+        "chunks_processed": 8,
+        "chunks_skipped": 6,
+        "chunks_total": 14,
+        "coverage_by_chunks_weighted": 0.5714285714285714,
+        "coverage_by_chars_weighted": 0.4688571163882284,
+        "structurally_valid": 3,
+        "evidence_reference_integrity_records": 3,
+        "evidence_reference_integrity_status_counts": {
+          "passed": 3,
+          "failed": 0,
+          "not_evaluated": 0
+        },
+        "field_level_support": "not_evaluated; requires separate semantic or manual review",
+        "evidence_errors": {},
+        "filled_fields": {
+          "subject": 3,
+          "topic": 3,
+          "content": 3,
+          "annotation": 3,
+          "media_description": 1,
+          "lesson_type": 3,
+          "key_concepts": 3,
+          "prerequisites": 2,
+          "learning_outcomes": 3,
+          "difficulty": 2
+        },
+        "field_fill_rates_descriptive_only": {
+          "subject": 1.0,
+          "topic": 1.0,
+          "content": 1.0,
+          "annotation": 1.0,
+          "media_description": 0.3333333333333333,
+          "lesson_type": 1.0,
+          "key_concepts": 1.0,
+          "prerequisites": 0.6666666666666666,
+          "learning_outcomes": 1.0,
+          "difficulty": 0.6666666666666666
+        },
+        "prerequisites_descriptive_only": true,
+        "media_description_applicable_materials": 1,
+        "media_description_filled_when_applicable": 1,
+        "media_description_fill_rate_when_applicable": 1.0,
+        "subject_accuracy": 1.0,
+        "subject_cases_scored": 3,
+        "topic_accuracy": 0.6666666666666666,
+        "topic_cases_scored": 3,
+        "subject_accuracy_sufficient_content": 1.0,
+        "subject_sufficient_cases_scored": 3,
+        "topic_accuracy_sufficient_content": 0.6666666666666666,
+        "topic_sufficient_cases_scored": 3,
+        "field_quality_assessment": "not_evaluated_by_subject_topic_string_match",
+        "per_material": {
+          "38528353d0564e68e493": {
+            "status": "success",
+            "subject": "машинное обучение",
+            "topic": "процесс прогнозирования на основе признаков и математической модели",
+            "subject_correct": true,
+            "topic_correct": false,
+            "field_count": 10,
+            "structural_validation_status": "passed",
+            "evidence_reference_integrity": "passed",
+            "field_level_support_status": "not_evaluated",
+            "manual_quality_review_status": "not_reviewed",
+            "completeness": {
+              "status": "complete",
+              "required_media_count": 2,
+              "covered_media_count": 2,
+              "unresolved_artifacts": [],
+              "enrichment_status": "success"
+            },
+            "duration_seconds": 50.72857220005244,
+            "model_calls_current": 1,
+            "cache_hits": 0,
+            "cache_misses": 1,
+            "chunks": {
+              "chunks_total": 1,
+              "chunks_selected": 1,
+              "chunks_attempted": 1,
+              "chunks_processed": 1,
+              "chunks_failed": 0,
+              "chunks_skipped": 0,
+              "coverage_by_chunks": 1.0,
+              "coverage_by_chars": 1.0,
+              "coverage": 1.0,
+              "total_unique_content_chars": 156,
+              "processed_content_chars": 156,
+              "chunk_chars": 3000,
+              "configured_chunk_chars": 3000,
+              "max_chunks": 6,
+              "selection_strategy": "stratified_importance_v1",
+              "selected_indices": [
+                0
+              ],
+              "attempted_indices": [
+                0
+              ],
+              "processed_indices": [
+                0
+              ],
+              "failed_indices": [],
+              "skipped_indices": [],
+              "source_indices_by_chunk": {
+                "0": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11
+                ]
+              }
+            },
+            "errors": [],
+            "warnings": [
+              "Scene detection enabled; inspect FFmpeg diagnostic log for scene timestamps",
+              "ai_cache_miss:cache_not_found"
+            ]
+          },
+          "accept-long-ecology": {
+            "status": "partial",
+            "subject": "экология",
+            "topic": "структура экосистемы и роль продуцентов",
+            "subject_correct": true,
+            "topic_correct": true,
+            "field_count": 7,
+            "structural_validation_status": "passed",
+            "evidence_reference_integrity": "passed",
+            "field_level_support_status": "not_evaluated",
+            "manual_quality_review_status": "not_reviewed",
+            "completeness": {
+              "status": "complete",
+              "required_media_count": 0,
+              "covered_media_count": 0,
+              "unresolved_artifacts": [],
+              "enrichment_status": "success"
+            },
+            "duration_seconds": 227.12150730006397,
+            "model_calls_current": 6,
+            "cache_hits": 0,
+            "cache_misses": 6,
+            "chunks": {
+              "chunks_total": 12,
+              "chunks_selected": 6,
+              "chunks_attempted": 6,
+              "chunks_processed": 6,
+              "chunks_failed": 0,
+              "chunks_skipped": 6,
+              "coverage_by_chunks": 0.5,
+              "coverage_by_chars": 0.4602905644984154,
+              "coverage": 0.5,
+              "total_unique_content_chars": 31869,
+              "processed_content_chars": 14669,
+              "chunk_chars": 3000,
+              "configured_chunk_chars": 3000,
+              "max_chunks": 6,
+              "selection_strategy": "stratified_importance_v1",
+              "selected_indices": [
+                0,
+                1,
+                4,
+                6,
+                9,
+                11
+              ],
+              "attempted_indices": [
+                0,
+                1,
+                4,
+                6,
+                9,
+                11
+              ],
+              "processed_indices": [
+                0,
+                1,
+                4,
+                6,
+                9,
+                11
+              ],
+              "failed_indices": [],
+              "skipped_indices": [
+                2,
+                3,
+                5,
+                7,
+                8,
+                10
+              ],
+              "source_indices_by_chunk": {
+                "0": [
+                  0
+                ],
+                "1": [
+                  0
+                ],
+                "2": [
+                  0
+                ],
+                "3": [
+                  0
+                ],
+                "4": [
+                  0
+                ],
+                "5": [
+                  0
+                ],
+                "6": [
+                  0
+                ],
+                "7": [
+                  0
+                ],
+                "8": [
+                  0
+                ],
+                "9": [
+                  0
+                ],
+                "10": [
+                  0
+                ],
+                "11": [
+                  0
+                ]
+              }
+            },
+            "errors": [],
+            "warnings": [
+              "aggregate_input_exceeds_context_budget",
+              "aggregation_not_completed; partial deterministic merge used"
+            ]
+          },
+          "accept-ml-regression": {
+            "status": "success",
+            "subject": "математическая статистика",
+            "topic": "линейная регрессия",
+            "subject_correct": true,
+            "topic_correct": true,
+            "field_count": 9,
+            "structural_validation_status": "passed",
+            "evidence_reference_integrity": "passed",
+            "field_level_support_status": "not_evaluated",
+            "manual_quality_review_status": "not_reviewed",
+            "completeness": {
+              "status": "complete",
+              "required_media_count": 0,
+              "covered_media_count": 0,
+              "unresolved_artifacts": [],
+              "enrichment_status": "success"
+            },
+            "duration_seconds": 38.47338500013575,
+            "model_calls_current": 1,
+            "cache_hits": 0,
+            "cache_misses": 1,
+            "chunks": {
+              "chunks_total": 1,
+              "chunks_selected": 1,
+              "chunks_attempted": 1,
+              "chunks_processed": 1,
+              "chunks_failed": 0,
+              "chunks_skipped": 0,
+              "coverage_by_chunks": 1.0,
+              "coverage_by_chars": 1.0,
+              "coverage": 1.0,
+              "total_unique_content_chars": 358,
+              "processed_content_chars": 358,
+              "chunk_chars": 3000,
+              "configured_chunk_chars": 3000,
+              "max_chunks": 6,
+              "selection_strategy": "stratified_importance_v1",
+              "selected_indices": [
+                0
+              ],
+              "attempted_indices": [
+                0
+              ],
+              "processed_indices": [
+                0
+              ],
+              "failed_indices": [],
+              "skipped_indices": [],
+              "source_indices_by_chunk": {
+                "0": [
+                  0
+                ]
+              }
+            },
+            "errors": [],
+            "warnings": []
+          }
+        }
+      },
+      "errors": [],
+      "material_ids": [
+        "38528353d0564e68e493",
+        "accept-long-ecology",
+        "accept-ml-regression"
+      ]
+    },
+    "cached_replay": {
+      "elapsed_seconds": 0.7222694996744394,
+      "cache_semantics": "reuse successful AI operation cache",
+      "metrics": {
+        "materials": 3,
+        "statuses": {
+          "success": 2,
+          "partial": 1,
+          "failed": 0,
+          "insufficient_content": 0
+        },
+        "analysis_records": 3,
+        "model_calls": 0,
+        "tokens_current": 0,
+        "tokens_historical_from_cache": 12206,
+        "analysis_seconds": 0.6586611997336149,
+        "cache_hits": 8,
+        "cache_misses": 0,
+        "chunks_processed": 8,
+        "chunks_skipped": 6,
+        "chunks_total": 14,
+        "coverage_by_chunks_weighted": 0.5714285714285714,
+        "coverage_by_chars_weighted": 0.4688571163882284,
+        "structurally_valid": 3,
+        "evidence_reference_integrity_records": 3,
+        "evidence_reference_integrity_status_counts": {
+          "passed": 3,
+          "failed": 0,
+          "not_evaluated": 0
+        },
+        "field_level_support": "not_evaluated; requires separate semantic or manual review",
+        "evidence_errors": {},
+        "filled_fields": {
+          "subject": 3,
+          "topic": 3,
+          "content": 3,
+          "annotation": 3,
+          "media_description": 1,
+          "lesson_type": 3,
+          "key_concepts": 3,
+          "prerequisites": 2,
+          "learning_outcomes": 3,
+          "difficulty": 2
+        },
+        "field_fill_rates_descriptive_only": {
+          "subject": 1.0,
+          "topic": 1.0,
+          "content": 1.0,
+          "annotation": 1.0,
+          "media_description": 0.3333333333333333,
+          "lesson_type": 1.0,
+          "key_concepts": 1.0,
+          "prerequisites": 0.6666666666666666,
+          "learning_outcomes": 1.0,
+          "difficulty": 0.6666666666666666
+        },
+        "prerequisites_descriptive_only": true,
+        "media_description_applicable_materials": 1,
+        "media_description_filled_when_applicable": 1,
+        "media_description_fill_rate_when_applicable": 1.0,
+        "subject_accuracy": 1.0,
+        "subject_cases_scored": 3,
+        "topic_accuracy": 0.6666666666666666,
+        "topic_cases_scored": 3,
+        "subject_accuracy_sufficient_content": 1.0,
+        "subject_sufficient_cases_scored": 3,
+        "topic_accuracy_sufficient_content": 0.6666666666666666,
+        "topic_sufficient_cases_scored": 3,
+        "field_quality_assessment": "not_evaluated_by_subject_topic_string_match",
+        "per_material": {
+          "38528353d0564e68e493": {
+            "status": "success",
+            "subject": "машинное обучение",
+            "topic": "процесс прогнозирования на основе признаков и математической модели",
+            "subject_correct": true,
+            "topic_correct": false,
+            "field_count": 10,
+            "structural_validation_status": "passed",
+            "evidence_reference_integrity": "passed",
+            "field_level_support_status": "not_evaluated",
+            "manual_quality_review_status": "not_reviewed",
+            "completeness": {
+              "status": "complete",
+              "required_media_count": 2,
+              "covered_media_count": 2,
+              "unresolved_artifacts": [],
+              "enrichment_status": "success"
+            },
+            "duration_seconds": 0.07607050007209182,
+            "model_calls_current": 0,
+            "cache_hits": 1,
+            "cache_misses": 0,
+            "chunks": {
+              "chunks_total": 1,
+              "chunks_selected": 1,
+              "chunks_attempted": 1,
+              "chunks_processed": 1,
+              "chunks_failed": 0,
+              "chunks_skipped": 0,
+              "coverage_by_chunks": 1.0,
+              "coverage_by_chars": 1.0,
+              "coverage": 1.0,
+              "total_unique_content_chars": 156,
+              "processed_content_chars": 156,
+              "chunk_chars": 3000,
+              "configured_chunk_chars": 3000,
+              "max_chunks": 6,
+              "selection_strategy": "stratified_importance_v1",
+              "selected_indices": [
+                0
+              ],
+              "attempted_indices": [
+                0
+              ],
+              "processed_indices": [
+                0
+              ],
+              "failed_indices": [],
+              "skipped_indices": [],
+              "source_indices_by_chunk": {
+                "0": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11
+                ]
+              }
+            },
+            "errors": [],
+            "warnings": [
+              "Scene detection enabled; inspect FFmpeg diagnostic log for scene timestamps",
+              "ai_cache_miss:cache_not_found"
+            ]
+          },
+          "accept-long-ecology": {
+            "status": "partial",
+            "subject": "экология",
+            "topic": "структура экосистемы и роль продуцентов",
+            "subject_correct": true,
+            "topic_correct": true,
+            "field_count": 7,
+            "structural_validation_status": "passed",
+            "evidence_reference_integrity": "passed",
+            "field_level_support_status": "not_evaluated",
+            "manual_quality_review_status": "not_reviewed",
+            "completeness": {
+              "status": "complete",
+              "required_media_count": 0,
+              "covered_media_count": 0,
+              "unresolved_artifacts": [],
+              "enrichment_status": "success"
+            },
+            "duration_seconds": 0.4990816996432841,
+            "model_calls_current": 0,
+            "cache_hits": 6,
+            "cache_misses": 0,
+            "chunks": {
+              "chunks_total": 12,
+              "chunks_selected": 6,
+              "chunks_attempted": 6,
+              "chunks_processed": 6,
+              "chunks_failed": 0,
+              "chunks_skipped": 6,
+              "coverage_by_chunks": 0.5,
+              "coverage_by_chars": 0.4602905644984154,
+              "coverage": 0.5,
+              "total_unique_content_chars": 31869,
+              "processed_content_chars": 14669,
+              "chunk_chars": 3000,
+              "configured_chunk_chars": 3000,
+              "max_chunks": 6,
+              "selection_strategy": "stratified_importance_v1",
+              "selected_indices": [
+                0,
+                1,
+                4,
+                6,
+                9,
+                11
+              ],
+              "attempted_indices": [
+                0,
+                1,
+                4,
+                6,
+                9,
+                11
+              ],
+              "processed_indices": [
+                0,
+                1,
+                4,
+                6,
+                9,
+                11
+              ],
+              "failed_indices": [],
+              "skipped_indices": [
+                2,
+                3,
+                5,
+                7,
+                8,
+                10
+              ],
+              "source_indices_by_chunk": {
+                "0": [
+                  0
+                ],
+                "1": [
+                  0
+                ],
+                "2": [
+                  0
+                ],
+                "3": [
+                  0
+                ],
+                "4": [
+                  0
+                ],
+                "5": [
+                  0
+                ],
+                "6": [
+                  0
+                ],
+                "7": [
+                  0
+                ],
+                "8": [
+                  0
+                ],
+                "9": [
+                  0
+                ],
+                "10": [
+                  0
+                ],
+                "11": [
+                  0
+                ]
+              }
+            },
+            "errors": [],
+            "warnings": [
+              "aggregate_input_exceeds_context_budget",
+              "aggregation_not_completed; partial deterministic merge used"
+            ]
+          },
+          "accept-ml-regression": {
+            "status": "success",
+            "subject": "математическая статистика",
+            "topic": "линейная регрессия",
+            "subject_correct": true,
+            "topic_correct": true,
+            "field_count": 9,
+            "structural_validation_status": "passed",
+            "evidence_reference_integrity": "passed",
+            "field_level_support_status": "not_evaluated",
+            "manual_quality_review_status": "not_reviewed",
+            "completeness": {
+              "status": "complete",
+              "required_media_count": 0,
+              "covered_media_count": 0,
+              "unresolved_artifacts": [],
+              "enrichment_status": "success"
+            },
+            "duration_seconds": 0.08350900001823902,
+            "model_calls_current": 0,
+            "cache_hits": 1,
+            "cache_misses": 0,
+            "chunks": {
+              "chunks_total": 1,
+              "chunks_selected": 1,
+              "chunks_attempted": 1,
+              "chunks_processed": 1,
+              "chunks_failed": 0,
+              "chunks_skipped": 0,
+              "coverage_by_chunks": 1.0,
+              "coverage_by_chars": 1.0,
+              "coverage": 1.0,
+              "total_unique_content_chars": 358,
+              "processed_content_chars": 358,
+              "chunk_chars": 3000,
+              "configured_chunk_chars": 3000,
+              "max_chunks": 6,
+              "selection_strategy": "stratified_importance_v1",
+              "selected_indices": [
+                0
+              ],
+              "attempted_indices": [
+                0
+              ],
+              "processed_indices": [
+                0
+              ],
+              "failed_indices": [],
+              "skipped_indices": [],
+              "source_indices_by_chunk": {
+                "0": [
+                  0
+                ]
+              }
+            },
+            "errors": [],
+            "warnings": []
+          }
+        }
+      },
+      "errors": [],
+      "material_ids": [
+        "38528353d0564e68e493",
+        "accept-long-ecology",
+        "accept-ml-regression"
+      ]
+    }
+  },
+  "force_first": true,
+  "comparison": {
+    "first_model_calls": 8,
+    "cached_model_calls": 0,
+    "first_cache_hits": 0,
+    "cached_cache_hits": 8,
+    "first_tokens_current": 12206,
+    "cached_tokens_current": 0,
+    "cached_usage_is_reported_as_historical": true
+  }
+}

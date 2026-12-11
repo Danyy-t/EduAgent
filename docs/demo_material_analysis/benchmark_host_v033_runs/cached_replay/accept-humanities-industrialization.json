@@ -1,0 +1,278 @@
+{
+  "record": {
+    "id": "accept-humanities-industrialization",
+    "subject": "история",
+    "topic": "промышленная революция в Британии XVIII века и трансформация организации труда",
+    "content": "В Британии XVIII века механические прядильные и ткацкие машины увеличили выпуск текстиля и изменили организацию труда. Производство постепенно перемещалось из домашних мастерских на фабрики, где оборудование приводилось в движение внешними источниками энергии. Эти изменения стали частью промышленной революции и повлияли на рост городов и общественные отношения.",
+    "annotation": "Описывается переход производства текстиля из домашних мастерских на фабрики с использованием внешней энергии, что привело к изменению структуры занятости и росту городов.",
+    "media_description": "",
+    "lesson_type": "theory",
+    "key_concepts": [
+      "промышленная революция",
+      "механические прядильные машины",
+      "ткацкие машины",
+      "фабричное производство",
+      "внешние источники энергии"
+    ],
+    "prerequisites": [
+      "базовые знания об истории Британии XVIII века и развитии текстильной промышленности"
+    ],
+    "learning_outcomes": [
+      "понимание причин переноса производства из домашних мастерских на фабрики и влияния этого процесса на рост городов и общественные отношения"
+    ],
+    "difficulty": "intermediate",
+    "moderation_status": "pending",
+    "moderation_score": null,
+    "previous_ids": [],
+    "next_ids": [],
+    "is_generated": false
+  },
+  "metadata": {
+    "material_id": "accept-humanities-industrialization",
+    "source_ids": [
+      "src-accept-humanities-industrialization"
+    ],
+    "input_digest": "3ce6f819bd1abb8b396a11e6b71497380a629cb030799ac3e78a88f663e45775",
+    "analyzer_version": "material-analysis-v1",
+    "schema_version": "analytical-record-v1",
+    "prompt_version": "v3/material-analysis-1",
+    "provider": "ollama",
+    "model": "qwen3.5:4b",
+    "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "status": "success",
+    "structural_validation_status": "passed",
+    "semantic_quality_status": "not_manually_reviewed",
+    "field_evidence": {
+      "subject": [
+        {
+          "source_id": "src-accept-humanities-industrialization",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "topic": [
+        {
+          "source_id": "src-accept-humanities-industrialization",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "annotation": [
+        {
+          "source_id": "src-accept-humanities-industrialization",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "lesson_type": [
+        {
+          "source_id": "src-accept-humanities-industrialization",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "key_concepts": [
+        {
+          "source_id": "src-accept-humanities-industrialization",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "prerequisites": [
+        {
+          "source_id": "src-accept-humanities-industrialization",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "learning_outcomes": [
+        {
+          "source_id": "src-accept-humanities-industrialization",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "difficulty": [
+        {
+          "source_id": "src-accept-humanities-industrialization",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "content": [
+        {
+          "source_id": "src-accept-humanities-industrialization",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ]
+    },
+    "explicit_and_inferred": {
+      "prerequisites": [
+        {
+          "text": "базовые знания об истории Британии XVIII века и развитии текстильной промышленности",
+          "basis": "inferred"
+        }
+      ],
+      "learning_outcomes": [
+        {
+          "text": "понимание причин переноса производства из домашних мастерских на фабрики и влияния этого процесса на рост городов и общественные отношения",
+          "basis": "explicit"
+        }
+      ]
+    },
+    "operations": [
+      {
+        "operation_id": "80d7aa2e2c81a3142aae",
+        "operation_type": "material_analysis",
+        "material_id": "accept-humanities-industrialization",
+        "source_ids": [
+          "src-accept-humanities-industrialization"
+        ],
+        "artifact_ids": [],
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": "v3/material-analysis-1",
+        "schema_version": "analytical-record-v1",
+        "status": "success",
+        "structured_result": {
+          "subject": "история",
+          "topic": "промышленная революция в Британии XVIII века и трансформация организации труда",
+          "annotation": "Описывается переход производства текстиля из домашних мастерских на фабрики с использованием внешней энергии, что привело к изменению структуры занятости и росту городов.",
+          "lesson_type": "theory",
+          "key_concepts": [
+            "промышленная революция",
+            "механические прядильные машины",
+            "ткацкие машины",
+            "фабричное производство",
+            "внешние источники энергии"
+          ],
+          "prerequisites": [
+            {
+              "text": "базовые знания об истории Британии XVIII века и развитии текстильной промышленности",
+              "basis": "inferred"
+            }
+          ],
+          "learning_outcomes": [
+            {
+              "text": "понимание причин переноса производства из домашних мастерских на фабрики и влияния этого процесса на рост городов и общественные отношения",
+              "basis": "explicit"
+            }
+          ],
+          "difficulty": "intermediate"
+        },
+        "raw_response": "{\n  \"subject\": \"история\",\n  \"topic\": \"промышленная революция в Британии XVIII века и трансформация организации труда\",\n  \"annotation\": \"Описывается переход производства текстиля из домашних мастерских на фабрики с использованием внешней энергии, что привело к изменению структуры занятости и росту городов.\",\n  \"lesson_type\": \"theory\",\n  \"key_concepts\": [\n    \"промышленная революция\",\n    \"механические прядильные машины\",\n    \"ткацкие машины\",\n    \"фабричное производство\",\n    \"внешние источники энергии\"\n  ],\n  \"prerequisites\": [\n    {\n      \"text\": \"базовые знания об истории Британии XVIII века и развитии текстильной промышленности\",\n      \"basis\": \"inferred\"\n    }\n  ],\n  \"learning_outcomes\": [\n    {\n      \"text\": \"понимание причин переноса производства из домашних мастерских на фабрики и влияния этого процесса на рост городов и общественные отношения\",\n      \"basis\": \"explicit\"\n    }\n  ],\n  \"difficulty\": \"intermediate\"\n}",
+        "duration_seconds": 0.04826910002157092,
+        "model_duration_seconds": 22.8579586,
+        "cache_read_duration_seconds": 0.0063207997009158134,
+        "model_call_count": 0,
+        "usage_is_historical": true,
+        "usage": {
+          "prompt_eval_count": 774,
+          "eval_count": 258,
+          "done_reason": "stop",
+          "total_duration_seconds": 22.8579586,
+          "load_duration_seconds": 0.0094479,
+          "prompt_eval_duration_seconds": 2.025099,
+          "eval_duration_seconds": 20.794108,
+          "tokens_per_second": 12.40736077738944,
+          "tokens_per_second_applicable": true
+        },
+        "quality_status": "not_evaluated",
+        "structural_validation_status": "passed",
+        "quality_checks": {},
+        "attempt_diagnostics": [
+          {
+            "attempt": 1,
+            "status": "structurally_valid",
+            "done_reason": "stop",
+            "attempt_duration_seconds": 22.8607531003654
+          }
+        ],
+        "failure_stage": null,
+        "warnings": [],
+        "errors": [],
+        "provenance": {
+          "material_id": "accept-humanities-industrialization",
+          "input_digest": "3ce6f819bd1abb8b396a11e6b71497380a629cb030799ac3e78a88f663e45775",
+          "evidence_refs": [
+            {
+              "source_id": "src-accept-humanities-industrialization",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "block_index": 0
+              },
+              "sha256": null
+            }
+          ]
+        },
+        "cache_status": "hit",
+        "cache_key": "39bf49ed15852b876f04313ad10d95da85ff6061b01372107eed58e0e2206a75",
+        "partial": false
+      }
+    ],
+    "chunking": {
+      "chunks_total": 1,
+      "chunks_processed": 1,
+      "chunks_skipped": 0,
+      "chunk_chars": 3000,
+      "max_chunks": 6,
+      "coverage": 0.0
+    },
+    "metrics": {
+      "duration_seconds": 0.05110020004212856,
+      "model_duration_seconds_current": 0,
+      "model_calls_current": 0,
+      "tokens_current": 0,
+      "tokens_from_cached_operations_historical": 1032,
+      "cache_hits": 1,
+      "cache_misses": 0,
+      "input_chars": 363,
+      "chunk_count": 1,
+      "coverage": 1.0
+    },
+    "started_at": "2026-12-11T00:04:37.402568Z",
+    "finished_at": "2026-12-11T00:04:37.453351Z",
+    "duration_seconds": 0.0511102001182735,
+    "errors": [],
+    "warnings": []
+  }
+}

@@ -1,0 +1,1525 @@
+{
+  "record": {
+    "id": "38528353d0564e68e493",
+    "subject": "машинное обучение",
+    "topic": "процесс прогнозирования на основе входных признаков и математической модели",
+    "content": "Признаки\n\nx\n\nМодель\n\nf(x)\n\nПрогноз\n\nу\n\nМашинное обучение — это раздел искусственного интеллекта,\n\nкоторый позволяет компьютером находиться кономерности в данных обучения.",
+    "annotation": "описание базового принципа работы системы машинного обучения через схему, где признаки x подаются в модель f(x) для получения прогноза y",
+    "media_description": "Схема, изображающая процесс прогнозирования: входные признаки x подаются в модель f(x), которая выдает прогноз y.\nСхема иллюстрирует базовый принцип машинного обучения или регрессионного анализа: на основе входных признаков (x) с помощью математической модели (f(x)) вычисляется прогнозная величина (y).",
+    "lesson_type": "theory",
+    "key_concepts": [
+      "машинное обучение",
+      "искусственный интеллект",
+      "прогноз",
+      "входные признаки",
+      "математическая модель"
+    ],
+    "prerequisites": [
+      "понимание базовых понятий искусственного интеллекта и компьютерной обработки данных"
+    ],
+    "learning_outcomes": [
+      "узнать, что машинное обучение является разделом искусственного интеллекта, позволяющим компьютеру находить закономерности в данных обучения",
+      "понять принцип прогнозирования через применение математической модели к входным признакам"
+    ],
+    "difficulty": "basic",
+    "moderation_status": "pending",
+    "moderation_score": null,
+    "previous_ids": [],
+    "next_ids": [],
+    "is_generated": false
+  },
+  "metadata": {
+    "material_id": "38528353d0564e68e493",
+    "source_ids": [
+      "88f2048b590639a32e9e"
+    ],
+    "input_digest": "acdbe3ffc04e3764a55513d788b442e3bd7f218ebc76ae66d76b1affb455ba28",
+    "analyzer_version": "material-analysis-v1",
+    "schema_version": "analytical-record-v1",
+    "prompt_version": "v3/material-analysis-1",
+    "provider": "ollama",
+    "model": "qwen3.5:4b",
+    "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "status": "success",
+    "structural_validation_status": "passed",
+    "semantic_quality_status": "not_manually_reviewed",
+    "field_evidence": {
+      "subject": [
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 0,
+            "bbox": [
+              92,
+              283,
+              162,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 1,
+            "bbox": [
+              267,
+              290,
+              18,
+              20
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 2,
+            "bbox": [
+              502,
+              283,
+              133,
+              33
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 3,
+            "bbox": [
+              646,
+              283,
+              53,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 4,
+            "bbox": [
+              927,
+              283,
+              139,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 5,
+            "bbox": [
+              1078,
+              290,
+              17,
+              28
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "2cd4daab44d6b3b418c5",
+          "kind": "asr",
+          "locator": {
+            "segment_index": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 3.7
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "2cd4daab44d6b3b418c5",
+          "kind": "asr",
+          "locator": {
+            "segment_index": 1,
+            "start_seconds": 3.92,
+            "end_seconds": 7.96
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "vision",
+          "locator": {
+            "vision_result_id": "485eaa4b006828469f74",
+            "image_type": "illustration"
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "vision",
+          "locator": {
+            "vision_result_id": "485eaa4b006828469f74",
+            "visible_text": true
+          },
+          "sha256": null
+        }
+      ],
+      "topic": [
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 0,
+            "bbox": [
+              92,
+              283,
+              162,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 1,
+            "bbox": [
+              267,
+              290,
+              18,
+              20
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 2,
+            "bbox": [
+              502,
+              283,
+              133,
+              33
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 3,
+            "bbox": [
+              646,
+              283,
+              53,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 4,
+            "bbox": [
+              927,
+              283,
+              139,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 5,
+            "bbox": [
+              1078,
+              290,
+              17,
+              28
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "2cd4daab44d6b3b418c5",
+          "kind": "asr",
+          "locator": {
+            "segment_index": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 3.7
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "2cd4daab44d6b3b418c5",
+          "kind": "asr",
+          "locator": {
+            "segment_index": 1,
+            "start_seconds": 3.92,
+            "end_seconds": 7.96
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "vision",
+          "locator": {
+            "vision_result_id": "485eaa4b006828469f74",
+            "image_type": "illustration"
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "vision",
+          "locator": {
+            "vision_result_id": "485eaa4b006828469f74",
+            "visible_text": true
+          },
+          "sha256": null
+        }
+      ],
+      "annotation": [
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 0,
+            "bbox": [
+              92,
+              283,
+              162,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 1,
+            "bbox": [
+              267,
+              290,
+              18,
+              20
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 2,
+            "bbox": [
+              502,
+              283,
+              133,
+              33
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 3,
+            "bbox": [
+              646,
+              283,
+              53,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 4,
+            "bbox": [
+              927,
+              283,
+              139,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 5,
+            "bbox": [
+              1078,
+              290,
+              17,
+              28
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "2cd4daab44d6b3b418c5",
+          "kind": "asr",
+          "locator": {
+            "segment_index": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 3.7
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "2cd4daab44d6b3b418c5",
+          "kind": "asr",
+          "locator": {
+            "segment_index": 1,
+            "start_seconds": 3.92,
+            "end_seconds": 7.96
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "vision",
+          "locator": {
+            "vision_result_id": "485eaa4b006828469f74",
+            "image_type": "illustration"
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "vision",
+          "locator": {
+            "vision_result_id": "485eaa4b006828469f74",
+            "visible_text": true
+          },
+          "sha256": null
+        }
+      ],
+      "lesson_type": [
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 0,
+            "bbox": [
+              92,
+              283,
+              162,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 1,
+            "bbox": [
+              267,
+              290,
+              18,
+              20
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 2,
+            "bbox": [
+              502,
+              283,
+              133,
+              33
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 3,
+            "bbox": [
+              646,
+              283,
+              53,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 4,
+            "bbox": [
+              927,
+              283,
+              139,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 5,
+            "bbox": [
+              1078,
+              290,
+              17,
+              28
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "2cd4daab44d6b3b418c5",
+          "kind": "asr",
+          "locator": {
+            "segment_index": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 3.7
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "2cd4daab44d6b3b418c5",
+          "kind": "asr",
+          "locator": {
+            "segment_index": 1,
+            "start_seconds": 3.92,
+            "end_seconds": 7.96
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "vision",
+          "locator": {
+            "vision_result_id": "485eaa4b006828469f74",
+            "image_type": "illustration"
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "vision",
+          "locator": {
+            "vision_result_id": "485eaa4b006828469f74",
+            "visible_text": true
+          },
+          "sha256": null
+        }
+      ],
+      "key_concepts": [
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 0,
+            "bbox": [
+              92,
+              283,
+              162,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 1,
+            "bbox": [
+              267,
+              290,
+              18,
+              20
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 2,
+            "bbox": [
+              502,
+              283,
+              133,
+              33
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 3,
+            "bbox": [
+              646,
+              283,
+              53,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 4,
+            "bbox": [
+              927,
+              283,
+              139,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 5,
+            "bbox": [
+              1078,
+              290,
+              17,
+              28
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "2cd4daab44d6b3b418c5",
+          "kind": "asr",
+          "locator": {
+            "segment_index": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 3.7
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "2cd4daab44d6b3b418c5",
+          "kind": "asr",
+          "locator": {
+            "segment_index": 1,
+            "start_seconds": 3.92,
+            "end_seconds": 7.96
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "vision",
+          "locator": {
+            "vision_result_id": "485eaa4b006828469f74",
+            "image_type": "illustration"
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "vision",
+          "locator": {
+            "vision_result_id": "485eaa4b006828469f74",
+            "visible_text": true
+          },
+          "sha256": null
+        }
+      ],
+      "prerequisites": [
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 0,
+            "bbox": [
+              92,
+              283,
+              162,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 1,
+            "bbox": [
+              267,
+              290,
+              18,
+              20
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 2,
+            "bbox": [
+              502,
+              283,
+              133,
+              33
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 3,
+            "bbox": [
+              646,
+              283,
+              53,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 4,
+            "bbox": [
+              927,
+              283,
+              139,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 5,
+            "bbox": [
+              1078,
+              290,
+              17,
+              28
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "2cd4daab44d6b3b418c5",
+          "kind": "asr",
+          "locator": {
+            "segment_index": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 3.7
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "2cd4daab44d6b3b418c5",
+          "kind": "asr",
+          "locator": {
+            "segment_index": 1,
+            "start_seconds": 3.92,
+            "end_seconds": 7.96
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "vision",
+          "locator": {
+            "vision_result_id": "485eaa4b006828469f74",
+            "image_type": "illustration"
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "vision",
+          "locator": {
+            "vision_result_id": "485eaa4b006828469f74",
+            "visible_text": true
+          },
+          "sha256": null
+        }
+      ],
+      "learning_outcomes": [
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 0,
+            "bbox": [
+              92,
+              283,
+              162,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 1,
+            "bbox": [
+              267,
+              290,
+              18,
+              20
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 2,
+            "bbox": [
+              502,
+              283,
+              133,
+              33
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 3,
+            "bbox": [
+              646,
+              283,
+              53,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 4,
+            "bbox": [
+              927,
+              283,
+              139,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 5,
+            "bbox": [
+              1078,
+              290,
+              17,
+              28
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "2cd4daab44d6b3b418c5",
+          "kind": "asr",
+          "locator": {
+            "segment_index": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 3.7
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "2cd4daab44d6b3b418c5",
+          "kind": "asr",
+          "locator": {
+            "segment_index": 1,
+            "start_seconds": 3.92,
+            "end_seconds": 7.96
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "vision",
+          "locator": {
+            "vision_result_id": "485eaa4b006828469f74",
+            "image_type": "illustration"
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "vision",
+          "locator": {
+            "vision_result_id": "485eaa4b006828469f74",
+            "visible_text": true
+          },
+          "sha256": null
+        }
+      ],
+      "difficulty": [
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 0,
+            "bbox": [
+              92,
+              283,
+              162,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 1,
+            "bbox": [
+              267,
+              290,
+              18,
+              20
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 2,
+            "bbox": [
+              502,
+              283,
+              133,
+              33
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 3,
+            "bbox": [
+              646,
+              283,
+              53,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 4,
+            "bbox": [
+              927,
+              283,
+              139,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 5,
+            "bbox": [
+              1078,
+              290,
+              17,
+              28
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "2cd4daab44d6b3b418c5",
+          "kind": "asr",
+          "locator": {
+            "segment_index": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 3.7
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "2cd4daab44d6b3b418c5",
+          "kind": "asr",
+          "locator": {
+            "segment_index": 1,
+            "start_seconds": 3.92,
+            "end_seconds": 7.96
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "vision",
+          "locator": {
+            "vision_result_id": "485eaa4b006828469f74",
+            "image_type": "illustration"
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "vision",
+          "locator": {
+            "vision_result_id": "485eaa4b006828469f74",
+            "visible_text": true
+          },
+          "sha256": null
+        }
+      ],
+      "media_description": [
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "vision",
+          "locator": {
+            "vision_result_id": "485eaa4b006828469f74",
+            "image_type": "illustration"
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "vision",
+          "locator": {
+            "vision_result_id": "485eaa4b006828469f74",
+            "visible_text": true
+          },
+          "sha256": null
+        }
+      ],
+      "content": [
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 0,
+            "bbox": [
+              92,
+              283,
+              162,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 1,
+            "bbox": [
+              267,
+              290,
+              18,
+              20
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 2,
+            "bbox": [
+              502,
+              283,
+              133,
+              33
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 3,
+            "bbox": [
+              646,
+              283,
+              53,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 4,
+            "bbox": [
+              927,
+              283,
+              139,
+              35
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "e5e4885a6298a67711e7",
+          "kind": "ocr",
+          "locator": {
+            "block_index": 5,
+            "bbox": [
+              1078,
+              290,
+              17,
+              28
+            ]
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "2cd4daab44d6b3b418c5",
+          "kind": "asr",
+          "locator": {
+            "segment_index": 0,
+            "start_seconds": 0.0,
+            "end_seconds": 3.7
+          },
+          "sha256": null
+        },
+        {
+          "source_id": "88f2048b590639a32e9e",
+          "artifact_id": "2cd4daab44d6b3b418c5",
+          "kind": "asr",
+          "locator": {
+            "segment_index": 1,
+            "start_seconds": 3.92,
+            "end_seconds": 7.96
+          },
+          "sha256": null
+        }
+      ]
+    },
+    "explicit_and_inferred": {
+      "prerequisites": [
+        {
+          "text": "понимание базовых понятий искусственного интеллекта и компьютерной обработки данных",
+          "basis": "inferred"
+        }
+      ],
+      "learning_outcomes": [
+        {
+          "text": "узнать, что машинное обучение является разделом искусственного интеллекта, позволяющим компьютеру находить закономерности в данных обучения",
+          "basis": "explicit"
+        },
+        {
+          "text": "понять принцип прогнозирования через применение математической модели к входным признакам",
+          "basis": "inferred"
+        }
+      ]
+    },
+    "operations": [
+      {
+        "operation_id": "9d9e880da80f8bbd2239",
+        "operation_type": "material_analysis",
+        "material_id": "38528353d0564e68e493",
+        "source_ids": [
+          "88f2048b590639a32e9e"
+        ],
+        "artifact_ids": [
+          "e5e4885a6298a67711e7",
+          "2cd4daab44d6b3b418c5"
+        ],
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": "v3/material-analysis-1",
+        "schema_version": "analytical-record-v1",
+        "status": "success",
+        "structured_result": {
+          "subject": "машинное обучение",
+          "topic": "процесс прогнозирования на основе входных признаков и математической модели",
+          "annotation": "описание базового принципа работы системы машинного обучения через схему, где признаки x подаются в модель f(x) для получения прогноза y",
+          "lesson_type": "theory",
+          "key_concepts": [
+            "машинное обучение",
+            "искусственный интеллект",
+            "прогноз",
+            "входные признаки",
+            "математическая модель"
+          ],
+          "prerequisites": [
+            {
+              "text": "понимание базовых понятий искусственного интеллекта и компьютерной обработки данных",
+              "basis": "inferred"
+            }
+          ],
+          "learning_outcomes": [
+            {
+              "text": "узнать, что машинное обучение является разделом искусственного интеллекта, позволяющим компьютеру находить закономерности в данных обучения",
+              "basis": "explicit"
+            },
+            {
+              "text": "понять принцип прогнозирования через применение математической модели к входным признакам",
+              "basis": "inferred"
+            }
+          ],
+          "difficulty": "basic"
+        },
+        "raw_response": "{\n  \"subject\": \"машинное обучение\",\n  \"topic\": \"процесс прогнозирования на основе входных признаков и математической модели\",\n  \"annotation\": \"описание базового принципа работы системы машинного обучения через схему, где признаки x подаются в модель f(x) для получения прогноза y\",\n  \"lesson_type\": \"theory\",\n  \"key_concepts\": [\n    \"машинное обучение\",\n    \"искусственный интеллект\",\n    \"прогноз\",\n    \"входные признаки\",\n    \"математическая модель\"\n  ],\n  \"prerequisites\": [\n    {\n      \"text\": \"понимание базовых понятий искусственного интеллекта и компьютерной обработки данных\",\n      \"basis\": \"inferred\"\n    }\n  ],\n  \"learning_outcomes\": [\n    {\n      \"text\": \"узнать, что машинное обучение является разделом искусственного интеллекта, позволяющим компьютеру находить закономерности в данных обучения\",\n      \"basis\": \"explicit\"\n    },\n    {\n      \"text\": \"понять принцип прогнозирования через применение математической модели к входным признакам\",\n      \"basis\": \"inferred\"\n    }\n  ],\n  \"difficulty\": \"basic\"\n}",
+        "duration_seconds": 0.03929959982633591,
+        "model_duration_seconds": 49.5234498,
+        "cache_read_duration_seconds": 0.006600600201636553,
+        "model_call_count": 0,
+        "usage_is_historical": true,
+        "usage": {
+          "prompt_eval_count": 1819,
+          "eval_count": 292,
+          "done_reason": "stop",
+          "total_duration_seconds": 49.5234498,
+          "load_duration_seconds": 0.0091261,
+          "prompt_eval_duration_seconds": 24.756687,
+          "eval_duration_seconds": 24.678201,
+          "tokens_per_second": 11.832304956102755,
+          "tokens_per_second_applicable": true
+        },
+        "quality_status": "not_evaluated",
+        "structural_validation_status": "passed",
+        "quality_checks": {},
+        "attempt_diagnostics": [
+          {
+            "attempt": 1,
+            "status": "structurally_valid",
+            "done_reason": "stop",
+            "attempt_duration_seconds": 49.52610919997096
+          }
+        ],
+        "failure_stage": null,
+        "warnings": [],
+        "errors": [],
+        "provenance": {
+          "material_id": "38528353d0564e68e493",
+          "input_digest": "acdbe3ffc04e3764a55513d788b442e3bd7f218ebc76ae66d76b1affb455ba28",
+          "evidence_refs": [
+            {
+              "source_id": "88f2048b590639a32e9e",
+              "artifact_id": "e5e4885a6298a67711e7",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 0,
+                "bbox": [
+                  92,
+                  283,
+                  162,
+                  35
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "88f2048b590639a32e9e",
+              "artifact_id": "e5e4885a6298a67711e7",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 1,
+                "bbox": [
+                  267,
+                  290,
+                  18,
+                  20
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "88f2048b590639a32e9e",
+              "artifact_id": "e5e4885a6298a67711e7",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 2,
+                "bbox": [
+                  502,
+                  283,
+                  133,
+                  33
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "88f2048b590639a32e9e",
+              "artifact_id": "e5e4885a6298a67711e7",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 3,
+                "bbox": [
+                  646,
+                  283,
+                  53,
+                  35
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "88f2048b590639a32e9e",
+              "artifact_id": "e5e4885a6298a67711e7",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 4,
+                "bbox": [
+                  927,
+                  283,
+                  139,
+                  35
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "88f2048b590639a32e9e",
+              "artifact_id": "e5e4885a6298a67711e7",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 5,
+                "bbox": [
+                  1078,
+                  290,
+                  17,
+                  28
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "88f2048b590639a32e9e",
+              "artifact_id": "2cd4daab44d6b3b418c5",
+              "kind": "asr",
+              "locator": {
+                "segment_index": 0,
+                "start_seconds": 0.0,
+                "end_seconds": 3.7
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "88f2048b590639a32e9e",
+              "artifact_id": "2cd4daab44d6b3b418c5",
+              "kind": "asr",
+              "locator": {
+                "segment_index": 1,
+                "start_seconds": 3.92,
+                "end_seconds": 7.96
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "88f2048b590639a32e9e",
+              "artifact_id": "e5e4885a6298a67711e7",
+              "kind": "vision",
+              "locator": {
+                "vision_result_id": "485eaa4b006828469f74",
+                "image_type": "illustration"
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "88f2048b590639a32e9e",
+              "artifact_id": "e5e4885a6298a67711e7",
+              "kind": "vision",
+              "locator": {
+                "vision_result_id": "485eaa4b006828469f74",
+                "visible_text": true
+              },
+              "sha256": null
+            }
+          ]
+        },
+        "cache_status": "hit",
+        "cache_key": "f2ed45c14bf8d7b97d05a68e6339afcef6d5da6feabc3bfce6729ebafc89e691",
+        "partial": false
+      }
+    ],
+    "chunking": {
+      "chunks_total": 1,
+      "chunks_processed": 1,
+      "chunks_skipped": 0,
+      "chunk_chars": 3000,
+      "max_chunks": 6,
+      "coverage": 0.0
+    },
+    "metrics": {
+      "duration_seconds": 0.042857599910348654,
+      "model_duration_seconds_current": 0,
+      "model_calls_current": 0,
+      "tokens_current": 0,
+      "tokens_from_cached_operations_historical": 2111,
+      "cache_hits": 1,
+      "cache_misses": 0,
+      "input_chars": 532,
+      "chunk_count": 1,
+      "coverage": 1.0
+    },
+    "started_at": "2026-12-11T00:04:37.247381Z",
+    "finished_at": "2026-12-11T00:04:37.289564Z",
+    "duration_seconds": 0.042869700118899345,
+    "errors": [],
+    "warnings": [
+      "Scene detection enabled; inspect FFmpeg diagnostic log for scene timestamps",
+      "ai_cache_miss:cache_not_found"
+    ]
+  }
+}

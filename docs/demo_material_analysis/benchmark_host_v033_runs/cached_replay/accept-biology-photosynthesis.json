@@ -1,0 +1,305 @@
+{
+  "record": {
+    "id": "accept-biology-photosynthesis",
+    "subject": "биология",
+    "topic": "фотосинтез",
+    "content": "При фотосинтезе зелёные растения используют энергию света для образования органических веществ из углекислого газа и воды. Процесс протекает в хлоропластах, содержащих хлорофилл. В качестве побочного продукта выделяется кислород. Скорость фотосинтеза зависит, в частности, от освещённости, температуры и доступности углекислого газа.",
+    "annotation": "описание процесса фотосинтеза у растений, включая место протекания реакции, используемые реагенты и факторы, влияющие на скорость процесса.",
+    "media_description": "",
+    "lesson_type": "theory",
+    "key_concepts": [
+      "фотосинтез",
+      "хлоропласты",
+      "хлорофилл",
+      "органические вещества",
+      "кислород"
+    ],
+    "prerequisites": [
+      "знание строения растительной клетки и её органелл",
+      "понимание природы света как источника энергии"
+    ],
+    "learning_outcomes": [
+      "знание места протекания фотосинтеза в растительной клетке",
+      "понимание роли света, углекислого газа и воды в процессе фотосинтеза",
+      "знание о влиянии освещённости, температуры и концентрации CO2 на скорость фотосинтеза"
+    ],
+    "difficulty": "basic",
+    "moderation_status": "pending",
+    "moderation_score": null,
+    "previous_ids": [],
+    "next_ids": [],
+    "is_generated": false
+  },
+  "metadata": {
+    "material_id": "accept-biology-photosynthesis",
+    "source_ids": [
+      "src-accept-biology-photosynthesis"
+    ],
+    "input_digest": "0dfbfbc60633ee69708857e7d7085f5eaadfd2d10f4a2c31b6f4800e0e1edcae",
+    "analyzer_version": "material-analysis-v1",
+    "schema_version": "analytical-record-v1",
+    "prompt_version": "v3/material-analysis-1",
+    "provider": "ollama",
+    "model": "qwen3.5:4b",
+    "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "status": "success",
+    "structural_validation_status": "passed",
+    "semantic_quality_status": "not_manually_reviewed",
+    "field_evidence": {
+      "subject": [
+        {
+          "source_id": "src-accept-biology-photosynthesis",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "topic": [
+        {
+          "source_id": "src-accept-biology-photosynthesis",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "annotation": [
+        {
+          "source_id": "src-accept-biology-photosynthesis",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "lesson_type": [
+        {
+          "source_id": "src-accept-biology-photosynthesis",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "key_concepts": [
+        {
+          "source_id": "src-accept-biology-photosynthesis",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "prerequisites": [
+        {
+          "source_id": "src-accept-biology-photosynthesis",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "learning_outcomes": [
+        {
+          "source_id": "src-accept-biology-photosynthesis",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "difficulty": [
+        {
+          "source_id": "src-accept-biology-photosynthesis",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ],
+      "content": [
+        {
+          "source_id": "src-accept-biology-photosynthesis",
+          "artifact_id": null,
+          "kind": "text_block",
+          "locator": {
+            "block_index": 0
+          },
+          "sha256": null
+        }
+      ]
+    },
+    "explicit_and_inferred": {
+      "prerequisites": [
+        {
+          "text": "знание строения растительной клетки и её органелл",
+          "basis": "inferred"
+        },
+        {
+          "text": "понимание природы света как источника энергии",
+          "basis": "inferred"
+        }
+      ],
+      "learning_outcomes": [
+        {
+          "text": "знание места протекания фотосинтеза в растительной клетке",
+          "basis": "explicit"
+        },
+        {
+          "text": "понимание роли света, углекислого газа и воды в процессе фотосинтеза",
+          "basis": "explicit"
+        },
+        {
+          "text": "знание о влиянии освещённости, температуры и концентрации CO2 на скорость фотосинтеза",
+          "basis": "explicit"
+        }
+      ]
+    },
+    "operations": [
+      {
+        "operation_id": "c8312ef8a301b59df567",
+        "operation_type": "material_analysis",
+        "material_id": "accept-biology-photosynthesis",
+        "source_ids": [
+          "src-accept-biology-photosynthesis"
+        ],
+        "artifact_ids": [],
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "prompt_version": "v3/material-analysis-1",
+        "schema_version": "analytical-record-v1",
+        "status": "success",
+        "structured_result": {
+          "subject": "биология",
+          "topic": "фотосинтез",
+          "annotation": "описание процесса фотосинтеза у растений, включая место протекания реакции, используемые реагенты и факторы, влияющие на скорость процесса.",
+          "lesson_type": "theory",
+          "key_concepts": [
+            "фотосинтез",
+            "хлоропласты",
+            "хлорофилл",
+            "органические вещества",
+            "кислород"
+          ],
+          "prerequisites": [
+            {
+              "text": "знание строения растительной клетки и её органелл",
+              "basis": "inferred"
+            },
+            {
+              "text": "понимание природы света как источника энергии",
+              "basis": "inferred"
+            }
+          ],
+          "learning_outcomes": [
+            {
+              "text": "знание места протекания фотосинтеза в растительной клетке",
+              "basis": "explicit"
+            },
+            {
+              "text": "понимание роли света, углекислого газа и воды в процессе фотосинтеза",
+              "basis": "explicit"
+            },
+            {
+              "text": "знание о влиянии освещённости, температуры и концентрации CO2 на скорость фотосинтеза",
+              "basis": "explicit"
+            }
+          ],
+          "difficulty": "basic"
+        },
+        "raw_response": "{\n  \"subject\": \"биология\",\n  \"topic\": \"фотосинтез\",\n  \"annotation\": \"описание процесса фотосинтеза у растений, включая место протекания реакции, используемые реагенты и факторы, влияющие на скорость процесса.\",\n  \"lesson_type\": \"theory\",\n  \"key_concepts\": [\n    \"фотосинтез\",\n    \"хлоропласты\",\n    \"хлорофилл\",\n    \"органические вещества\",\n    \"кислород\"\n  ],\n  \"prerequisites\": [\n    {\n      \"text\": \"знание строения растительной клетки и её органелл\",\n      \"basis\": \"inferred\"\n    },\n    {\n      \"text\": \"понимание природы света как источника энергии\",\n      \"basis\": \"inferred\"\n    }\n  ],\n  \"learning_outcomes\": [\n    {\n      \"text\": \"знание места протекания фотосинтеза в растительной клетке\",\n      \"basis\": \"explicit\"\n    },\n    {\n      \"text\": \"понимание роли света, углекислого газа и воды в процессе фотосинтеза\",\n      \"basis\": \"explicit\"\n    },\n    {\n      \"text\": \"знание о влиянии освещённости, температуры и концентрации CO2 на скорость фотосинтеза\",\n      \"basis\": \"explicit\"\n    }\n  ],\n  \"difficulty\": \"basic\"\n}",
+        "duration_seconds": 0.02624789997935295,
+        "model_duration_seconds": 30.1638757,
+        "cache_read_duration_seconds": 0.006474700290709734,
+        "model_call_count": 0,
+        "usage_is_historical": true,
+        "usage": {
+          "prompt_eval_count": 788,
+          "eval_count": 346,
+          "done_reason": "stop",
+          "total_duration_seconds": 30.1638757,
+          "load_duration_seconds": 0.0085906,
+          "prompt_eval_duration_seconds": 2.187948,
+          "eval_duration_seconds": 27.891291,
+          "tokens_per_second": 12.40530601469828,
+          "tokens_per_second_applicable": true
+        },
+        "quality_status": "not_evaluated",
+        "structural_validation_status": "passed",
+        "quality_checks": {},
+        "attempt_diagnostics": [
+          {
+            "attempt": 1,
+            "status": "structurally_valid",
+            "done_reason": "stop",
+            "attempt_duration_seconds": 30.167634499724954
+          }
+        ],
+        "failure_stage": null,
+        "warnings": [],
+        "errors": [],
+        "provenance": {
+          "material_id": "accept-biology-photosynthesis",
+          "input_digest": "0dfbfbc60633ee69708857e7d7085f5eaadfd2d10f4a2c31b6f4800e0e1edcae",
+          "evidence_refs": [
+            {
+              "source_id": "src-accept-biology-photosynthesis",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "block_index": 0
+              },
+              "sha256": null
+            }
+          ]
+        },
+        "cache_status": "hit",
+        "cache_key": "18803ed91459b147a6882aaadd01d57ee4a7ca4b9d2e21ab54a223e42a22653b",
+        "partial": false
+      }
+    ],
+    "chunking": {
+      "chunks_total": 1,
+      "chunks_processed": 1,
+      "chunks_skipped": 0,
+      "chunk_chars": 3000,
+      "max_chunks": 6,
+      "coverage": 0.0
+    },
+    "metrics": {
+      "duration_seconds": 0.028956199996173382,
+      "model_duration_seconds_current": 0,
+      "model_calls_current": 0,
+      "tokens_current": 0,
+      "tokens_from_cached_operations_historical": 1134,
+      "cache_hits": 1,
+      "cache_misses": 0,
+      "input_chars": 333,
+      "chunk_count": 1,
+      "coverage": 1.0
+    },
+    "started_at": "2026-12-11T00:04:37.359020Z",
+    "finished_at": "2026-12-11T00:04:37.387571Z",
+    "duration_seconds": 0.028967400081455708,
+    "errors": [],
+    "warnings": []
+  }
+}

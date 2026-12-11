@@ -94,7 +94,9 @@ def test_analysis_keeps_deterministic_content_and_valid_evidence(tmp_path):
     assert result.record.moderation_status=="pending" and result.record.moderation_score is None
     assert result.record.previous_ids==result.record.next_ids==[] and result.record.is_generated is False
     assert result.metadata.structural_validation_status=="passed"
-    assert result.metadata.field_evidence["topic"][0].source_id==enriched.source_ids[0]
+    assert result.metadata.field_evidence=={}
+    assert result.metadata.context_considered[0].source_id==enriched.source_ids[0]
+    assert result.metadata.field_level_support_status=="not_evaluated"
     assert validate_evidence_references(result,enriched)==[]
     assert agent.input_digest(enriched)==agent.input_digest(enriched.model_copy())
     assert provider.calls==1
@@ -125,7 +127,7 @@ def test_multimodal_content_retains_ocr_asr_tables_and_reuses_vision(tmp_path):
     assert "График линейной функции." in result.record.media_description
     assert result.record.media_description.count("Ось x и y = 2")==0
     assert result.metadata.metrics["model_calls_current"]==1
-    assert {ref.kind for ref in result.metadata.field_evidence["topic"]} >= {"text_block","ocr","asr","vision"}
+    assert {ref.kind for ref in result.metadata.context_considered} >= {"text_block","ocr","asr","vision"}
 
 
 def test_insufficient_content_does_not_call_model_or_invent_fields(tmp_path):
@@ -246,3 +248,176 @@ def test_prompt_files_are_separate_and_guard_untrusted_material(tmp_path):
 def test_analysis_config_rejects_duplicate_or_missing_unknown_lesson_type():
     with pytest.raises(ValidationError):AnalysisConfig(lesson_types=["theory","theory","unknown"])
     with pytest.raises(ValidationError):AnalysisConfig(lesson_types=["theory"])
+
+
+@pytest.mark.parametrize("total,processed,expected",[(1,1,1.0),(2,2,1.0),(26,6,6/26)])
+def test_chunk_coverage_semantics_for_complete_and_sampled_materials(tmp_path,total,processed,expected):
+    from eduagent.analysis import _Chunk
+    enriched=make_enriched("Образовательный источник содержит достаточно содержательной информации о теме.",material_id=f"cov-{total}")
+    agent=MaterialAnalysisAgent(config(tmp_path,max_chunks=processed),provider=FakeProvider())
+    chunks=[_Chunk(index=i,text=f"Контекст фрагмента {i}.",evidence=(),source_indices=(i,),
+                   content_chars=1,importance_score=(5 if i==total//2 else 0)) for i in range(total)]
+    agent._chunks=lambda _segments:chunks
+    result=agent.analyze(enriched)
+    assert result.metadata.chunking["chunks_total"]==total
+    assert result.metadata.chunking["chunks_selected"]==processed
+    assert result.metadata.chunking["chunks_attempted"]==processed
+    assert result.metadata.chunking["chunks_processed"]==processed
+    assert result.metadata.chunking["chunks_failed"]==0
+    assert result.metadata.chunking["chunks_skipped"]==total-processed
+    assert result.metadata.chunking["coverage_by_chunks"]==pytest.approx(expected)
+    assert result.metadata.chunking["coverage"]==pytest.approx(expected)
+    assert result.metadata.chunking["selected_indices"][0]==0
+    if total>1:assert result.metadata.chunking["selected_indices"][-1]==total-1
+    assert result.metadata.status==("success" if expected==1 else "partial")
+
+
+def test_zero_coverage_insufficient_content_chunk_failure_and_budget(tmp_path):
+    insufficient=MaterialAnalysisAgent(config(tmp_path),provider=FakeProvider()).analyze(
+        make_enriched("Изучить.",material_id="zero-coverage"))
+    assert insufficient.metadata.status=="insufficient_content"
+    assert insufficient.metadata.chunking["coverage_by_chunks"]==0
+    assert insufficient.metadata.chunking["chunks_processed"]==0
+
+    from eduagent.analysis import _Chunk
+    enriched=make_enriched("Достаточно длинный образовательный материал для анализа темы.",material_id="chunk-error")
+    agent=MaterialAnalysisAgent(config(tmp_path/"failure",max_chunks=1),provider=FakeProvider())
+    chunks=[_Chunk(index=i,text=f"Фрагмент {i}",evidence=(),source_indices=(i,),content_chars=2,importance_score=0)
+            for i in range(2)]
+    agent._chunks=lambda _:chunks
+    original=agent._call
+    calls=0
+    def fail_first(*args,**kwargs):
+        nonlocal calls
+        calls+=1
+        if calls==1:raise RuntimeError("synthetic chunk failure")
+        return original(*args,**kwargs)
+    agent._call=fail_first
+    failed=agent.analyze(enriched)
+    assert failed.metadata.chunking["chunks_failed"]==1
+    assert failed.metadata.chunking["coverage_by_chunks"]==0
+    assert failed.metadata.status=="failed"
+
+    expired=MaterialAnalysisAgent(config(tmp_path/"budget"),provider=FakeProvider()).analyze(
+        make_enriched("Достаточно длинный образовательный материал для анализа темы.",material_id="budget-zero"),
+        deadline=time.monotonic()-1)
+    assert expired.metadata.status=="partial"
+    assert expired.metadata.chunking["coverage_by_chunks"]==0
+    assert expired.metadata.chunking["chunks_attempted"]==0
+
+
+def test_stratified_chunk_selection_is_deterministic_and_prioritizes_sections(tmp_path):
+    from eduagent.analysis import _Chunk
+    agent=MaterialAnalysisAgent(config(tmp_path,max_chunks=6),provider=FakeProvider())
+    chunks=[_Chunk(index=i,text=f"segment {i}",evidence=(),source_indices=(i,),content_chars=10,
+                   importance_score=(7 if i in {5,12,19} else 0)) for i in range(26)]
+    selected,skipped=agent._select_chunks(chunks)
+    selected_again,skipped_again=agent._select_chunks(chunks)
+    indices=[item.index for item in selected]
+    assert indices==[item.index for item in selected_again]
+    assert skipped==skipped_again and len(indices)==6
+    assert indices[0]==0 and indices[-1]==25
+    assert len(set(indices))==6 and len(skipped)==20
+    assert 5 in indices or 12 in indices or 19 in indices
+
+
+def test_ambiguous_provenance_is_not_assigned_arbitrarily(tmp_path):
+    enriched=make_enriched("Текст без точной привязки к источнику.",material_id="ambiguous")
+    envelope=dict(enriched.original_envelope)
+    envelope.update({"source_ids":["source-a","source-b"],"blocks":[],"tables":[
+        {"rows":[["колонка","значение"]]}],"source_files":[
+            {"source_id":"source-a","sha256":"a"*64},{"source_id":"source-b","sha256":"b"*64}]})
+    ambiguous=enriched.model_copy(update={"source_ids":["source-a","source-b"],"original_envelope":envelope})
+    result=MaterialAnalysisAgent(config(tmp_path),provider=FakeProvider()).analyze(ambiguous)
+    assert "Текст без точной привязки" in result.record.content
+    assert "колонка | значение" in result.record.content
+    assert result.metadata.status=="partial"
+    assert all(ref.source_id not in {"source-a","source-b"} for ref in result.metadata.content_provenance)
+    assert any("ambiguous_source" in warning for warning in result.metadata.warnings)
+    assert result.metadata.evidence_reference_integrity=="not_evaluated"
+
+
+def test_duplicate_text_keeps_every_provenance_reference_and_content_occurrence(tmp_path):
+    enriched=make_enriched("Повторяющийся фрагмент.",material_id="dedupe")
+    envelope=dict(enriched.original_envelope)
+    envelope.update({"source_ids":["source-a","source-b"],"source_files":[
+        {"source_id":"source-a","sha256":"a"*64},{"source_id":"source-b","sha256":"b"*64}],
+        "blocks":[{"text":"Одинаковый учебный фрагмент.","source_id":"source-a","block_index":0},
+                  {"text":"Одинаковый учебный фрагмент.","source_id":"source-b","block_index":0}]})
+    duplicate=enriched.model_copy(update={"source_ids":["source-a","source-b"],"original_envelope":envelope})
+    result=MaterialAnalysisAgent(config(tmp_path),provider=FakeProvider()).analyze(duplicate)
+    assert result.record.content.count("Одинаковый учебный фрагмент.")==2
+    refs=[ref for ref in result.metadata.content_provenance if ref.kind=="text_block"]
+    assert {ref.source_id for ref in refs}=={"source-a","source-b"}
+    assert validate_evidence_references(result,duplicate)==[]
+
+
+def test_artifact_owner_and_locator_mismatches_fail_reference_integrity(tmp_path):
+    enriched=make_enriched("Текст с изображением.",material_id="owner-check",
+        extras={"artifacts":[{"artifact_id":"img-a","artifact_type":"image","source_id":"src-owner-check",
+            "root_id":"src-owner-check","parent_id":"src-owner-check","path":"C:/img.png",
+            "sha256":"c"*64,"size_bytes":20}]})
+    envelope=dict(enriched.original_envelope)
+    envelope.update({"source_ids":["src-owner-check","second-source"],"source_files":[
+        {"source_id":"src-owner-check","sha256":"f"*64},
+        {"source_id":"second-source","sha256":"a"*64}]})
+    enriched=enriched.model_copy(update={"source_ids":["src-owner-check","second-source"],"original_envelope":envelope})
+    wrong=EvidenceReference(source_id="second-source",artifact_id="img-a",kind="vision",
+        locator={"vision_result_id":"missing"})
+    wrong_locator=EvidenceReference(source_id="src-owner-check",artifact_id="img-a",kind="vision",
+        locator={"vision_result_id":"missing"})
+    record=AnalyticalRecord(id="owner-check",subject="Физика",topic="Динамика",content="x",
+        annotation="Связь силы, массы и ускорения.",lesson_type="theory")
+    metadata={"material_id":"owner-check","source_ids":["src-owner-check"],"input_digest":"d"*64,
+        "model":"qwen3.5:4b","status":"partial","started_at":"2026-01-01T00:00:00Z",
+        "finished_at":"2026-01-01T00:00:01Z","duration_seconds":1,
+        "content_provenance":[wrong,wrong_locator]}
+    result=MaterialAnalysisResult(record=record,metadata=metadata)
+    errors=validate_evidence_references(result,enriched)
+    assert "vision:second-source:img-a:artifact_source_mismatch:second-source:img-a" in errors
+    assert "vision:src-owner-check:img-a:invalid_vision_locator" in errors
+
+
+def test_required_multimedia_gap_is_partial_but_cache_diagnostic_is_not(tmp_path):
+    enriched=make_enriched("В учебном материале рассматриваются график, подписи его осей и чтение числовых значений.",material_id="visual-gap",
+        extras={"artifacts":[{"artifact_id":"img-required","artifact_type":"image","source_id":"src-visual-gap",
+            "root_id":"src-visual-gap","parent_id":"src-visual-gap","path":"C:/graph.png",
+            "sha256":"e"*64,"size_bytes":12}]})
+    envelope=dict(enriched.original_envelope);envelope["requires_analysis"]=["img-required"]
+    enriched=enriched.model_copy(update={"original_envelope":envelope})
+    cfg=config(tmp_path)
+    first=MaterialAnalysisAgent(cfg,provider=FakeProvider()).analyze(enriched)
+    assert first.metadata.status=="partial" and first.metadata.completeness["status"]=="partial"
+
+    plain=make_enriched("Содержательный учебный фрагмент о физическом законе и его применении.",material_id="cache-warning")
+    one=MaterialAnalysisAgent(config(tmp_path/"cache"),provider=FakeProvider()).analyze(plain)
+    replay=MaterialAnalysisAgent(config(tmp_path/"cache"),provider=FakeProvider()).analyze(plain)
+    assert one.metadata.status==replay.metadata.status=="success"
+    assert replay.metadata.metrics["cache_hits"]==1
+
+
+def test_aggregation_failure_preserves_chunk_results_as_partial(tmp_path):
+    text="\n\n".join(f"Раздел {i}. " + ("Учебный фрагмент содержит понятия, пример и вывод. "*8) for i in range(5))
+    agent=MaterialAnalysisAgent(config(tmp_path,chunk_chars=500,max_chunks=3),provider=FakeProvider())
+    original=agent._call
+    calls=0
+    def fail_aggregate(*args,**kwargs):
+        nonlocal calls
+        calls+=1
+        if kwargs.get("operation_type")=="material_analysis_aggregate":raise RuntimeError("aggregate unavailable")
+        return original(*args,**kwargs)
+    agent._call=fail_aggregate
+    result=agent.analyze(make_enriched(text,material_id="aggregate-fail"))
+    assert result.metadata.status=="partial"
+    assert result.record.subject!="unknown" and result.record.annotation
+    assert "aggregation_not_completed; partial deterministic merge used" in result.metadata.warnings
+
+
+def test_prompt_requests_compact_contextual_topic_not_method_determinism(tmp_path):
+    provider=FakeProvider()
+    MaterialAnalysisAgent(config(tmp_path),provider=provider).analyze(
+        make_enriched("Линейная регрессия рассматривается в контексте статистического анализа.",material_id="topic-context"))
+    prompt,system=provider.prompts[0]
+    assert "topic — короткое название" in prompt
+    assert "Междисциплинарный метод сам по себе не определяет subject" in prompt
+    assert "не угадывай дисциплину или тему" in prompt

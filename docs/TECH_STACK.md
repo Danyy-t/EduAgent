@@ -7,10 +7,10 @@
 | Python/config/contracts | Python 3.12, YAML, Pydantic v2, `.venv`, `uv.lock` | Основной проект и строгая конфигурация |
 | Извлечение | Существующие Python extractors, PyMuPDF, python-docx, python-pptx, openpyxl, Pillow, FFmpeg | v0.2.7 завершён, не переписывается |
 | Локальная LLM | Ollama HTTP API, `qwen3.5:4b` | Локальный provider реализован; model host check нужен для каждого нового этапа |
-| AI response/cache | Ollama JSON Schema, Pydantic, SHA-256 atomic cache | Cache и digest-aware operations реализованы; реальный v0.3.3 benchmark ожидает host |
+| AI response/cache | Ollama JSON Schema, Pydantic, SHA-256 atomic cache | Реальные inference/cache replay подтверждены host; после текущих coverage/provenance/prompt fixes требуется короткий repeat |
 | OCR | Tesseract 5.4.0, `rus/eng/osd` | Пользователь подтвердил установку и OCR host run на v0.3.2 |
 | ASR | Faster Whisper 1.2.1, CTranslate2 4.9.2, PyAV 18.1.1, CPU INT8 | Мультиязычная Base модель локально; host transcription v0.3.2 подтверждён |
-| Material Analysis | Один `AnalyticalRecord`, `MaterialAnalysisAgent`, versioned prompt set | Реализован; тестируется на синтетическом provider; real Ollama quality пока не измерена |
+| Material Analysis | Один `AnalyticalRecord`, `MaterialAnalysisAgent`, versioned prompt set | Реальная offline Ollama-проверка пользователя подтверждена; в host run до стабилизационных поправок subject/topic string-match 90.91%/90%, малая выборка, требуется короткий rerun |
 | Хранение текущих результатов | Atomic JSON/JSONL/CSV, файловый AI cache | Resume, force, checkpoints |
 | Database | PostgreSQL + SQLAlchemy + psycopg | Следующий этап v0.4; не включён в текущий кодовый этап |
 | Education graph/UI/reporting | NetworkX/аналог, Streamlit и отчётные средства | Более поздние этапы, не добавлялись |
