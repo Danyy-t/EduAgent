@@ -63,6 +63,21 @@ analysis:
   minimum_content_chars: 50
   num_predict: 512
   lesson_types: [theory, practice, laboratory, assessment, mixed, other, unknown]
+moderation:
+  enabled: true
+  requirements_path: null # set per competition; use --requirements-path for the clearly synthetic acceptance policy
+  output_dir: results/multimodal_acceptance/moderation
+  cache_dir: .cache/eduagent/multimodal_acceptance/moderation
+  cache_enabled: true
+  model: qwen3.5:4b
+  overall_budget_seconds: 3600
+  per_material_seconds: 180
+  max_chunks: 4
+  chunk_chars: 2400
+  reserve_context_tokens: 512
+  max_policy_chunk_chars: 5000
+  score_method: explicit_weights_or_equal_checked
+  unknown_criteria_policy: needs_review
 multimodal:
   ocr:
     enabled: true

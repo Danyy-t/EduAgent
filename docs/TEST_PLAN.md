@@ -1,40 +1,46 @@
 # План и результаты тестирования
 
-## Текущие regression проверки v0.3.3
+## Актуальные автоматические проверки
 
-После исправления coverage/provenance/status: `tests/test_material_analysis.py` — **25 passed**; `tests/test_analysis_benchmark.py` — **2 passed**. Полный suite: **100 passed, 4 skipped, 0 failed, 5 warnings за 10.37 с**; 4 пропуска относятся к FFmpeg/PPTX-видео, которые sandbox не обнаруживает. При завершении интерпретатора после pytest summary дополнительно напечатан SWIG `swigvarlink` warning. Проверены: 1/1, 2/2 и 6/26 coverage; нулевое покрытие, недостаточный контент, ошибка chunk и истёкший бюджет; детерминированный stratified selection; неоднозначные источники; evidence merge без потери повторного content; несовпадение source/artifact и locator; незакрытое мультимедийное обогащение; cache replay без изменения статуса; aggregation failure с сохранением частичных ответов.
+Последний полный локальный запуск на Python 3.12.10 и существующем `.venv`:
 
-Локальная sandbox не подтверждает реальный Ollama запрос; ранее пользователь подтвердил offline host inference. Фактический сохранённый benchmark v1 содержит известную ошибку отображения chunk coverage. Сохранённые исторические артефакты не перезаписывались. Новый benchmark v2 поддерживает `--case` для выборочного прогона и раздельно выводит reference integrity, полноту, cache usage и subject/topic метрики.
+- **118 passed, 4 skipped, 0 failed, 7 warnings за 16.41 с** (122 теста всего).
+- 4 skip — FFmpeg/FFprobe и встроенное PPTX-видео не обнаружились в sandbox. На текущем host этапе видео не требуется.
+- 7 warnings в pytest summary — две Typer/Click deprecation и пять SWIG/PyMuPDF deprecations. После summary Python дополнительно напечатал SWIG `swigvarlink` deprecation.
+- `tests/test_moderation.py`: **18 passed, 2 Typer/Click warnings**.
+- Syntax compile check для пакета и moderation scripts: выполнен.
 
-## Material Analysis unit coverage
+В модерации автоматические тесты проверяют strict config, исходные цитаты, provenance, отсутствующую/пустую/повреждённую/неподдерживаемую policy, policy cache hit/invalidation, конфликтующие правила, исключение method document из обычного inventory, decision/score, applicability, partial coverage, кэширование rejected, изменение анализа, invalid/truncated JSON и CLI help. Fake provider используется исключительно в этих unit tests. Это не заменяет обращения к реальной Ollama.
 
-- Реальная строгая `configs/local.yaml`, один аналитический record и явная инициализация moderation/relations.
-- Детерминированное content, OCR/ASR/tables/Vision reuse, дедупликация одинакового ASR/subtitle/OCR-visible text.
-- Evidence source/artifact ownership и locator validation, неоднозначное provenance, сохранение всех evidence при дедупликации, partial result при неполном входе.
-- Недостаточный input, invalid/truncated JSON, semantic warnings, lesson taxonomy.
-- Большие материалы, детерминированный stratified chunk selection, counters/coverage by chunks and chars, aggregation fallback, chunk cap и бюджет.
-- Operation cache, cache hit без повторного вызова provider, content invalidation, force, resume, digest/model/prompt/config identity.
-- JSON/JSONL/CSV UTF-8 export, защита от prompt injection.
+## v0.3.4 Local host acceptance (ещё требуется)
 
-Mock provider применяется только тестами. Рабочий `MaterialAnalysisAgent` создаёт существующий локальный provider через строгую config factory.
-
-## Краткая повторная host acceptance с реальной Ollama
-
-На Windows PowerShell, из корня проекта, при уже работающей Ollama и установленной модели:
+Не найден сохранённый локальный host pytest log текущего этапа. Следующие команды нужно запустить пользователю из PowerShell; перед benchmark физически отключить внешний интернет и проверить, что Ollama локальна, модель уже установлена и `OLLAMA_NO_CLOUD=1`.
 
 ```powershell
+Set-Location C:\Users\Asus\Downloads\EduAgent
 $env:OLLAMA_NO_CLOUD = "1"
 $env:HF_HUB_OFFLINE = "1"
+.\.venv\Scripts\python.exe scripts\generate_moderation_fixtures.py --output tests\fixtures\moderation_acceptance
 .\.venv\Scripts\eduagent.exe config validate --config configs\local.yaml
 .\.venv\Scripts\eduagent.exe ai doctor --config configs\local.yaml --test-request
-.\.venv\Scripts\python.exe scripts\benchmark_material_analysis.py --config configs\local.yaml --enriched-dir tests\fixtures\material_analysis\enriched --expectations tests\fixtures\material_analysis\reference_expectations.json --case accept-ml-regression --case 38528353d0564e68e493 --case accept-long-ecology --output docs\demo_material_analysis\benchmark_host_v033_v2.json --budget-seconds 900
-.\.venv\Scripts\python.exe -m pytest -v --basetemp .pytest-tmp-v033-host
+.\.venv\Scripts\eduagent.exe moderation policy --config configs\local.yaml --requirements-path tests\fixtures\moderation_acceptance\demo_requirements.md --force
+.\.venv\Scripts\eduagent.exe moderate --config configs\local.yaml --analysis-dir docs\demo_material_analysis\benchmark_host_v033_v2_runs\forced_inference --enriched-dir tests\fixtures\material_analysis\enriched --requirements-path tests\fixtures\moderation_acceptance\demo_requirements.md --material-id accept-ml-regression --force --output docs\demo_moderation\cli_host
+.\.venv\Scripts\python.exe scripts\benchmark_moderation.py --config configs\local.yaml --requirements tests\fixtures\moderation_acceptance\demo_requirements.md --materials tests\fixtures\moderation_acceptance\materials --limit 4 --budget-seconds 900 --output docs\demo_moderation\benchmark_host_20261211.json --force
+.\.venv\Scripts\python.exe -m pytest -v --basetemp .pytest-tmp\host-v034
 ```
 
-Перед запуском физически отключить внешний интернет. Новый benchmark дважды обрабатывает только три выбранных материала: forced inference и cache replay; он сохраняет отчёт и артефакты под новым именем, не трогая исторические файлы. Сравнить ecology coverage 6/26, обе subject/topic ошибки, statuses, calls/hits и полные actual JSON responses. Валидность схемы не подменяет ручную проверку смысла. `ai doctor --test-request` отправляет короткий инфраструктурный запрос, а не учебные материалы.
+Скрипт делает forced pass, затем отдельный cache replay; результаты сохраняются в заданный новый файл. Он не перезаписывает benchmark v0.3.3. Проверить реальные decision/evaluation/evidence outputs вручную; score не является LLM confidence. Runtime на домашнем компьютере не переносить на конкурсную конфигурацию.
 
-Измерить actual runtime на целевом компьютере. В host run проверить, что subject и topic различены в 5 синтетических предметных кейсах, длинный материал имеет корректную coverage/partial, insufficient материал не вызывает модель, invalid evidence отсутствует, cache replay не совершает повторных вызовов.
+Если недоступна Ollama, запуск не должен переключаться на облако. Зафиксировать ошибку и повторить при доступном заранее установленном локальном model runtime.
 
-## Предыдущая v0.3.2 host приёмка
+## Известные ограничения тестирования
 
-Пользователь подтвердил 77 passed, 0 failed, 0 skipped и 5 warnings. ASR reference: 19.272 с, 6.00617 с processing, WER 0.285714, CER 0.032967. Benchmark v2: 11/11 success; repeat 32 cache hits / 0 misses. Полная таблица — в [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
+- Реальный host inference/JSON Schema, policy extraction, decision quality, cache replay и offline isolation v0.3.4 ещё не подтверждены.
+- Тесты не проверяют семантическую правильность настоящих рекомендаций. Acceptance policy синтетическая и не описывает требования чемпионата.
+- Для сканированного PDF OCR использует существующий Tesseract; если он недоступен/низкое качество, policy extraction должна завершиться неполно/ошибкой, не фиктивным approve.
+- Проверка цитаты подтверждает буквальное присутствие span, но не логическую достаточность рассуждения модели.
+
+## История
+
+- v0.3.3 accepted benchmark v2: 3 materials, 3 records; success 2/partial 1/failed 0; first 316.391 s, 8 calls, 12,206 tokens, 0/8 hits/misses; replay 0.722 s, 8 hits, no calls. См. [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md).
+- v0.3.2 host acceptance: 77 passed; local OCR/ASR/Vision and ASR WER/CER recorded in development status.

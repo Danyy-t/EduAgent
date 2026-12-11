@@ -5,7 +5,7 @@ from .base import Extractor
 
 class TextExtractor(Extractor):
     name="text"
-    EXTS={'.txt','.md','.html','.htm','.csv','.json'}
+    EXTS={'.txt','.md','.markdown','.html','.htm','.csv','.json'}
     def supports(self,ext,mime): return ext in self.EXTS
     def extract(self,source:SourceFile,path:Path,output_dir:Path,options:dict):
         data=path.read_bytes(); text=None; enc=None

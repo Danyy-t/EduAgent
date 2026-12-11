@@ -20,8 +20,9 @@ def load_previous_manifest(path: Path | None) -> dict:
     except (OSError, ValueError, KeyError, TypeError):
         return {}
 
-def inventory_paths(roots: list[Path], previous: dict | None = None):
+def inventory_paths(roots: list[Path], previous: dict | None = None, *, exclude_paths: list[Path] | None = None):
     previous = previous or {}
+    excluded={Path(path).resolve() for path in (exclude_paths or [])}
     results: list[SourceFile] = []; errors: list[dict[str, str]] = []
     known_hashes: dict[str, str] = {}
     for root in roots:
@@ -32,6 +33,7 @@ def inventory_paths(roots: list[Path], previous: dict | None = None):
             for path in files:
                 try:
                     if not path.is_file(): continue
+                    if path.resolve() in excluded: continue
                     stat = path.stat(); uri = path.resolve().as_uri(); digest = sha256_file(path)
                     old = previous.get(uri); changed = bool(old and old.get("sha256") != digest)
                     duplicate = known_hashes.get(digest)

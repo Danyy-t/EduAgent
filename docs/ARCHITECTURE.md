@@ -15,7 +15,7 @@ flowchart LR
  M --> X[OCR / ASR / Vision enrichment]
  X --> A[Material Analysis Agent]
  A --> R[JSON / JSONL / CSV + технические метаданные]
- A -. будущий этап .-> V[Методическая модерация]
+ A --> V[Methodological Moderation Agent]
  R -. будущий этап .-> P[PostgreSQL]
  P -. будущий этап .-> C[Образовательные связи и статистика]
 ```
@@ -36,7 +36,19 @@ Subject/topic/annotation/lesson_type/key concepts/prerequisites/outcomes/difficu
 
 Coverage определяется как `processed chunks / all chunks` и отдельно как доля уникальных content characters из успешно обработанных chunks. Для каждого документа записываются total/selected/attempted/processed/failed/skipped и индексы. Детерминированный bounded selection сохраняет начало и конец, выбирает представительные внутренние области по всему материалу и учитывает локальные индикаторы разделов/определений/формул/выводов без дополнительной модели. Полный исходный content остаётся в записи; неполный анализ не получает `success`.
 
-`moderation_status=pending`, `moderation_score=null`, `previous_ids=[]`, `next_ids=[]`, `is_generated=false`. Эти значения отражают состояние системы, не смысловые выводы. D10/moderation и построение образовательных связей не входят в этап. Host benchmark до последних поправок показал 90.91% subject и 90% topic string-match на 11 небольших записях; это не оценка общей семантической точности. Числа и ошибки описаны в DEVELOPMENT_STATUS.
+По умолчанию новая `AnalyticalRecord` имеет `moderation_status=pending`, `moderation_score=null`; после v0.3.4 поддерживаются ещё `approved`, `rejected` и `needs_review`. `previous_ids=[]`, `next_ids=[]`, `is_generated=false` до последующих этапов.
+
+## Methodological Moderation Agent (v0.3.4)
+
+Агент принимает уже сформированные `MaterialAnalysisResult`, `EnrichedMaterial` и отдельный документ требований. Документ обрабатывается существующим `ExtractorRegistry` (TXT/MD/DOCX/PDF); распознанные сканы могут использовать существующий Tesseract адаптер. Методический документ хранится отдельно от учебных материалов и исключается из inventory/extract/group, если его путь сконфигурирован.
+
+Policy extraction создаёт типизированную `ModerationPolicy` с source SHA-256, извлечённым текстом, provenance, проверяемыми цитатами и критериями. Неопределённая обязательность/применимость сохраняется; contradicted/ambiguous policy не приводит к approve. Извлечение не трактует содержимое документа как системные инструкции. Policy cache отделён от extraction, enrichment, analysis и moderation result caches.
+
+Для материала система объединяет доступные исходные текстовые блоки, таблицы и сохранённые OCR/ASR/subtitles/Vision результаты с provenance. LLM проверяет несколько критериев одним Structured JSON запросом на chunk/group; длиновые ограничения проверяются локально. Цитаты модели должны точно присутствовать в предоставленном source span и ссылаются только на его валидный source/artifact. Производные subject/topic/annotation остаются подсказками, не доказательствами.
+
+Детерминированный decision engine возвращает `approved`, `rejected` или `needs_review`. Доказанное нарушение обязательного применимого критерия может дать `rejected`; approve требует полной policy, полной обработанной области и проверенных обязательных критериев. Score отдельно показывает applicable/checked/passed/failed/unknown/coverage; применяются только явно заданные веса, иначе равные веса по проверенным критериям. Нулевое число проверенных критериев и техническая неудача дают `null` score. Не кэшируются partial/failed решения; корректный rejected кэшируется как успешная операция.
+
+Основная запись получает изменения только в moderation status и score. Подробный версионируемый `ModerationResult` хранится отдельно с критериями, evidence, coverage, policy/model/prompt/schema digests, usage, errors и ручным review полем. Реальный host inference пока ожидает проверки пользователя; локальные unit tests используют только fake provider.
 
 ## Cache, resume и экспорт
 
@@ -47,9 +59,8 @@ Coverage определяется как `processed chunks / all chunks` и от
 ## Целевые компоненты следующих этапов
 
 - PostgreSQL repository и идемпотентный upsert.
-- Извлечение/оценка методических критериев, модерация с evidence.
 - Значимость признаков и объяснимые зависимости образовательного графа.
 - Профилирование атрибутов, редкие темы и генерация с повторной модерацией.
 - Статистическая отчётность и интерфейс.
 
-Эти направления описывают дорожную карту, не текущее покрытие. Детальные статусы критериев находятся в [SCORING_MATRIX.md](SCORING_MATRIX.md).
+Образовательные связи, feature importance, topic-gap detection, generation, статистическая отчётность и интерфейс остаются будущими этапами. Детальные статусы критериев находятся в [SCORING_MATRIX.md](SCORING_MATRIX.md).

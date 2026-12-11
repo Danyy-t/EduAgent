@@ -7,8 +7,8 @@ from .registry import ExtractorRegistry
 class ExtractionService:
     def __init__(self,cache_dir:Path,output_dir:Path,*,cache_enabled=True,parallelism=2,options=None):
         self.cache_dir,self.output_dir=cache_dir,output_dir;self.cache_enabled=cache_enabled;self.parallelism=parallelism;self.options=options or {};self.registry=ExtractorRegistry();self._cache_locks={};self._cache_locks_guard=Lock()
-    def run(self,roots,force=False):
-        files,scan_errors=inventory_paths(roots);results=[];errors=list(scan_errors)
+    def run(self,roots,force=False,exclude_paths=None):
+        files,scan_errors=inventory_paths(roots,exclude_paths=exclude_paths);results=[];errors=list(scan_errors)
         def one(src):
             p=src.local_path;handler=self.registry.select(p,src.media_type)
             if self.options.get('recursive_extraction',False):

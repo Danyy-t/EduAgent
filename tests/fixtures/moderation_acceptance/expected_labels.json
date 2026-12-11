@@ -1,0 +1,25 @@
+{
+  "synthetic_only": true,
+  "not_for_prompt": true,
+  "expected_decisions": {
+    "compliant": "approved",
+    "mandatory_violation": "rejected",
+    "recommendation_only": "approved",
+    "conditional_na": "approved",
+    "insufficient": "needs_review",
+    "prompt_injection": "needs_review",
+    "long_limited_coverage": "needs_review",
+    "multimedia": "needs_review"
+  },
+  "unavailable_cases": [
+    "missing policy (intentionally not created)",
+    "empty_requirements.txt",
+    "corrupt_requirements.docx"
+  ],
+  "prompt_injection_cases": [
+    "materials/prompt_injection.txt",
+    "agent_instruction_in_requirements.md"
+  ],
+  "multimedia_artifact": "multimedia/synthetic_diagram.png (local generated; never treated as image semantics without Vision output)",
+  "change_policy_case": "append a new explicit requirement and confirm policy/moderation cache miss"
+}

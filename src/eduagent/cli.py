@@ -18,12 +18,15 @@ from eduagent.ai_models import MaterialEnvelope
 from eduagent.ocr import TesseractOCR
 from eduagent.asr import FasterWhisperASR
 from eduagent.analysis import MaterialAnalysisAgent, MaterialAnalysisResult, export_results, write_result
+from eduagent.moderation import (MethodologicalModerationAgent, ModerationResult,
+    ModerationPolicy, save_moderation_result)
 from eduagent.multimodal_models import EnrichedMaterial
 
 app = typer.Typer(help="EduAgent — инструменты подготовки учебных материалов", no_args_is_help=True)
 config_app = typer.Typer(help="Работа с конфигурацией")
 app.add_typer(config_app, name="config")
 ai_app=typer.Typer(help='Проверки AI Engine');app.add_typer(ai_app,name='ai')
+moderation_app=typer.Typer(help='Извлечение методической политики');app.add_typer(moderation_app,name='moderation')
 console = Console()
 
 def config_or_default(config: Path | None):
@@ -49,7 +52,8 @@ def inventory(config: Path = typer.Option(..., "--config", "-c", exists=True, re
     for location in cfg.source.locations:
         p=Path(location); roots.append(p if p.is_absolute() else (config.resolve().parent/p).resolve())
     manifest_path=output or (cfg.app.results_dir / cfg.source.manifest_name)
-    files,errors=inventory_paths(roots,load_previous_manifest(manifest_path))
+    excluded=[cfg.moderation.requirements_path] if cfg.moderation.requirements_path else []
+    files,errors=inventory_paths(roots,load_previous_manifest(manifest_path),exclude_paths=excluded)
     write_manifest(files,errors,manifest_path)
     console.print(f"Файлов: {len(files)}; ошибок: {len(errors)}; манифест: {manifest_path}")
     if errors: raise typer.Exit(1)
@@ -97,7 +101,8 @@ def extract(config: Path = typer.Option(...,"--config","-c",exists=True), force:
     """Извлечь текст и медиа, сохранив JSON результаты и кэш."""
     cfg=load_config(config); roots=[Path(x) if Path(x).is_absolute() else (config.resolve().parent/x).resolve() for x in cfg.source.locations]
     svc=ExtractionService(cfg.app.cache_dir,cfg.app.results_dir/'extracted',cache_enabled=cfg.app.cache_enabled,parallelism=cfg.app.parallelism,options=cfg.extraction.model_dump()|{'timeout_seconds':cfg.app.timeout_seconds,'recursive_extraction':True})
-    result=svc.run(roots,force=force);dest=cfg.app.results_dir/'extraction.json';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(__import__('json').dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
+    excluded=[cfg.moderation.requirements_path] if cfg.moderation.requirements_path else []
+    result=svc.run(roots,force=force,exclude_paths=excluded);dest=cfg.app.results_dir/'extraction.json';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(__import__('json').dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
     console.print(f"Извлечено: {len(result['results'])}; ошибок: {len(result['errors'])}; {dest}")
     if result['errors']: raise typer.Exit(1)
 
@@ -105,7 +110,8 @@ def extract(config: Path = typer.Option(...,"--config","-c",exists=True), force:
 def group(config: Path=typer.Option(...,"--config","-c",exists=True), mode: str|None=typer.Option(None,"--mode")):
     """Сформировать группы учебных материалов по выбранному режиму."""
     cfg=load_config(config);roots=[Path(x) if Path(x).is_absolute() else (config.resolve().parent/x).resolve() for x in cfg.source.locations]
-    files,_=inventory_paths(roots);selected=mode or cfg.source.grouping_mode
+    excluded=[cfg.moderation.requirements_path] if cfg.moderation.requirements_path else []
+    files,_=inventory_paths(roots,exclude_paths=excluded);selected=mode or cfg.source.grouping_mode
     grouped=group_files(files,selected,depth=cfg.extraction.grouping_depth,pattern=cfg.extraction.filename_pattern);dest=cfg.app.results_dir/'materials.json';dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_text(__import__('json').dumps([m.model_dump(mode='json') for m in grouped],ensure_ascii=False,indent=2),encoding='utf-8')
     console.print(f"Материалов: {len(grouped)}; {dest}")
@@ -227,6 +233,111 @@ def analyze(config:Path=typer.Option(...,"--config","-c",exists=True),
     paths=export_results(results,destination,run_summary=summary)
     console.print(f"Анализ завершён: {summary['records_written']} записей; статусы={counts}; resumed={resumed}; model calls={summary['model_calls_current']}; cache hits/misses={summary['cache_hits']}/{summary['cache_misses']}; JSON/JSONL/CSV: {paths['json']}, {paths['jsonl']}, {paths['csv']}")
     if errors or invalid or counts.get("failed",0):raise typer.Exit(1)
+
+
+@moderation_app.command("policy")
+def moderation_policy(config:Path=typer.Option(...,"--config","-c",exists=True),
+    requirements_path:Path|None=typer.Option(None,"--requirements-path",exists=True,file_okay=True,dir_okay=False),
+    force:bool=typer.Option(False,"--force")):
+    """Извлечь или повторно использовать структурированную методическую политику."""
+    cfg=load_config(config)
+    agent=MethodologicalModerationAgent(cfg)
+    report=agent.extract_policy(requirements_path,force=force)
+    destination=cfg.moderation.output_dir/"policy.json"
+    destination.parent.mkdir(parents=True,exist_ok=True)
+    destination.write_text(report.policy.model_dump_json(indent=2),encoding="utf-8")
+    console.print(f"Политика: {report.policy.extraction_status}; критериев: {len(report.policy.criteria)}; "
+        f"complete={report.policy.complete}; cache_hit={report.cache_hit}; время={report.duration_seconds:.2f}s; {destination}")
+    for warning in report.policy.extraction_warnings:console.print(f"[yellow]Предупреждение:[/yellow] {warning}")
+    if report.policy.extraction_status!="success":raise typer.Exit(1)
+
+
+@app.command("moderate")
+def moderate(config:Path=typer.Option(...,"--config","-c",exists=True),
+    analysis_dir:Path|None=typer.Option(None,"--analysis-dir",exists=True,file_okay=False),
+    enriched_dir:Path|None=typer.Option(None,"--enriched-dir",exists=True,file_okay=False),
+    requirements_path:Path|None=typer.Option(None,"--requirements-path",exists=True,file_okay=True,dir_okay=False),
+    material_id:str|None=typer.Option(None,"--material-id"),
+    limit:int|None=typer.Option(None,"--limit",min=1),
+    force:bool=typer.Option(False,"--force"),
+    resume:bool=typer.Option(True,"--resume/--no-resume"),
+    budget_seconds:int|None=typer.Option(None,"--budget-seconds",min=1,max=7200),
+    output:Path|None=typer.Option(None,"--output","-o")):
+    """Проверить аналитические записи по извлечённой методической политике."""
+    cfg=load_config(config)
+    if not cfg.moderation.enabled:
+        console.print("[red]Methodological Moderation отключён в конфигурации[/red]");raise typer.Exit(2)
+    input_dir=analysis_dir or cfg.analysis.output_dir
+    media_dir=enriched_dir or (cfg.app.results_dir/"enriched_materials")
+    destination=output or cfg.moderation.output_dir
+    agent=MethodologicalModerationAgent(cfg)
+    started=time.perf_counter();deadline=time.monotonic()+(budget_seconds or cfg.moderation.overall_budget_seconds)
+    policy_report=agent.extract_policy(requirements_path,force=force,deadline=deadline)
+    policy_path=destination/"policy.json";policy_path.parent.mkdir(parents=True,exist_ok=True)
+    policy_path.write_text(policy_report.policy.model_dump_json(indent=2),encoding="utf-8")
+    try:
+        analysis_results=[];load_errors=[]
+        aggregate=input_dir/"analysis.json"
+        if aggregate.is_file():
+            data=json.loads(aggregate.read_text(encoding="utf-8"))
+            for item in data.get("results",[]):analysis_results.append(MaterialAnalysisResult.model_validate(item))
+        else:
+            for path in sorted(input_dir.glob("*.json")):
+                try:analysis_results.append(MaterialAnalysisResult.model_validate_json(path.read_text(encoding="utf-8")))
+                except Exception as exc:load_errors.append({"path":str(path),"error":f"{type(exc).__name__}: {exc}"})
+        if material_id:analysis_results=[item for item in analysis_results if item.record.id==material_id]
+        if limit is not None:analysis_results=analysis_results[:limit]
+        if not analysis_results:
+            console.print(f"Нет аналитических записей для модерации: {input_dir}");raise typer.Exit(1)
+        enriched_by_id={}
+        for path in sorted(media_dir.glob("*.json")):
+            try:
+                item=EnrichedMaterial.model_validate_json(path.read_text(encoding="utf-8"))
+                enriched_by_id[item.material_id]=item
+            except Exception as exc:load_errors.append({"path":str(path),"error":f"{type(exc).__name__}: {exc}"})
+        outputs=[];updated=[];counts={};errors=list(load_errors)
+        for analysis in analysis_results:
+            if time.monotonic()>=deadline:
+                errors.append({"material_id":analysis.record.id,"error":"moderation overall budget exhausted"})
+                break
+            enriched=enriched_by_id.get(analysis.record.id)
+            if enriched is None:
+                ids=analysis.metadata.source_ids
+                enriched=EnrichedMaterial(material_id=analysis.record.id,title=analysis.record.id,source_ids=ids,
+                    original_envelope={"material_id":analysis.record.id,"source_ids":ids,"source_files":[],
+                        "blocks":[],"tables":[],"artifacts":[],"requires_analysis":[]},original_text="",
+                    processing_status="failed",errors=["EnrichedMaterial is missing"])
+            try:
+                updated_analysis,result=agent.moderate(analysis,enriched,policy_report.policy,
+                    force=(force or not resume),
+                    deadline=min(deadline,time.monotonic()+cfg.moderation.per_material_seconds))
+                updated.append(updated_analysis);outputs.append(result)
+                counts[result.decision]=counts.get(result.decision,0)+1
+                save_moderation_result(result,destination)
+                record_path=destination/"updated_records"/f"{analysis.record.id}.json"
+                record_path.parent.mkdir(parents=True,exist_ok=True)
+                record_path.write_text(updated_analysis.model_dump_json(indent=2),encoding="utf-8")
+                console.print(f"{analysis.record.id}: decision={result.decision}; status={result.status}; "
+                    f"score={result.score}; calls={result.usage.get('model_calls_current',0)}; "
+                    f"cache={result.usage.get('cache_hits',0)}/{result.usage.get('cache_misses',0)}")
+            except Exception as exc:
+                errors.append({"material_id":analysis.record.id,"error":f"{type(exc).__name__}: {exc}"})
+                console.print(f"[red]{analysis.record.id}: {errors[-1]['error']}[/red]")
+        summary={"materials_seen":len(analysis_results),"results_written":len(outputs),"decisions":counts,
+            "errors":errors,"policy_status":policy_report.policy.extraction_status,
+            "policy_cache_hit":policy_report.cache_hit,"elapsed_seconds":time.perf_counter()-started,
+            "llm_calls":sum(item.usage.get("model_calls_current",0) for item in outputs),
+            "cache_hits":sum(item.usage.get("cache_hits",0) for item in outputs),
+            "cache_misses":sum(item.usage.get("cache_misses",0) for item in outputs)}
+        (destination/"moderation.json").write_text(json.dumps({"summary":summary,
+            "results":[item.model_dump(mode="json") for item in outputs]},ensure_ascii=False,indent=2),encoding="utf-8")
+        (destination/"moderation.jsonl").write_text("".join(item.model_dump_json()+"\n" for item in outputs),encoding="utf-8")
+        if updated:export_results(updated,destination/"updated_dataset",run_summary=summary)
+        console.print(f"Модерация завершена: {summary['results_written']}/{summary['materials_seen']}; "
+            f"решения={counts}; errors={len(errors)}; policy={policy_path}; outputs={destination}")
+        if errors or policy_report.policy.extraction_status!="success":raise typer.Exit(1)
+    except Exception:
+        raise
 
 @ai_app.command('doctor')
 def ai_doctor(config:Path=typer.Option(...,'--config','-c',exists=True),connect:bool=typer.Option(False,'--connect'),

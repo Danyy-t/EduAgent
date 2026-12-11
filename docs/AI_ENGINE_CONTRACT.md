@@ -27,8 +27,8 @@
 | `prerequisites` | list[string] | нет | LLM; технически отдельно хранится `basis=explicit/inferred` |
 | `learning_outcomes` | list[string] | нет | LLM; формулируются как умения/знания, отдельно хранится explicit/inferred |
 | `difficulty` | enum string | нет | LLM: `basic`, `intermediate`, `advanced`, `unknown` |
-| `moderation_status` | enum string | нет | Сейчас всегда `pending`; методическая модерация ещё не реализована |
-| `moderation_score` | number/null | да | Сейчас всегда `null`; оценка не подменяется |
+| `moderation_status` | enum string | нет | `pending`, `approved`, `rejected`, `needs_review`; прежние записи остаются валидны |
+| `moderation_score` | number/null | да | Прозрачная метрика по проверенным критериям; `null`, если нет достаточных проверенных данных или операция технически неуспешна |
 | `previous_ids` | list[string] | нет | Сейчас `[]`; образовательный граф ещё не реализован |
 | `next_ids` | list[string] | нет | Сейчас `[]`; образовательный граф ещё не реализован |
 | `is_generated` | boolean | нет | Сейчас `false`; материал не создан генератором EduAgent |
@@ -99,3 +99,13 @@ Material resume digest включает материал и его мульти�
 ## Статус технических host результатов
 
 v0.3.2 host benchmark принят пользователем: 11 материалов success, 15 OCR, 2 ASR, 15 Vision; повтор cache pass 32 hits/0 misses, 1.559 с. ASR reference WER 0.285714, CER 0.032967. См. [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md). Эти числа не являются v0.3.3 аналитическими результатами и не подтверждают semantic accuracy.
+
+## Методическая модерация v0.3.4
+
+`MethodologicalModerationAgent` получает existing `MaterialAnalysisResult`, `EnrichedMaterial` и `ModerationPolicy`. Схемы и алгоритм описаны в [модуле moderation.py](../src/eduagent/moderation.py). Политика содержит digest исходного документа, полный извлечённый текст отдельным artifact, provenance, состояние полноты, критерии, оригинальные цитаты и ссылки. Критерий содержит `kind`, `mandatory` (включая `null`), условия применимости, метод проверки, необязательный явно заданный weight, ambiguity и проверяемую source quote.
+
+`CriterionEvaluation` имеет `passed`, `failed`, `not_applicable`, `insufficient_evidence`, `ambiguous`, rationale, подтверждённые source/artifact locators, violations и recommendations. Модель не генерирует решение/score. Детерминированное решение сохраняется отдельно: verified mandatory violation -> `rejected`; `approved` требует полной извлечённой policy, complete coverage и пройденных применимых обязательных критериев; неизвестность/частичный ввод -> `needs_review`. Рекомендация может быть не выполнена без автоматического отказа.
+
+`ScoreSummary` хранит число применимых/проверенных/passed/failed/unknown/not-applicable критериев, coverage и метод. Сначала используются веса только когда все checked criteria имеют явно заданные веса; в остальных случаях равный вес каждому checked критерию. Score не является уверенностью LLM. Если нет проверенных criteria либо операция failed/unavailable, score `null`; частичный score всегда сопровождается coverage и не может привести к approve.
+
+`ModerationResult` хранится отдельно от аналитической строки и содержит analysis/policy digest, criterion evaluations/evidence, technical status, decision, score summary, coverage, модель/digest, prompt/schema versions, cache info, timing, actual usage, warnings/errors и `ManualReview`. Основная `AnalyticalRecord` меняет только `moderation_status` и `moderation_score`; исходный content и другие 14 полей остаются неизменными. Текущие unit-test результаты с fake provider — тесты контракта, не реальные оценки модели. Реальный Ollama host benchmark ожидает запуска; иллюстративные ответы не добавлены.

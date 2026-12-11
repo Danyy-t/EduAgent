@@ -79,7 +79,8 @@ class AnalyticalRecord(StrictRecord):
     prerequisites: list[str] = Field(default_factory=list)
     learning_outcomes: list[str] = Field(default_factory=list)
     difficulty: Literal["basic", "intermediate", "advanced", "unknown"] = "unknown"
-    moderation_status: Literal["pending", "approved", "rejected"] = "pending"
+    # `needs_review` was added additively in schema v0.3.4; older values still parse unchanged.
+    moderation_status: Literal["pending", "approved", "rejected", "needs_review"] = "pending"
     moderation_score: float | None = None
     previous_ids: list[str] = Field(default_factory=list)
     next_ids: list[str] = Field(default_factory=list)

@@ -137,6 +137,28 @@ class AnalysisConfig(StrictModel):
         return [value.strip() for value in values]
 
 
+class ModerationConfig(StrictModel):
+    enabled: bool = True
+    requirements_path: Path | None = None
+    output_dir: Path = Path("results/moderation")
+    cache_dir: Path = Path(".cache/eduagent/moderation")
+    cache_enabled: bool = True
+    model: str | None = None
+    overall_budget_seconds: int = Field(3600, ge=1, le=7200)
+    per_material_seconds: int = Field(180, ge=1, le=3600)
+    max_chunks: int = Field(4, ge=1, le=16)
+    chunk_chars: int = Field(2400, ge=300, le=10000)
+    reserve_context_tokens: int = Field(1000, ge=128, le=8192)
+    max_policy_chunk_chars: int = Field(5000, ge=500, le=20000)
+    score_method: Literal["explicit_weights_or_equal_checked"] = "explicit_weights_or_equal_checked"
+    unknown_criteria_policy: Literal["needs_review"] = "needs_review"
+
+    @field_validator("requirements_path", mode="before")
+    @classmethod
+    def empty_requirements_is_none(cls, value):
+        return None if value in (None, "") else value
+
+
 class StorageConfig(StrictModel):
     dsn_env: str = "EDUAGENT_STORAGE_DSN"
     schema_name: str = Field("eduagent", alias="schema", serialization_alias="schema")
@@ -213,6 +235,7 @@ class EduAgentConfig(StrictModel):
     ai: AIConfig = Field(default_factory=AIConfig)
     multimodal: MultimodalConfig = Field(default_factory=MultimodalConfig)
     analysis: AnalysisConfig = Field(default_factory=AnalysisConfig)
+    moderation: ModerationConfig = Field(default_factory=ModerationConfig)
 
     @field_validator("methodology_path", mode="before")
     @classmethod
@@ -248,6 +271,9 @@ def load_config(path: str | Path) -> EduAgentConfig:
     for field in ("output_dir", "cache_dir"):
         value=getattr(cfg.analysis,field)
         if not value.is_absolute():setattr(cfg.analysis,field,(config_path.parent/value).resolve())
+    for field in ("output_dir", "cache_dir"):
+        value=getattr(cfg.moderation,field)
+        if not value.is_absolute():setattr(cfg.moderation,field,(config_path.parent/value).resolve())
     for section, field_name in ((cfg.multimodal.ocr, "executable"),
                                 (cfg.multimodal.ocr, "tessdata_dir"),
                                 (cfg.multimodal.asr, "model_path")):
@@ -256,6 +282,11 @@ def load_config(path: str | Path) -> EduAgentConfig:
             setattr(section,field_name,(config_path.parent/value).resolve())
     if cfg.methodology_path and not cfg.methodology_path.is_absolute():
         cfg.methodology_path = (config_path.parent / cfg.methodology_path).resolve()
+    if cfg.moderation.requirements_path and not cfg.moderation.requirements_path.is_absolute():
+        cfg.moderation.requirements_path=(config_path.parent/cfg.moderation.requirements_path).resolve()
+    elif cfg.moderation.requirements_path is None and cfg.methodology_path:
+        # Backward compatible with the original project-level path field.
+        cfg.moderation.requirements_path=cfg.methodology_path
     return cfg
 
 
