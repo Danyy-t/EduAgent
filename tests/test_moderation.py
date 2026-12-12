@@ -332,6 +332,20 @@ def test_contradictory_requirements_are_preserved_as_ambiguous(tmp_path):
     assert "contradictory_requirements_detected" in policy.extraction_warnings
 
 
+def test_contradictory_evaluation_status_and_applicability_fail_closed():
+    from eduagent.moderation import CriterionEvaluationDraft
+    contradictory=CriterionEvaluationDraft.model_validate({"criterion_id":"conditional",
+        "status":"passed","applicability":"not_applicable","rationale":"Требование выполнено.",
+        "absence_after_full_review":False})
+    assert contradictory.status=="passed"
+    assert contradictory.applicability=="unknown"
+    assert "Contradictory status/applicability" in contradictory.rationale
+    legacy=CriterionEvaluationDraft.model_validate({"criterion_id":"legacy",
+        "status":"not_applicable","applicability":"applicable","rationale":"Не применяется.",
+        "absence_after_full_review":False})
+    assert legacy.status=="insufficient_evidence" and legacy.applicability=="unknown"
+
+
 def test_methodology_source_is_excluded_from_regular_inventory(tmp_path):
     inputs=tmp_path/"inputs";inputs.mkdir()
     requirement=inputs/"methodology.md";requirement.write_text("Synthetic policy",encoding="utf-8")

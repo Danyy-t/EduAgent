@@ -7,6 +7,8 @@ from pathlib import Path
 
 from eduagent.models import LearningMaterial, SourceFile
 
+GROUPING_VERSION="group-files-v2"
+
 
 def group_files(files: list[SourceFile], mode="file", *, depth=1,
                 manifest: Path | None = None, pattern="{stem}") -> list[LearningMaterial]:

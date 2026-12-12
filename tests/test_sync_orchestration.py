@@ -75,6 +75,7 @@ def test_sync_rechecks_sources_skips_unchanged_inference_and_versions_edits(tmp_
 
     class FakeAnalyst:
         def __init__(self,_config):pass
+        def _model_digest(self):return "fixture-model-digest-v1"
         def load_resumable(self,*_args):return None
         def analyze(self,enriched,**_kwargs):
             counters["analysis"]+=1
@@ -176,6 +177,7 @@ def test_partial_inventory_does_not_persist_truncated_group_membership(tmp_path,
 
     class FakeAnalyst:
         def __init__(self,_config):pass
+        def _model_digest(self):return "fixture-model-digest-v1"
         def load_resumable(self,*_args):return None
         def analyze(self,enriched,**_kwargs):
             counters["analysis"]+=1
@@ -231,3 +233,29 @@ def test_partial_inventory_does_not_persist_truncated_group_membership(tmp_path,
         assert {row.source_id for row in active_sources}==source_ids
         assert state.active is True and state.current_content_digest==content_digest
     finally:repo.close()
+
+
+def test_processing_fingerprints_are_stage_specific_and_content_addressed(monkeypatch):
+    import eduagent.storage.sync as sync_module
+    from eduagent.analysis import AnalysisPayload
+    config=EduAgentConfig.model_validate({"ai":{"provider":"ollama","mode":"local",
+        "base_url":"http://127.0.0.1:11434","models":{"default":"qwen3.5:4b"},
+        "cloud_enabled":False,"allow_fallback":False}})
+    monkeypatch.setattr(sync_module,"_prompt_sha",lambda *parts:"a"*64)
+    first=sync_module._processing_fingerprints(config,model_digests={"analysis":"digest-a",
+        "moderation":"digest-m","vision":"not-used","asr":"not-used","ocr":"not-used"})
+    # A moderation prompt change affects only moderation; it cannot force extraction/enrichment/analysis.
+    monkeypatch.setattr(sync_module,"_prompt_sha",lambda *parts:"b"*64 if parts[:2]==("v2","moderation") else "a"*64)
+    moderation_prompt=sync_module._processing_fingerprints(config,model_digests={"analysis":"digest-a",
+        "moderation":"digest-m","vision":"not-used","asr":"not-used","ocr":"not-used"})
+    assert moderation_prompt["pipeline"]==first["pipeline"]
+    assert moderation_prompt["moderation"]!=first["moderation"]
+    # Changing the model's actual digest, despite an unchanged model name, invalidates analysis.
+    model_changed=sync_module._processing_fingerprints(config,model_digests={"analysis":"digest-b",
+        "moderation":"digest-m","vision":"not-used","asr":"not-used","ocr":"not-used"})
+    assert model_changed["pipeline"]!=first["pipeline"]
+    # A schema change is also part of the analysis identity; README or test files are not read here.
+    monkeypatch.setattr(AnalysisPayload,"model_json_schema",classmethod(lambda cls,*a,**k:{"type":"object","properties":{"schema_test":{"type":"string"}}}))
+    schema_changed=sync_module._processing_fingerprints(config,model_digests={"analysis":"digest-a",
+        "moderation":"digest-m","vision":"not-used","asr":"not-used","ocr":"not-used"})
+    assert schema_changed["pipeline"]!=first["pipeline"]

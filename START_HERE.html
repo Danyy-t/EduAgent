@@ -31,7 +31,7 @@
     <p class="subtle">Региональный чемпионат «Московские профессионалы 2027» · компетенция «Машинное обучение и большие данные» · текущая область — модуль А</p>
     <div class="status">
       <strong>Статус: исследовательский прототип, не готовая конкурсная поставка.</strong>
-      <div>PostgreSQL acceptance и проверенный экспорт сохранены. Мультимодальная обработка и локальная LLM имеют реальные результаты, но качество отдельных записей и полный автономный комплект ещё требуют подтверждения. Подробности и ограничения собраны в README.</div>
+      <div>Локальный suite 2026-12-12: 215 passed, 11 skipped, 0 failed, 7 warnings. Это не повторная PostgreSQL/Ollama host-приёмка: соответствующие локальные службы недоступны в текущей sandbox. Исторические PostgreSQL и Ollama результаты отделены от текущих regression tests. Подробности — в DEVELOPMENT_STATUS и README.</div>
     </div>
   </header>
 
@@ -42,7 +42,9 @@
       <a class="card" href="demo/results/approved_export/analysis.json"><strong>Approved selection</strong>Отдельный результат допустимого применения: одна запись. Он не подменяет полный набор.</a>
       <a class="card" href="demo/results/approved_export/analysis.csv"><strong>Approved CSV</strong>Фактический CSV экспорт PostgreSQL, открывается в Excel.</a>
       <a class="card" href="demo/results/multimodal_a06.json"><strong>OCR и Vision</strong>Сохранённые результаты для встроенной иллюстрации и нормализованного alias с provenance.</a>
-      <a class="card" href="demo/results/verification_summary.json"><strong>Проверки</strong>PostgreSQL 15/15, SQL-инварианты, исходный статус E2E и последующий экспорт.</a>
+      <a class="card" href="demo/results/verification_summary.json"><strong>Проверки</strong>Исторические acceptance и текущие regression summary; не смешивать уровень host и sandbox доказательств.</a>
+      <a class="card" href="results/stabilization_20261212/pytest_summary.json"><strong>Сводка pytest</strong>215 passed, 11 skipped, 0 failed, 7 warnings; причины пропусков указаны.</a>
+      <a class="card" href="results/stabilization_20261212/pytest.junit.xml"><strong>JUnit стабилизации</strong>Текущая полная регрессия: 215 passed, 11 skipped, 0 failed.</a>
       <a class="card" href="demo/results/current_source_smoke.json"><strong>Текущий source smoke</strong>Фактические inventory, extract, group и prepare на синтетических входах: 3 файла, 0 ошибок, 1 материал.</a>
       <a class="card" href="demo/README.md"><strong>Как собрана демонстрация</strong>Источники каждого файла, ограничения и пояснения к сохранённым результатам.</a>
     </div>

@@ -26,8 +26,12 @@ from .prompts import prompt_path
 ANALYZER_VERSION = "material-analysis-v1"
 ANALYSIS_SCHEMA_VERSION = "analytical-record-v1"
 PROMPT_VERSION = "v4/material-analysis"
-RULES_VERSION = "material-analysis-rules-v1"
+RULES_VERSION = "material-analysis-rules-v2"
 _GENERIC_CONCEPTS = {"это", "данные", "информация", "материал", "тема", "предмет", "знания"}
+_ANNOTATION_STOP_WORDS = {"это","как","что","для","при","или","также","который","которая",
+    "которые","может","быть","его","ее","они","этот","эта","эти","данных","материала",
+    "учебный","учебная","содержит","рассматривает","позволяет","через","между","from","with",
+    "that","this","and","the","are","for","into","using"}
 _UNRESOLVED_DIGEST = object()
 _PROCESS_ANNOTATION = re.compile(
     r"\bchunk\s*\d+\b|\bчанк\w*\s*\d+\b|\bфрагмент\w*\s*\d+\b|"
@@ -66,6 +70,15 @@ def _extractive_annotation(content: str) -> str:
     return " ".join(selected)
 
 
+def _annotation_source_overlap(annotation: str, source: str) -> float:
+    """Conservative lexical support signal; it is not a semantic entailment score."""
+    terms=lambda value:{item for item in re.findall(r"[\w]+",_norm(value),flags=re.UNICODE)
+        if len(item)>2 and item not in _ANNOTATION_STOP_WORDS}
+    summary_terms=terms(annotation);source_terms=terms(source)
+    if len(summary_terms)<2 or not source_terms:return 0.0
+    return len(summary_terms & source_terms)/len(summary_terms)
+
+
 class StrictRecord(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -92,6 +105,9 @@ class AnalysisPayload(StrictRecord):
     prerequisites: list[LearningStatement] = Field(max_length=8)
     learning_outcomes: list[LearningStatement] = Field(max_length=8)
     difficulty: Literal["basic", "intermediate", "advanced", "unknown"]
+    subject_basis: Literal["explicit", "semantically_supported", "ambiguous", "insufficient"] = "insufficient"
+    subject_evidence: str = ""
+    subject_alternatives: list[str] = Field(default_factory=list, max_length=6)
 
     @field_validator("subject", "topic", "annotation", "lesson_type")
     @classmethod
@@ -150,6 +166,7 @@ class AnalysisMetadata(StrictRecord):
     content_provenance: list[EvidenceReference] = Field(default_factory=list)
     context_considered: list[EvidenceReference] = Field(default_factory=list)
     field_level_support_status: Literal["not_evaluated", "manual_review_required"] = "not_evaluated"
+    subject_classification: dict[str, Any] = Field(default_factory=dict)
     manual_quality_review_status: Literal["not_reviewed", "reviewed"] = "not_reviewed"
     evidence_reference_integrity: Literal["passed", "failed", "not_evaluated"] = "not_evaluated"
     completeness: dict[str, Any] = Field(default_factory=dict)
@@ -979,20 +996,45 @@ class MaterialAnalysisAgent:
             payload=AnalysisPayload.model_construct(subject="unknown", topic="unknown", annotation="",
                 lesson_type="unknown", key_concepts=[], prerequisites=[], learning_outcomes=[], difficulty="unknown")
         annotation_replaced=False
-        if _PROCESS_ANNOTATION.search(payload.annotation):
+        annotation_support=_annotation_source_overlap(payload.annotation,content+" "+media_description)
+        annotation_needs_review=False
+        processing_annotation=bool(_PROCESS_ANNOTATION.search(payload.annotation))
+        if processing_annotation or annotation_support<0.25:
             source_annotation=_extractive_annotation(content)
             if source_annotation:
                 payload=payload.model_copy(update={"annotation":source_annotation})
                 annotation_replaced=True
+                reason="processing_description" if processing_annotation else "low_lexical_source_overlap"
+                annotation_needs_review=not processing_annotation
                 warnings.append("annotation_replaced_with_extractive_source_summary")
+                warnings.append(f"annotation_replaced_with_extractive_source_summary:{reason}")
+            else:
+                annotation_needs_review=True
+                warnings.append("annotation_source_support_not_established; manual_review_required")
+                semantic_issues.append("annotation_source_support_not_established")
         normalized_source = _norm(content + " " + media_description)
         normalized_subject = _norm(payload.subject)
-        subject_unmentioned = bool(normalized_subject and normalized_subject != "unknown"
-                                   and normalized_subject not in normalized_source)
-        if subject_unmentioned:
-            warnings.append("subject_not_explicitly_named_in_source; manual_review_required")
-            warnings.append(f"unverified_subject_proposal:{payload.subject}")
-            payload = payload.model_copy(update={"subject": "unknown"})
+        subject_basis=payload.subject_basis
+        evidence_is_present=bool(payload.subject_evidence and _norm(payload.subject_evidence) in normalized_source)
+        if subject_basis=="explicit" and normalized_subject not in normalized_source:
+            subject_basis="insufficient"
+            warnings.append("subject_claimed_explicit_but_not_found_in_source")
+        if subject_basis=="semantically_supported" and not evidence_is_present:
+            subject_basis="ambiguous"
+            warnings.append("semantic_subject_evidence_not_located_in_source")
+        subject_unmentioned=subject_basis!="explicit" and normalized_subject not in {"", "unknown"}
+        subject_classification={"value":payload.subject if subject_basis in {"explicit","semantically_supported"} else "unknown",
+            "basis":subject_basis,"explicit_in_source":subject_basis=="explicit",
+            "evidence":payload.subject_evidence if evidence_is_present else None,
+            "alternatives":payload.subject_alternatives,
+            "requires_manual_review":subject_basis in {"semantically_supported","ambiguous","insufficient"}}
+        if subject_basis in {"ambiguous","insufficient"}:
+            if subject_unmentioned:
+                warnings.append("subject_not_explicitly_named_in_source; manual_review_required")
+                warnings.append(f"unverified_subject_proposal:{payload.subject}")
+            payload=payload.model_copy(update={"subject":"unknown"})
+        elif subject_basis=="semantically_supported":
+            warnings.append("subject_semantically_inferred_from_source; manual_review_required")
         lesson_types={item.casefold():item for item in self.analysis_config.lesson_types}
         lesson_type=lesson_types.get(payload.lesson_type.casefold(), "unknown")
         if lesson_type == "unknown" and payload.lesson_type.casefold() != "unknown":
@@ -1090,12 +1132,13 @@ class MaterialAnalysisAgent:
             model_digest=next((item.model_digest for item in operations if item.model_digest),None),
             status=status,
             structural_validation_status="passed" if operations and all(item.status=="success" for item in operations) else ("failed" if operations else "not_evaluated"),
-            semantic_quality_status="manual_review_required" if annotation_replaced or subject_unmentioned else "not_manually_reviewed",
+            semantic_quality_status="manual_review_required" if annotation_replaced or annotation_needs_review or subject_unmentioned else "not_manually_reviewed",
             content_provenance=content_provenance,
             context_considered=context_considered,
             evidence_reference_integrity="passed" if content_provenance or context_considered else "not_evaluated",
             completeness=completeness,
             field_level_support_status="manual_review_required" if subject_unmentioned else "not_evaluated",
+            subject_classification=subject_classification,
             explicit_and_inferred={"prerequisites":payload.prerequisites,"learning_outcomes":payload.learning_outcomes},
             operations=operations,
             chunking=chunking,

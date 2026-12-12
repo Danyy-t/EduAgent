@@ -24,7 +24,8 @@ def answer(**updates):
         "lesson_type":"theory","key_concepts":["сила","масса","ускорение"],
         "prerequisites":[{"text":"Понимание векторных величин","basis":"inferred"}],
         "learning_outcomes":[{"text":"Записывать зависимость F = ma","basis":"explicit"}],
-        "difficulty":"intermediate"}
+        "difficulty":"intermediate","subject_basis":"explicit",
+        "subject_evidence":"Второй закон Ньютона","subject_alternatives":[]}
     value.update(updates)
     return value
 
@@ -111,6 +112,18 @@ def test_process_annotation_is_replaced_with_source_text_and_flagged_for_review(
     assert result.metadata.semantic_quality_status=="manual_review_required"
 
 
+def test_unsupported_annotation_is_replaced_with_grounded_source_summary(tmp_path):
+    text=("Линейная регрессия позволяет оценивать числовое значение на основе признаков. "
+          "Коэффициент наклона показывает изменение результата при изменении признака.")
+    response={"done":True,"done_reason":"stop","message":{"content":json.dumps(answer(
+        annotation="Клеточная мембрана регулирует обмен веществ между клеткой и окружающей средой."),ensure_ascii=False)}}
+    result=MaterialAnalysisAgent(config(tmp_path),provider=FakeProvider([response])).analyze(make_enriched(text))
+    assert result.record.annotation==text
+    assert "annotation_replaced_with_extractive_source_summary:low_lexical_source_overlap" in result.metadata.warnings
+    assert result.metadata.semantic_quality_status=="manual_review_required"
+    assert result.metadata.status=="success"  # semantic review does not misstate technical completion
+
+
 def test_unmentioned_subject_is_marked_for_review_without_claiming_confidence(tmp_path):
     text=("Линейная регрессия позволяет оценивать числовое значение на основе признаков. "
           "Коэффициент наклона описывает изменение результата при изменении признака.")
@@ -123,6 +136,18 @@ def test_unmentioned_subject_is_marked_for_review_without_claiming_confidence(tm
     assert result.metadata.field_level_support_status=="manual_review_required"
     assert result.metadata.semantic_quality_status=="manual_review_required"
     assert result.metadata.status=="success"  # successful processing is separate from semantic approval
+
+
+def test_contextually_supported_subject_is_retained_and_marked_as_inferred(tmp_path):
+    text="Теорема Пифагора связывает длины сторон прямоугольного треугольника."
+    response={"done":True,"done_reason":"stop","message":{"content":json.dumps(
+        answer(subject="Геометрия",topic="Теорема Пифагора",subject_basis="semantically_supported",
+            subject_evidence="длины сторон прямоугольного треугольника"),ensure_ascii=False)}}
+    result=MaterialAnalysisAgent(config(tmp_path),provider=FakeProvider([response])).analyze(make_enriched(text))
+    assert result.record.subject=="Геометрия"
+    assert result.metadata.subject_classification["basis"]=="semantically_supported"
+    assert result.metadata.subject_classification["requires_manual_review"] is True
+    assert "subject_semantically_inferred_from_source; manual_review_required" in result.metadata.warnings
 
 
 def test_analysis_keeps_deterministic_content_and_valid_evidence(tmp_path):

@@ -46,10 +46,13 @@ def repository(tmp_path):
     return result
 
 
-def store(repo, result, digest, run_id):
+def store(repo, result, digest, run_id, policy_digest=None):
+    if policy_digest is not None:
+        repo.activate_policy(policy_digest=policy_digest,run_id=run_id)
     return repo.store_analysis(result,content_digest=digest,pipeline_digest="pipeline-1",
         source_fingerprints=[{"source_id":"source-1","sha256":digest}],run_id=run_id,
-        stage_states={"analysis":result.metadata.status},coverage={"chunks":1},provenance={"source":"fixture"})
+        stage_states={"analysis":result.metadata.status},coverage={"chunks":1},
+        provenance={"source":"fixture"},policy_digest=policy_digest)
 
 
 def test_analytical_table_matches_current_16_field_pydantic_schema(tmp_path):
@@ -97,6 +100,7 @@ def test_policy_change_invalidates_old_approval_without_changing_content(tmp_pat
         with Session(repo.engine) as session,session.begin():
             row=session.get(MaterialRow,"logical-a");row.moderation_status="approved";row.moderation_score=100
             metadata=session.get(MaterialProcessingRow,"logical-a");metadata.current_policy_digest="old-policy"
+        repo.activate_policy(policy_digest="old-policy",run_id=run_id)
         state=repo.prepare_material("logical-a",content_digest="b"*64,pipeline_digest="pipeline-1",
             policy_digest="new-policy",run_id=run_id)
         assert state=="policy_changed"
@@ -107,11 +111,56 @@ def test_policy_change_invalidates_old_approval_without_changing_content(tmp_pat
     finally:repo.close()
 
 
+def test_dataset_policy_activation_invalidates_source_and_generated_approvals_and_rejects_stale_write(tmp_path):
+    repo=repository(tmp_path)
+    try:
+        run1=repo.start_run();source=make_analysis("source-material")
+        generated=make_analysis("generated-material",generated=True)
+        store(repo,source,"b"*64,run1,policy_digest="policy-old")
+        store(repo,generated,"c"*64,run1,policy_digest="policy-old")
+        with Session(repo.engine) as session,session.begin():
+            for material_id,digest in (("source-material","b"*64),("generated-material","c"*64)):
+                row=session.get(MaterialRow,material_id);row.moderation_status="approved";row.moderation_score=100
+                session.add(ModerationResultRow(result_id=f"mod-{material_id}",material_id=material_id,
+                    content_digest=digest,policy_digest="policy-old",operation_status="success",
+                    decision="approved",score=100,score_summary={},current=True,full_result={},created_at=datetime.now(timezone.utc)))
+        assert {item["id"] for item in repo.approved_records()}=={"source-material","generated-material"}
+        run2=repo.start_run()
+        assert repo.activate_policy(policy_digest="policy-new",run_id=run2)==2
+        assert repo.approved_records()==[]
+        with Session(repo.engine) as session:
+            materials=session.scalars(select(MaterialRow)).all()
+            history=session.scalars(select(ModerationResultRow)).all()
+        assert {item.moderation_status for item in materials}=={"needs_review"}
+        assert len(history)==2 and not any(item.current for item in history)
+        with pytest.raises(RuntimeError,match="policy"):
+            repo.store_analysis(source,content_digest="b"*64,pipeline_digest="pipeline-1",
+                source_fingerprints=[],run_id=run2,stage_states={},coverage={},provenance={},
+                policy_digest="policy-old")
+    finally:repo.close()
+
+
+def test_prepare_materials_is_atomic_when_a_later_plan_is_invalid(tmp_path):
+    repo=repository(tmp_path)
+    try:
+        run1=repo.start_run();first=make_analysis("atomic-a");second=make_analysis("atomic-b")
+        store(repo,first,"b"*64,run1);store(repo,second,"c"*64,run1)
+        run2=repo.start_run()
+        plans=[{"material_id":"atomic-a","content_digest":"d"*64,"pipeline_digest":"pipeline-1",
+            "policy_digest":None,"stage_fingerprints":{}},{"material_id":"atomic-b"}]
+        with pytest.raises(KeyError):repo.prepare_materials(plans,run_id=run2)
+        assert repo.current_record("atomic-a")["moderation_status"]=="pending"
+        with Session(repo.engine) as session:
+            state=session.get(MaterialProcessingRow,"atomic-a")
+        assert state.current_content_digest=="b"*64 and state.processing_status=="success"
+    finally:repo.close()
+
+
 def test_moderation_and_per_criterion_evidence_are_persisted_separately(tmp_path):
     repo=repository(tmp_path)
     try:
         run_id=repo.start_run();analysis=make_analysis()
-        store(repo,analysis,"b"*64,run_id)
+        store(repo,analysis,"b"*64,run_id,policy_digest="policy-current")
         # A bare field value is insufficient: downstream approved-use selection
         # requires a current, successful, digest-matched moderation result.
         with Session(repo.engine) as session,session.begin():
@@ -163,7 +212,7 @@ def test_education_graph_edges_atomically_materialize_previous_next_from_one_sou
             else:
                 result=result.model_copy(update={"record":result.record.model_copy(update={
                     "prerequisites":["Определять скорость движения"]})})
-            store(repo,result,content_digest,run_id)
+            store(repo,result,content_digest,run_id,policy_digest=policy_digest)
             moderation=ModerationResult(moderation_id=f"moderation-{material_id}",material_id=material_id,
                 analysis_digest=result.metadata.input_digest,policy_digest=policy_digest,status="success",
                 decision="approved",score=100,score_summary=ScoreSummary(score=100,method="test",
@@ -181,8 +230,16 @@ def test_education_graph_edges_atomically_materialize_previous_next_from_one_sou
         records=repo.approved_records()
         graph=build_education_graph(records)
         assert [(edge["previous_id"],edge["next_id"]) for edge in graph["edges"]]==[("prev","next")]
+        import hashlib,json
+        semantic_input=[{key:value for key,value in row.items() if key not in {"previous_ids","next_ids"}}
+            for row in records]
+        input_digest=hashlib.sha256(json.dumps(semantic_input,ensure_ascii=False,sort_keys=True,
+            separators=(",",":"),default=str).encode("utf-8")).hexdigest()
+        with pytest.raises(ValueError,match="input changed"):
+            repo.persist_educational_graph(graph=graph,material_ids=["prev","next"],run_id=run_id,
+                input_digest="d"*64,output_digest="e"*64)
         count=repo.persist_educational_graph(graph=graph,material_ids=["prev","next"],run_id=run_id,
-            input_digest="d"*64,output_digest="e"*64)
+            input_digest=input_digest,output_digest="e"*64)
         assert count==2
         assert repo.current_record("prev")["next_ids"]==["next"]
         assert repo.current_record("next")["previous_ids"]==["prev"]

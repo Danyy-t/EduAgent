@@ -8,6 +8,7 @@ import re
 import uuid
 from contextlib import AbstractContextManager
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Any
 
 from pydantic import BaseModel
@@ -685,7 +686,7 @@ class PostgresRepository:
                 raise KeyError(f"unknown processing run {run_id}")
             row.status = status
             row.finished_at = _now()
-            row.summary = _jsonable(summary)
+            row.summary = {**(row.summary or {}), **_jsonable(summary)}
             row.errors = _jsonable(errors or [])
 
     @staticmethod
@@ -698,7 +699,8 @@ class PostgresRepository:
     def store_analysis(self, result: MaterialAnalysisResult, *, content_digest: str, pipeline_digest: str,
                        source_fingerprints: list[dict[str, Any]], run_id: str,
                        stage_states: dict[str, Any], coverage: dict[str, Any],
-                       provenance: dict[str, Any]) -> bool:
+                       provenance: dict[str, Any], policy_digest: str | None = None,
+                       stage_fingerprints: dict[str, str] | None = None) -> bool:
         """Atomically store current row, version and technical processing metadata."""
         record = result.record
         values = self._record_values(record)
@@ -706,14 +708,40 @@ class PostgresRepository:
         with Session(self.engine) as session, session.begin():
             current = session.get(MaterialRow, record.id)
             metadata = session.get(MaterialProcessingRow, record.id)
+            if metadata is not None and (
+                metadata.current_content_digest != content_digest
+                or metadata.pipeline_digest != pipeline_digest
+            ):
+                raise RuntimeError(
+                    f"Refusing stale analysis write for {record.id}: expected content/pipeline "
+                    f"{metadata.current_content_digest}/{metadata.pipeline_digest}, received "
+                    f"{content_digest}/{pipeline_digest}"
+                )
+            if metadata is not None and policy_digest is not None and metadata.current_policy_digest != policy_digest:
+                raise RuntimeError(
+                    f"Refusing analysis computed under stale policy for {record.id}: "
+                    f"expected policy {metadata.current_policy_digest}, received {policy_digest}"
+                )
+            active_policy = self._active_policy_digest(session)
+            if policy_digest is not None and active_policy != policy_digest:
+                raise RuntimeError(
+                    f"Refusing analysis write for {record.id}: active dataset policy "
+                    f"{active_policy!r} differs from inference policy {policy_digest!r}"
+                )
             changed = metadata is None or metadata.current_content_digest != content_digest
             if current is None:
                 session.add(MaterialRow(**values))
             else:
                 for key, value in values.items():
                     setattr(current, key, value)
+            # prepare_material may already have advanced the expected digest
+            # while invalidating stale approvals. Clear every other version
+            # explicitly instead of inferring currentness from that digest.
+            session.query(MaterialVersionRow).filter(
+                MaterialVersionRow.material_id == record.id,
+                MaterialVersionRow.content_digest != content_digest,
+            ).update({"is_current": False})
             if changed:
-                session.query(MaterialVersionRow).filter_by(material_id=record.id).update({"is_current": False})
                 session.query(ModerationResultRow).filter_by(material_id=record.id).update({"current": False})
             version = session.scalar(select(MaterialVersionRow).where(
                 MaterialVersionRow.material_id == record.id,
@@ -730,14 +758,18 @@ class PostgresRepository:
             if metadata is None:
                 metadata = MaterialProcessingRow(material_id=record.id, current_content_digest=content_digest,
                     pipeline_digest=pipeline_digest,
+                    current_policy_digest=policy_digest,
                     processing_status=result.metadata.status, source_ids=list(result.metadata.source_ids),
                     stage_states={}, coverage={}, provenance={}, errors=[], warnings=[], updated_at=now)
                 session.add(metadata)
             metadata.current_content_digest = content_digest
             metadata.pipeline_digest = pipeline_digest
+            if policy_digest is not None:
+                metadata.current_policy_digest = policy_digest
             metadata.processing_status = result.metadata.status
             metadata.source_ids = list(result.metadata.source_ids)
-            metadata.stage_states = _jsonable(stage_states)
+            metadata.stage_states = {**(metadata.stage_states or {}), **_jsonable(stage_states),
+                "fingerprints":_jsonable(stage_fingerprints or (metadata.stage_states or {}).get("fingerprints", {}))}
             metadata.coverage = _jsonable(coverage)
             metadata.provenance = _jsonable(provenance)
             metadata.errors = list(result.metadata.errors)
@@ -755,7 +787,48 @@ class PostgresRepository:
                 material_id=material_id, stage=stage, input_digest=input_digest,
                 output_digest=output_digest, status=status, details=_jsonable(details or {}), created_at=_now()))
 
-    def store_policy(self, policy, *, policy_digest: str) -> None:
+    @staticmethod
+    def _active_policy_digest(session: Session) -> str | None:
+        """Read the explicit policy pointer recorded in this database/schema run history."""
+        for run in session.scalars(select(ProcessingRunRow).order_by(
+                ProcessingRunRow.started_at.desc(), ProcessingRunRow.run_id.desc())).all():
+            summary = run.summary if isinstance(run.summary, dict) else {}
+            if "active_policy_digest" in summary:
+                value = summary["active_policy_digest"]
+                return value if isinstance(value, str) else None
+        return None
+
+    def activate_policy(self, *, policy_digest: str | None, run_id: str) -> int:
+        """Set this schema's active policy and invalidate every prior decision atomically."""
+        now = _now()
+        with Session(self.engine) as session, session.begin():
+            run = session.get(ProcessingRunRow, run_id)
+            if run is None:
+                raise KeyError(f"unknown processing run {run_id}")
+            old_digest = self._active_policy_digest(session)
+            run.summary = {**(run.summary or {}), "active_policy_digest": policy_digest}
+            states = session.scalars(select(MaterialProcessingRow).where(
+                MaterialProcessingRow.active.is_(True))).all()
+            invalidated = 0
+            for state in states:
+                if old_digest == policy_digest and state.current_policy_digest == policy_digest:
+                    continue
+                # Keep the material's last evaluated policy digest until the
+                # sync planner observes it. The active pointer changes now, so
+                # approved selection fails closed; prepare_materials() can then
+                # classify this as moderation-only stale and reuse analysis.
+                state.stage_states = {**(state.stage_states or {}), "moderation": "stale"}
+                state.updated_at = now
+                row = session.get(MaterialRow, state.material_id)
+                if row is not None:
+                    row.moderation_status = "needs_review"
+                    row.moderation_score = None
+                    session.query(ModerationResultRow).filter_by(
+                        material_id=state.material_id, current=True).update({"current": False})
+                invalidated += 1
+            return invalidated
+
+    def store_policy(self, policy, *, policy_digest: str, run_id: str | None = None) -> None:
         payload = policy.model_dump(mode="json")
         with Session(self.engine) as session, session.begin():
             row = session.get(MethodologyPolicyRow, policy_digest)
@@ -770,6 +843,27 @@ class PostgresRepository:
                 row.details = payload
                 row.extraction_status = policy.extraction_status
                 row.approval_eligibility_basis = policy.approval_eligibility_basis
+            if run_id is not None:
+                run = session.get(ProcessingRunRow, run_id)
+                if run is None:
+                    raise KeyError(f"unknown processing run {run_id}")
+                old_digest = self._active_policy_digest(session)
+                run.summary = {**(run.summary or {}), "active_policy_digest": policy_digest}
+                states = session.scalars(select(MaterialProcessingRow).where(
+                    MaterialProcessingRow.active.is_(True))).all()
+                for state in states:
+                    if old_digest == policy_digest and state.current_policy_digest == policy_digest:
+                        continue
+                    # Preserve the last evaluated policy digest. The planner
+                    # must see a digest mismatch to rerun only moderation.
+                    state.stage_states = {**(state.stage_states or {}), "moderation": "stale"}
+                    state.updated_at = _now()
+                    material = session.get(MaterialRow, state.material_id)
+                    if material is not None:
+                        material.moderation_status = "needs_review"
+                        material.moderation_score = None
+                        session.query(ModerationResultRow).filter_by(
+                            material_id=state.material_id, current=True).update({"current": False})
 
     def store_moderation(self, result, *, content_digest: str, policy_digest: str, policy) -> None:
         now = _now()
@@ -780,6 +874,18 @@ class PostgresRepository:
             row = session.get(MaterialRow, result.material_id)
             if row is None:
                 raise KeyError(f"analysis must be stored before moderation: {result.material_id}")
+            processing = session.get(MaterialProcessingRow, result.material_id)
+            if (processing is None or processing.current_content_digest != content_digest
+                    or processing.current_policy_digest != policy_digest):
+                raise RuntimeError(
+                    f"Refusing stale moderation write for {result.material_id}: current material/policy "
+                    "digest differs from the inference input"
+                )
+            if self._active_policy_digest(session) != policy_digest:
+                raise RuntimeError(
+                    f"Refusing moderation write for {result.material_id}: policy is no longer active "
+                    "in this dataset"
+                )
             session.query(ModerationResultRow).filter_by(material_id=result.material_id).update({"current": False})
             result_id = result.moderation_id
             session.add(ModerationResultRow(result_id=result_id, material_id=result.material_id,
@@ -801,15 +907,127 @@ class PostgresRepository:
                     evidence=_jsonable(evidence),full_evaluation=evaluation))
             row.moderation_status = result.decision
             row.moderation_score = result.score
-            processing = session.get(MaterialProcessingRow, result.material_id)
-            if processing is not None:
-                processing.current_policy_digest = policy_digest
-                processing.updated_at = now
+            processing.updated_at = now
+
+    def invalidate_moderation(self, *, reason: str, run_id: str | None = None) -> int:
+        """Fail closed when the active policy cannot be established."""
+        now = _now()
+        with Session(self.engine) as session, session.begin():
+            if run_id is not None:
+                run = session.get(ProcessingRunRow, run_id)
+                if run is None:
+                    raise KeyError(f"unknown processing run {run_id}")
+                run.summary = {**(run.summary or {}), "active_policy_digest": None,
+                    "policy_invalidation_reason": reason}
+            states = session.scalars(select(MaterialProcessingRow).where(
+                MaterialProcessingRow.active.is_(True))).all()
+            invalidated = 0
+            for state in states:
+                row = session.get(MaterialRow, state.material_id)
+                state.current_policy_digest = None
+                state.stage_states = {**(state.stage_states or {}), "moderation": "stale"}
+                state.updated_at = now
+                if row is not None:
+                    row.moderation_status = "needs_review"
+                    row.moderation_score = None
+                    session.query(ModerationResultRow).filter_by(
+                        material_id=state.material_id, current=True).update({"current": False})
+                invalidated += 1
+            return invalidated
 
     def current_record(self, material_id: str) -> dict[str, Any] | None:
         with Session(self.engine) as session:
             row=session.get(MaterialRow,material_id)
             return self._record_values_from_row(row) if row else None
+
+    def current_records(self, *, active_only: bool = True) -> list[dict[str, Any]]:
+        """Return the research corpus with actual moderation states, including rejected/review rows."""
+        with Session(self.engine) as session:
+            query=select(MaterialRow).join(MaterialProcessingRow,
+                MaterialProcessingRow.material_id==MaterialRow.id)
+            if active_only:query=query.where(MaterialProcessingRow.active.is_(True))
+            rows=session.scalars(query.order_by(MaterialRow.id)).all()
+            return [self._record_values_from_row(row) for row in rows]
+
+    def mark_material_stale(self, material_id: str, *, run_id: str, reason: str) -> None:
+        """Fail closed if a source changes after inventory, retaining prior versions as history."""
+        now=_now()
+        with Session(self.engine) as session,session.begin():
+            state=session.get(MaterialProcessingRow,material_id)
+            row=session.get(MaterialRow,material_id)
+            if state is None or row is None:
+                raise KeyError(f"unknown material {material_id}")
+            if session.get(ProcessingRunRow,run_id) is None:
+                raise KeyError(f"unknown processing run {run_id}")
+            state.processing_status="stale"
+            state.stage_states={**(state.stage_states or {}),"source_snapshot":"stale",
+                "source_snapshot_reason":reason,"moderation":"stale"}
+            state.updated_at=now;state.last_seen_run_id=run_id
+            session.query(MaterialVersionRow).filter_by(material_id=material_id,
+                content_digest=state.current_content_digest).update({"is_current":False})
+            row.moderation_status="needs_review";row.moderation_score=None
+            session.query(ModerationResultRow).filter_by(material_id=material_id,current=True).update({"current":False})
+            session.add(MaterialStageRow(stage_run_id=str(uuid.uuid4()),run_id=run_id,
+                material_id=material_id,stage="source_snapshot",input_digest=state.current_content_digest,
+                output_digest=None,status="stale",details={"reason":reason},created_at=now))
+
+    def invalidate_observed_source_drift(self, sources, scan_errors: list[dict[str,Any]], *, run_id: str) -> int:
+        """Fail closed only for materials whose observed source changed or lies under a failed path.
+
+        This preserves approvals from healthy roots when an unrelated root is unavailable,
+        while preventing stale source bytes from remaining in the approved-use view.
+        No source/material identity is deactivated and no history is deleted.
+        """
+        from urllib.parse import unquote,urlsplit
+        def local_path(uri: str) -> Path | None:
+            parsed=urlsplit(uri)
+            if parsed.scheme!="file":return None
+            value=unquote(parsed.path)
+            if os.name=="nt" and len(value)>=3 and value[0]=="/" and value[2]==":":value=value[1:]
+            try:return Path(value).resolve()
+            except OSError:return None
+        now=_now();reasons:dict[str,list[str]]={}
+        with Session(self.engine) as session,session.begin():
+            if session.get(ProcessingRunRow,run_id) is None:raise KeyError(f"unknown processing run {run_id}")
+            failed_paths=[]
+            for error in scan_errors:
+                try:failed_paths.append(Path(error["path"]).resolve())
+                except (KeyError,OSError):continue
+            aliases=session.scalars(select(SourceAliasRow)).all()
+            by_source={item.source_id:item for item in aliases}
+            for source in sources:
+                alias=by_source.get(source.source_id)
+                if alias is not None and alias.last_sha256!=source.sha256:
+                    reason=f"observed_source_digest_changed:{source.source_id}"
+                    for link in session.scalars(select(MaterialSourceRow).where(
+                            MaterialSourceRow.source_id==source.source_id,MaterialSourceRow.active.is_(True))).all():
+                        reasons.setdefault(link.material_id,[]).append(reason)
+            for alias in aliases:
+                path=local_path(alias.uri)
+                if path is None:continue
+                for failed in failed_paths:
+                    try:matched=path==failed or path.is_relative_to(failed)
+                    except (OSError,ValueError):matched=False
+                    if matched:
+                        for link in session.scalars(select(MaterialSourceRow).where(
+                                MaterialSourceRow.source_id==alias.source_id,MaterialSourceRow.active.is_(True))).all():
+                            reasons.setdefault(link.material_id,[]).append(f"source_path_unavailable:{failed}")
+            for material_id,material_reasons in reasons.items():
+                state=session.get(MaterialProcessingRow,material_id);row=session.get(MaterialRow,material_id)
+                if state is None or row is None:continue
+                reason=";".join(sorted(set(material_reasons)))
+                state.processing_status="stale"
+                state.stage_states={**(state.stage_states or {}),"source_snapshot":"stale",
+                    "source_snapshot_reason":reason,"moderation":"stale"}
+                state.updated_at=now;state.last_seen_run_id=run_id
+                session.query(MaterialVersionRow).filter_by(material_id=material_id,
+                    content_digest=state.current_content_digest).update({"is_current":False})
+                row.moderation_status="needs_review";row.moderation_score=None
+                session.query(ModerationResultRow).filter_by(material_id=material_id,current=True).update({"current":False})
+                session.add(MaterialStageRow(stage_run_id=str(uuid.uuid4()),run_id=run_id,
+                    material_id=material_id,stage="source_observability",input_digest=state.current_content_digest,
+                    output_digest=None,status="stale",details={"reason":reason},created_at=now))
+        return len(reasons)
 
     @staticmethod
     def _record_values_from_row(row: MaterialRow) -> dict[str, Any]:
@@ -818,6 +1036,9 @@ class PostgresRepository:
     def approved_records(self) -> list[dict[str, Any]]:
         """Return only currently approved rows for downstream educational use."""
         with Session(self.engine) as session:
+            active_policy_digest = self._active_policy_digest(session)
+            if not active_policy_digest:
+                return []
             rows=session.scalars(select(MaterialRow).join(MaterialProcessingRow,
                 MaterialProcessingRow.material_id==MaterialRow.id).join(ModerationResultRow,
                 ModerationResultRow.material_id==MaterialRow.id).where(
@@ -825,6 +1046,7 @@ class PostgresRepository:
                     MaterialProcessingRow.processing_status=="success",
                     ModerationResultRow.current.is_(True),ModerationResultRow.operation_status=="success",
                     ModerationResultRow.decision=="approved",
+                    ModerationResultRow.policy_digest==active_policy_digest,
                     ModerationResultRow.content_digest==MaterialProcessingRow.current_content_digest,
                     ModerationResultRow.policy_digest==MaterialProcessingRow.current_policy_digest,
                 ).order_by(MaterialRow.id)).all()
@@ -842,19 +1064,43 @@ class PostgresRepository:
         edges = graph.get("edges")
         if not isinstance(nodes, list) or not isinstance(edges, list):
             raise ValueError("Educational graph must contain node and edge lists")
+        scope=graph.get("graph_scope")
+        if scope not in {"research","recommended"}:
+            raise ValueError("Educational graph scope must be research or recommended")
         node_ids = {item.get("material_id") for item in nodes if isinstance(item, dict)}
         expected = set(material_ids)
         if node_ids != expected or len(node_ids) != len(nodes):
             raise ValueError("Educational graph nodes do not exactly match the requested material set")
         previous = {item: set() for item in expected}
         following = {item: set() for item in expected}
+        seen_edges=set()
         for edge in edges:
             if not isinstance(edge, dict):
                 raise ValueError("Educational graph edge must be a mapping")
             source, target = edge.get("previous_id"), edge.get("next_id")
             if source not in expected or target not in expected or source == target:
                 raise ValueError("Educational graph edge has invalid or self-referential material IDs")
+            if (source,target) in seen_edges:
+                raise ValueError("Educational graph contains a duplicate directed edge")
+            seen_edges.add((source,target))
             following[source].add(target); previous[target].add(source)
+        for node in nodes:
+            material_id=node["material_id"]
+            if set(node.get("previous_ids") or [])!=previous[material_id] or set(node.get("next_ids") or [])!=following[material_id]:
+                raise ValueError("Educational graph node projections disagree with its directed edges")
+        if scope=="recommended" and graph.get("recommended_sequence_acyclic") is not True:
+            raise ValueError("Recommended educational graph must declare an acyclic sequence")
+        if scope=="recommended":
+            indegree={item:len(previous[item]) for item in expected}
+            ready=[item for item,value in indegree.items() if value==0]
+            visited=0
+            while ready:
+                current=ready.pop();visited+=1
+                for following_id in following[current]:
+                    indegree[following_id]-=1
+                    if indegree[following_id]==0:ready.append(following_id)
+            if visited!=len(expected):
+                raise ValueError("Recommended educational graph contains a directed cycle")
         edges_by_source = {item: [] for item in expected}
         for edge in edges:
             edges_by_source[edge["previous_id"]].append(_jsonable(edge))
@@ -863,23 +1109,31 @@ class PostgresRepository:
             run = session.get(ProcessingRunRow, run_id)
             if run is None:
                 raise KeyError(f"unknown processing run {run_id}")
-            # Recheck the approved set inside the write transaction. If approval changed
-            # since the graph was computed, abort instead of applying stale relations.
-            current_rows = session.scalars(select(MaterialRow).join(MaterialProcessingRow,
-                MaterialProcessingRow.material_id == MaterialRow.id).join(ModerationResultRow,
-                ModerationResultRow.material_id == MaterialRow.id).where(
-                    MaterialRow.moderation_status == "approved",
-                    MaterialProcessingRow.active.is_(True),
-                    MaterialProcessingRow.processing_status == "success",
-                    ModerationResultRow.current.is_(True),
-                    ModerationResultRow.operation_status == "success",
-                    ModerationResultRow.decision == "approved",
-                    ModerationResultRow.content_digest == MaterialProcessingRow.current_content_digest,
-                    ModerationResultRow.policy_digest == MaterialProcessingRow.current_policy_digest,
-                )).all()
-            current_ids = {item.id for item in current_rows}
+            # Recheck the selected graph corpus inside the write transaction.
+            # The research graph covers every active row; the recommended graph
+            # is restricted to the currently approved selection.
+            query=select(MaterialRow).join(MaterialProcessingRow,
+                MaterialProcessingRow.material_id==MaterialRow.id).where(MaterialProcessingRow.active.is_(True))
+            if scope=="recommended":
+                active_policy_digest=self._active_policy_digest(session)
+                if not active_policy_digest:
+                    raise ValueError("No active methodology policy; recommended graph cannot be persisted")
+                query=query.join(ModerationResultRow,ModerationResultRow.material_id==MaterialRow.id).where(
+                    MaterialRow.moderation_status=="approved",MaterialProcessingRow.processing_status=="success",
+                    ModerationResultRow.current.is_(True),ModerationResultRow.operation_status=="success",
+                    ModerationResultRow.decision=="approved",ModerationResultRow.policy_digest==active_policy_digest,
+                    ModerationResultRow.content_digest==MaterialProcessingRow.current_content_digest,
+                    ModerationResultRow.policy_digest==MaterialProcessingRow.current_policy_digest)
+            current_ids={item.id for item in session.scalars(query).all()}
             if current_ids != expected:
-                raise ValueError("Approved material selection changed during graph computation")
+                raise ValueError(f"{scope.title()} material selection changed during graph computation")
+            current_records=[self._record_values_from_row(session.get(MaterialRow,item)) for item in sorted(expected)]
+            semantic_input=[{key:value for key,value in row.items() if key not in {"previous_ids","next_ids"}}
+                for row in current_records]
+            actual_input_digest=hashlib.sha256(json.dumps(semantic_input,ensure_ascii=False,sort_keys=True,
+                separators=(",",":"),default=str).encode("utf-8")).hexdigest()
+            if actual_input_digest!=input_digest:
+                raise ValueError("Educational graph input changed after graph computation")
             for material_id in sorted(expected):
                 row = session.get(MaterialRow, material_id)
                 state = session.get(MaterialProcessingRow, material_id)
@@ -898,7 +1152,7 @@ class PostgresRepository:
                 versioned["next_ids"] = sorted(following[material_id])
                 version.analytical_record = versioned
                 session.add(MaterialStageRow(stage_run_id=str(uuid.uuid4()), run_id=run_id,
-                    material_id=material_id, stage="education_graph", input_digest=input_digest,
+                    material_id=material_id, stage=f"education_graph_{scope}", input_digest=input_digest,
                     output_digest=output_digest, status="success", details={
                         "schema_version": graph.get("schema_version"),
                         "method": graph.get("method"), "graph_id": output_digest,
@@ -929,31 +1183,74 @@ class PostgresRepository:
             return deactivated
 
     def prepare_material(self, material_id: str, *, content_digest: str,
-                         pipeline_digest: str, policy_digest: str | None, run_id: str) -> str:
-        """Invalidate old approvals before work starts when content/policy changed."""
+                         pipeline_digest: str, policy_digest: str | None, run_id: str,
+                         stage_fingerprints: dict[str, str] | None = None) -> str:
+        """Single-material wrapper around the atomic batch planning transaction."""
+        return self.prepare_materials([{"material_id":material_id,"content_digest":content_digest,
+            "pipeline_digest":pipeline_digest,"policy_digest":policy_digest,
+            "stage_fingerprints":stage_fingerprints or {}}],run_id=run_id)[material_id]
+
+    def prepare_materials(self, plans: list[dict[str, Any]], *, run_id: str) -> dict[str, str]:
+        """Invalidate all discovered stale results in one short transaction before inference."""
+        now = _now()
+        outcomes: dict[str, str] = {}
         with Session(self.engine) as session, session.begin():
-            metadata=session.get(MaterialProcessingRow,material_id)
-            row=session.get(MaterialRow,material_id)
-            if metadata is None or row is None:
-                return "new"
-            content_changed=(metadata.current_content_digest!=content_digest or metadata.pipeline_digest!=pipeline_digest)
-            policy_changed=metadata.current_policy_digest!=policy_digest
-            if content_changed:
-                row.moderation_status="pending";row.moderation_score=None
-                session.query(ModerationResultRow).filter_by(material_id=material_id).update({"current":False})
-                metadata.stage_states={**metadata.stage_states,"analysis":"stale","moderation":"stale"}
-                return "changed"
-            if policy_changed:
-                row.moderation_status="needs_review";row.moderation_score=None
-                session.query(ModerationResultRow).filter_by(material_id=material_id).update({"current":False})
-                metadata.stage_states={**metadata.stage_states,"moderation":"stale"}
-                metadata.current_policy_digest=policy_digest
+            if session.get(ProcessingRunRow,run_id) is None:
+                raise KeyError(f"unknown processing run {run_id}")
+            for item in plans:
+                material_id=item["material_id"]
+                content_digest=item["content_digest"]
+                pipeline_digest=item["pipeline_digest"]
+                policy_digest=item.get("policy_digest")
+                stage_fingerprints=item.get("stage_fingerprints") or {}
+                metadata=session.get(MaterialProcessingRow,material_id)
+                row=session.get(MaterialRow,material_id)
+                if metadata is None or row is None:
+                    outcomes[material_id]="new"
+                    continue
+                content_changed=(metadata.current_content_digest!=content_digest
+                    or metadata.pipeline_digest!=pipeline_digest)
+                old_fingerprints=(metadata.stage_states or {}).get("fingerprints",{})
+                moderation_changed=(old_fingerprints.get("moderation")!=stage_fingerprints.get("moderation"))
+                policy_digest_changed=metadata.current_policy_digest!=policy_digest
+                policy_changed=policy_digest_changed or moderation_changed
+                if content_changed:
+                    row.moderation_status="pending";row.moderation_score=None
+                    session.query(ModerationResultRow).filter_by(material_id=material_id).update({"current":False})
+                    metadata.stage_states={**metadata.stage_states,"analysis":"stale","moderation":"stale",
+                        "fingerprints":stage_fingerprints}
+                    metadata.processing_status="stale"
+                    metadata.current_content_digest=content_digest
+                    metadata.pipeline_digest=pipeline_digest
+                    metadata.current_policy_digest=policy_digest
+                    metadata.active=True
+                    metadata.last_seen_run_id=run_id
+                    metadata.updated_at=now
+                    outcomes[material_id]="changed"
+                    continue
+                if policy_changed:
+                    row.moderation_status="needs_review";row.moderation_score=None
+                    session.query(ModerationResultRow).filter_by(material_id=material_id).update({"current":False})
+                    metadata.stage_states={**metadata.stage_states,"moderation":"stale",
+                        "fingerprints":stage_fingerprints}
+                    metadata.current_policy_digest=policy_digest
+                    metadata.last_seen_run_id=run_id
+                    metadata.updated_at=now
+                    outcomes[material_id]=("policy_changed" if policy_digest_changed
+                        else "moderation_changed")
+                    continue
+                if (metadata.processing_status!="success"
+                        or (metadata.stage_states or {}).get("analysis")!="success"):
+                    # A prior run may have advanced the expected source digest
+                    # and then failed before committing a complete analysis.
+                    # Matching digests alone do not make that checkpoint a hit.
+                    outcomes[material_id]="changed"
+                    continue
+                metadata.stage_states={**(metadata.stage_states or {}),"fingerprints":stage_fingerprints}
                 metadata.last_seen_run_id=run_id
-                metadata.updated_at=_now()
-                return "policy_changed"
-            metadata.last_seen_run_id=run_id
-            metadata.active=True
-            return "unchanged"
+                metadata.active=True
+                outcomes[material_id]="unchanged"
+        return outcomes
 
     def get_material_identity_rows(self) -> list[dict[str, Any]]:
         with Session(self.engine) as session:
@@ -1069,7 +1366,8 @@ class PostgresRepository:
                     row.sha256=source.sha256;row.active=True;row.last_seen_at=now
 
     def has_current(self, material_id: str, *, content_digest: str, pipeline_digest: str,
-                    policy_digest: str | None = None) -> bool:
+                    policy_digest: str | None = None,
+                    stage_fingerprints: dict[str, str] | None = None) -> bool:
         with Session(self.engine) as session:
             metadata=session.get(MaterialProcessingRow,material_id)
             if metadata is None or metadata.current_content_digest!=content_digest or metadata.pipeline_digest!=pipeline_digest:return False
@@ -1078,6 +1376,10 @@ class PostgresRepository:
             if metadata.processing_status!="success":return False
             if policy_digest is not None:
                 if metadata.current_policy_digest!=policy_digest:return False
+                stored=(metadata.stage_states or {}).get("fingerprints",{})
+                if stage_fingerprints is not None and stored.get("moderation")!=stage_fingerprints.get("moderation"):
+                    return False
+                if self._active_policy_digest(session)!=policy_digest:return False
                 moderation=session.scalar(select(ModerationResultRow).where(
                     ModerationResultRow.material_id==material_id,ModerationResultRow.current.is_(True)))
                 if moderation is None or moderation.policy_digest!=policy_digest or moderation.operation_status!="success":return False

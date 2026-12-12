@@ -6,6 +6,12 @@
 
 Для полной v0.4.3 incremental приёмки на отдельных primary и destination схемах в DML-only режиме см. [INCREMENTAL_HOST_ACCEPTANCE.md](INCREMENTAL_HOST_ACCEPTANCE.md). Runner запускает реальные `sync_sources` сценарии S01–S12 и snapshot round-trip S14, а также PostgreSQL lock/FK checks S13/S15. Только дорогие AI boundaries заменяются deterministic typed doubles; настоящий Ollama вызов запрещён. Полное host выполнение ещё ожидается и не объявляется принятым.
 
+## Текущая граница стабилизации — 2026-12-12
+
+Свежие unit/SQLite regressions проходят для policy freshness, stale-write rejection, batch invalidation, retry после interruption, selective source drift и graph input consistency. Реальная PostgreSQL host revalidation этих правок не выполнялась в текущем окружении (test DSN отсутствует). Исторические host acceptance artifacts сохраняются, но не заявляются как повторный тест текущего кода. DDL/schema v1 этим циклом не менялись.
+
+При неполном inventory система не удаляет и не деактивирует источники. Она адресно помечает stale только материал с наблюдаемым изменившимся digest либо материал, чьи источники лежат под недоступным путём; здоровые unrelated roots сохраняются. Новая policy активируется через явный pointer в `processing_runs.summary`, scoped к настроенной БД/схеме. Digest последней реально оценённой политики материала сохраняется до планирования, чтобы sync мог выполнить только moderation stage.
+
 ## Контракт и таблицы
 
 Основная `eduagent.materials` строится по актуальной Pydantic-схеме `eduagent.analysis.AnalyticalRecord` и содержит ровно 16 атрибутов: `id`, `subject`, `topic`, `content`, `annotation`, `media_description`, `lesson_type`, `key_concepts`, `prerequisites`, `learning_outcomes`, `difficulty`, `moderation_status`, `moderation_score`, `previous_ids`, `next_ids`, `is_generated`. Allowed states `pending/approved/rejected/needs_review` сохраняются явно. Перечни полей не выводятся из устаревших документов.

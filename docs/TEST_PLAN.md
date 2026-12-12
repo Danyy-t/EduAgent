@@ -1,20 +1,37 @@
 # План проверки EduAgent
 
-## Закрытые PostgreSQL gates v0.4 — host evidence 2026-12-12
+## Full Host Acceptance Suite — 2026-12-12
+
+Использовать `scripts/run_host_acceptance.ps1` согласно [HOST_ACCEPTANCE.md](HOST_ACCEPTANCE.md). Для доступных локальных тестов подтверждён запуск из существующего Python 3.12.10 `.venv`: 221 passed, 7 skipped, 0 failed, 7 warnings; JUnit и skip reasons сохранены в `results/host_acceptance/20261212_host_acceptance_delivery/`. Пропуски — шесть host PostgreSQL checks без тестового DSN и один incremental opt-in check. FFmpeg и FFprobe 9.1 доступны и media tests не пропущены.
+
+В той же приёмке создано 29-материальное/62-файловое независимое множество; inventory, extraction, grouping и `prepare` завершились без необработанных ошибок. Extraction дал 60 success, 1 partial (unsupported embedded object), 1 ожидаемый failed повреждённого PDF, 80 рекурсивных узлов, 16 таблиц и 48 существующих ссылок на media artifacts. Повторный запуск дал 60 cache hits и 2 miss для partial/failed результата. См. `extraction_benchmark.json`.
+
+Real Ollama/OCR/ASR inference, PostgreSQL, incremental S01–S15, feature/graph/gap quality and generation E2E пока не подтверждены. Не трактовать этот sandbox suite как закрытие соответствующих host gates.
+
+## Актуальная стабилизация архитектуры — 2026-12-12
+
+- Полный локальный suite: **215 passed, 11 skipped, 0 failed, 7 warnings** (226 collected, 19.13 с). JUnit: `results/stabilization_20261212/pytest.junit.xml`.
+- SQLite replay сценариев S01–S12/S14: passed после проверки stale moderation, selective invalidation при неполном scan, resume и fingerprints. Это проверка прикладной логики, а не PostgreSQL integration.
+- Skip: 6 host PostgreSQL tests из-за отсутствия `EDUAGENT_TEST_POSTGRES_DSN`, 1 opt-in incremental PostgreSQL gate; 1 embedded-video fixture и 3 FFmpeg/media tests из-за недоступности системных инструментов в sandbox.
+- Проверки `uv lock --check --offline`, `uv pip check` и загрузки четырёх YAML-конфигураций выполнялись; повторный итоговый прогон указан в актуальном разделе статуса разработки.
+- Live PostgreSQL, Ollama и FFmpeg в текущей sandbox-сессии не подтверждены. Исторические host reports остаются историческими и не считаются повторным доказательством текущих правок.
+- Автоматические тесты подтверждают отдельные свойства реализации и не переводятся в конкурсные баллы.
+
+## Исторические PostgreSQL gates v0.4 — host evidence до текущей стабилизации
 
 Пользователь подтвердил и артефакты подтверждают: S01–S15 **15/15 passed**, 0 failed/blocked/not_run; 15 SQL-инвариантов passed с нулём нарушений. PostgreSQL 16.16, `eduagent_test`, restricted `eduagent_participant`, свежие `eduagent_inc_20261212_a04` и `eduagent_inc_dest_20261212_a04`, DML-only. Реальных Ollama запросов в acceptance runner: 0, как предусмотрено deterministic AI boundary. Артефакты: `results/incremental_host_acceptance/8fa47efc-0d89-4b82-8022-9df5b3865120.{json,scenarios.json,junit.xml}`.
 
 Полный host pytest до стабилизации E2E: **186 passed, 1 ожидаемый skipped, 0 failed, 7 warnings за 35.71 с** (`results/final-v04-host-20261212-043332.junit.xml`). Единственный skip — `test_postgres_production_sync_incremental_s01_s12`, потому что opt-in отключили после успешного отдельного S01–S15 runner. Новейший sandbox suite после исправлений: **184 passed, 11 skipped, 0 failed, 7 warnings за 47.82 с**. Не повторять PostgreSQL acceptance или полный host suite без объективной причины; a04 схемы уже заполнены.
 
-Реальный local-AI E2E a05 выполнен host и сохранён в `results/final_v04_e2e/20261212-050720/`: 1 материал success, 1 partial; поэтому это не pass, а диагностический baseline. Исправлены child-artifact provenance checks, проверка normative quotes, сохранение ambiguity и continuation безопасных partial checkpoints; targeted suite 67 passed. После исправлений требуется ровно один свежий host E2E на новой схеме a06 (a05 уже populated), при отключённой внешней сети. Текущий процесс не имеет DSN. См. host-команду и диагноз в [FINAL_V04_RELEASE_AUDIT.md](FINAL_V04_RELEASE_AUDIT.md).
+На момент исторического E2E v0.4.6 run a05 завершился как 1 success и 1 partial; это диагностический результат, не pass. Тогда планировался новый a06 run, однако это старое действие не описывает текущую ревизию. Текущие ограничения host проверки перечислены в первом разделе этого документа и [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md). Сами исторические отчёты сохранены в `results/` и не переписаны.
 
 Нагрузка a05: 11 запросов к Ollama (4 analysis, 5 moderation, оставшиеся 2 предположительно enrichment по разнице production-счётчиков), 9,006 prompt / 2,550 generated tokens, 334.717 с model HTTP из 341.766 с всего. Все ответы завершились `stop`; retries/truncation в сохранённых metrics не отмечены. В a06 фиксировать warm replay, per-material model calls, стадии, токены и cache hit/miss; это нужно для проверки инкрементального поведения, а не как гарантия скорости на конкурсном наборе.
 
-## Финальный аудит v0.4 — результат 2026-12-12
+## Исторический финальный аудит v0.4 — результат до текущей стабилизации
 
 Предыдущий локальный полный запуск: **176 passed, 11 skipped, 0 failed, 7 warnings за 41.96 с**; это исторический результат, заменённый текущим результатом stabilization выше. Пропуски отражали DSN/opt-in и ограничения sandbox. Compileall, offline lock check, example config validation, CLI/runner help и Windows PowerShell 5.1 helper smoke ранее прошли. Открытый gate описан выше: реальный E2E a05 был partial; требуется свежий a06.
 
-## Historical v0.4.6 shared incremental replay before successful a04 host run
+## Historical v0.4.6 replay before successful a04 host run
 
 Host run `279251b5-1685-47e8-acad-75bb6776c1e2` фактически завершил S01–S05, упал в S06 из-за выбора Topic B по изменившемуся `topic`, заблокировал S07–S12, не запустил S14; S13/S15 прошли PostgreSQL. JSON distribution: 7 passed, 1 failed, 6 blocked, 1 not_run. `test_counts` включает contract test отдельно: 3 passed / 1 failed / 4 total; PostgreSQL S01–S12 test case failed.
 
@@ -24,7 +41,7 @@ Host run `279251b5-1685-47e8-acad-75bb6776c1e2` фактически завер�
 
 Исторический раздел описывает репетицию до успешного a04 run. Финальный host acceptance `8fa47efc-0d89-4b82-8022-9df5b3865120` позднее прошёл S01–S15 и SQL-инварианты на свежих a04 схемах; повторять его не требуется и populated схемы не переиспользовать. Текущий независимый gate — только real-model E2E на новой свободной схеме a06.
 
-Текущий полный локальный suite после E2E stabilization: **184 passed, 11 skipped, 0 failed, 7 warnings за 47.82 с**; targeted suite: **67 passed, 0 failed, 2 warnings за 7.34 с**. Пропуски полного suite: 6 host PostgreSQL tests, 1 incremental PG opt-in test и 4 FFmpeg/media tests в sandbox. Skips не считаются passed; это не host acceptance и не Ollama E2E.
+Исторический полный локальный suite после E2E stabilization: **184 passed, 11 skipped, 0 failed, 7 warnings за 47.82 с**; targeted suite: **67 passed, 0 failed, 2 warnings за 7.34 с**. Пропуски полного suite: 6 host PostgreSQL tests, 1 incremental PG opt-in test и 4 FFmpeg/media tests в sandbox. Skips не считаются passed; это не host acceptance и не Ollama E2E.
 
 ## Windows PowerShell helper hotfix
 

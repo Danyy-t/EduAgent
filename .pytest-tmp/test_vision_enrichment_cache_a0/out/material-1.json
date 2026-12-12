@@ -85,7 +85,7 @@
   "original_text": "Existing extracted prose.",
   "ocr_results": [
     {
-      "operation_id": "d6e07813ae254cce8e304374d84e1f50",
+      "operation_id": "2db215fa82ed4a0386980b538084d790",
       "material_id": "material-1",
       "source_id": "source-1",
       "artifact_id": "artifact-1",
@@ -147,7 +147,7 @@
       "model": "qwen3.5:4b",
       "model_digest": "fixture-digest",
       "prompt_version": "v2/educational-vision",
-      "duration_seconds": 0.024471199605613947,
+      "duration_seconds": 0.014673599973320961,
       "model_call_count": 0,
       "usage": {
         "eval_count": 20,
@@ -239,7 +239,7 @@
     "transcript_overlap_duplicates_removed": 0
   },
   "processing_status": "partial",
-  "duration_seconds": 0.015999999828636646,
+  "duration_seconds": 0.030999999959021807,
   "warnings": [
     "OCR is disabled in configuration",
     "ai_cache_miss:cache_not_found"

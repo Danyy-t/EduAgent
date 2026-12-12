@@ -233,7 +233,13 @@ def _run_incremental_scenario_sequence(incremental_repo,tmp_path,monkeypatch,*,b
         policy_cache={};analysis_cache={};failure={"marker":None,"used":False,"interrupt_at":None,"analysis_since_interrupt":0}
 
         class FakeEnrichment:
-            def __init__(self,_config):pass
+            class _OCR:
+                def probe(self):return {"available":True,"executable":"fixture-tesseract","version":"fixture-1"}
+                def _language_data_fingerprints(self,_exe):return {"rus":"fixture-lang-digest"}
+            class _VisionProvider:
+                def model_digest(self,_model):return "fixture-vision-model-digest-v1"
+            def __init__(self,_config):self.ocr=self._OCR()
+            def _provider(self):return self._VisionProvider()
             def enrich(self,envelope,**_kwargs):
                 counters["enrichment"].append({"material_id":envelope.material_id,
                     "source_ids":list(envelope.source_ids),"input_sha256":sha256(envelope.text.encode()).hexdigest()})
@@ -244,6 +250,10 @@ def _run_incremental_scenario_sequence(incremental_repo,tmp_path,monkeypatch,*,b
 
         class FakeAnalyst:
             def __init__(self,_config):pass
+            # The sync cache is deliberately uncacheable when a model digest
+            # cannot be verified. This fixture declares an immutable fake
+            # model identity so the S02 unchanged-run assertion stays valid.
+            def _model_digest(self):return "fixture-analysis-model-digest-v1"
             def load_resumable(self,enriched,_output_dir):
                 digest=sha256(enriched.original_text.encode()).hexdigest()
                 cached=analysis_cache.get(enriched.material_id)
@@ -285,6 +295,7 @@ def _run_incremental_scenario_sequence(incremental_repo,tmp_path,monkeypatch,*,b
 
         class FakeModeration:
             def __init__(self,_config):pass
+            def _model_digest(self):return "fixture-moderation-model-digest-v1"
             def extract_policy(self,path,**_kwargs):
                 content=Path(path).read_text(encoding="utf-8")
                 digest=sha256(content.encode()).hexdigest()
@@ -739,7 +750,7 @@ def _run_incremental_scenario_sequence(incremental_repo,tmp_path,monkeypatch,*,b
         preconditions_before=len(moderation_preconditions)
         methodology.write_text("Учебный материал обязан формулировать учебную цель.\nРекомендуется включать пример.",encoding="utf-8")
         policy_changed=run()
-        assert policy_changed["policy_changed_materials"]>=1
+        assert policy_changed["policy_changed_materials"]>=1, json.dumps(policy_changed,ensure_ascii=False,default=str)
         assert len(counters["analysis"])==analysis_calls_before
         assert len(counters["moderation"])>moderation_before
         assert _counts(incremental_repo)["versions"]==versions_before

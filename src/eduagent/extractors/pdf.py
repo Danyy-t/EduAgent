@@ -3,6 +3,8 @@ import hashlib
 from eduagent.models import ExtractedContent,SourceFile
 from .base import Extractor
 class PDFExtractor(Extractor):
+    name='pdf'
+    version='2'
     def supports(self,ext,mime): return ext=='.pdf' or mime=='application/pdf'
     def extract(self,s,p,out,options):
         try: import fitz

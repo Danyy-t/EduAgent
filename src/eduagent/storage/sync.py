@@ -17,10 +17,11 @@ from ..config import EduAgentConfig
 from ..enrichment import MultimodalEnrichmentEngine
 from ..extractors.service import ExtractionService
 from ..grouping import group_files
-from ..inventory import inventory_paths, load_previous_manifest, write_manifest
+from ..inventory import inventory_paths, load_previous_manifest, write_manifest, sha256_file
 from ..moderation import MethodologicalModerationAgent, moderation_policy_digest, save_moderation_result
 from ..multimodal_models import EnrichedMaterial
 from ..models import LearningMaterial
+from ..prompts import prompt_path
 from .postgres import PostgresRepository, safe_database_error
 
 
@@ -41,36 +42,126 @@ def _atomic_json(path: Path, payload: Any) -> None:
         Path(temp_name).unlink(missing_ok=True)
 
 
-def _pipeline_digest(config: EduAgentConfig) -> str:
-    """Identity for processing settings; source bytes remain a separate content digest."""
-    return _digest({
+def _prompt_sha(*parts: str) -> str:
+    return hashlib.sha256(prompt_path(*parts).read_bytes()).hexdigest()
+
+
+def _processing_fingerprints(config: EduAgentConfig, *, model_digests: dict[str, str | None] | None = None,
+                             unverified_nonce: str | None = None) -> dict[str, str]:
+    """Stage-specific identities: docs/tests are excluded, prompt bytes and schemas are included."""
+    from ..analysis import (ANALYSIS_SCHEMA_VERSION, ANALYZER_VERSION, RULES_VERSION, AnalysisPayload)
+    from ..enrichment import EducationalImageAnalysis, VISION_PROMPT_VERSION, VISION_SCHEMA_VERSION
+    from ..extractors.recursive import RECURSIVE_EXTRACTION_VERSION
+    from ..extractors.registry import ExtractorRegistry
+    from ..grouping import GROUPING_VERSION
+    from ..moderation import (CriterionExtractionBatch, CriterionEvaluationBatch, MODERATION_ANALYZER_VERSION,
+        MODERATION_SCHEMA_VERSION, POLICY_SCHEMA_VERSION)
+
+    digests = model_digests or {}
+    extraction = {
         "grouping_mode":config.source.grouping_mode,
         "grouping_depth":config.extraction.grouping_depth,
         "filename_pattern":config.extraction.filename_pattern,
         "extraction":config.extraction.model_dump(mode="json"),
-        "multimodal":config.multimodal.model_dump(mode="json"),
-        "analysis":{"enabled":config.analysis.enabled,"model":config.analysis.model,
-            "max_chunks":config.analysis.max_chunks,"chunk_chars":config.analysis.chunk_chars,
+        "extractor_versions":{handler.name:handler.version for handler in ExtractorRegistry().handlers}
+            |{"recursive":RECURSIVE_EXTRACTION_VERSION,"result_schema":3,"grouping":GROUPING_VERSION},
+    }
+    enrichment = {
+        "settings":config.multimodal.model_dump(mode="json"),
+        "ocr_algorithm":"eduagent-tesseract-adapter-v1",
+        "ocr_engine_digest":digests.get("ocr"),
+        "asr_algorithm":"eduagent-faster-whisper-adapter-v1",
+        "asr_model_digest":digests.get("asr"),
+        "vision_prompt_version":VISION_PROMPT_VERSION,
+        "vision_prompt_sha256":_prompt_sha("v2", "educational_vision.txt"),
+        "vision_schema_version":VISION_SCHEMA_VERSION,
+        "vision_schema":EducationalImageAnalysis.model_json_schema(),
+        "vision_model":config.multimodal.vision.model or config.ai.model_roles.get("image_analysis")
+            or config.ai.models.get("vision") or config.ai.models.get("default"),
+        "vision_model_digest":digests.get("vision"),
+        "ai_parameters":{"num_ctx":config.ai.num_ctx,"num_predict":config.ai.num_predict,
+            "temperature":config.ai.temperature,"think":config.ai.think,
+            "max_input_chars":config.ai.max_input_chars},
+    }
+    analysis = {
+        "enabled":config.analysis.enabled,"model":config.analysis.model or config.ai.model_roles.get("text_analysis")
+            or config.ai.models.get("default"),
+        "model_digest":digests.get("analysis"),
+        "analyzer_version":ANALYZER_VERSION,"rules_version":RULES_VERSION,
+        "schema_version":ANALYSIS_SCHEMA_VERSION,"schema":AnalysisPayload.model_json_schema(),
+        "prompt_files":{name:_prompt_sha("v4", "material_analysis", name) for name in
+            ("system.txt","short.txt","long_chunk.txt","examples.txt","aggregate.txt")},
+        "settings":{"max_chunks":config.analysis.max_chunks,"chunk_chars":config.analysis.chunk_chars,
             "max_aggregate_chars":config.analysis.max_aggregate_chars,
             "reserve_context_tokens":config.analysis.reserve_context_tokens,
             "minimum_content_chars":config.analysis.minimum_content_chars,"num_predict":config.analysis.num_predict,
             "lesson_types":config.analysis.lesson_types},
-        "ai":{"provider":config.ai.provider,"mode":config.ai.mode,"models":config.ai.models,
-            "model_roles":config.ai.model_roles,"num_ctx":config.ai.num_ctx,"num_predict":config.ai.num_predict,
+        "ai_parameters":{"provider":config.ai.provider,"mode":config.ai.mode,
+            "num_ctx":config.ai.num_ctx,"num_predict":config.ai.num_predict,
             "temperature":config.ai.temperature,"think":config.ai.think,
-            "max_input_chars":config.ai.max_input_chars},
-        "moderation":{"enabled":config.moderation.enabled,"model":config.moderation.model,
-            "max_chunks":config.moderation.max_chunks,"chunk_chars":config.moderation.chunk_chars,
+            "max_input_chars":config.ai.max_input_chars,"timeout_seconds":config.ai.timeout_seconds,
+            "max_retries":config.ai.max_retries},
+    }
+    moderation = {
+        "enabled":config.moderation.enabled,
+        "model":config.moderation.model or config.ai.model_roles.get("methodological_moderation")
+            or config.ai.models.get("default"),
+        "model_digest":digests.get("moderation"),
+        "analyzer_version":MODERATION_ANALYZER_VERSION,
+        "policy_schema_version":POLICY_SCHEMA_VERSION,"policy_schema":CriterionExtractionBatch.model_json_schema(),
+        "result_schema_version":MODERATION_SCHEMA_VERSION,"result_schema":CriterionEvaluationBatch.model_json_schema(),
+        "policy_prompts":{name:_prompt_sha("v2","moderation",name) for name in
+            ("system.txt","extract_policy.txt","evaluate_policy.txt")},
+        "settings":{"max_chunks":config.moderation.max_chunks,"chunk_chars":config.moderation.chunk_chars,
             "reserve_context_tokens":config.moderation.reserve_context_tokens,
             "max_policy_chunk_chars":config.moderation.max_policy_chunk_chars,
             "score_method":config.moderation.score_method,
             "unknown_criteria_policy":config.moderation.unknown_criteria_policy},
-    })
+        "ai_parameters":{"num_ctx":config.ai.num_ctx,"num_predict":config.ai.num_predict,
+            "temperature":config.ai.temperature,"think":config.ai.think,
+            "max_input_chars":config.ai.max_input_chars,"timeout_seconds":config.ai.timeout_seconds,
+            "max_retries":config.ai.max_retries},
+    }
+    if unverified_nonce is not None:
+        # An absent digest cannot prove that the local weights are unchanged.
+        # Make this run's derived AI identity uncacheable instead of asserting a hit.
+        analysis["unverified_model_nonce"] = unverified_nonce
+        if config.moderation.enabled:
+            moderation["unverified_model_nonce"] = unverified_nonce
+        if config.multimodal.vision.enabled:
+            enrichment["unverified_model_nonce"] = unverified_nonce
+    return {"extraction":_digest(extraction),"enrichment":_digest(enrichment),
+        "analysis":_digest(analysis),"moderation":_digest(moderation),
+        "pipeline":_digest({"extraction":_digest(extraction),"enrichment":_digest(enrichment),
+                            "analysis":_digest(analysis)})}
+
+
+def _pipeline_digest(config: EduAgentConfig, *, model_digests: dict[str, str | None] | None = None,
+                     unverified_nonce: str | None = None) -> str:
+    """Core extraction/enrichment/analysis identity; moderation is tracked independently."""
+    return _processing_fingerprints(config,model_digests=model_digests,
+        unverified_nonce=unverified_nonce)["pipeline"]
 
 
 def _content_digest(material: LearningMaterial, sources_by_id: dict[str, Any], stable_sources: dict[str,str]) -> str:
     fingerprints=sorted((stable_sources[item],sources_by_id[item].sha256) for item in material.source_file_ids)
     return _digest({"grouping_mode":material.grouping_mode,"sources":fingerprints})
+
+
+def _source_snapshot_error(sources: list[Any]) -> str | None:
+    """Verify that inference is still bound to the exact bytes observed by inventory."""
+    for source in sources:
+        path=source.local_path
+        if path is None:
+            return f"source_snapshot_unverifiable:{source.source_id}:no_local_snapshot_path"
+        try:
+            if not path.is_file():return f"source_snapshot_missing:{source.source_id}"
+            stat=path.stat()
+            if stat.st_size!=source.size_bytes:return f"source_snapshot_size_changed:{source.source_id}"
+            if sha256_file(path)!=source.sha256:return f"source_snapshot_digest_changed:{source.source_id}"
+        except OSError as exc:
+            return f"source_snapshot_read_failed:{source.source_id}:{type(exc).__name__}"
+    return None
 
 
 def effective_requirements_path(config: EduAgentConfig, config_path: Path,
@@ -156,6 +247,24 @@ def sync_sources(config: EduAgentConfig, *, config_path: Path,
             # from only the visible subset of a grouped material. Keep the
             # diagnostics and resume on the next complete scan.
             summary["deletion_detection_complete"]=False
+            try:
+                # The policy is an independent source: establish its current
+                # version even when a separate material root is inaccessible.
+                if config.moderation.enabled and selected_requirements is not None:
+                    if not selected_requirements.is_file():
+                        raise FileNotFoundError(f"Methodology requirements file does not exist: {selected_requirements}")
+                    partial_policy_report=MethodologicalModerationAgent(config).extract_policy(
+                        selected_requirements,force=force,deadline=deadline_mono)
+                    repository.store_policy(partial_policy_report.policy,
+                        policy_digest=moderation_policy_digest(partial_policy_report.policy),run_id=run_id)
+                else:
+                    repository.activate_policy(policy_digest=None,run_id=run_id)
+            except Exception as exc:
+                repository.invalidate_moderation(reason="active methodology policy could not be established during partial inventory",
+                    run_id=run_id)
+                errors.append({"stage":"policy","error":f"{type(exc).__name__}: {exc}"})
+            summary["unverifiable_materials"]=repository.invalidate_observed_source_drift(
+                files,scan_errors,run_id=run_id)
             _write_material_outputs(base,materials,extraction,files,scan_errors,previous_path)
             summary["errors"]=errors
             summary["elapsed_seconds"]=time.monotonic()-(deadline_mono-run_budget)
@@ -176,20 +285,101 @@ def sync_sources(config: EduAgentConfig, *, config_path: Path,
         envelope_by_id={item.material_id:item for item in envelopes}
         policy=None;policy_agent=None;policy_report=None;policy_digest=None
         if config.moderation.enabled and selected_requirements is not None:
-            if not selected_requirements.is_file():
-                raise FileNotFoundError(f"Methodology requirements file does not exist: {selected_requirements}")
-            policy_agent=MethodologicalModerationAgent(config)
-            policy_report=policy_agent.extract_policy(selected_requirements,force=force,
-                deadline=deadline_mono)
-            policy=policy_report.policy
-            policy_digest=moderation_policy_digest(policy)
+            try:
+                if not selected_requirements.is_file():
+                    raise FileNotFoundError(f"Methodology requirements file does not exist: {selected_requirements}")
+                policy_agent=MethodologicalModerationAgent(config)
+                policy_report=policy_agent.extract_policy(selected_requirements,force=force,
+                    deadline=deadline_mono)
+                policy=policy_report.policy
+                policy_digest=moderation_policy_digest(policy)
+            except Exception:
+                # The new active policy is unknown. Old approvals cannot be
+                # represented as current while policy extraction has failed.
+                repository.invalidate_moderation(reason="active methodology policy could not be established",run_id=run_id)
+                raise
 
-        pipeline_digest=_pipeline_digest(config)
         enriched_dir=base/"enriched_materials";analysis_dir=config.analysis.output_dir
         enriched_dir.mkdir(parents=True,exist_ok=True);analysis_dir.mkdir(parents=True,exist_ok=True)
         enrichment=MultimodalEnrichmentEngine(config)
         analyst=MaterialAnalysisAgent(config) if config.analysis.enabled else None
-        if policy is not None:repository.store_policy(policy,policy_digest=policy_digest)
+        if policy is not None:
+            repository.store_policy(policy,policy_digest=policy_digest,run_id=run_id)
+        else:
+            repository.activate_policy(policy_digest=None,run_id=run_id)
+
+        model_digests:dict[str,str|None]={}
+        active_artifact_types={artifact.artifact_type for envelope in envelopes for artifact in envelope.artifacts}
+        unverified_model=False
+        if analyst is not None:
+            try:model_digests["analysis"]=analyst._model_digest()
+            except Exception:model_digests["analysis"]=None
+            unverified_model |= not bool(model_digests["analysis"])
+        else:
+            model_digests["analysis"]="not-used"
+        if policy_agent is not None:
+            try:model_digests["moderation"]=policy_agent._model_digest()
+            except Exception:model_digests["moderation"]=None
+            unverified_model |= not bool(model_digests["moderation"])
+        else:
+            model_digests["moderation"]="not-used"
+        if active_artifact_types & {"image","embedded_image","image_page","page_render","normalized_image","video_frame"}:
+            try:
+                provider=enrichment._provider()
+                visual_model=(config.multimodal.vision.model or config.ai.model_roles.get("image_analysis")
+                    or config.ai.models.get("vision") or config.ai.models.get("default"))
+                model_digests["vision"]=provider.model_digest(visual_model)
+            except Exception:model_digests["vision"]=None
+            unverified_model |= not bool(model_digests["vision"])
+        else:
+            model_digests["vision"]="not-used"
+        if config.multimodal.ocr.enabled and active_artifact_types & {
+                "image","embedded_image","image_page","page_render","normalized_image","video_frame"}:
+            try:
+                probe=enrichment.ocr.probe()
+                exe=probe.get("executable")
+                language_hashes=enrichment.ocr._language_data_fingerprints(exe) if probe.get("available") and exe else None
+                model_digests["ocr"]=_digest({"version":probe.get("version"),"languages":language_hashes}) if language_hashes else None
+            except Exception:model_digests["ocr"]=None
+            unverified_model |= not bool(model_digests["ocr"])
+        else:
+            model_digests["ocr"]="not-used"
+        if config.multimodal.asr.enabled and active_artifact_types & {"audio","audio_segment"}:
+            try:
+                from ..asr import _model_fingerprint
+                model_digests["asr"]=_model_fingerprint(config.multimodal.asr.model_path,
+                    deadline_mono) if config.multimodal.asr.model_path else None
+            except Exception:model_digests["asr"]=None
+            unverified_model |= not bool(model_digests["asr"])
+        else:
+            model_digests["asr"]="not-used"
+        stage_fingerprints=_processing_fingerprints(config,model_digests=model_digests,
+            unverified_nonce=run_id if unverified_model else None)
+        pipeline_digest=stage_fingerprints["pipeline"]
+
+        # Invalidate every discovered stale result before starting any expensive
+        # enrichment or inference. A deadline/interruption midway through the
+        # processing loop must not leave later stale approvals selectable.
+        plan_rows=[]
+        for material in materials:
+            source_rows=[by_source[sid] for sid in material.source_file_ids]
+            content_digest=_content_digest(material,by_source,source_identities)
+            plan_rows.append({"material_id":material.material_id,"content_digest":content_digest,
+                "pipeline_digest":pipeline_digest,"policy_digest":policy_digest,
+                "stage_fingerprints":stage_fingerprints})
+        # A single transaction ensures a failure cannot leave only part of the
+        # already-discovered stale set eligible for approved selection.
+        states=repository.prepare_materials(plan_rows,run_id=run_id)
+        plans={}
+        for material,plan in zip(materials,plan_rows):
+            state=states[material.material_id]
+            source_rows=[by_source[sid] for sid in material.source_file_ids]
+            content_digest=plan["content_digest"]
+            plans[material.material_id]=(source_rows,content_digest,state)
+            if state=="new":summary["new_materials"]+=1
+            elif state=="changed":summary["changed_materials"]+=1
+            elif state=="unchanged":summary["unchanged_materials"]+=1
+            elif state in {"moderation_changed","policy_changed"}:summary["policy_changed_materials"]+=1
 
         for material in materials:
             if time.monotonic()>=deadline_mono:
@@ -197,16 +387,65 @@ def sync_sources(config: EduAgentConfig, *, config_path: Path,
                 repository.add_stage(run_id=run_id,material_id=material.material_id,stage="pipeline",
                     input_digest="0"*64,status="pending",details={"reason":"overall deadline reached"})
                 continue
-            source_rows=[by_source[sid] for sid in material.source_file_ids]
-            content_digest=_content_digest(material,by_source,source_identities)
-            current_state=repository.prepare_material(material.material_id,content_digest=content_digest,
-                pipeline_digest=pipeline_digest,policy_digest=policy_digest,run_id=run_id)
-            if current_state=="new":summary["new_materials"]+=1
-            elif current_state=="changed":summary["changed_materials"]+=1
-            elif current_state=="unchanged":summary["unchanged_materials"]+=1
-            elif current_state=="policy_changed":summary["policy_changed_materials"]+=1
+            source_rows,content_digest,_current_state=plans[material.material_id]
+            snapshot_error=_source_snapshot_error(source_rows)
+            if snapshot_error:
+                repository.mark_material_stale(material.material_id,run_id=run_id,reason=snapshot_error)
+                errors.append({"stage":"source_snapshot","material_id":material.material_id,
+                    "error":snapshot_error})
+                summary["failed"]+=1
+                continue
+            if not force and _current_state in {"moderation_changed","policy_changed"}:
+                # Reuse the already validated analysis and multimodal artifacts;
+                # a moderation-only prompt/model/policy change must not invoke
+                # OCR, ASR, Vision, extraction, or material analysis again.
+                if policy_agent is None or policy is None:
+                    repository.attach_sources(material.material_id,source_rows,source_identities)
+                    summary["skipped_materials"]+=1
+                    summary["decisions"]["needs_review"]+=1
+                    continue
+                try:
+                    analysis_path=analysis_dir/f"{material.material_id}.json"
+                    enriched_path=enrichment._record_path(enriched_dir,material.material_id)
+                    if not analysis_path.is_file() or not enriched_path.is_file():
+                        raise FileNotFoundError("cached analysis or enrichment result is missing")
+                    analysis=MaterialAnalysisResult.model_validate_json(analysis_path.read_text(encoding="utf-8"))
+                    enriched=EnrichedMaterial.model_validate_json(enriched_path.read_text(encoding="utf-8"))
+                    if analysis.record.id!=material.material_id or enriched.material_id!=material.material_id:
+                        raise ValueError("cached material identity mismatch")
+                    repository.add_stage(run_id=run_id,material_id=material.material_id,stage="moderation",
+                        input_digest=_digest({"content":content_digest,"policy":policy_digest,
+                            "fingerprint":stage_fingerprints["moderation"]}),status="pending")
+                    _,moderation=policy_agent.moderate(analysis,enriched,policy,force=force,deadline=deadline_mono)
+                    snapshot_error=_source_snapshot_error(source_rows)
+                    if snapshot_error:
+                        repository.mark_material_stale(material.material_id,run_id=run_id,reason=snapshot_error)
+                        errors.append({"stage":"source_snapshot","material_id":material.material_id,
+                            "error":snapshot_error})
+                        summary["failed"]+=1
+                        continue
+                    repository.store_moderation(moderation,content_digest=content_digest,
+                        policy_digest=moderation.policy_digest,policy=policy)
+                    repository.add_stage(run_id=run_id,material_id=material.material_id,stage="moderation",
+                        input_digest=_digest({"content":content_digest,"policy":policy_digest,
+                            "fingerprint":stage_fingerprints["moderation"]}),status=moderation.status,
+                        output_digest=_digest(moderation.model_dump(mode="json")),
+                        details={"decision":moderation.decision,"cache_status":moderation.cache_status,
+                            "model_calls_current":moderation.usage.get("model_calls_current",0)})
+                    repository.attach_sources(material.material_id,source_rows,source_identities)
+                    summary["moderation_model_calls"]+=int(moderation.usage.get("model_calls_current",0))
+                    summary["decisions"][moderation.decision]+=1
+                    summary["processed_materials"]+=1
+                    summary[analysis.metadata.status]+=1
+                    continue
+                except Exception as exc:
+                    # Missing/corrupt resumable output must be visible and then
+                    # fall through to full reconstruction; it is never a cache hit.
+                    errors.append({"stage":"moderation_resume","material_id":material.material_id,
+                        "error":f"{type(exc).__name__}: {exc}"})
             if not force and repository.has_current(material.material_id,content_digest=content_digest,
-                    pipeline_digest=pipeline_digest,policy_digest=policy_digest):
+                    pipeline_digest=pipeline_digest,policy_digest=policy_digest,
+                    stage_fingerprints=stage_fingerprints):
                 # On a valid cache hit the analytical row exists; refresh source
                 # aliases without holding a transaction during inference.
                 repository.attach_sources(material.material_id,source_rows,source_identities)
@@ -249,11 +488,19 @@ def sync_sources(config: EduAgentConfig, *, config_path: Path,
                 fingerprints=[{"source_id":source.source_id,"source_identity_id":source_identities[source.source_id],
                     "uri":source.uri,"sha256":source.sha256,"size_bytes":source.size_bytes}
                     for source in source_rows]
+                snapshot_error=_source_snapshot_error(source_rows)
+                if snapshot_error:
+                    repository.mark_material_stale(material.material_id,run_id=run_id,reason=snapshot_error)
+                    errors.append({"stage":"source_snapshot","material_id":material.material_id,
+                        "error":snapshot_error})
+                    summary["failed"]+=1
+                    continue
                 repository.store_analysis(analysis,content_digest=content_digest,pipeline_digest=pipeline_digest,
                     source_fingerprints=fingerprints,run_id=run_id,stage_states=stage_states,
                     coverage=analysis.metadata.completeness,
                     provenance={"content_provenance":[item.model_dump(mode="json")
-                        for item in analysis.metadata.content_provenance],"source_fingerprints":fingerprints})
+                        for item in analysis.metadata.content_provenance],"source_fingerprints":fingerprints},
+                    policy_digest=policy_digest,stage_fingerprints=stage_fingerprints)
                 repository.attach_sources(material.material_id,source_rows,source_identities)
                 if policy_agent is not None and policy is not None:
                     if time.monotonic()>=deadline_mono:
@@ -261,6 +508,13 @@ def sync_sources(config: EduAgentConfig, *, config_path: Path,
                         errors.append({"stage":"moderation","material_id":material.material_id,
                             "error":"overall deadline exhausted; moderation remains pending"})
                     else:
+                        snapshot_error=_source_snapshot_error(source_rows)
+                        if snapshot_error:
+                            repository.mark_material_stale(material.material_id,run_id=run_id,reason=snapshot_error)
+                            errors.append({"stage":"source_snapshot","material_id":material.material_id,
+                                "error":snapshot_error})
+                            summary["failed"]+=1
+                            continue
                         repository.add_stage(run_id=run_id,material_id=material.material_id,stage="moderation",
                             input_digest=_digest({"content":content_digest,"policy":policy_digest}),status="pending")
                         _,moderation=policy_agent.moderate(analysis,enriched,policy,force=force,deadline=deadline_mono)

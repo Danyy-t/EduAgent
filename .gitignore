@@ -21,3 +21,4 @@ offline_payload/
 models/
 data/host_acceptance/*.wav
 tests/fixtures/multimodal/known_russian_speech.wav
+.pytest-tmp-host-acceptance/

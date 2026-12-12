@@ -15,12 +15,56 @@ SNAPSHOT = HOST_EXPORT / "postgres_snapshot.json"
 APPROVED_EXPORT = HOST_EXPORT / "approved_analysis_export"
 PG_ACCEPTANCE = ROOT / "results/incremental_host_acceptance/8fa47efc-0d89-4b82-8022-9df5b3865120.json"
 PG_JUNIT = ROOT / "results/final-v04-host-20261212-043332.junit.xml"
+CURRENT_JUNIT = ROOT / "results/stabilization_20261212/pytest.junit.xml"
 FIXTURES = ROOT / "docs/demo_final_v04_e2e/prepared/fixtures"
 DEMO = ROOT / "demo"
 
 
 def load_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def summarize_junit(path: Path) -> dict:
+    """Aggregate a JUnit report once from leaf testsuites, never from nested totals twice."""
+    path=Path(path)
+    if not path.is_file():
+        return {"status":"unavailable","reason":"report file does not exist"}
+    try:
+        root=ET.parse(path).getroot()
+    except (ET.ParseError,OSError) as exc:
+        return {"status":"invalid_report","reason":f"{type(exc).__name__}: {exc}"}
+    suites=[]
+    if root.tag=="testsuite":
+        suites=[root]
+    elif root.tag=="testsuites":
+        all_suites=list(root.iter("testsuite"))
+        suites=[suite for suite in all_suites if not any(child.tag in {"testsuite","testsuites"}
+            for child in list(suite))]
+    else:
+        return {"status":"invalid_report","reason":f"unexpected root element {root.tag!r}"}
+    if not suites:
+        return {"status":"invalid_report","reason":"no testsuite elements found"}
+    counts={key:0 for key in ("tests","failures","errors","skipped")}
+    for suite in suites:
+        for key in counts:
+            try:value=int(suite.attrib.get(key,"0"))
+            except (TypeError,ValueError):
+                return {"status":"invalid_report","reason":f"invalid {key} count"}
+            if value<0:return {"status":"invalid_report","reason":f"negative {key} count"}
+            counts[key]+=value
+    # If the aggregate root reports totals, require them to match the leaf sum.
+    if root.tag=="testsuites":
+        for key,value in counts.items():
+            if key in root.attrib:
+                try:reported=int(root.attrib[key])
+                except (TypeError,ValueError):
+                    return {"status":"invalid_report","reason":f"invalid root {key} count"}
+                if reported!=value:
+                    return {"status":"invalid_report","reason":f"root {key}={reported} differs from leaf total {value}"}
+    counts["passed"]=counts["tests"]-counts["failures"]-counts["errors"]-counts["skipped"]
+    if counts["passed"]<0:
+        return {"status":"invalid_report","reason":"failures/errors/skipped exceed total tests"}
+    return {"status":"available",**counts,"suite_count":len(suites)}
 
 
 def redact_paths(value):
@@ -227,7 +271,8 @@ def export_verification_summary() -> None:
     pg = load_json(PG_ACCEPTANCE)
     scenarios = [item for item in pg["scenarios"].values() if isinstance(item, dict)]
     assertions = list(pg["sql_assertions"].values())
-    junit = ET.parse(PG_JUNIT).getroot()
+    junit = summarize_junit(PG_JUNIT)
+    current_junit = summarize_junit(CURRENT_JUNIT)
     e2e = load_json(RUN / "e2e_report.json")
     exported = load_json(APPROVED_EXPORT / "analysis.json")
     summary = {
@@ -242,11 +287,13 @@ def export_verification_summary() -> None:
             "scope": "PostgreSQL identity, sync, persistence, transaction and snapshot acceptance; AI boundaries used deterministic doubles.",
         },
         "historical_full_host_pytest": {
-            "tests": int(junit.attrib.get("tests", 0)),
-            "failures": int(junit.attrib.get("failures", 0)),
-            "errors": int(junit.attrib.get("errors", 0)),
-            "skipped": int(junit.attrib.get("skipped", 0)),
+            **junit,
             "scope": "Host test report saved before the current stabilization changes.",
+        },
+        "current_stabilization_pytest": {
+            **current_junit,
+            "report": "results/stabilization_20261212/pytest.junit.xml",
+            "scope": "Actual full pytest run for the current stabilization revision; skipped host-only checks are reported separately.",
         },
         "a06_real_model_e2e": {
             "technical_status_in_original_report": e2e.get("technical_status"),

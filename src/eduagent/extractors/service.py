@@ -12,9 +12,11 @@ class ExtractionService:
         def one(src):
             p=src.local_path;handler=self.registry.select(p,src.media_type)
             if self.options.get('recursive_extraction',False):
-                from .recursive import RecursiveExtractor
+                from .recursive import RecursiveExtractor,RECURSIVE_EXTRACTION_VERSION
                 version=getattr(handler,'version','zip-1') if handler else 'unsupported-1'
-                key=hashlib.sha256(json.dumps({'sha256':src.sha256,'extractor':version,'options':self.options,'schema':2},sort_keys=True,default=str).encode()).hexdigest()
+                key=hashlib.sha256(json.dumps({'sha256':src.sha256,'extractor':version,
+                    'recursive_version':RECURSIVE_EXTRACTION_VERSION,'options':self.options,'schema':3},
+                    sort_keys=True,default=str).encode()).hexdigest()
                 cache=self.cache_dir/'recursive'/f'{key}.json'
                 with self._cache_locks_guard: lock=self._cache_locks.setdefault(key,Lock())
                 with lock:
@@ -43,7 +45,7 @@ class ExtractionService:
         if self.cache_enabled and not force and cache.is_file():
             try:
                 cached=json.loads(cache.read_text(encoding='utf-8'))
-                if cached.get('cache_schema')!=2: miss_reason='schema_mismatch'
+                if cached.get('cache_schema')!=3: miss_reason='schema_mismatch'
                 elif cached.get('status')!='success': miss_reason='invalid_result_status'
                 else:
                     validation=self._artifacts_valid(cached)
@@ -60,7 +62,7 @@ class ExtractionService:
         result['cache_key']=key;result['cache_status']='miss';result['cache_miss_reason']=miss_reason
         if self.cache_enabled and result.get('status')=='success' and self._artifacts_valid(result) is None:
             cache.parent.mkdir(parents=True,exist_ok=True);temp=cache.with_suffix('.tmp')
-            result['cache_schema']=2
+            result['cache_schema']=3
             temp.write_text(json.dumps(result,ensure_ascii=False),encoding='utf-8');temp.replace(cache)
         return result
 

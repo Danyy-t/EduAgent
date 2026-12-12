@@ -172,7 +172,7 @@ def education_features(config:Path=typer.Option(...,"--config","-c",exists=True,
     try:
         from eduagent.education import analyze_feature_importance
         _,repository=_db_repository(config)
-        report=analyze_feature_importance(repository.approved_records())
+        report=analyze_feature_importance(repository.current_records())
         output.parent.mkdir(parents=True,exist_ok=True)
         output.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
         console.print_json(json.dumps(report,ensure_ascii=False))
@@ -187,15 +187,17 @@ def education_features(config:Path=typer.Option(...,"--config","-c",exists=True,
 def education_graph(config:Path=typer.Option(...,"--config","-c",exists=True,readable=True),
                     output:Path=typer.Option(...,"--output","-o"),
                     minimum_similarity:float=typer.Option(0.8,min=0.0,max=1.0),
+                    scope:str=typer.Option("recommended","--scope",help="research or recommended"),
                     persist:bool=typer.Option(False,"--persist/--no-persist")):
-    """Build evidence-backed directed prerequisite edges from current approved materials."""
+    """Export a research graph or approved-use recommendation graph."""
     repository=None;run_id=None
     try:
         import hashlib
         from eduagent.education import build_education_graph
         cfg,repository=_db_repository(config)
-        records=repository.approved_records()
-        graph=build_education_graph(records,minimum_similarity=minimum_similarity)
+        if scope not in {"research","recommended"}:raise ValueError("--scope must be research or recommended")
+        records=repository.current_records() if scope=="research" else repository.approved_records()
+        graph=build_education_graph(records,minimum_similarity=minimum_similarity,graph_scope=scope)
         semantic_input=[{key:value for key,value in row.items() if key not in {"previous_ids","next_ids"}}
             for row in records]
         def digest(value):

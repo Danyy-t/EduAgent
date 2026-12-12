@@ -39,6 +39,14 @@ def _read_prompt(name: str) -> str:
     return prompt_path("v1", "generation", name).read_text(encoding="utf-8")
 
 
+def _stable_request_id(topic: str, subject: str | None, proposal: dict[str, Any] | None) -> str:
+    """Use exact selected request inputs for default idempotency, not semantic deduplication."""
+    from ..education import normalize_text
+    identity=_digest({"topic":normalize_text(topic),"subject":normalize_text(subject or ""),
+        "proposal":proposal or {},"prompt_version":GENERATION_PROMPT_VERSION})
+    return str(uuid.uuid5(uuid.NAMESPACE_URL,f"eduagent:generation-request:{identity}"))
+
+
 def _record_context(records: list[dict[str, Any]], topic: str, *, limit: int = 3) -> list[dict[str, Any]]:
     from ..education import normalize_text
     terms = set(normalize_text(topic).split())
@@ -66,7 +74,10 @@ def generate_and_moderate(*, config: EduAgentConfig, repository, policy: Moderat
     topic = topic.strip()
     if not topic or len(topic) > 240:
         raise ValueError("A user-selected topic of 1–240 characters is required")
-    request_id = str(uuid.UUID(request_id)) if request_id else str(uuid.uuid4())
+    # Repeating the exact same user selection maps to the same logical generated
+    # material. An explicit new request_id is available when a distinct candidate
+    # is intentionally requested; no semantic merging of different topics occurs.
+    request_id = str(uuid.UUID(request_id)) if request_id else _stable_request_id(topic,subject,proposal)
     material_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"eduagent:generated:{request_id}"))
     source_id = f"generated:{request_id}"
     provider = provider or make_provider(config.ai)
@@ -126,14 +137,15 @@ def generate_and_moderate(*, config: EduAgentConfig, repository, policy: Moderat
             "generation_schema": GENERATION_SCHEMA_VERSION, "model": model,
             "analysis_prompt": analysis.metadata.prompt_version, "analysis_schema": analysis.metadata.schema_version,
             "policy_digest": policy_digest})
-        repository.store_policy(policy, policy_digest=policy_digest)
+        repository.store_policy(policy, policy_digest=policy_digest, run_id=run_id)
         repository.store_analysis(analysis, content_digest=content_digest,
             pipeline_digest=pipeline_digest, source_fingerprints=[fingerprint], run_id=run_id,
             stage_states={"generation": "success", "analysis": analysis.metadata.status, "moderation": "pending"},
             coverage=analysis.metadata.completeness, provenance={"generated": True, "request_id": request_id,
                 "generation_operation": operation.model_dump(mode="json"),
                 "analysis_input_digest": analysis.metadata.input_digest,
-                "approved_context_ids": [item["material_id"] for item in context_rows]})
+                "approved_context_ids": [item["material_id"] for item in context_rows]},
+            policy_digest=policy_digest)
         repository.add_stage(run_id=run_id, material_id=material_id, stage="generation",
             input_digest=_digest(request_data), output_digest=_digest(draft.model_dump(mode="json")),
             status="success", details={"request_id": request_id, "operation_id": operation.operation_id,

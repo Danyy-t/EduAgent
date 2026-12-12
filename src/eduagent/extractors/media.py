@@ -11,6 +11,7 @@ def sha(path):
  return h.hexdigest()
 
 class MediaExtractor(Extractor):
+ version='3'
  IMAGE={'.png','.jpg','.jpeg','.webp','.bmp','.tif','.tiff','.gif'}
  AUDIO={'.mp3','.wav','.ogg','.m4a','.flac','.aac'}
  VIDEO={'.mp4','.avi','.mkv','.mov','.webm','.mpeg','.mpg','.m4v'}

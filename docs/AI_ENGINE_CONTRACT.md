@@ -29,8 +29,8 @@
 | `difficulty` | enum string | нет | LLM: `basic`, `intermediate`, `advanced`, `unknown` |
 | `moderation_status` | enum string | нет | `pending`, `approved`, `rejected`, `needs_review`; прежние записи остаются валидны |
 | `moderation_score` | number/null | да | Прозрачная метрика по проверенным критериям; `null`, если нет достаточных проверенных данных или операция технически неуспешна |
-| `previous_ids` | list[string] | нет | Сейчас `[]`; образовательный граф ещё не реализован |
-| `next_ids` | list[string] | нет | Сейчас `[]`; образовательный граф ещё не реализован |
+| `previous_ids` | list[string] | нет | Текущая проекция входящих направленных графовых рёбер; scopes исследовательский/recommended разделены |
+| `next_ids` | list[string] | нет | Текущая проекция исходящих направленных графовых рёбер; формируется из того же edge list |
 | `is_generated` | boolean | нет | Сейчас `false`; материал не создан генератором EduAgent |
 
 Качество смысла не выводится из того, что JSON прошёл схему. Для этого в metadata отдельно указывается `semantic_quality_status=not_manually_reviewed`.
@@ -123,3 +123,15 @@ v0.3.2 host benchmark принят пользователем: 11 материа
 ## Education and generated-material boundary
 
 Education calculations operate on the 16-field analytical record only after the repository's current approved-use filter. Graph outputs carry directed edge evidence and derive `previous_ids`/`next_ids` from the same edge set. Gap proposals retain evidence and require explicit user selection. Generated content enters the same typed analysis and moderation contracts as source materials, with `is_generated=true`, stable generated request/material identity, prompt/model operation provenance, and actual moderation status. Rejected and needs-review outputs remain technical history but are excluded from approved-use samples. No real generation result is claimed until a host Ollama/PostgreSQL run is completed.
+
+
+## Education and generation state at 2026-12-12
+
+D19 graph is implemented in two scopes: research includes current analytical rows and moderation statuses; recommended includes only current active policy-approved rows. Directed edges, evidence, conflicts, unmatched/self-loop/ambiguous prerequisites, graph digest and status are stored separately as stage evidence. previous_ids/
+ext_ids are derived from that single edge list. Persistence verifies input digest, exact selected IDs, no duplicates/self edges, reciprocal projections, and recommended acyclicity. No current representative graph export or real PostgreSQL graph persistence was produced in this stabilization run.
+
+D18 exposes LOFO similarity change and a streaming Pearson association with separately computed text-content similarity. content is excluded as the direct correlate, but other attributes may derive from the same source; pairwise comparisons are dependent. Treat results as descriptive, not causal or supervised importance. No current real dataset report was generated here.
+
+D25 gap proposals use only approved rows and partition topic counts by normalized subject + topic. Uncovered prerequisites and ambiguity include evidence and expected role. Underrepresentation is a configured signal, not proof; a human selects any topic before D26 generation.
+
+Generation request IDs are stable for exact same topic/subject/proposal inputs, so retries update the same logical generated identity; an explicit new request ID creates a distinct candidate. This is exact request idempotency, not semantic content merging. Rejected and needs-review generated candidates remain in research history, excluded from approved use. No real generated material was created in this stabilization cycle.

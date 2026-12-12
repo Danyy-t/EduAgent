@@ -79,8 +79,8 @@ def _edit_distance(reference:list[str],hypothesis:list[str])->int:
     return previous[-1]
 
 
-def reference_metrics(records):
-    fixture=Path("tests/fixtures/multimodal/ground_truth.json")
+def reference_metrics(records, ground_truth_path:Path|None=None):
+    fixture=ground_truth_path or Path("tests/fixtures/multimodal/ground_truth.json")
     if not fixture.is_file():return {"wer":None,"cer":None,"status":"no_ground_truth_fixture"}
     ground=json.loads(fixture.read_text(encoding="utf-8"));digest=ground.get("audio_sha256")
     if not digest:return {"wer":None,"cer":None,"status":"no_reference_speech_audio_was_created_or_supplied"}
@@ -104,7 +104,7 @@ def reference_metrics(records):
 
 
 def run(config_path:Path,envelopes_dir:Path,output:Path,*,limit:int|None=None,budget_seconds:int|None=None,
-        force:bool=False,require_audio:bool=False):
+        force:bool=False,require_audio:bool=False,ground_truth_path:Path|None=None):
     cfg=load_config(config_path)
     # Audio-required runs inspect the complete input directory; a numeric limit
     # must not accidentally hide the speech envelope due to filename ordering.
@@ -116,7 +116,7 @@ def run(config_path:Path,envelopes_dir:Path,output:Path,*,limit:int|None=None,bu
     if require_audio and not cfg.multimodal.asr.enabled:
         raise ValueError("--require-audio was set, but multimodal.asr.enabled is false")
     if require_audio:
-        fixture=Path("tests/fixtures/multimodal/ground_truth.json")
+        fixture=ground_truth_path or Path("tests/fixtures/multimodal/ground_truth.json")
         ground=json.loads(fixture.read_text(encoding="utf-8-sig"))
         reference_path=Path(ground.get("audio_file") or "")
         reference_hash=ground.get("audio_sha256")
@@ -146,7 +146,7 @@ def run(config_path:Path,envelopes_dir:Path,output:Path,*,limit:int|None=None,bu
         result["runs"][label]={"elapsed_seconds":time.perf_counter()-start,"metrics":aggregate(records),
                                 "material_errors":material_errors,
                                 "material_ids":[record.material_id for record in records]}
-    result["reference_metrics"]=reference_metrics(first_records)
+    result["reference_metrics"]=reference_metrics(first_records,ground_truth_path)
     first=result["runs"]["first"]["metrics"];repeat=result["runs"]["repeat"]["metrics"]
     result["cache_comparison"]={"first_hits":first["cache_hits"],"repeat_hits":repeat["cache_hits"],
         "first_misses":first["cache_misses"],"repeat_misses":repeat["cache_misses"],
@@ -175,6 +175,8 @@ if __name__=="__main__":
     parser.add_argument("--force",action="store_true")
     parser.add_argument("--require-audio",action="store_true",
                         help="Fail unless loaded envelopes contain an audio/audio_segment artifact and ASR is enabled")
+    parser.add_argument("--ground-truth",type=Path,
+                        help="Independent JSON reference for the supplied acceptance recording")
     args=parser.parse_args()
     run(args.config,args.envelopes_dir,args.output,limit=args.limit,budget_seconds=args.budget_seconds,
-        force=args.force,require_audio=args.require_audio)
+        force=args.force,require_audio=args.require_audio,ground_truth_path=args.ground_truth)

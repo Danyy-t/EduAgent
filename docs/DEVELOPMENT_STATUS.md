@@ -2,43 +2,75 @@
 
 Обновлено: 2026-12-12.
 
-## Актуальный статус — экспертная ревизия Module A
+## Актуальный статус — Full Host Acceptance Suite infrastructure
 
-**Экспорт a06 из существующей схемы выполнен read-only и сохранён. Исходный `e2e_report.json` остался `not_ready`: поздний экспорт не меняет исторический release gate.** После этой проверки исправлены process-аннотации, неподтверждённое поле `subject` и дублирующая обработка одинакового физического media-artifact. Targeted regression прошёл: 42 passed. PostgreSQL S01–S15 повторно не запускались; полный E2E и новый LLM inference не запускались.
+**Acceptance harness и независимый контрольный набор готовы для доступных локальных этапов. Полная host-приёмка не закрыта: live Ollama, PostgreSQL, incremental S01–S15, DB-backed education/generation E2E не запускались в sandbox.**
 
-Код содержит частичную реализацию Module A и экспериментальные Feature Analysis, Education Graph, Gap Analysis и пользовательский Generation workflow. D18 не имеет достаточного доказательства обученной/причинной важности, D19 не доказывает учебную последовательность; D27 не подтверждён реальным generated результатом. Модули Б–Д в текущей ревизии не разрабатывались.
+- Добавлены `scripts/run_full_acceptance.py`, `scripts/run_host_acceptance.ps1`, `scripts/generate_host_acceptance_dataset.py`, `tests/test_host_acceptance_suite.py` и [docs/HOST_ACCEPTANCE.md](HOST_ACCEPTANCE.md). Стадии ведут независимое состояние в `results/host_acceptance/<run_id>/`, сохраняют логи/JUnit/summary и поддерживают resume/retry.
+- Набор на 2026-12-12: **29 логических материалов, 62 физических файла**. FFmpeg 9.1 действительно собрал MP4 H.264 + AAC из существующей человеческой русской WAV записи. Эталон хранится вне source root и не передаётся production-агентам.
+- Реальная sandbox цепочка inventory → extract → group → prepare: **62/62 файлов**, 29 MaterialEnvelope, 80 рекурсивных узлов; 60 success, 1 partial (unsupported embedded object), 1 expected failed (повреждённый PDF); 16 таблиц, 48 media artifact references, все найденные файлы существуют. Повторный extraction: 60 cache hits / 2 miss; успешные исходы переиспользованы, неполный/failed результат не принят за cache hit.
+- Полный pytest этой ревизии: **221 passed, 7 skipped, 0 failed, 7 warnings** из 228 тестов. Skip причины сохранены: 6 тестов требуют `EDUAGENT_TEST_POSTGRES_DSN`, 1 — incremental acceptance opt-in. FFmpeg/video tests не skipped.
+- Preflight в acceptance-run подтвердил Python 3.12.10, документные и AI/DB библиотеки, Faster Whisper/PyAV, FFmpeg/FFprobe 9.1, Tesseract 5.4 и `eng/rus/osd`, локальные файлы Whisper Base, `uv lock --check --offline`, `uv pip check`, `compileall` и строгую проверку YAML.
+- Текущий suite run: [ACCEPTANCE_REPORT.md](../results/host_acceptance/20261212_host_acceptance_delivery/ACCEPTANCE_REPORT.md), [pytest_summary.json](../results/host_acceptance/20261212_host_acceptance_delivery/pytest_summary.json), [extraction_benchmark.json](../results/host_acceptance/20261212_host_acceptance_delivery/extraction_benchmark.json), [dataset_manifest.json](../results/host_acceptance/20261212_host_acceptance_delivery/dataset_manifest.json).
+- Live Ollama doctor был предпринят отдельно: локальный GET /api/version получил WinError 10013 от sandbox; модель не вызвана. OCR/ASR inference quality не запускались. PostgreSQL test DSN отсутствует. Ни production DSN, ни конкурсная БД не подключались. Подробность: results/host_acceptance/20261212_ollama_probe/ai_doctor_live.stderr.log; это ограничение host evidence, не утверждение о дефекте приложения.
+- Автоматизированный полный PG sync → feature/graph/gaps → explicit user-selected real generation → moderation/export ещё не реализован как acceptance-stage. Synthetic ground-truth metrics для feature/graph/gaps, полная fingerprint matrix и scoring report D8–D30 помечаются `NOT_IMPLEMENTED`/`REVIEW_REQUIRED`; D21–D23 и D29–D30 не подтверждены.
+- Обнаружены и исправлены ошибки harness до acceptance: строгая конфигурация не имеет `source.grouping_depth`; ffprobe/ffmpeg должны быть включены в фактическую конфигурацию extract; PDF fixture требовал Unicode font; проверка Markdown/PDF whitespace нормализована; FFmpeg version check использует `-version`; uv subprocess кэш направлен в проектный `.uv-cache-check`.
+- **Review archive не пересобирался.**
 
-Standalone EXE, portable Python, offline wheelhouse и полный комплект моделей/инструментов не собраны и не проверены на чистой Windows. Выпуск бинарной поставки также остановлен до проверки лицензии PyMuPDF и точной native closure PyAV/FFmpeg. Актуальная трассировка реализации и доказательств — в [аудите](FINAL_V04_RELEASE_AUDIT.md), [матрице](SCORING_MATRIX.md) и [инвентаризации](COMPONENT_INVENTORY.md).
+## История архитектурной стабилизации Module A
 
-### v0.4: сохранённое E2E и устранение экспорта
+### Состояние на этой контрольной точке
 
-Сохранённый host run находится в `results/final_v04_e2e/20261212-060839/`, PostgreSQL `eduagent_test`, schema `eduagent_inc_20261212_a06`. Три sync-фазы реально завершились успешно: initial `179.485 с` / 6 model requests, unchanged replay `0.641 с` / 0 requests, edited material `72.234 с` / 3 requests; всего `254.109 с`. Replay не вызывал модель. Два материала / три версии / три moderation records сохранены. DOCX получил `approved`, короткий TXT — `rejected`; оба соответствовали заранее заданным решениям. Технические extraction, analysis, persistence и incremental assertions прошли. В quality diagnostics у DOCX дисциплина не совпала с буквальным fixture matcher, а annotation описывала работу с chunks; это не подтверждает качество семантики и не было переинференсировано после исправления prompt.
+**Код стабилизирован на локальном наборе; повторная host-приёмка PostgreSQL и реальный Ollama E2E в этой среде недоступны. Новые изменения не меняют исторический a06 и не подтверждают конкурсный балл.**
 
-Экспорт упал с `ValueError: An approved PostgreSQL record has no corresponding production analysis result for export`. Первопричина подтверждена артефактами: runner искал `pipeline-results/analysis/<id>.json`, хотя production `sync` пишет в настроенный `analysis.output_dir` (`.../analysis`). `export_approved_analysis` и runner теперь используют правильную директорию; exporter проверяет точную связь version digest → успешный analysis stage → metadata input digest и stage output digest → сохранённый результат → актуальную moderation. Текущий DB row остаётся источником статуса moderation. Export теперь запускается после каждой E2E-фазы и пустая approved выборка выдаётся с явной quality limitation.
+### Выполнено в текущем цикле
 
-Сохранены immutable fixture snapshot и реальный analysis JSON в `tests/fixtures/final_v04_export_a06/`. Экспорт из текущей схемы позднее был проверен отдельно read-only; snapshot и approved JSON/JSONL/CSV сохранены под `results/final_v04_e2e/20261212-060839/export_recovery_host_20261212-070352/`. Это не изменяет исторический `e2e_report.json` и не подменяет его `not_ready` gate. Полный 254-секундный E2E и уже принятый S01–S15 acceptance повторять не нужно.
+- **P0 moderation freshness:** смена активной методики теперь обновляет указатель политики транзакционно, сохраняет digest последней реально оценённой версии материала до планирования и инвалидирует решения. `prepare_materials()` видит policy mismatch как moderation-only work, не требует повторного анализа. `approved_records()` использует активную политику, актуальные content/policy digests и успешные стадии. `store_analysis()` и `store_moderation()` запрещают запись результата, вычисленного для устаревшего материала/политики.
+- Все обнаруженные stale материалы планируются и инвалидируются одной короткой транзакцией до inference. Незавершённый результат после сбоя возобновляется как `changed`, даже если входные digests уже совпадают. История версий и решений сохраняется.
+- При неполной inventory источники не деактивируются. Проверяется отдельная методика; только материалы, чьи наблюдаемые байты изменились или лежат под недоступным путём, переводятся в `stale/needs_review`. Здоровые корни и одобренные материалы не снимаются из-за постороннего отсутствующего корня.
+- **Stage fingerprints:** extraction, enrichment, analysis и moderation имеют отдельные fingerprints, учитывающие используемые конфигурации, extractor/grouping/algorithm versions, SHA-256 используемых prompt-файлов, Pydantic schema, настройки инференса и фактические model digests. Неизвестный model digest делает соответствующую AI-идентичность неповторно-кэшируемой на запуск. Смена только moderation policy/prompt сохраняет результат анализа; изменения extraction/enrichment/analysis инвалидируют зависимые стадии.
+- **D9:** классификация subject отличает явное упоминание, семантически обоснованный вывод, неоднозначность и нехватку данных. Отсутствие буквального названия дисциплины само по себе не приводит к `unknown`; семантический вывод требует source evidence и ручной проверки. Слабая лексическая поддержка аннотации вызывает extractive fallback либо явное предупреждение о ручной проверке, без подмены technical success.
+- **D18/D19/D25:** реализованы потоковые LOFO + описательная Pearson-корреляция с отдельно рассчитанным сходством содержимого и ограничениями зависимости; исследовательский граф всех текущих статусов и рекомендуемый граф только approved; prerequisite evidence, неоднозначности, self-loops и SCC-циклы выделяются, неподтверждённые рёбра не входят в рекомендуемый DAG. При persistence проверяются IDs, дубликаты рёбер, взаимная проекция `previous_ids`/`next_ids`, актуальность входного digest и ацикличность recommended graph. Gap proposals группируются по subject + normalized topic, включают evidence и требуют выбора пользователя.
+- **D26/D27:** существующий локальный workflow сохраняет generated-кандидаты и фактическое решение модерации; одинаковые точные user selections по умолчанию получают стабильный request identity. Явный новый `request_id` создаёт отдельный запрос. Реального generated-result с Ollama/PostgreSQL в этой ревизии нет, поэтому D27 не подтверждён.
+- **D10:** fail-closed сохранён; противоречие между status и applicability нормализуется в неопределённость. Score по проверенным критериям не считается полным соответствием.
+- **P2:** JUnit parser поддерживает `testsuite` и вложенный `testsuites`, агрегирует только листовые suite и валидирует totals. Ошибочные/отсутствующие отчёты остаются `invalid_report`/`unavailable`, не превращаются в нули.
 
-### v0.5: образовательные функции
+### Предыдущая sandbox-проверка до host acceptance harness
 
-- D18: leave-one-attribute-out влияние на равновзвешенную текстовую/категориальную схожесть датасета. Отчёт явно описательный; не является supervised/causal feature importance.
-- D19: строится направленное ребро только при поддержке prerequisite исходом обучения/понятием предыдущего материала; unmatched prerequisites сохраняются. Один edge list — source of truth; `previous_ids`/`next_ids` генерируются из него. Опциональная PostgreSQL запись транзакционно материализует оба поля и хранит stage evidence.
-- D25: предложения пробелов выводятся из неподдержанных prerequisites и заданного порога малочисленных тем; каждое предложение содержит evidence и требует выбора пользователя.
-- Сопоставление названий дисциплин выполняет ограниченную bilingual alias normalization для диагностики; оригинальные значения не переписываются и семантическое слияние записей не выполняется.
+- Полный локальный pytest: **215 passed, 11 skipped, 0 failed, 7 warnings** (226 collected, 19.13 с). Фактический JUnit: [pytest.junit.xml](../results/stabilization_20261212/pytest.junit.xml); сводка фактического запуска: [pytest_summary.json](../results/stabilization_20261212/pytest_summary.json); сводка: [verification_summary.json](../demo/results/verification_summary.json).
+- Отдельный targeted-набор P0/P1: **106 passed, 2 warnings** до последнего полного прогона.
+- Общий сценарий incremental S01–S12/S14 на SQLite replay: passed; это не является PostgreSQL dialect/permissions/concurrency acceptance.
+- `uv lock --check --offline`: прошёл с `UV_CACHE_DIR=.uv-cache-check`; `uv pip check --python .venv\Scripts\python.exe`: 59 packages compatible; `compileall src scripts tests`: прошёл.
+- Все четыре YAML конфигурации прошли `config validate`; `doctor --config configs/local.yaml` завершился успешно, сообщил опционально недоступные в sandbox Tesseract/ASR и показал свободное место.
+- `ai doctor` не смог подключиться к `127.0.0.1:11434` из-за sandbox `WinError 10013`. `db doctor` безопасно отказал: `EDUAGENT_STORAGE_DSN` отсутствует. `EDUAGENT_TEST_POSTGRES_DSN` отсутствует; 6 host PostgreSQL тестов и opt-in incremental host acceptance пропущены.
+- FFmpeg/FFprobe и Tesseract не обнаруживаются из sandbox PATH. Это ограничение текущей среды; пользователь ранее подтвердил их установку на host. 4 media/video checks пропущены из-за этого. Ollama/Qwen и фактические model outputs здесь не проверялись.
 
-Покрытие сейчас подтверждено локальными unit tests и SQLite storage test, а не реальным PostgreSQL/конкурсным датасетом. Статистика similarity зависит от выбранного представления и не доказывает педагогическую ценность.
+### Статус критериев и границы
 
-### v0.6: генерация и admission
+- Module A содержит 18 оцениваемых аспектов D8–D30 на 22 балла; наличие кода и число pytest не являются конкурсным баллом.
+- D11/D12 PostgreSQL host evidence из исторического v0.4 сохранено, но после текущих изменений текущий код требует повторной host-валидации. SQLite replay не подменяет её.
+- D18/D19/D25 имеют unit/SQLite regression coverage; сохранённого representative current dataset report и host PostgreSQL graph export нет.
+- D21–D23 и конкурсный D29/D30 отчёт остаются частично/не реализованными, см. [SCORING_MATRIX.md](SCORING_MATRIX.md).
+- Никакой destructive PostgreSQL операции не запускалось. Существующий host snapshot/export и a06 не перезаписывались.
+- Подготовлен новый [review archive](../EduAgent_Review_20261212.zip) с [SHA-256](../EduAgent_Review_20261212.zip.sha256); предыдущий `EduAgent_Review.zip` оставлен без изменений. Архив прошёл CRC и извлечение в Unicode-путь; `.venv`, модели, `.env`, host snapshots и host-derived медиа-результаты исключены.
 
-`eduagent education generate` реализует локальный workflow: выбранная пользователем тема или выбранное предложение → typed generation draft → анализ через существующий агент → методическая модерация → транзакционная запись в версии/датасет/историю и сохранение фактического решения. Rejected и needs_review не удаляются и не попадают в approved-use выборку. Промпты отдельные, Ollama local-only, cloud/fallback запрещены; генератор не скачивает модели. Генерация требует явного выбора темы или proposal ID. Реальные вызовы модели/БД для генерации не выполнялись, поэтому семантика, runtime и admission пока не host-проверены.
+### Host-проверки, остающиеся после локальной стабилизации
 
-### Проверки текущего цикла
+В обычном Windows PowerShell, с существующим `.venv` и без вывода секретов:
 
-- Текущая targeted регрессия для `tests/test_multimodal.py` и `tests/test_material_analysis.py`: **42 passed, 0 failed** после последней стабилизации.
-- Help для всех 22 source entry points, `configs/teacher_demo.yaml` и синтаксис шести PowerShell helper/setup/build scripts проверены.
-- `uv lock --check --offline` и `uv pip check` в существующей `.venv` прошли. Developer setup не завершён на другом/чистом ПК; в sandbox не удалось достоверно определить свободное дисковое пространство.
-- Полный pytest/E2E, PostgreSQL acceptance и live inference в этой ревизии не запускались. Эти границы не следует путать с историческими проверками ниже.
+```powershell
+$env:PYTHONPATH = 'src'
+.\.venv\Scripts\python.exe -m pytest -v --basetemp .pytest-tmp
+$env:UV_CACHE_DIR = '.uv-cache-check'
+uv lock --check --offline
+uv pip check --python .venv\Scripts\python.exe
+.\.venv\Scripts\python.exe -m eduagent.cli ai doctor --config configs/local.yaml
+.\.venv\Scripts\python.exe -m eduagent.cli db doctor --config configs/local.yaml
+```
 
-История предыдущих этапов ниже сохранена без переписывания их фактических исходов.
+Перед live PostgreSQL suite укажите только специально выделенный тестовый DSN `EDUAGENT_TEST_POSTGRES_DSN` (target guard требует `eduagent_test`); никогда не используйте конкурсную БД для acceptance или destructive checks. Ollama E2E запускается отдельно и не выполняется PostgreSQL acceptance runner.
+
+Исторические результаты ниже сохранены как история и не объявляются проверкой текущей ревизии.
 
 ## Исторический статус — v0.4.6 Stable Identity Acceptance Fix and Scenario Replay
 
@@ -143,9 +175,9 @@ Read-only экспорт ранее сохранённого a06 состоян�
 
 ## Актуальный backlog
 
-- Выполнить один read-only approved export на существующей a06 схеме по документированному блоку; no DSN доступен в текущем процессе.
-- Реально проверить generation → analysis → moderation → persistence на локальной Ollama и тестовом PostgreSQL target; проверить retention rejected/needs_review и exact approved-use выборку.
-- Провести PostgreSQL host test графовой транзакционной материализации и stale-selection guard.
-- Экспертно просмотреть фактические семантические поля a06; annotation prompt v4 ещё не проверен новым inference.
-- D21–D23/D29–D30 статистика и отчётность, UI, производительность на квалификационном ПК, crash recovery внутри одного материала и план миграций schema v1 остаются будущими задачами.
-- Необязательные ранее отмеченные scene detection, pHash, дополнительные редкие форматы, GPU и строгая pre-write disk quota остаются вне этого цикла.
+- Повторить безопасную PostgreSQL host-приёмку текущих moderation freshness/fingerprint изменений в отдельной разрешённой DML-only схеме.
+- Выполнить offline Ollama E2E и экспертно проверить обновлённые поля analysis/moderation; real generated-material E2E с PostgreSQL также остаётся неподтверждённым.
+- Проверить graph persistence на PostgreSQL; сформировать representative D18/D19/D25 отчёты из согласованного dataset.
+- Реализовать D21–D23 статистические профили и довести D29–D30 отчётность; UI и аварийный process-crash recovery остаются будущей работой.
+- Подготовить migration policy для будущих версий schema v1.
+- Scene detection, pHash, редкие форматы, GPU и строгая pre-write disk quota остаются вне текущего цикла. Ограничение на обработку в пределах 120 минут отменено; deadline/checkpoint сохранены для отказоустойчивости.

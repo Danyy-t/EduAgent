@@ -149,6 +149,12 @@ class CriterionEvaluationDraft(StrictModel):
         if data.get("status")=="not_applicable":
             data["status"]="insufficient_evidence"
             data["rationale"]=("Legacy not_applicable status normalized; "+str(data.get("rationale") or ""))[:220]
+            if data.get("applicability") not in (None,"not_applicable"):
+                data["applicability"]="unknown"
+                data["rationale"]=("Contradictory status/applicability; review required. "+data["rationale"])[:220]
+        elif data.get("status") in {"passed","failed"} and data.get("applicability")=="not_applicable":
+            data["applicability"]="unknown"
+            data["rationale"]=("Contradictory status/applicability; review required. "+str(data.get("rationale") or ""))[:220]
         data.setdefault("applicability",None)
         data.setdefault("absence_after_full_review",False)
         return data

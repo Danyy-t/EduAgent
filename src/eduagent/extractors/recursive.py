@@ -10,6 +10,8 @@ from eduagent.inventory import inventory_paths
 from .archive import safe_extract_zip
 from .registry import ExtractorRegistry
 
+RECURSIVE_EXTRACTION_VERSION="recursive-extraction-v3"
+
 class RecursiveExtractionError(RuntimeError): pass
 
 class RecursiveExtractor:
