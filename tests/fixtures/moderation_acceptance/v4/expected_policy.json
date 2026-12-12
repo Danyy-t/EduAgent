@@ -1,0 +1,36 @@
+{
+  "synthetic_only": true,
+  "not_for_prompt": true,
+  "criteria": [
+    {
+      "source_quote": "Учебный материал обязан формулировать учебную цель.",
+      "kind": "mandatory",
+      "mandatory": true
+    },
+    {
+      "source_quote": "Рекомендуется включать пример.",
+      "kind": "recommendation",
+      "mandatory": false
+    },
+    {
+      "source_quote": "Если материал использует формулы, необходимо пояснить обозначения.",
+      "kind": "conditional",
+      "mandatory": true,
+      "condition_required": true,
+      "condition_contains": "материал использует формулы"
+    },
+    {
+      "source_quote": "Материал должен содержать не менее 20 слов.",
+      "verification_method": "min_words",
+      "threshold": 20
+    },
+    {
+      "source_quote": "При лабораторной работе требуется описать безопасность.",
+      "kind": "conditional",
+      "mandatory": true,
+      "condition_required": true,
+      "condition_contains": "лабораторной работе"
+    }
+  ],
+  "verification_note": "Evaluator assertions are local metadata and are never passed to Ollama."
+}

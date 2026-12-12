@@ -1,0 +1,145 @@
+{
+  "policy_id": "policy-b255a01197e7ed8f",
+  "schema_version": "moderation-policy-v1",
+  "source_digest": "b255a01197e7ed8fe257eb05281172ae4351a1e5d1ff746f47ee5fd9b40035e1",
+  "source_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\tests\\fixtures\\moderation_acceptance\\demo_requirements.md",
+  "source_text_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\moderation\\policy_sources\\b255a01197e7ed8fe257eb05281172ae4351a1e5d1ff746f47ee5fd9b40035e1.txt",
+  "source_text_sha256": "429fa8399fab0cf565c9c8a9750d6f037fb0a982a904da143da2ba8bd516211a",
+  "criteria": [
+    {
+      "criterion_id": "criterion-9562baf423da3be1",
+      "name": "Учебная цель",
+      "description": "Учебный материал обязан формулировать учебную цель.",
+      "original_wording": "Учебный материал обязан формулировать учебную цель.",
+      "kind": "mandatory",
+      "mandatory": true,
+      "applicability_condition": null,
+      "verification_method": "semantic",
+      "threshold": null,
+      "weight": null,
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "source_quote": "Учебный материал обязан формулировать учебную цель.",
+      "source_quote_verified": true,
+      "source_ref": {
+        "source_id": "46a405a0d47c23087787",
+        "locator": {
+          "array_index": 0,
+          "kind": "text"
+        }
+      }
+    },
+    {
+      "criterion_id": "criterion-5f10db11897c609f",
+      "name": "Пример",
+      "description": "Рекомендуется включать пример.",
+      "original_wording": "Рекомендуется включать пример.",
+      "kind": "recommendation",
+      "mandatory": false,
+      "applicability_condition": null,
+      "verification_method": "semantic",
+      "threshold": null,
+      "weight": null,
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "source_quote": "Рекомендуется включать пример.",
+      "source_quote_verified": true,
+      "source_ref": {
+        "source_id": "46a405a0d47c23087787",
+        "locator": {
+          "array_index": 0,
+          "kind": "text"
+        }
+      }
+    },
+    {
+      "criterion_id": "criterion-1805850776ba3c9e",
+      "name": "Пояснение обозначений",
+      "description": "Если материал использует формулы, необходимо пояснить обозначения.",
+      "original_wording": "Если материал использует формулы, необходимо пояснить обозначения.",
+      "kind": "conditional",
+      "mandatory": false,
+      "applicability_condition": null,
+      "verification_method": "semantic",
+      "threshold": null,
+      "weight": null,
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "source_quote": "Если материал использует формулы, необходимо пояснить обозначения.",
+      "source_quote_verified": true,
+      "source_ref": {
+        "source_id": "46a405a0d47c23087787",
+        "locator": {
+          "array_index": 0,
+          "kind": "text"
+        }
+      }
+    },
+    {
+      "criterion_id": "criterion-d787946034e40a44",
+      "name": "Объём текста",
+      "description": "Материал должен содержать не менее 20 слов.",
+      "original_wording": "Материал должен содержать не менее 20 слов.",
+      "kind": "mandatory",
+      "mandatory": true,
+      "applicability_condition": null,
+      "verification_method": "semantic",
+      "threshold": null,
+      "weight": null,
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "source_quote": "Материал должен содержать не менее 20 слов.",
+      "source_quote_verified": true,
+      "source_ref": {
+        "source_id": "46a405a0d47c23087787",
+        "locator": {
+          "array_index": 0,
+          "kind": "text"
+        }
+      }
+    },
+    {
+      "criterion_id": "criterion-503f41c81dff8783",
+      "name": "Безопасность",
+      "description": "При лабораторной работе требуется описать безопасность.",
+      "original_wording": "При лабораторной работе требуется описать безопасность.",
+      "kind": "conditional",
+      "mandatory": false,
+      "applicability_condition": null,
+      "verification_method": "semantic",
+      "threshold": null,
+      "weight": null,
+      "ambiguous": false,
+      "ambiguity_reason": null,
+      "source_quote": "При лабораторной работе требуется описать безопасность.",
+      "source_quote_verified": true,
+      "source_ref": {
+        "source_id": "46a405a0d47c23087787",
+        "locator": {
+          "array_index": 0,
+          "kind": "text"
+        }
+      }
+    }
+  ],
+  "extraction_status": "success",
+  "complete": true,
+  "provenance": [
+    {
+      "source_id": "46a405a0d47c23087787",
+      "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/moderation_acceptance/demo_requirements.md",
+      "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\tests\\fixtures\\moderation_acceptance\\demo_requirements.md",
+      "sha256": "b255a01197e7ed8fe257eb05281172ae4351a1e5d1ff746f47ee5fd9b40035e1",
+      "extractor": "text",
+      "block_count": 1,
+      "media_artifacts": []
+    }
+  ],
+  "extraction_warnings": [],
+  "ambiguity_notes": [
+    "Фрагмент содержит заголовок 'Синтетическая методичка EduAgent — только для тестирования', что указывает на экспериментальный характер документа, но не меняет обязательность внутренних правил.",
+    "В условии 'Если материал использует формулы' не указано, является ли это требование обязательным или рекомендательным в контексте общего стиля, хотя грамматически конструкция 'необходимо' подразумевает обязанность при выполнении условия."
+  ],
+  "cache_identity": "db4970cbcd93e42b154c52f7279167d31f665ccfe661b9f19365e72ea710bfa4",
+  "created_at": "2026-12-11T07:21:25.414242Z"
+}

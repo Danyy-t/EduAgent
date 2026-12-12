@@ -63,10 +63,17 @@ def _model_capabilities(provider, model: str) -> tuple[list[str] | None, str | N
     method = getattr(provider, "model_capabilities", None)
     if not callable(method):
         return None, "model_capabilities_unavailable"
-    try:
-        return method(model), None
-    except Exception as exc:
-        return None, f"model_capabilities_lookup_failed:{type(exc).__name__}"
+    attempts=min(3,max(1,int(getattr(provider,"max_retries",0))+1))
+    for attempt in range(attempts):
+        try:
+            value=method(model)
+            return (value,None) if value is not None else (None,"model_capabilities_not_reported")
+        except Exception as exc:
+            if attempt+1>=attempts:
+                return None, f"model_capabilities_lookup_failed:{type(exc).__name__}"
+            try:_ensure_budget(provider)
+            except Exception:return None, "model_capabilities_lookup_failed:budget_exhausted"
+            time.sleep(min(0.15*(attempt+1),max(0.0,getattr(provider,"deadline",time.monotonic())-time.monotonic())))
 
 
 def _require_model_capability(provider, model: str, capability: str) -> None:
@@ -75,6 +82,8 @@ def _require_model_capability(provider, model: str, capability: str) -> None:
         return
     capabilities, diagnostic = _model_capabilities(provider, model)
     if capabilities is None:
+        if diagnostic and "lookup_failed" in diagnostic:
+            raise ProviderError(f"Ollama capability lookup temporarily unavailable ({diagnostic})")
         raise UnsupportedCapability(f"Ollama did not report model capabilities ({diagnostic})")
     if capability not in capabilities:
         raise UnsupportedCapability(f"Ollama model {model!r} does not declare {capability!r} capability")

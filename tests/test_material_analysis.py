@@ -83,6 +83,19 @@ def test_analytical_record_has_expected_fields_and_defaults_are_explicit():
     with pytest.raises(ValidationError):AnalysisPayload.model_validate(answer(annotation="  "))
 
 
+def test_annotation_rejects_chunk_processing_description_and_prompt_is_current(tmp_path):
+    from eduagent.analysis import PROMPT_VERSION, _load_prompt
+    payload=AnalysisPayload.model_validate(answer(
+        annotation="Синтез chunk 0, так как материал содержит несколько фрагментов анализа."))
+    agent=MaterialAnalysisAgent(config(tmp_path),provider=FakeProvider())
+    _,warnings=agent._validate_semantics(payload)
+    assert "annotation_describes_processing_instead_of_material" in warnings
+    assert PROMPT_VERSION == "v4/material-analysis"
+    aggregate=_load_prompt("aggregate.txt").casefold()
+    assert "не описывай объединение результатов" in aggregate
+    assert "чему посвящён материал" in aggregate
+
+
 def test_analysis_keeps_deterministic_content_and_valid_evidence(tmp_path):
     text="В инерциальной системе F = ma связывает силу, массу и ускорение."
     enriched=make_enriched(text)
@@ -128,6 +141,39 @@ def test_multimodal_content_retains_ocr_asr_tables_and_reuses_vision(tmp_path):
     assert result.record.media_description.count("Ось x и y = 2")==0
     assert result.metadata.metrics["model_calls_current"]==1
     assert {ref.kind for ref in result.metadata.context_considered} >= {"text_block","ocr","asr","vision"}
+
+
+def test_nested_artifact_provenance_resolves_to_material_root(tmp_path):
+    root_id = "root-docx"
+    child_id = "embedded-image-source"
+    artifact_id = "normalized-image"
+    text = "Линейная регрессия описывает связь признака и числового значения."
+    enriched = make_enriched(text, material_id="nested-provenance")
+    envelope = dict(enriched.original_envelope)
+    envelope["artifacts"] = [{"artifact_id": artifact_id, "artifact_type": "normalized_image",
+        "source_id": child_id, "parent_id": root_id, "root_id": root_id,
+        "path": "C:/artifacts/image.png", "sha256": "a" * 64, "size_bytes": 100}]
+    envelope["requires_analysis"] = [artifact_id]
+    envelope["source_ids"] = [root_id]
+    envelope["blocks"] = [{"type": "paragraph", "source_id": root_id, "block_index": 0, "text": text}]
+    enriched = enriched.model_copy(update={
+        "source_ids": [root_id], "original_envelope": envelope,
+        "ocr_results": [OCRResult(operation_id="nested-ocr", material_id="nested-provenance",
+            source_id=child_id, artifact_id=artifact_id, status="success", text="y = a + bx",
+            blocks=[OCRBlock(text="y = a + bx", left=1, top=2, width=3, height=4)])],
+        "vision_results": [VisionResult(operation_id="nested-vision", material_id="nested-provenance",
+            source_id=child_id, artifact_id=artifact_id, status="success", image_type="diagram",
+            description="График линейной регрессии.")],
+    })
+
+    result = MaterialAnalysisAgent(config(tmp_path), provider=FakeProvider()).analyze(enriched)
+
+    assert result.metadata.status == "success"
+    nested_refs = [ref for ref in result.metadata.content_provenance + result.metadata.context_considered
+        if ref.artifact_id == artifact_id]
+    assert {ref.source_id for ref in nested_refs} == {child_id}
+    assert {ref.kind for ref in nested_refs} >= {"ocr", "vision"}
+    assert validate_evidence_references(result, enriched) == []
 
 
 def test_insufficient_content_does_not_call_model_or_invent_fields(tmp_path):

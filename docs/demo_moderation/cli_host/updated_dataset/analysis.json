@@ -1,0 +1,276 @@
+{
+  "schema_version": "analytical-record-v1",
+  "run_summary": {
+    "materials_seen": 1,
+    "results_written": 1,
+    "decisions": {
+      "needs_review": 1
+    },
+    "errors": [],
+    "policy_status": "success",
+    "policy_cache_hit": false,
+    "elapsed_seconds": 220.74937980016693,
+    "llm_calls": 10,
+    "cache_hits": 0,
+    "cache_misses": 10
+  },
+  "results": [
+    {
+      "record": {
+        "id": "accept-ml-regression",
+        "subject": "математическая статистика",
+        "topic": "линейная регрессия",
+        "content": "Линейная регрессия описывает зависимость числового отклика от одного или нескольких признаков. В простой модели прогноз вычисляется как y = ax + b. Коэффициенты a и b подбирают по обучающим наблюдениям, обычно минимизируя сумму квадратов ошибок. Модель применяют для прогноза числовых значений, а качество проверяют на данных, не использованных при обучении.",
+        "annotation": "метод моделирования зависимости числового отклика от признаков путем подбора коэффициентов для минимизации суммы квадратов ошибок и проверки качества на независимых данных",
+        "media_description": "",
+        "lesson_type": "theory",
+        "key_concepts": [
+          "линейная регрессия",
+          "числовой отклик",
+          "признаки",
+          "коэффициенты",
+          "сумма квадратов ошибок"
+        ],
+        "prerequisites": [
+          "понимание базовых математических операций и статистического анализа данных"
+        ],
+        "learning_outcomes": [
+          "умение описывать зависимость числового отклика от признаков с помощью линейной модели y = ax + b",
+          "навык подбора коэффициентов a и b путем минимизации суммы квадратов ошибок на обучающих наблюдениях",
+          "способность оценивать качество прогноза модели с использованием данных, не участвовавших в обучении"
+        ],
+        "difficulty": "intermediate",
+        "moderation_status": "needs_review",
+        "moderation_score": 100.0,
+        "previous_ids": [],
+        "next_ids": [],
+        "is_generated": false
+      },
+      "metadata": {
+        "material_id": "accept-ml-regression",
+        "source_ids": [
+          "src-accept-ml-regression"
+        ],
+        "input_digest": "0ee21957bc7def4f66327a5e5188cff1003e1e47d8a8f1adfb4b8fe7577a5e13",
+        "analyzer_version": "material-analysis-v1",
+        "schema_version": "analytical-record-v1",
+        "prompt_version": "v3/material-analysis-1",
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "status": "success",
+        "structural_validation_status": "passed",
+        "semantic_quality_status": "not_manually_reviewed",
+        "content_provenance": [
+          {
+            "source_id": "src-accept-ml-regression",
+            "artifact_id": null,
+            "kind": "text_block",
+            "locator": {
+              "block_index": 0,
+              "array_index": 0
+            },
+            "sha256": null
+          }
+        ],
+        "context_considered": [
+          {
+            "source_id": "src-accept-ml-regression",
+            "artifact_id": null,
+            "kind": "text_block",
+            "locator": {
+              "block_index": 0,
+              "array_index": 0
+            },
+            "sha256": null
+          }
+        ],
+        "field_level_support_status": "not_evaluated",
+        "manual_quality_review_status": "not_reviewed",
+        "evidence_reference_integrity": "passed",
+        "completeness": {
+          "status": "complete",
+          "required_media_count": 0,
+          "covered_media_count": 0,
+          "unresolved_artifacts": [],
+          "enrichment_status": "success"
+        },
+        "field_evidence": {},
+        "explicit_and_inferred": {
+          "prerequisites": [
+            {
+              "text": "понимание базовых математических операций и статистического анализа данных",
+              "basis": "inferred"
+            }
+          ],
+          "learning_outcomes": [
+            {
+              "text": "умение описывать зависимость числового отклика от признаков с помощью линейной модели y = ax + b",
+              "basis": "explicit"
+            },
+            {
+              "text": "навык подбора коэффициентов a и b путем минимизации суммы квадратов ошибок на обучающих наблюдениях",
+              "basis": "explicit"
+            },
+            {
+              "text": "способность оценивать качество прогноза модели с использованием данных, не участвовавших в обучении",
+              "basis": "explicit"
+            }
+          ]
+        },
+        "operations": [
+          {
+            "operation_id": "75f47cb336531d8b2dd4",
+            "operation_type": "material_analysis",
+            "material_id": "accept-ml-regression",
+            "source_ids": [
+              "src-accept-ml-regression"
+            ],
+            "artifact_ids": [],
+            "provider": "ollama",
+            "model": "qwen3.5:4b",
+            "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+            "prompt_version": "v3/material-analysis-1",
+            "schema_version": "analytical-record-v1",
+            "status": "success",
+            "structured_result": {
+              "subject": "математическая статистика",
+              "topic": "линейная регрессия",
+              "annotation": "метод моделирования зависимости числового отклика от признаков путем подбора коэффициентов для минимизации суммы квадратов ошибок и проверки качества на независимых данных",
+              "lesson_type": "theory",
+              "key_concepts": [
+                "линейная регрессия",
+                "числовой отклик",
+                "признаки",
+                "коэффициенты",
+                "сумма квадратов ошибок"
+              ],
+              "prerequisites": [
+                {
+                  "text": "понимание базовых математических операций и статистического анализа данных",
+                  "basis": "inferred"
+                }
+              ],
+              "learning_outcomes": [
+                {
+                  "text": "умение описывать зависимость числового отклика от признаков с помощью линейной модели y = ax + b",
+                  "basis": "explicit"
+                },
+                {
+                  "text": "навык подбора коэффициентов a и b путем минимизации суммы квадратов ошибок на обучающих наблюдениях",
+                  "basis": "explicit"
+                },
+                {
+                  "text": "способность оценивать качество прогноза модели с использованием данных, не участвовавших в обучении",
+                  "basis": "explicit"
+                }
+              ],
+              "difficulty": "intermediate"
+            },
+            "raw_response": "{\n  \"subject\": \"математическая статистика\",\n  \"topic\": \"линейная регрессия\",\n  \"annotation\": \"метод моделирования зависимости числового отклика от признаков путем подбора коэффициентов для минимизации суммы квадратов ошибок и проверки качества на независимых данных\",\n  \"lesson_type\": \"theory\",\n  \"key_concepts\": [\n    \"линейная регрессия\",\n    \"числовой отклик\",\n    \"признаки\",\n    \"коэффициенты\",\n    \"сумма квадратов ошибок\"\n  ],\n  \"prerequisites\": [\n    {\n      \"text\": \"понимание базовых математических операций и статистического анализа данных\",\n      \"basis\": \"inferred\"\n    }\n  ],\n  \"learning_outcomes\": [\n    {\n      \"text\": \"умение описывать зависимость числового отклика от признаков с помощью линейной модели y = ax + b\",\n      \"basis\": \"explicit\"\n    },\n    {\n      \"text\": \"навык подбора коэффициентов a и b путем минимизации суммы квадратов ошибок на обучающих наблюдениях\",\n      \"basis\": \"explicit\"\n    },\n    {\n      \"text\": \"способность оценивать качество прогноза модели с использованием данных, не участвовавших в обучении\",\n      \"basis\": \"explicit\"\n    }\n  ],\n  \"difficulty\": \"intermediate\"\n}",
+            "duration_seconds": 38.454641700256616,
+            "model_duration_seconds": 38.40146,
+            "cache_read_duration_seconds": null,
+            "model_call_count": 1,
+            "usage_is_historical": false,
+            "usage": {
+              "prompt_eval_count": 896,
+              "eval_count": 334,
+              "done_reason": "stop",
+              "total_duration_seconds": 38.40146,
+              "load_duration_seconds": 0.0080836,
+              "prompt_eval_duration_seconds": 10.690829,
+              "eval_duration_seconds": 27.565059,
+              "tokens_per_second": 12.116788866659055,
+              "tokens_per_second_applicable": true
+            },
+            "quality_status": "not_evaluated",
+            "structural_validation_status": "passed",
+            "quality_checks": {},
+            "attempt_diagnostics": [
+              {
+                "attempt": 1,
+                "status": "structurally_valid",
+                "done_reason": "stop",
+                "attempt_duration_seconds": 38.40483420016244
+              }
+            ],
+            "failure_stage": null,
+            "warnings": [],
+            "errors": [],
+            "provenance": {
+              "material_id": "accept-ml-regression",
+              "input_digest": "0ee21957bc7def4f66327a5e5188cff1003e1e47d8a8f1adfb4b8fe7577a5e13",
+              "evidence_refs": [
+                {
+                  "source_id": "src-accept-ml-regression",
+                  "artifact_id": null,
+                  "kind": "text_block",
+                  "locator": {
+                    "block_index": 0,
+                    "array_index": 0
+                  },
+                  "sha256": null
+                }
+              ]
+            },
+            "cache_status": "miss",
+            "cache_key": "1c1addae6a7ba3d3fb47c6a41bcf3815007a7fa4ece63ea5780aadaf2c0589c8",
+            "partial": false
+          }
+        ],
+        "chunking": {
+          "chunks_total": 1,
+          "chunks_selected": 1,
+          "chunks_attempted": 1,
+          "chunks_processed": 1,
+          "chunks_failed": 0,
+          "chunks_skipped": 0,
+          "coverage_by_chunks": 1.0,
+          "coverage_by_chars": 1.0,
+          "coverage": 1.0,
+          "total_unique_content_chars": 358,
+          "processed_content_chars": 358,
+          "chunk_chars": 3000,
+          "configured_chunk_chars": 3000,
+          "max_chunks": 6,
+          "selection_strategy": "stratified_importance_v1",
+          "selected_indices": [
+            0
+          ],
+          "attempted_indices": [
+            0
+          ],
+          "processed_indices": [
+            0
+          ],
+          "failed_indices": [],
+          "skipped_indices": [],
+          "source_indices_by_chunk": {
+            "0": [
+              0
+            ]
+          }
+        },
+        "metrics": {
+          "duration_seconds": 38.473373600281775,
+          "model_duration_seconds_current": 38.40146,
+          "model_calls_current": 1,
+          "tokens_current": 1230,
+          "tokens_from_cached_operations_historical": 0,
+          "cache_hits": 0,
+          "cache_misses": 1,
+          "input_chars": 358,
+          "coverage_by_chunks": 1.0,
+          "coverage_by_chars": 1.0,
+          "coverage": 1.0
+        },
+        "started_at": "2026-12-11T00:48:59.441549Z",
+        "finished_at": "2026-12-11T00:49:37.916647Z",
+        "duration_seconds": 38.47338500013575,
+        "errors": [],
+        "warnings": []
+      }
+    }
+  ]
+}

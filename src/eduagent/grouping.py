@@ -1,25 +1,68 @@
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
 from pathlib import Path
-import csv,json,hashlib
-from eduagent.models import LearningMaterial,SourceFile
-def group_files(files:list[SourceFile],mode='file',*,depth=1,manifest:Path|None=None,pattern='{stem}'):
-    groups={}
-    if mode=='manifest':
-        raw=json.loads(manifest.read_text(encoding='utf-8')) if manifest.suffix.lower()=='.json' else list(csv.DictReader(manifest.open(encoding='utf-8-sig',newline='')))
+
+from eduagent.models import LearningMaterial, SourceFile
+
+
+def group_files(files: list[SourceFile], mode="file", *, depth=1,
+                manifest: Path | None = None, pattern="{stem}") -> list[LearningMaterial]:
+    groups: dict[str, tuple[list[SourceFile], dict, str]] = {}
+    if mode == "manifest":
+        if manifest is None or not manifest.is_file():
+            raise ValueError("manifest grouping requires an existing CSV/JSON manifest")
+        raw=(json.loads(manifest.read_text(encoding="utf-8")) if manifest.suffix.lower()==".json"
+             else list(csv.DictReader(manifest.open(encoding="utf-8-sig",newline=""))))
         for row in raw:
-            key=str(row.get('material_id') or row.get('group') or row.get('title'))
-            ids=set(str(row.get('files','')).split(';'))
-            matched=[f for f in files if f.source_id in ids or f.filename in ids or f.uri in ids]
-            missing=ids-{f.source_id for f in matched}-{f.filename for f in matched}-{f.uri for f in matched}
-            groups[key]=(matched,{'rule':'explicit manifest membership','missing_entries':sorted(x for x in missing if x)})
+            display_key=str(row.get("material_id") or row.get("group") or row.get("title") or "")
+            if not display_key.strip():
+                continue
+            ids=set(str(row.get("files","")).split(";"))
+            matched=[source for source in files if source.source_id in ids or source.filename in ids or source.uri in ids]
+            missing=ids-{source.source_id for source in matched}-{source.filename for source in matched}-{source.uri for source in matched}
+            groups[display_key]=(matched,{"rule":"explicit manifest membership",
+                "missing_entries":sorted(value for value in missing if value)},display_key)
     else:
-        for f in files:
-            p=f.local_path
-            key=(f.source_id if mode=='file' else str(Path(*p.parts[-(depth+1):-1])) if mode=='folder' and p else pattern.format(stem=p.stem if p else f.filename, parent=p.parent.name if p else '', name=f.filename) if mode=='filename' else p.parent.name if p else f.filename)
-            if key not in groups: groups[key]=([],{'rule':mode,'depth':depth if mode=='folder' else None})
-            groups[key][0].append(f)
+        for source in files:
+            path=source.local_path
+            filename=path.name if path else source.filename
+            stem=path.stem if path else Path(filename).stem
+            parent=path.parent.name if path else ""
+            source_root=str(source.origin.get("root") or (path.parent if path else ""))
+            relative=Path(str(source.origin.get("relative_path") or filename))
+            if mode=="file":
+                display_key=source.source_id
+                identity_key=f"file:{source.source_id}"
+            elif mode=="folder":
+                # Depth counts parent folders from the file upward. Root scoping
+                # prevents same-named folders in separate inputs being combined.
+                folder_parts=relative.parts[:-1][-depth:]
+                display_key=str(Path(*folder_parts)) if folder_parts else "."
+                identity_key=f"folder:{source_root}:{display_key}"
+            elif mode=="filename":
+                display_key=pattern.format(stem=stem,parent=parent,name=filename)
+                identity_key=f"filename:{source_root}:{display_key}"
+            elif mode=="auto":
+                display_key=parent or stem
+                identity_key=f"auto:{source_root}:{display_key}"
+            else:
+                raise ValueError(f"unsupported grouping mode: {mode}")
+            if identity_key not in groups:
+                groups[identity_key]=([],{"rule":mode,"depth":depth if mode=="folder" else None},display_key)
+            groups[identity_key][0].append(source)
+
     result=[]
-    for key,(items,explanation) in groups.items():
-        if not items: continue
-        mid=hashlib.sha256(key.encode()).hexdigest()[:20]
-        result.append(LearningMaterial(material_id=mid,title=key,grouping_mode=mode,source_file_ids=[x.source_id for x in items],provenance={'uris':[x.uri for x in items],'grouping_explanation':explanation,'members':[{'source_id':x.source_id,'uri':x.uri,'sha256':x.sha256} for x in items]}))
+    for identity_key,(items,explanation,display_title) in groups.items():
+        if not items:
+            continue
+        provisional_id=hashlib.sha256(identity_key.encode("utf-8")).hexdigest()[:20]
+        result.append(LearningMaterial(material_id=provisional_id,title=display_title,
+            grouping_mode=mode,source_file_ids=[item.source_id for item in items],
+            provenance={"uris":[item.uri for item in items],"logical_group_key":identity_key,
+                "grouping_explanation":explanation,
+                "members":[{"source_id":item.source_id,"uri":item.uri,"sha256":item.sha256}
+                    for item in items]}))
     return result

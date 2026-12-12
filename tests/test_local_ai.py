@@ -262,3 +262,23 @@ def test_unavailable_local_service_has_explicit_status():
     provider=OllamaProvider(transport=httpx.MockTransport(offline))
     result=text_operation(provider,"x",model="m",system="s")
     assert result.status=="unavailable" and "ConnectError" in result.errors[0]
+
+
+@pytest.mark.parametrize("failure",["timeout","http"])
+def test_temporary_model_show_failure_retries_then_recovers(failure):
+    counts={"show":0,"chat":0}
+    response='{"subject":"Математика","topic":"Линейная регрессия","annotation":"Метод прогнозирования","key_concepts":["коэффициент"],"difficulty":"basic"}'
+    def handler(request):
+        if request.url.path=="/api/tags":return httpx.Response(200,json={"models":[{"name":"m","digest":"d"}]})
+        if request.url.path=="/api/show":
+            counts["show"]+=1
+            if counts["show"]==1:
+                if failure=="timeout":raise httpx.ReadTimeout("temporary model metadata timeout",request=request)
+                return httpx.Response(503,json={"error":"temporarily unavailable"})
+            return httpx.Response(200,json={"capabilities":["completion"]})
+        counts["chat"]+=1
+        return httpx.Response(200,json={"done":True,"done_reason":"stop","message":{"content":response}})
+    provider=OllamaProvider(max_retries=1,transport=httpx.MockTransport(handler))
+    result=structured_operation(provider,"text",model="m",schema=Lesson,system="JSON",operation_type="recovery")
+    assert result.status=="success" and result.structured_result["topic"]=="Линейная регрессия"
+    assert counts=={"show":2,"chat":1}

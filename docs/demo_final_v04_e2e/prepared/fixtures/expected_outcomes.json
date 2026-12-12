@@ -1,0 +1,41 @@
+{
+  "lesson_regression.docx": {
+    "expected_decision": "approved",
+    "subject_terms": [
+      "машин",
+      "математ",
+      "информ"
+    ],
+    "topic_terms": [
+      "линейн",
+      "регресс"
+    ],
+    "content_terms": [
+      "коэффициент",
+      "прогноз"
+    ],
+    "vision_terms": [
+      "лини",
+      "точ"
+    ],
+    "requires_image_analysis": true
+  },
+  "short_statistics.txt": {
+    "expected_decision": "rejected",
+    "subject_terms": [
+      "статист",
+      "математ",
+      "информ"
+    ],
+    "topic_terms": [
+      "медиан",
+      "описательн",
+      "статист"
+    ],
+    "content_terms": [
+      "медиана",
+      "данные"
+    ],
+    "requires_image_analysis": false
+  }
+}

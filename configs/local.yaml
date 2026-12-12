@@ -14,6 +14,12 @@ source:
   max_download_bytes: 104857600
   grouping_mode: file
   manifest_name: eduagent-manifest.json
+storage:
+  enabled: true
+  dsn_env: EDUAGENT_STORAGE_DSN
+  schema: eduagent
+  connect_timeout_seconds: 5
+  allow_schema_create: false
 ai:
   provider: ollama
   mode: local

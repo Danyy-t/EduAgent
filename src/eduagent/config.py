@@ -32,6 +32,7 @@ class SourceConfig(StrictModel):
     allowed_hosts: list[str] = Field(default_factory=list)
     grouping_mode: Literal["file", "folder", "manifest", "filename", "auto"] = "auto"
     manifest_name: str = "eduagent-manifest.json"
+    grouping_manifest_path: Path | None = None
 
 
 class ExtractionConfig(StrictModel):
@@ -163,6 +164,16 @@ class StorageConfig(StrictModel):
     dsn_env: str = "EDUAGENT_STORAGE_DSN"
     schema_name: str = Field("eduagent", alias="schema", serialization_alias="schema")
     connect_timeout_seconds: int = Field(5, ge=1, le=120)
+    enabled: bool = True
+    allow_schema_create: bool = False
+
+    @field_validator("schema_name")
+    @classmethod
+    def schema_is_safe_identifier(cls, value: str) -> str:
+        import re
+        if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,62}", value):
+            raise ValueError("storage.schema must be a simple PostgreSQL identifier (1-63 chars)")
+        return value
 
     @property
     def schema(self) -> str:
@@ -264,6 +275,8 @@ def load_config(path: str | Path) -> EduAgentConfig:
             setattr(cfg.app, field, (config_path.parent / value).resolve())
     if not cfg.source.download_dir.is_absolute():
         cfg.source.download_dir = (config_path.parent / cfg.source.download_dir).resolve()
+    if cfg.source.grouping_manifest_path and not cfg.source.grouping_manifest_path.is_absolute():
+        cfg.source.grouping_manifest_path=(config_path.parent/cfg.source.grouping_manifest_path).resolve()
     if not cfg.ai.cache_dir.is_absolute():
         cfg.ai.cache_dir = (config_path.parent / cfg.ai.cache_dir).resolve()
     if not cfg.multimodal.cache_dir.is_absolute():

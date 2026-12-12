@@ -1,0 +1,183 @@
+app:
+  name: EduAgent Local
+  results_dir: C:\Users\Asus\Downloads\EduAgent\docs\demo_final_v04_e2e\prepared\pipeline-results
+  cache_dir: C:\Users\Asus\Downloads\EduAgent\docs\demo_final_v04_e2e\prepared\cache\extraction
+  cache_enabled: true
+  cache_ttl_seconds: 86400
+  parallelism: 1
+  timeout_seconds: 60
+  enabled_stages:
+  - inventory
+  - extract
+  - prepare
+source:
+  kind: local
+  locations:
+  - C:\Users\Asus\Downloads\EduAgent\docs\demo_final_v04_e2e\prepared\fixtures\inputs
+  download_dir: C:\Users\Asus\Downloads\EduAgent\configs\downloads
+  max_download_bytes: 104857600
+  allowed_hosts: []
+  grouping_mode: file
+  manifest_name: eduagent-manifest.json
+  grouping_manifest_path: null
+extraction:
+  ffmpeg_path: null
+  ffprobe_path: null
+  max_rows: 2000
+  max_columns: 200
+  max_pdf_pages: 500
+  render_pdf_pages: true
+  min_page_text_chars: 30
+  audio_segment_seconds: 600
+  audio_segment_overlap_seconds: 0.0
+  audio_stream_languages: []
+  audio_stream_selection: all
+  video_profile: balanced
+  video_scene_detection: true
+  video_deduplicate_frames: false
+  video_frame_interval_seconds: 10.0
+  max_video_frames: 100
+  max_nesting_depth: 5
+  max_nested_objects: 500
+  max_embedded_object_bytes: 100000000
+  max_extracted_total_bytes: 1000000000
+  max_archive_files: 5000
+  max_archive_expanded_bytes: 500000000
+  grouping_depth: 1
+  filename_pattern: '{stem}'
+methodology_path: null
+storage:
+  dsn_env: EDUAGENT_INCREMENTAL_TEST_DSN
+  schema: eduagent_inc_20261212_a05
+  connect_timeout_seconds: 5
+  enabled: true
+  allow_schema_create: false
+ai:
+  provider: ollama
+  mode: local
+  api_key_env: EDUAGENT_PROVIDER_API_KEY
+  base_url: http://127.0.0.1:11434
+  models:
+    default: qwen3.5:4b
+    vision: qwen3.5:4b
+    embedding: ''
+  routes:
+    text_analysis:
+      provider: ollama
+      model: qwen3.5:4b
+      api_key_env: null
+      base_url: null
+    image_analysis:
+      provider: ollama
+      model: qwen3.5:4b
+      api_key_env: null
+      base_url: null
+    moderation:
+      provider: ollama
+      model: qwen3.5:4b
+      api_key_env: null
+      base_url: null
+    generation:
+      provider: ollama
+      model: qwen3.5:4b
+      api_key_env: null
+      base_url: null
+  max_retries: 1
+  max_concurrency: 1
+  max_requests: null
+  rate_limit_per_minute: 30
+  allow_fallback: false
+  fallback_provider: null
+  temperature: 0.0
+  max_output_tokens: 512
+  cloud_enabled: false
+  num_ctx: 4096
+  num_predict: 512
+  think: false
+  keep_alive: 10m
+  timeout_seconds: 120
+  overall_budget_seconds: 900
+  max_input_chars: 12000
+  cache_enabled: true
+  cache_dir: C:\Users\Asus\Downloads\EduAgent\docs\demo_final_v04_e2e\prepared\cache\ai
+  model_roles:
+    text_analysis: qwen3.5:4b
+    image_analysis: qwen3.5:4b
+    moderation: qwen3.5:4b
+    generation: qwen3.5:4b
+    embeddings: ''
+multimodal:
+  ocr:
+    enabled: true
+    executable: C:\Program Files\Tesseract-OCR\tesseract.exe
+    tessdata_dir: C:\Program Files\Tesseract-OCR\tessdata
+    languages:
+    - rus
+    - eng
+    timeout_seconds: 30
+    max_image_bytes: 20000000
+    min_mean_confidence: 25.0
+    preprocess: grayscale
+    scale: 1.5
+  asr:
+    enabled: true
+    model_path: C:\Users\Asus\Downloads\EduAgent\models\faster-whisper-base
+    model_id: Systran/faster-whisper-base
+    device: cpu
+    compute_type: int8
+    language: ru
+    timeout_seconds: 900
+    cpu_threads: 4
+    beam_size: 3
+    low_confidence_logprob: -1.0
+    isolate_process: true
+  vision:
+    enabled: true
+    model: qwen3.5:4b
+    max_edge: 1280
+    max_bytes: 12000000
+    max_pixels: 40000000
+    max_frames_per_video: 12
+    max_artifacts_per_material: 100
+    near_duplicate_hash_distance: 2
+  overall_budget_seconds: 900
+  cache_enabled: true
+  cache_dir: C:\Users\Asus\Downloads\EduAgent\docs\demo_final_v04_e2e\prepared\cache\enrichment
+  continue_on_error: true
+analysis:
+  enabled: true
+  model: qwen3.5:4b
+  output_dir: C:\Users\Asus\Downloads\EduAgent\docs\demo_final_v04_e2e\prepared\analysis
+  cache_dir: C:\Users\Asus\Downloads\EduAgent\docs\demo_final_v04_e2e\prepared\cache\analysis
+  cache_enabled: true
+  overall_budget_seconds: 900
+  per_material_seconds: 300
+  max_chunks: 6
+  chunk_chars: 3000
+  max_aggregate_chars: 8000
+  reserve_context_tokens: 1000
+  minimum_content_chars: 50
+  num_predict: 512
+  lesson_types:
+  - theory
+  - practice
+  - laboratory
+  - assessment
+  - mixed
+  - other
+  - unknown
+moderation:
+  enabled: true
+  requirements_path: C:\Users\Asus\Downloads\EduAgent\docs\demo_final_v04_e2e\prepared\fixtures\synthetic_methodology.md
+  output_dir: C:\Users\Asus\Downloads\EduAgent\docs\demo_final_v04_e2e\prepared\moderation
+  cache_dir: C:\Users\Asus\Downloads\EduAgent\docs\demo_final_v04_e2e\prepared\cache\moderation
+  cache_enabled: true
+  model: qwen3.5:4b
+  overall_budget_seconds: 900
+  per_material_seconds: 180
+  max_chunks: 4
+  chunk_chars: 2400
+  reserve_context_tokens: 512
+  max_policy_chunk_chars: 5000
+  score_method: explicit_weights_or_equal_checked
+  unknown_criteria_policy: needs_review

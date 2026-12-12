@@ -1,0 +1,1692 @@
+{
+  "format": "eduagent-postgres-snapshot",
+  "schema_version": 1,
+  "exported_at": "2026-12-12T03:12:53.897959+00:00",
+  "tables": {
+    "material_identities": [
+      {
+        "material_id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+        "grouping_mode": "file",
+        "group_key": "source:d3104477-32bd-466b-9035-7c319bc5f2b7",
+        "source_identity_ids": [
+          "d3104477-32bd-466b-9035-7c319bc5f2b7"
+        ],
+        "active": true,
+        "created_at": "2026-12-12T06:08:41.523175+03:00",
+        "updated_at": "2026-12-12T06:11:41.699773+03:00"
+      },
+      {
+        "material_id": "e83f8e48-91a0-406e-b40e-60b80f9afb23",
+        "grouping_mode": "file",
+        "group_key": "source:ec7a10a6-8f36-458b-ac3b-b871ae32a648",
+        "source_identity_ids": [
+          "ec7a10a6-8f36-458b-ac3b-b871ae32a648"
+        ],
+        "active": true,
+        "created_at": "2026-12-12T06:08:41.523175+03:00",
+        "updated_at": "2026-12-12T06:11:41.699773+03:00"
+      }
+    ],
+    "materials": [
+      {
+        "id": "e83f8e48-91a0-406e-b40e-60b80f9afb23",
+        "subject": "статистика",
+        "topic": "медиана как мера центральной тенденции",
+        "content": "Статистика описывает данные. Медиана делит упорядоченный ряд пополам. Она устойчива к отдельным большим значениям. Это краткая учебная заметка.",
+        "annotation": "описание свойств медианы: деление упорядоченного ряда пополам и устойчивость к выбросам (отдельным большим значениям)",
+        "media_description": "",
+        "lesson_type": "theory",
+        "key_concepts": [
+          "медиана",
+          "упорядоченный ряд",
+          "мерная центральная тенденция",
+          "устойчивость к выбросам"
+        ],
+        "prerequisites": [
+          "понимание порядка элементов в наборе данных и базовые понятия о мерах центральной тенденции"
+        ],
+        "learning_outcomes": [
+          "знание определения медианы как значения, делящего упорядоченный ряд пополам",
+          "понимание свойства устойчивости медианы к отдельным большим значениям"
+        ],
+        "difficulty": "basic",
+        "moderation_status": "rejected",
+        "moderation_score": 0.0,
+        "previous_ids": [],
+        "next_ids": [],
+        "is_generated": false
+      },
+      {
+        "id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+        "subject": "data science",
+        "topic": "линейная регрессия",
+        "content": "Линейная регрессия для прогноза\n\nЛинейная регрессия — метод машинного обучения для прогнозирования числового значения по одному или нескольким признакам.\n\nМодель описывает зависимость формулой y = a + bx, где a является свободным членом, а b — коэффициентом наклона прямой.\n\nПри обучении алгоритм подбирает коэффициенты по обучающим наблюдениям и оценивает ошибку прогноза на примерах.\n\nНапример, по площади квартиры можно оценить её цену, если известны данные о нескольких ранее проданных объектах.\n\nГрафик показывает наблюдения и линию прогноза. Точки расположены около линии, но отклонения отражают остаточную ошибку.\n\nПеред применением следует проверить качество данных, единицы измерения и поведение модели на отложенной выборке.\n\nПосле урока обучающийся сможет объяснить коэффициенты модели, построить простой прогноз и назвать ограничение линейного предположения.\n\nИллюстрация 1. Точки наблюдений и линейная модель прогноза.\n\nДополнение: при интерпретации коэффициента важно учитывать диапазон признака и возможные выбросы.\n\nЛинейная\n\nрегрессия:\n\nу\n\n=\n\na\n\nbx",
+        "annotation": "Синтез основан на фрагменте 0, так как он содержит явные учебные цели и ключевые концепции. Фрагмент 1 не имеет контекста дисциплины или целей, поэтому его данные (пустые списки) игнорированы для формирования единой записи.",
+        "media_description": "График, показывающий линейную регрессию с осью X и осью Y. На графике изображены несколько синих точек, расположенных вдоль красной линии тренда.\nТип изображения: иллюстрация графика линейной регрессии. Оси: - Вертикальная ось (Y) - Горизонтальная ось (X) Тенденции: - Синие точки расположены вдоль красной линии, что указывает на положительную корреляцию между переменными X и Y. - Красная линия представляет собой линию регрессии, описывающую тренд данных.",
+        "lesson_type": "theory",
+        "key_concepts": [
+          "линейная регрессия",
+          "прогнозирование числового значения",
+          "зависимость y = a + bx",
+          "свободный член",
+          "коэффициент наклона",
+          "обучающие наблюдения",
+          "остаточная ошибка",
+          "оценка качества данных",
+          "единицы измерения",
+          "отложенная выборка",
+          "линейное предположение"
+        ],
+        "prerequisites": [],
+        "learning_outcomes": [
+          "объяснить коэффициенты модели",
+          "построить простой прогноз",
+          "назвать ограничение линейного предположения"
+        ],
+        "difficulty": "unknown",
+        "moderation_status": "approved",
+        "moderation_score": 100.0,
+        "previous_ids": [],
+        "next_ids": [],
+        "is_generated": false
+      }
+    ],
+    "methodology_policies": [
+      {
+        "policy_digest": "b64da75691b1e2f3e38ca81d792ca85e5c3a7d1e7fcb7167b3fa33d2de22b95f",
+        "policy_id": "policy-28e5d9ce63b376da",
+        "source_digest": "28e5d9ce63b376daa2a7ad0fdc6c8f1b64084d3ab9ae52be9984f5c5ea0ac499",
+        "schema_version": "moderation-policy-v2",
+        "extraction_status": "success",
+        "approval_eligibility_basis": "complete_model_attested",
+        "details": {
+          "policy_id": "policy-28e5d9ce63b376da",
+          "schema_version": "moderation-policy-v2",
+          "source_digest": "28e5d9ce63b376daa2a7ad0fdc6c8f1b64084d3ab9ae52be9984f5c5ea0ac499",
+          "source_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\results\\final_v04_e2e\\20261212-060839\\fixtures\\synthetic_methodology.md",
+          "source_text_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\results\\final_v04_e2e\\20261212-060839\\moderation\\policy_sources\\28e5d9ce63b376daa2a7ad0fdc6c8f1b64084d3ab9ae52be9984f5c5ea0ac499.txt",
+          "source_text_sha256": "b4de2218077af060c3ef144cffdb969f3e8af0accf7621910c4ec2eb40a17d4a",
+          "criteria": [
+            {
+              "criterion_id": "criterion-2b09547da44c3d20",
+              "name": "Длина текста",
+              "description": "Каждый учебный материал должен содержать не менее 40 слов.",
+              "original_wording": "Каждый учебный материал должен содержать не менее 40 слов.",
+              "kind": "mandatory",
+              "mandatory": true,
+              "applicability_condition": null,
+              "verification_method": "min_words",
+              "threshold": 40,
+              "weight": null,
+              "ambiguous": false,
+              "ambiguity_reason": null,
+              "source_quote": "Каждый учебный материал должен содержать не менее 40 слов.",
+              "source_quote_verified": true,
+              "source_ref": {
+                "source_id": "25e3070932c99e3cad31",
+                "locator": {
+                  "array_index": 0,
+                  "kind": "text"
+                }
+              },
+              "interpretation_source": "deterministic_quote_rule"
+            }
+          ],
+          "extraction_status": "success",
+          "complete": true,
+          "provenance": [
+            {
+              "source_id": "25e3070932c99e3cad31",
+              "uri": "file:///C:/Users/Asus/Downloads/EduAgent/results/final_v04_e2e/20261212-060839/fixtures/synthetic_methodology.md",
+              "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\results\\final_v04_e2e\\20261212-060839\\fixtures\\synthetic_methodology.md",
+              "sha256": "28e5d9ce63b376daa2a7ad0fdc6c8f1b64084d3ab9ae52be9984f5c5ea0ac499",
+              "extractor": "text",
+              "block_count": 1,
+              "media_artifacts": []
+            }
+          ],
+          "extraction_warnings": [],
+          "ambiguity_notes": [],
+          "source_text_complete": true,
+          "source_text_available": true,
+          "structure_valid": true,
+          "interpretation_consistent": true,
+          "model_attested_coverage": true,
+          "normative_coverage": "complete_simple",
+          "normative_fragments": [
+            {
+              "fragment_id": "line-3-unit-0",
+              "quote": "Каждый учебный материал должен содержать не менее 40 слов.",
+              "line": 3,
+              "criterion_ids": [
+                "criterion-2b09547da44c3d20"
+              ],
+              "status": "covered"
+            }
+          ],
+          "usable_for_evaluation": true,
+          "approval_eligibility_basis": "complete_model_attested",
+          "semantic_completeness": "model_attested",
+          "cache_identity": "bfc3a26b5aa62fc2b8a070ee4d3f954db367f1258930b4a269119a8b9d64c1bd",
+          "created_at": "2026-12-12T03:08:58.640153Z"
+        },
+        "created_at": "2026-12-12T06:08:58.640153+03:00"
+      }
+    ],
+    "processing_runs": [
+      {
+        "run_id": "2aac30c1-8fed-42a3-8aad-6668df6b272d",
+        "status": "success",
+        "started_at": "2026-12-12T06:08:41.382999+03:00",
+        "deadline_at": "2026-12-12T06:23:39.382999+03:00",
+        "finished_at": "2026-12-12T06:11:40.734200+03:00",
+        "summary": {
+          "run_id": "2aac30c1-8fed-42a3-8aad-6668df6b272d",
+          "started_at": "2026-12-12T03:08:41.382999+00:00",
+          "deadline_at": "2026-12-12T03:23:39.382999+00:00",
+          "files_seen": 2,
+          "new_materials": 2,
+          "changed_materials": 0,
+          "unchanged_materials": 0,
+          "removed_materials": 0,
+          "policy_changed_materials": 0,
+          "processed_materials": 2,
+          "skipped_materials": 0,
+          "success": 2,
+          "partial": 0,
+          "failed": 0,
+          "insufficient_content": 0,
+          "deletion_detection_complete": true,
+          "decisions": {
+            "pending": 0,
+            "approved": 1,
+            "rejected": 1,
+            "needs_review": 0
+          },
+          "extract_cache_hits": 0,
+          "extract_cache_misses": 2,
+          "analysis_model_calls": 4,
+          "moderation_model_calls": 0,
+          "elapsed_seconds": 179.35999999986961,
+          "budget_exhausted": false,
+          "errors": []
+        },
+        "errors": []
+      },
+      {
+        "run_id": "a92d06d9-c036-4db4-a12d-48484e903965",
+        "status": "success",
+        "started_at": "2026-12-12T06:11:40.996913+03:00",
+        "deadline_at": "2026-12-12T06:23:39.996913+03:00",
+        "finished_at": "2026-12-12T06:11:41.437447+03:00",
+        "summary": {
+          "run_id": "a92d06d9-c036-4db4-a12d-48484e903965",
+          "started_at": "2026-12-12T03:11:40.996913+00:00",
+          "deadline_at": "2026-12-12T03:23:39.996913+00:00",
+          "files_seen": 2,
+          "new_materials": 0,
+          "changed_materials": 0,
+          "unchanged_materials": 2,
+          "removed_materials": 0,
+          "policy_changed_materials": 0,
+          "processed_materials": 0,
+          "skipped_materials": 2,
+          "success": 0,
+          "partial": 0,
+          "failed": 0,
+          "insufficient_content": 0,
+          "deletion_detection_complete": true,
+          "decisions": {
+            "pending": 0,
+            "approved": 1,
+            "rejected": 1,
+            "needs_review": 0
+          },
+          "extract_cache_hits": 2,
+          "extract_cache_misses": 0,
+          "analysis_model_calls": 0,
+          "moderation_model_calls": 0,
+          "elapsed_seconds": 0.4380000000819564,
+          "budget_exhausted": false,
+          "errors": []
+        },
+        "errors": []
+      },
+      {
+        "run_id": "8748c277-1cc8-4864-8999-13f9d14a1cef",
+        "status": "success",
+        "started_at": "2026-12-12T06:11:41.593934+03:00",
+        "deadline_at": "2026-12-12T06:23:39.593934+03:00",
+        "finished_at": "2026-12-12T06:12:53.694150+03:00",
+        "summary": {
+          "run_id": "8748c277-1cc8-4864-8999-13f9d14a1cef",
+          "started_at": "2026-12-12T03:11:41.593934+00:00",
+          "deadline_at": "2026-12-12T03:23:39.593934+00:00",
+          "files_seen": 2,
+          "new_materials": 0,
+          "changed_materials": 1,
+          "unchanged_materials": 1,
+          "removed_materials": 0,
+          "policy_changed_materials": 0,
+          "processed_materials": 1,
+          "skipped_materials": 1,
+          "success": 1,
+          "partial": 0,
+          "failed": 0,
+          "insufficient_content": 0,
+          "deletion_detection_complete": true,
+          "decisions": {
+            "pending": 0,
+            "approved": 1,
+            "rejected": 1,
+            "needs_review": 0
+          },
+          "extract_cache_hits": 1,
+          "extract_cache_misses": 1,
+          "analysis_model_calls": 3,
+          "moderation_model_calls": 0,
+          "elapsed_seconds": 72.09400000004098,
+          "budget_exhausted": false,
+          "errors": []
+        },
+        "errors": []
+      }
+    ],
+    "schema_versions": [
+      {
+        "component": "eduagent",
+        "version": 1,
+        "updated_at": "2026-12-12T06:08:30.673455+03:00"
+      }
+    ],
+    "source_identities": [
+      {
+        "source_identity_id": "d3104477-32bd-466b-9035-7c319bc5f2b7",
+        "current_uri": "file:///C:/Users/Asus/Downloads/EduAgent/results/final_v04_e2e/20261212-060839/fixtures/inputs/lesson_regression.docx",
+        "last_sha256": "6f8ab7a67ed993c3580aa3cdb7d72953ad03b46121a64576e15a512e385ff756",
+        "active": true,
+        "first_seen_at": "2026-12-12T06:08:41.508066+03:00",
+        "last_seen_at": "2026-12-12T06:11:41.686487+03:00"
+      },
+      {
+        "source_identity_id": "ec7a10a6-8f36-458b-ac3b-b871ae32a648",
+        "current_uri": "file:///C:/Users/Asus/Downloads/EduAgent/results/final_v04_e2e/20261212-060839/fixtures/inputs/short_statistics.txt",
+        "last_sha256": "fd8267645e833df7fdfadec64c3f0ea7bd7dea387b329a82041fbadce9a7bf32",
+        "active": true,
+        "first_seen_at": "2026-12-12T06:08:41.508066+03:00",
+        "last_seen_at": "2026-12-12T06:11:41.686487+03:00"
+      }
+    ],
+    "material_processing": [
+      {
+        "material_id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+        "current_content_digest": "6433a3cd3c6dcb7de114f8546029671cecc4254ae36d7d6770631275516b8ed6",
+        "pipeline_digest": "82a1f0e274ba4b4ec20533671c4ff4739d0f4434ec151b6a8e8cf3f353cc6f8a",
+        "processing_status": "success",
+        "source_ids": [
+          "77c1c3696d9f884424ca"
+        ],
+        "stage_states": {
+          "inventory": "success",
+          "extract": "success",
+          "enrich": "success",
+          "analysis": "success",
+          "moderation": "pending"
+        },
+        "coverage": {
+          "status": "complete",
+          "required_media_count": 2,
+          "covered_media_count": 2,
+          "unresolved_artifacts": [],
+          "enrichment_status": "success"
+        },
+        "provenance": {
+          "content_provenance": [
+            {
+              "source_id": "77c1c3696d9f884424ca",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "array_index": 0
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "77c1c3696d9f884424ca",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "array_index": 1
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "77c1c3696d9f884424ca",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "array_index": 2
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "77c1c3696d9f884424ca",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "array_index": 3
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "77c1c3696d9f884424ca",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "array_index": 4
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "77c1c3696d9f884424ca",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "array_index": 5
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "77c1c3696d9f884424ca",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "array_index": 6
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "77c1c3696d9f884424ca",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "array_index": 7
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "77c1c3696d9f884424ca",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "array_index": 8
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "77c1c3696d9f884424ca",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "array_index": 9
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "77c1c3696d9f884424ca",
+              "artifact_id": "9f371098f039a6cf198f",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 0,
+                "bbox": [
+                  350,
+                  26,
+                  143,
+                  23
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "780f606c4509619df712",
+              "artifact_id": "15f594506033ad2d4348",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 0,
+                "bbox": [
+                  350,
+                  26,
+                  143,
+                  23
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "77c1c3696d9f884424ca",
+              "artifact_id": "9f371098f039a6cf198f",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 1,
+                "bbox": [
+                  506,
+                  32,
+                  154,
+                  23
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "780f606c4509619df712",
+              "artifact_id": "15f594506033ad2d4348",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 1,
+                "bbox": [
+                  506,
+                  32,
+                  154,
+                  23
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "77c1c3696d9f884424ca",
+              "artifact_id": "9f371098f039a6cf198f",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 2,
+                "bbox": [
+                  673,
+                  32,
+                  15,
+                  23
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "780f606c4509619df712",
+              "artifact_id": "15f594506033ad2d4348",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 2,
+                "bbox": [
+                  673,
+                  32,
+                  15,
+                  23
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "77c1c3696d9f884424ca",
+              "artifact_id": "9f371098f039a6cf198f",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 3,
+                "bbox": [
+                  699,
+                  33,
+                  15,
+                  11
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "77c1c3696d9f884424ca",
+              "artifact_id": "9f371098f039a6cf198f",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 5,
+                "bbox": [
+                  753,
+                  30,
+                  15,
+                  15
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "780f606c4509619df712",
+              "artifact_id": "15f594506033ad2d4348",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 3,
+                "bbox": [
+                  699,
+                  33,
+                  15,
+                  11
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "780f606c4509619df712",
+              "artifact_id": "15f594506033ad2d4348",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 5,
+                "bbox": [
+                  753,
+                  30,
+                  15,
+                  15
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "77c1c3696d9f884424ca",
+              "artifact_id": "9f371098f039a6cf198f",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 4,
+                "bbox": [
+                  725,
+                  32,
+                  15,
+                  17
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "780f606c4509619df712",
+              "artifact_id": "15f594506033ad2d4348",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 4,
+                "bbox": [
+                  725,
+                  32,
+                  15,
+                  17
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "77c1c3696d9f884424ca",
+              "artifact_id": "9f371098f039a6cf198f",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 6,
+                "bbox": [
+                  780,
+                  26,
+                  31,
+                  23
+                ]
+              },
+              "sha256": null
+            },
+            {
+              "source_id": "780f606c4509619df712",
+              "artifact_id": "15f594506033ad2d4348",
+              "kind": "ocr",
+              "locator": {
+                "block_index": 6,
+                "bbox": [
+                  780,
+                  26,
+                  31,
+                  23
+                ]
+              },
+              "sha256": null
+            }
+          ],
+          "source_fingerprints": [
+            {
+              "source_id": "77c1c3696d9f884424ca",
+              "source_identity_id": "d3104477-32bd-466b-9035-7c319bc5f2b7",
+              "uri": "file:///C:/Users/Asus/Downloads/EduAgent/results/final_v04_e2e/20261212-060839/fixtures/inputs/lesson_regression.docx",
+              "sha256": "6f8ab7a67ed993c3580aa3cdb7d72953ad03b46121a64576e15a512e385ff756",
+              "size_bytes": 47406
+            }
+          ]
+        },
+        "errors": [],
+        "warnings": [
+          "OCR/visual interpretation not run; image requires analysis",
+          "ai_cache_miss:cache_not_found"
+        ],
+        "current_policy_digest": "b64da75691b1e2f3e38ca81d792ca85e5c3a7d1e7fcb7167b3fa33d2de22b95f",
+        "active": true,
+        "last_seen_run_id": "8748c277-1cc8-4864-8999-13f9d14a1cef",
+        "updated_at": "2026-12-12T06:12:53.670154+03:00"
+      },
+      {
+        "material_id": "e83f8e48-91a0-406e-b40e-60b80f9afb23",
+        "current_content_digest": "d0baaeba7b92d1006a8397c2dd13bf0348ccba915b32e8e1e5696d817d804f62",
+        "pipeline_digest": "82a1f0e274ba4b4ec20533671c4ff4739d0f4434ec151b6a8e8cf3f353cc6f8a",
+        "processing_status": "success",
+        "source_ids": [
+          "20e8c3cbc5133c1104a1"
+        ],
+        "stage_states": {
+          "inventory": "success",
+          "extract": "success",
+          "enrich": "success",
+          "analysis": "success",
+          "moderation": "pending"
+        },
+        "coverage": {
+          "status": "complete",
+          "required_media_count": 0,
+          "covered_media_count": 0,
+          "unresolved_artifacts": [],
+          "enrichment_status": "success"
+        },
+        "provenance": {
+          "content_provenance": [
+            {
+              "source_id": "20e8c3cbc5133c1104a1",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "array_index": 0
+              },
+              "sha256": null
+            }
+          ],
+          "source_fingerprints": [
+            {
+              "source_id": "20e8c3cbc5133c1104a1",
+              "source_identity_id": "ec7a10a6-8f36-458b-ac3b-b871ae32a648",
+              "uri": "file:///C:/Users/Asus/Downloads/EduAgent/results/final_v04_e2e/20261212-060839/fixtures/inputs/short_statistics.txt",
+              "sha256": "fd8267645e833df7fdfadec64c3f0ea7bd7dea387b329a82041fbadce9a7bf32",
+              "size_bytes": 265
+            }
+          ]
+        },
+        "errors": [],
+        "warnings": [],
+        "current_policy_digest": "b64da75691b1e2f3e38ca81d792ca85e5c3a7d1e7fcb7167b3fa33d2de22b95f",
+        "active": true,
+        "last_seen_run_id": "8748c277-1cc8-4864-8999-13f9d14a1cef",
+        "updated_at": "2026-12-12T06:11:40.724200+03:00"
+      }
+    ],
+    "material_sources": [
+      {
+        "material_id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+        "source_id": "77c1c3696d9f884424ca",
+        "source_identity_id": "d3104477-32bd-466b-9035-7c319bc5f2b7",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/results/final_v04_e2e/20261212-060839/fixtures/inputs/lesson_regression.docx",
+        "sha256": "6f8ab7a67ed993c3580aa3cdb7d72953ad03b46121a64576e15a512e385ff756",
+        "active": true,
+        "last_seen_at": "2026-12-12T06:12:53.658631+03:00"
+      },
+      {
+        "material_id": "e83f8e48-91a0-406e-b40e-60b80f9afb23",
+        "source_id": "20e8c3cbc5133c1104a1",
+        "source_identity_id": "ec7a10a6-8f36-458b-ac3b-b871ae32a648",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/results/final_v04_e2e/20261212-060839/fixtures/inputs/short_statistics.txt",
+        "sha256": "fd8267645e833df7fdfadec64c3f0ea7bd7dea387b329a82041fbadce9a7bf32",
+        "active": true,
+        "last_seen_at": "2026-12-12T06:12:53.688150+03:00"
+      }
+    ],
+    "material_stage_runs": [
+      {
+        "stage_run_id": "5144ac5a-f595-455a-a605-ab6c4d8a6435",
+        "run_id": "2aac30c1-8fed-42a3-8aad-6668df6b272d",
+        "material_id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+        "stage": "enrich",
+        "input_digest": "c0f5b7dee22f580717b90a419f852372908fbde43adb53067360a55e9a0b4c5f",
+        "output_digest": null,
+        "status": "pending",
+        "details": {},
+        "created_at": "2026-12-12T06:08:58.856466+03:00"
+      },
+      {
+        "stage_run_id": "0364cb2e-cab1-44c6-8776-6c76cdb1b71f",
+        "run_id": "2aac30c1-8fed-42a3-8aad-6668df6b272d",
+        "material_id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+        "stage": "enrich",
+        "input_digest": "c0f5b7dee22f580717b90a419f852372908fbde43adb53067360a55e9a0b4c5f",
+        "output_digest": "33606fa0a05b4def9fb0b50d98bf16a02a16f01e305844045fd295175a242aef",
+        "status": "success",
+        "details": {
+          "coverage": {
+            "artifacts_total": 2,
+            "visual_total": 2,
+            "audio_total": 0,
+            "ocr_attempted": 2,
+            "asr_attempted": 0,
+            "vision_attempted": 2,
+            "vision_skipped_frame_limit": 0,
+            "vision_skipped_duplicate": 0,
+            "vision_skipped_budget": 0,
+            "cache_hits": 2,
+            "cache_misses": 2,
+            "ocr_status_counts": {
+              "success": 2
+            },
+            "asr_status_counts": {},
+            "vision_status_counts": {
+              "success": 2
+            },
+            "vision_model_calls": 1,
+            "transcript_overlap_duplicates_removed": 0
+          },
+          "cache_hits": 2,
+          "cache_misses": 2
+        },
+        "created_at": "2026-12-12T06:09:26.667667+03:00"
+      },
+      {
+        "stage_run_id": "259df7f1-ad68-4ec7-aa1a-99558c8c805d",
+        "run_id": "2aac30c1-8fed-42a3-8aad-6668df6b272d",
+        "material_id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+        "stage": "analysis",
+        "input_digest": "c0f5b7dee22f580717b90a419f852372908fbde43adb53067360a55e9a0b4c5f",
+        "output_digest": null,
+        "status": "pending",
+        "details": {},
+        "created_at": "2026-12-12T06:09:26.669667+03:00"
+      },
+      {
+        "stage_run_id": "5ed0af4b-a7a5-4e4a-8381-1ac8e239f84b",
+        "run_id": "2aac30c1-8fed-42a3-8aad-6668df6b272d",
+        "material_id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+        "stage": "analysis",
+        "input_digest": "c0f5b7dee22f580717b90a419f852372908fbde43adb53067360a55e9a0b4c5f",
+        "output_digest": "c2b57d37798ed95d6cdc0c66c6a5f3394988e14b53fa26233788437769eb10a7",
+        "status": "success",
+        "details": {
+          "input_digest": "15a2f6213e7270bd9cbaeae961a02419b7844f20769007fbb23289a2e4d3f6a9",
+          "model_calls_current": 3,
+          "coverage": {
+            "status": "complete",
+            "required_media_count": 2,
+            "covered_media_count": 2,
+            "unresolved_artifacts": [],
+            "enrichment_status": "success"
+          }
+        },
+        "created_at": "2026-12-12T06:11:12.561403+03:00"
+      },
+      {
+        "stage_run_id": "25f77398-1b3d-4297-8135-c64f04c36a1b",
+        "run_id": "2aac30c1-8fed-42a3-8aad-6668df6b272d",
+        "material_id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+        "stage": "moderation",
+        "input_digest": "eea8008ae3be1365762a0ace2f5f488317f75e3b680486c88c02e7857ddced9e",
+        "output_digest": null,
+        "status": "pending",
+        "details": {},
+        "created_at": "2026-12-12T06:11:12.592951+03:00"
+      },
+      {
+        "stage_run_id": "6eb3db7a-7765-41af-9f82-00042d747e1a",
+        "run_id": "2aac30c1-8fed-42a3-8aad-6668df6b272d",
+        "material_id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+        "stage": "moderation",
+        "input_digest": "eea8008ae3be1365762a0ace2f5f488317f75e3b680486c88c02e7857ddced9e",
+        "output_digest": "1fec350d3c05b5e58fffbbe7e4a0432099461e67e3c2aeb07eb772f2d296c378",
+        "status": "success",
+        "details": {
+          "decision": "approved",
+          "score": 100.0,
+          "model_calls_current": 0,
+          "cache_status": "miss"
+        },
+        "created_at": "2026-12-12T06:11:12.612946+03:00"
+      },
+      {
+        "stage_run_id": "e8f6d6e3-7ccd-491b-9c0f-c6f821902525",
+        "run_id": "2aac30c1-8fed-42a3-8aad-6668df6b272d",
+        "material_id": "e83f8e48-91a0-406e-b40e-60b80f9afb23",
+        "stage": "enrich",
+        "input_digest": "d0baaeba7b92d1006a8397c2dd13bf0348ccba915b32e8e1e5696d817d804f62",
+        "output_digest": null,
+        "status": "pending",
+        "details": {},
+        "created_at": "2026-12-12T06:11:12.617948+03:00"
+      },
+      {
+        "stage_run_id": "cffcc1cf-cbd9-46c7-a708-74ba6bdc8738",
+        "run_id": "2aac30c1-8fed-42a3-8aad-6668df6b272d",
+        "material_id": "e83f8e48-91a0-406e-b40e-60b80f9afb23",
+        "stage": "enrich",
+        "input_digest": "d0baaeba7b92d1006a8397c2dd13bf0348ccba915b32e8e1e5696d817d804f62",
+        "output_digest": "542ab5142977f80ca8e561b967760380aa7ffd4fadae61223a705b38ae91b63c",
+        "status": "success",
+        "details": {
+          "coverage": {
+            "artifacts_total": 0,
+            "visual_total": 0,
+            "audio_total": 0,
+            "ocr_attempted": 0,
+            "asr_attempted": 0,
+            "vision_attempted": 0,
+            "vision_skipped_frame_limit": 0,
+            "vision_skipped_duplicate": 0,
+            "vision_skipped_budget": 0,
+            "cache_hits": 0,
+            "cache_misses": 0,
+            "ocr_status_counts": {},
+            "asr_status_counts": {},
+            "vision_status_counts": {},
+            "vision_model_calls": 0,
+            "transcript_overlap_duplicates_removed": 0
+          },
+          "cache_hits": 0,
+          "cache_misses": 0
+        },
+        "created_at": "2026-12-12T06:11:12.622948+03:00"
+      },
+      {
+        "stage_run_id": "3db6ccb0-8359-41dc-b3ef-19bd78dbc631",
+        "run_id": "2aac30c1-8fed-42a3-8aad-6668df6b272d",
+        "material_id": "e83f8e48-91a0-406e-b40e-60b80f9afb23",
+        "stage": "analysis",
+        "input_digest": "d0baaeba7b92d1006a8397c2dd13bf0348ccba915b32e8e1e5696d817d804f62",
+        "output_digest": null,
+        "status": "pending",
+        "details": {},
+        "created_at": "2026-12-12T06:11:12.624950+03:00"
+      },
+      {
+        "stage_run_id": "33f2a015-f53b-4408-85d5-477b2b03d6e8",
+        "run_id": "2aac30c1-8fed-42a3-8aad-6668df6b272d",
+        "material_id": "e83f8e48-91a0-406e-b40e-60b80f9afb23",
+        "stage": "analysis",
+        "input_digest": "d0baaeba7b92d1006a8397c2dd13bf0348ccba915b32e8e1e5696d817d804f62",
+        "output_digest": "9a2713bea2b86219a7fc6ca4ab500da8bcde1bfc746ec65c9ad9d9f13f647b25",
+        "status": "success",
+        "details": {
+          "input_digest": "eaba381087ad8ef86c09d7f4264bed566a8c3a572563587fc20128c833c30493",
+          "model_calls_current": 1,
+          "coverage": {
+            "status": "complete",
+            "required_media_count": 0,
+            "covered_media_count": 0,
+            "unresolved_artifacts": [],
+            "enrichment_status": "success"
+          }
+        },
+        "created_at": "2026-12-12T06:11:40.706129+03:00"
+      },
+      {
+        "stage_run_id": "b483b011-0eb9-4fcb-865a-b15dfb671614",
+        "run_id": "2aac30c1-8fed-42a3-8aad-6668df6b272d",
+        "material_id": "e83f8e48-91a0-406e-b40e-60b80f9afb23",
+        "stage": "moderation",
+        "input_digest": "a7dd56f9610af7a195eba71041111f839eceac0ed47cf80ba67427f2f798815e",
+        "output_digest": null,
+        "status": "pending",
+        "details": {},
+        "created_at": "2026-12-12T06:11:40.718202+03:00"
+      },
+      {
+        "stage_run_id": "48f53d6d-edc3-46fe-b032-3be791a6c914",
+        "run_id": "2aac30c1-8fed-42a3-8aad-6668df6b272d",
+        "material_id": "e83f8e48-91a0-406e-b40e-60b80f9afb23",
+        "stage": "moderation",
+        "input_digest": "a7dd56f9610af7a195eba71041111f839eceac0ed47cf80ba67427f2f798815e",
+        "output_digest": "1dbbdd5a32e6f072d92b02048483e9e25d3d73010aa9870c7db95c31073cab20",
+        "status": "success",
+        "details": {
+          "decision": "rejected",
+          "score": 0.0,
+          "model_calls_current": 0,
+          "cache_status": "miss"
+        },
+        "created_at": "2026-12-12T06:11:40.731202+03:00"
+      },
+      {
+        "stage_run_id": "93980bfd-8317-4e20-b4cb-f2d0eab6d1aa",
+        "run_id": "8748c277-1cc8-4864-8999-13f9d14a1cef",
+        "material_id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+        "stage": "enrich",
+        "input_digest": "6433a3cd3c6dcb7de114f8546029671cecc4254ae36d7d6770631275516b8ed6",
+        "output_digest": null,
+        "status": "pending",
+        "details": {},
+        "created_at": "2026-12-12T06:11:42.019893+03:00"
+      },
+      {
+        "stage_run_id": "f168b140-58a6-450b-956c-76001423e285",
+        "run_id": "8748c277-1cc8-4864-8999-13f9d14a1cef",
+        "material_id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+        "stage": "enrich",
+        "input_digest": "6433a3cd3c6dcb7de114f8546029671cecc4254ae36d7d6770631275516b8ed6",
+        "output_digest": "3b223cdf4466f9ca66d9671e641a8dfe7f79e87a4394b2fc301c2df6d28406a8",
+        "status": "success",
+        "details": {
+          "coverage": {
+            "artifacts_total": 2,
+            "visual_total": 2,
+            "audio_total": 0,
+            "ocr_attempted": 2,
+            "asr_attempted": 0,
+            "vision_attempted": 2,
+            "vision_skipped_frame_limit": 0,
+            "vision_skipped_duplicate": 0,
+            "vision_skipped_budget": 0,
+            "cache_hits": 4,
+            "cache_misses": 0,
+            "ocr_status_counts": {
+              "success": 2
+            },
+            "asr_status_counts": {},
+            "vision_status_counts": {
+              "success": 2
+            },
+            "vision_model_calls": 0,
+            "transcript_overlap_duplicates_removed": 0
+          },
+          "cache_hits": 4,
+          "cache_misses": 0
+        },
+        "created_at": "2026-12-12T06:11:42.306113+03:00"
+      },
+      {
+        "stage_run_id": "97cb1d98-948f-44cf-83f6-5149128d8650",
+        "run_id": "8748c277-1cc8-4864-8999-13f9d14a1cef",
+        "material_id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+        "stage": "analysis",
+        "input_digest": "6433a3cd3c6dcb7de114f8546029671cecc4254ae36d7d6770631275516b8ed6",
+        "output_digest": null,
+        "status": "pending",
+        "details": {},
+        "created_at": "2026-12-12T06:11:42.308110+03:00"
+      },
+      {
+        "stage_run_id": "3b59b705-0af0-479c-88f7-c278c56da48f",
+        "run_id": "8748c277-1cc8-4864-8999-13f9d14a1cef",
+        "material_id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+        "stage": "analysis",
+        "input_digest": "6433a3cd3c6dcb7de114f8546029671cecc4254ae36d7d6770631275516b8ed6",
+        "output_digest": "6fbd1d11e7ef9fd2789452e2275151e2956341c9a43adec123b0cca67a4c03e0",
+        "status": "success",
+        "details": {
+          "input_digest": "f488f5ced731725ccaf138b3ce34ff0b4e966075bd34f2b76d09e4a0e4db684f",
+          "model_calls_current": 3,
+          "coverage": {
+            "status": "complete",
+            "required_media_count": 2,
+            "covered_media_count": 2,
+            "unresolved_artifacts": [],
+            "enrichment_status": "success"
+          }
+        },
+        "created_at": "2026-12-12T06:12:53.640630+03:00"
+      },
+      {
+        "stage_run_id": "5053aa0b-1491-4580-8430-a3302bfaf4fa",
+        "run_id": "8748c277-1cc8-4864-8999-13f9d14a1cef",
+        "material_id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+        "stage": "moderation",
+        "input_digest": "2c980cac9223f7cc6a9b64adb2c5bc1d43a5cc39fed9e279251ad84e16575d9c",
+        "output_digest": null,
+        "status": "pending",
+        "details": {},
+        "created_at": "2026-12-12T06:12:53.664634+03:00"
+      },
+      {
+        "stage_run_id": "435afe46-674a-4856-bb3b-118df7d64136",
+        "run_id": "8748c277-1cc8-4864-8999-13f9d14a1cef",
+        "material_id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+        "stage": "moderation",
+        "input_digest": "2c980cac9223f7cc6a9b64adb2c5bc1d43a5cc39fed9e279251ad84e16575d9c",
+        "output_digest": "20d9af0feed4feb9cda3857baba53b8469a806bdb4ed526ff5a3e779ce492241",
+        "status": "success",
+        "details": {
+          "decision": "approved",
+          "score": 100.0,
+          "model_calls_current": 0,
+          "cache_status": "miss"
+        },
+        "created_at": "2026-12-12T06:12:53.680150+03:00"
+      }
+    ],
+    "material_versions": [
+      {
+        "version_id": "629243be-0431-479e-8f61-29beba2f3e36",
+        "material_id": "e83f8e48-91a0-406e-b40e-60b80f9afb23",
+        "content_digest": "d0baaeba7b92d1006a8397c2dd13bf0348ccba915b32e8e1e5696d817d804f62",
+        "analytical_record": {
+          "id": "e83f8e48-91a0-406e-b40e-60b80f9afb23",
+          "subject": "статистика",
+          "topic": "медиана как мера центральной тенденции",
+          "content": "Статистика описывает данные. Медиана делит упорядоченный ряд пополам. Она устойчива к отдельным большим значениям. Это краткая учебная заметка.",
+          "annotation": "описание свойств медианы: деление упорядоченного ряда пополам и устойчивость к выбросам (отдельным большим значениям)",
+          "media_description": "",
+          "lesson_type": "theory",
+          "key_concepts": [
+            "медиана",
+            "упорядоченный ряд",
+            "мерная центральная тенденция",
+            "устойчивость к выбросам"
+          ],
+          "prerequisites": [
+            "понимание порядка элементов в наборе данных и базовые понятия о мерах центральной тенденции"
+          ],
+          "learning_outcomes": [
+            "знание определения медианы как значения, делящего упорядоченный ряд пополам",
+            "понимание свойства устойчивости медианы к отдельным большим значениям"
+          ],
+          "difficulty": "basic",
+          "moderation_status": "pending",
+          "moderation_score": null,
+          "previous_ids": [],
+          "next_ids": [],
+          "is_generated": false
+        },
+        "source_fingerprints": [
+          {
+            "source_id": "20e8c3cbc5133c1104a1",
+            "source_identity_id": "ec7a10a6-8f36-458b-ac3b-b871ae32a648",
+            "uri": "file:///C:/Users/Asus/Downloads/EduAgent/results/final_v04_e2e/20261212-060839/fixtures/inputs/short_statistics.txt",
+            "sha256": "fd8267645e833df7fdfadec64c3f0ea7bd7dea387b329a82041fbadce9a7bf32",
+            "size_bytes": 265
+          }
+        ],
+        "created_at": "2026-12-12T06:11:40.708201+03:00",
+        "is_current": true
+      },
+      {
+        "version_id": "0cf49cd6-4656-4bc7-965d-6c88f63a794a",
+        "material_id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+        "content_digest": "c0f5b7dee22f580717b90a419f852372908fbde43adb53067360a55e9a0b4c5f",
+        "analytical_record": {
+          "id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+          "subject": "data science",
+          "topic": "линейная регрессия",
+          "content": "Линейная регрессия для прогноза\n\nЛинейная регрессия — метод машинного обучения для прогнозирования числового значения по одному или нескольким признакам.\n\nМодель описывает зависимость формулой y = a + bx, где a является свободным членом, а b — коэффициентом наклона прямой.\n\nПри обучении алгоритм подбирает коэффициенты по обучающим наблюдениям и оценивает ошибку прогноза на примерах.\n\nНапример, по площади квартиры можно оценить её цену, если известны данные о нескольких ранее проданных объектах.\n\nГрафик показывает наблюдения и линию прогноза. Точки расположены около линии, но отклонения отражают остаточную ошибку.\n\nПеред применением следует проверить качество данных, единицы измерения и поведение модели на отложенной выборке.\n\nПосле урока обучающийся сможет объяснить коэффициенты модели, построить простой прогноз и назвать ограничение линейного предположения.\n\nИллюстрация 1. Точки наблюдений и линейная модель прогноза.\n\nЛинейная\n\nрегрессия:\n\nу\n\n=\n\na\n\nbx",
+          "annotation": "Синтез основан на фрагменте chunk 0, так как он содержит явные учебные цели и концепции. Фрагмент chunk 1 не предоставил достаточного контекста для определения subject или learning_outcomes.",
+          "media_description": "График, показывающий линейную регрессию с осью X и осью Y. На графике изображены несколько синих точек, расположенных вдоль красной линии тренда.\nТип изображения: иллюстрация графика линейной регрессии. Оси: - Вертикальная ось (Y) - Горизонтальная ось (X) Тенденции: - Синие точки расположены вдоль красной линии, что указывает на положительную корреляцию между переменными X и Y. - Красная линия представляет собой линию регрессии, описывающую тренд данных.",
+          "lesson_type": "theory",
+          "key_concepts": [
+            "линейная регрессия",
+            "прогнозирование числового значения",
+            "коэффициент наклона",
+            "свободный член",
+            "обучающие наблюдения",
+            "остаточная ошибка",
+            "оценка качества данных"
+          ],
+          "prerequisites": [],
+          "learning_outcomes": [
+            "объяснить коэффициенты модели",
+            "построить простой прогноз",
+            "назвать ограничение линейного предположения"
+          ],
+          "difficulty": "intermediate",
+          "moderation_status": "pending",
+          "moderation_score": null,
+          "previous_ids": [],
+          "next_ids": [],
+          "is_generated": false
+        },
+        "source_fingerprints": [
+          {
+            "source_id": "77c1c3696d9f884424ca",
+            "source_identity_id": "d3104477-32bd-466b-9035-7c319bc5f2b7",
+            "uri": "file:///C:/Users/Asus/Downloads/EduAgent/results/final_v04_e2e/20261212-060839/fixtures/inputs/lesson_regression.docx",
+            "sha256": "47fe46a990ec9e372f3bc4661f8922d51823fd2d97d1d54ffcd329395c97260b",
+            "size_bytes": 47328
+          }
+        ],
+        "created_at": "2026-12-12T06:11:12.563947+03:00",
+        "is_current": false
+      },
+      {
+        "version_id": "b7f34e1a-156e-4ae1-bdc6-e1f8d326b469",
+        "material_id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+        "content_digest": "6433a3cd3c6dcb7de114f8546029671cecc4254ae36d7d6770631275516b8ed6",
+        "analytical_record": {
+          "id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+          "subject": "data science",
+          "topic": "линейная регрессия",
+          "content": "Линейная регрессия для прогноза\n\nЛинейная регрессия — метод машинного обучения для прогнозирования числового значения по одному или нескольким признакам.\n\nМодель описывает зависимость формулой y = a + bx, где a является свободным членом, а b — коэффициентом наклона прямой.\n\nПри обучении алгоритм подбирает коэффициенты по обучающим наблюдениям и оценивает ошибку прогноза на примерах.\n\nНапример, по площади квартиры можно оценить её цену, если известны данные о нескольких ранее проданных объектах.\n\nГрафик показывает наблюдения и линию прогноза. Точки расположены около линии, но отклонения отражают остаточную ошибку.\n\nПеред применением следует проверить качество данных, единицы измерения и поведение модели на отложенной выборке.\n\nПосле урока обучающийся сможет объяснить коэффициенты модели, построить простой прогноз и назвать ограничение линейного предположения.\n\nИллюстрация 1. Точки наблюдений и линейная модель прогноза.\n\nДополнение: при интерпретации коэффициента важно учитывать диапазон признака и возможные выбросы.\n\nЛинейная\n\nрегрессия:\n\nу\n\n=\n\na\n\nbx",
+          "annotation": "Синтез основан на фрагменте 0, так как он содержит явные учебные цели и ключевые концепции. Фрагмент 1 не имеет контекста дисциплины или целей, поэтому его данные (пустые списки) игнорированы для формирования единой записи.",
+          "media_description": "График, показывающий линейную регрессию с осью X и осью Y. На графике изображены несколько синих точек, расположенных вдоль красной линии тренда.\nТип изображения: иллюстрация графика линейной регрессии. Оси: - Вертикальная ось (Y) - Горизонтальная ось (X) Тенденции: - Синие точки расположены вдоль красной линии, что указывает на положительную корреляцию между переменными X и Y. - Красная линия представляет собой линию регрессии, описывающую тренд данных.",
+          "lesson_type": "theory",
+          "key_concepts": [
+            "линейная регрессия",
+            "прогнозирование числового значения",
+            "зависимость y = a + bx",
+            "свободный член",
+            "коэффициент наклона",
+            "обучающие наблюдения",
+            "остаточная ошибка",
+            "оценка качества данных",
+            "единицы измерения",
+            "отложенная выборка",
+            "линейное предположение"
+          ],
+          "prerequisites": [],
+          "learning_outcomes": [
+            "объяснить коэффициенты модели",
+            "построить простой прогноз",
+            "назвать ограничение линейного предположения"
+          ],
+          "difficulty": "unknown",
+          "moderation_status": "pending",
+          "moderation_score": null,
+          "previous_ids": [],
+          "next_ids": [],
+          "is_generated": false
+        },
+        "source_fingerprints": [
+          {
+            "source_id": "77c1c3696d9f884424ca",
+            "source_identity_id": "d3104477-32bd-466b-9035-7c319bc5f2b7",
+            "uri": "file:///C:/Users/Asus/Downloads/EduAgent/results/final_v04_e2e/20261212-060839/fixtures/inputs/lesson_regression.docx",
+            "sha256": "6f8ab7a67ed993c3580aa3cdb7d72953ad03b46121a64576e15a512e385ff756",
+            "size_bytes": 47406
+          }
+        ],
+        "created_at": "2026-12-12T06:12:53.642627+03:00",
+        "is_current": true
+      }
+    ],
+    "moderation_results": [
+      {
+        "result_id": "61413ed599b54bd79282f1a6368bb8ff",
+        "material_id": "e83f8e48-91a0-406e-b40e-60b80f9afb23",
+        "content_digest": "d0baaeba7b92d1006a8397c2dd13bf0348ccba915b32e8e1e5696d817d804f62",
+        "policy_digest": "b64da75691b1e2f3e38ca81d792ca85e5c3a7d1e7fcb7167b3fa33d2de22b95f",
+        "operation_status": "success",
+        "decision": "rejected",
+        "score": 0.0,
+        "score_summary": {
+          "score": 0.0,
+          "method": "equal_weight_on_checked_criteria_no_explicit_complete_weights",
+          "applicable_criteria": 1,
+          "checked_criteria": 1,
+          "passed": 0,
+          "failed": 1,
+          "unknown": 0,
+          "not_applicable": 0,
+          "coverage": 1.0,
+          "weighted": false,
+          "unknown_applicability": 0,
+          "total_criteria": 1,
+          "applicability_resolved_criteria": 1,
+          "applicability_resolution_coverage": 1.0,
+          "score_on_checked_criteria": 0.0
+        },
+        "current": true,
+        "full_result": {
+          "moderation_id": "61413ed599b54bd79282f1a6368bb8ff",
+          "schema_version": "moderation-result-v2",
+          "material_id": "e83f8e48-91a0-406e-b40e-60b80f9afb23",
+          "analysis_digest": "5188203caa2280d89d09b2bef023ef48bb61f9302f4c963274c272c4e863e2ea",
+          "policy_digest": "b64da75691b1e2f3e38ca81d792ca85e5c3a7d1e7fcb7167b3fa33d2de22b95f",
+          "status": "success",
+          "decision": "rejected",
+          "score": 0.0,
+          "score_summary": {
+            "score": 0.0,
+            "method": "equal_weight_on_checked_criteria_no_explicit_complete_weights",
+            "applicable_criteria": 1,
+            "checked_criteria": 1,
+            "passed": 0,
+            "failed": 1,
+            "unknown": 0,
+            "not_applicable": 0,
+            "coverage": 1.0,
+            "weighted": false,
+            "unknown_applicability": 0,
+            "total_criteria": 1,
+            "applicability_resolved_criteria": 1,
+            "applicability_resolution_coverage": 1.0,
+            "score_on_checked_criteria": 0.0
+          },
+          "evaluations": [
+            {
+              "criterion_id": "criterion-2b09547da44c3d20",
+              "status": "failed",
+              "applicability": "applicable",
+              "applicability_evidence": [],
+              "rationale": "Детерминированная проверка min_words: измерено 18, порог 40.",
+              "evidence": [],
+              "violation_evidence": [],
+              "evidence_basis": "deterministic_measure",
+              "violations": [
+                "min_words:18:40"
+              ],
+              "recommendations": [
+                "Исправить измеримое ограничение min_words=40."
+              ],
+              "chunks_considered": []
+            }
+          ],
+          "policy_complete": true,
+          "policy_assessment": {
+            "source_extraction_complete": true,
+            "source_text_available": true,
+            "structural_validity": true,
+            "interpretation_consistency": true,
+            "model_attested_coverage": true,
+            "normative_coverage": "complete_simple",
+            "normative_fragments": [
+              {
+                "fragment_id": "line-3-unit-0",
+                "quote": "Каждый учебный материал должен содержать не менее 40 слов.",
+                "line": 3,
+                "criterion_ids": [
+                  "criterion-2b09547da44c3d20"
+                ],
+                "status": "covered"
+              }
+            ],
+            "usable_for_evaluation": true,
+            "approval_eligibility_basis": "complete_model_attested"
+          },
+          "material_coverage": {
+            "status": "complete",
+            "chunks_total": 0,
+            "chunks_selected": 0,
+            "chunks_attempted": 0,
+            "chunks_processed": 0,
+            "chunks_failed": 0,
+            "chunks_skipped": 0,
+            "coverage_by_chunks": 1.0,
+            "coverage_by_chars": 1.0,
+            "selection_strategy": "deterministic_measure_no_llm"
+          },
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v2/methodological-moderation",
+          "policy_prompt_version": "v2/moderation-policy-extraction",
+          "cache_status": "miss",
+          "cache_identity": "e7f1c6bfcbf49bb2d6cd24652756581ea2f1760a47988a72fb7ed597be1e8740",
+          "operations": [],
+          "duration_seconds": 0.0024433000944554806,
+          "usage": {
+            "model_calls_current": 0,
+            "cache_hits": 0,
+            "cache_misses": 0,
+            "result_cache_hits": 0,
+            "operation_cache_hits": 0,
+            "operation_cache_misses": 0,
+            "tokens_current": 0,
+            "tokens_historical": 0
+          },
+          "warnings": [],
+          "errors": [],
+          "manual_review": {
+            "status": "not_reviewed",
+            "reviewer": null,
+            "decision": null,
+            "notes": null,
+            "reviewed_at": null
+          },
+          "created_at": "2026-12-12T03:11:40.722200Z"
+        },
+        "created_at": "2026-12-12T06:11:40.724200+03:00"
+      },
+      {
+        "result_id": "283575bf0a6c4793a20d24b28e346282",
+        "material_id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+        "content_digest": "c0f5b7dee22f580717b90a419f852372908fbde43adb53067360a55e9a0b4c5f",
+        "policy_digest": "b64da75691b1e2f3e38ca81d792ca85e5c3a7d1e7fcb7167b3fa33d2de22b95f",
+        "operation_status": "success",
+        "decision": "approved",
+        "score": 100.0,
+        "score_summary": {
+          "score": 100.0,
+          "method": "equal_weight_on_checked_criteria_no_explicit_complete_weights",
+          "applicable_criteria": 1,
+          "checked_criteria": 1,
+          "passed": 1,
+          "failed": 0,
+          "unknown": 0,
+          "not_applicable": 0,
+          "coverage": 1.0,
+          "weighted": false,
+          "unknown_applicability": 0,
+          "total_criteria": 1,
+          "applicability_resolved_criteria": 1,
+          "applicability_resolution_coverage": 1.0,
+          "score_on_checked_criteria": 100.0
+        },
+        "current": false,
+        "full_result": {
+          "moderation_id": "283575bf0a6c4793a20d24b28e346282",
+          "schema_version": "moderation-result-v2",
+          "material_id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+          "analysis_digest": "0a388676d080438e72e4871307293881b213de0f9d0b2697340b5c13c89e43e5",
+          "policy_digest": "b64da75691b1e2f3e38ca81d792ca85e5c3a7d1e7fcb7167b3fa33d2de22b95f",
+          "status": "success",
+          "decision": "approved",
+          "score": 100.0,
+          "score_summary": {
+            "score": 100.0,
+            "method": "equal_weight_on_checked_criteria_no_explicit_complete_weights",
+            "applicable_criteria": 1,
+            "checked_criteria": 1,
+            "passed": 1,
+            "failed": 0,
+            "unknown": 0,
+            "not_applicable": 0,
+            "coverage": 1.0,
+            "weighted": false,
+            "unknown_applicability": 0,
+            "total_criteria": 1,
+            "applicability_resolved_criteria": 1,
+            "applicability_resolution_coverage": 1.0,
+            "score_on_checked_criteria": 100.0
+          },
+          "evaluations": [
+            {
+              "criterion_id": "criterion-2b09547da44c3d20",
+              "status": "passed",
+              "applicability": "applicable",
+              "applicability_evidence": [],
+              "rationale": "Детерминированная проверка min_words: измерено 122, порог 40.",
+              "evidence": [],
+              "violation_evidence": [],
+              "evidence_basis": "deterministic_measure",
+              "violations": [],
+              "recommendations": [],
+              "chunks_considered": []
+            }
+          ],
+          "policy_complete": true,
+          "policy_assessment": {
+            "source_extraction_complete": true,
+            "source_text_available": true,
+            "structural_validity": true,
+            "interpretation_consistency": true,
+            "model_attested_coverage": true,
+            "normative_coverage": "complete_simple",
+            "normative_fragments": [
+              {
+                "fragment_id": "line-3-unit-0",
+                "quote": "Каждый учебный материал должен содержать не менее 40 слов.",
+                "line": 3,
+                "criterion_ids": [
+                  "criterion-2b09547da44c3d20"
+                ],
+                "status": "covered"
+              }
+            ],
+            "usable_for_evaluation": true,
+            "approval_eligibility_basis": "complete_model_attested"
+          },
+          "material_coverage": {
+            "status": "complete",
+            "chunks_total": 0,
+            "chunks_selected": 0,
+            "chunks_attempted": 0,
+            "chunks_processed": 0,
+            "chunks_failed": 0,
+            "chunks_skipped": 0,
+            "coverage_by_chunks": 1.0,
+            "coverage_by_chars": 1.0,
+            "selection_strategy": "deterministic_measure_no_llm"
+          },
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v2/methodological-moderation",
+          "policy_prompt_version": "v2/moderation-policy-extraction",
+          "cache_status": "miss",
+          "cache_identity": "c3a1b5823ca7e645774bccd497a57a5d30fdfee8b5c71d19d5cfe9698d0b2a96",
+          "operations": [],
+          "duration_seconds": 0.003600900061428547,
+          "usage": {
+            "model_calls_current": 0,
+            "cache_hits": 0,
+            "cache_misses": 0,
+            "result_cache_hits": 0,
+            "operation_cache_hits": 0,
+            "operation_cache_misses": 0,
+            "tokens_current": 0,
+            "tokens_historical": 0
+          },
+          "warnings": [],
+          "errors": [],
+          "manual_review": {
+            "status": "not_reviewed",
+            "reviewer": null,
+            "decision": null,
+            "notes": null,
+            "reviewed_at": null
+          },
+          "created_at": "2026-12-12T03:11:12.597946Z"
+        },
+        "created_at": "2026-12-12T06:11:12.598946+03:00"
+      },
+      {
+        "result_id": "8caf299a272846659d8f8e5354e0c2e4",
+        "material_id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+        "content_digest": "6433a3cd3c6dcb7de114f8546029671cecc4254ae36d7d6770631275516b8ed6",
+        "policy_digest": "b64da75691b1e2f3e38ca81d792ca85e5c3a7d1e7fcb7167b3fa33d2de22b95f",
+        "operation_status": "success",
+        "decision": "approved",
+        "score": 100.0,
+        "score_summary": {
+          "score": 100.0,
+          "method": "equal_weight_on_checked_criteria_no_explicit_complete_weights",
+          "applicable_criteria": 1,
+          "checked_criteria": 1,
+          "passed": 1,
+          "failed": 0,
+          "unknown": 0,
+          "not_applicable": 0,
+          "coverage": 1.0,
+          "weighted": false,
+          "unknown_applicability": 0,
+          "total_criteria": 1,
+          "applicability_resolved_criteria": 1,
+          "applicability_resolution_coverage": 1.0,
+          "score_on_checked_criteria": 100.0
+        },
+        "current": true,
+        "full_result": {
+          "moderation_id": "8caf299a272846659d8f8e5354e0c2e4",
+          "schema_version": "moderation-result-v2",
+          "material_id": "f8e36d6e-ab1a-4e7a-a83f-f34c2003e80e",
+          "analysis_digest": "0261f7dbc4f15ffe1e82008ecd8d19a621af91009ed0bfea14f91174f86e8fbd",
+          "policy_digest": "b64da75691b1e2f3e38ca81d792ca85e5c3a7d1e7fcb7167b3fa33d2de22b95f",
+          "status": "success",
+          "decision": "approved",
+          "score": 100.0,
+          "score_summary": {
+            "score": 100.0,
+            "method": "equal_weight_on_checked_criteria_no_explicit_complete_weights",
+            "applicable_criteria": 1,
+            "checked_criteria": 1,
+            "passed": 1,
+            "failed": 0,
+            "unknown": 0,
+            "not_applicable": 0,
+            "coverage": 1.0,
+            "weighted": false,
+            "unknown_applicability": 0,
+            "total_criteria": 1,
+            "applicability_resolved_criteria": 1,
+            "applicability_resolution_coverage": 1.0,
+            "score_on_checked_criteria": 100.0
+          },
+          "evaluations": [
+            {
+              "criterion_id": "criterion-2b09547da44c3d20",
+              "status": "passed",
+              "applicability": "applicable",
+              "applicability_evidence": [],
+              "rationale": "Детерминированная проверка min_words: измерено 133, порог 40.",
+              "evidence": [],
+              "violation_evidence": [],
+              "evidence_basis": "deterministic_measure",
+              "violations": [],
+              "recommendations": [],
+              "chunks_considered": []
+            }
+          ],
+          "policy_complete": true,
+          "policy_assessment": {
+            "source_extraction_complete": true,
+            "source_text_available": true,
+            "structural_validity": true,
+            "interpretation_consistency": true,
+            "model_attested_coverage": true,
+            "normative_coverage": "complete_simple",
+            "normative_fragments": [
+              {
+                "fragment_id": "line-3-unit-0",
+                "quote": "Каждый учебный материал должен содержать не менее 40 слов.",
+                "line": 3,
+                "criterion_ids": [
+                  "criterion-2b09547da44c3d20"
+                ],
+                "status": "covered"
+              }
+            ],
+            "usable_for_evaluation": true,
+            "approval_eligibility_basis": "complete_model_attested"
+          },
+          "material_coverage": {
+            "status": "complete",
+            "chunks_total": 0,
+            "chunks_selected": 0,
+            "chunks_attempted": 0,
+            "chunks_processed": 0,
+            "chunks_failed": 0,
+            "chunks_skipped": 0,
+            "coverage_by_chunks": 1.0,
+            "coverage_by_chars": 1.0,
+            "selection_strategy": "deterministic_measure_no_llm"
+          },
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v2/methodological-moderation",
+          "policy_prompt_version": "v2/moderation-policy-extraction",
+          "cache_status": "miss",
+          "cache_identity": "d5ee074314008858288385f769af8f0df8d545c1661491e95714c83bdd8557c7",
+          "operations": [],
+          "duration_seconds": 0.0028753001242876053,
+          "usage": {
+            "model_calls_current": 0,
+            "cache_hits": 0,
+            "cache_misses": 0,
+            "result_cache_hits": 0,
+            "operation_cache_hits": 0,
+            "operation_cache_misses": 0,
+            "tokens_current": 0,
+            "tokens_historical": 0
+          },
+          "warnings": [],
+          "errors": [],
+          "manual_review": {
+            "status": "not_reviewed",
+            "reviewer": null,
+            "decision": null,
+            "notes": null,
+            "reviewed_at": null
+          },
+          "created_at": "2026-12-12T03:12:53.667636Z"
+        },
+        "created_at": "2026-12-12T06:12:53.670154+03:00"
+      }
+    ],
+    "source_aliases": [
+      {
+        "source_id": "77c1c3696d9f884424ca",
+        "source_identity_id": "d3104477-32bd-466b-9035-7c319bc5f2b7",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/results/final_v04_e2e/20261212-060839/fixtures/inputs/lesson_regression.docx",
+        "last_sha256": "6f8ab7a67ed993c3580aa3cdb7d72953ad03b46121a64576e15a512e385ff756",
+        "first_seen_at": "2026-12-12T06:08:41.508066+03:00",
+        "last_seen_at": "2026-12-12T06:11:41.686487+03:00"
+      },
+      {
+        "source_id": "20e8c3cbc5133c1104a1",
+        "source_identity_id": "ec7a10a6-8f36-458b-ac3b-b871ae32a648",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/results/final_v04_e2e/20261212-060839/fixtures/inputs/short_statistics.txt",
+        "last_sha256": "fd8267645e833df7fdfadec64c3f0ea7bd7dea387b329a82041fbadce9a7bf32",
+        "first_seen_at": "2026-12-12T06:08:41.508066+03:00",
+        "last_seen_at": "2026-12-12T06:11:41.686487+03:00"
+      }
+    ],
+    "criterion_evaluations": [
+      {
+        "result_id": "283575bf0a6c4793a20d24b28e346282",
+        "criterion_id": "criterion-2b09547da44c3d20",
+        "criterion_kind": "mandatory",
+        "mandatory": true,
+        "applicability": "applicable",
+        "evaluation_status": "passed",
+        "evidence": [],
+        "full_evaluation": {
+          "criterion_id": "criterion-2b09547da44c3d20",
+          "status": "passed",
+          "applicability": "applicable",
+          "applicability_evidence": [],
+          "rationale": "Детерминированная проверка min_words: измерено 122, порог 40.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "deterministic_measure",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        }
+      },
+      {
+        "result_id": "61413ed599b54bd79282f1a6368bb8ff",
+        "criterion_id": "criterion-2b09547da44c3d20",
+        "criterion_kind": "mandatory",
+        "mandatory": true,
+        "applicability": "applicable",
+        "evaluation_status": "failed",
+        "evidence": [],
+        "full_evaluation": {
+          "criterion_id": "criterion-2b09547da44c3d20",
+          "status": "failed",
+          "applicability": "applicable",
+          "applicability_evidence": [],
+          "rationale": "Детерминированная проверка min_words: измерено 18, порог 40.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "deterministic_measure",
+          "violations": [
+            "min_words:18:40"
+          ],
+          "recommendations": [
+            "Исправить измеримое ограничение min_words=40."
+          ],
+          "chunks_considered": []
+        }
+      },
+      {
+        "result_id": "8caf299a272846659d8f8e5354e0c2e4",
+        "criterion_id": "criterion-2b09547da44c3d20",
+        "criterion_kind": "mandatory",
+        "mandatory": true,
+        "applicability": "applicable",
+        "evaluation_status": "passed",
+        "evidence": [],
+        "full_evaluation": {
+          "criterion_id": "criterion-2b09547da44c3d20",
+          "status": "passed",
+          "applicability": "applicable",
+          "applicability_evidence": [],
+          "rationale": "Детерминированная проверка min_words: измерено 133, порог 40.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "deterministic_measure",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        }
+      }
+    ]
+  }
+}

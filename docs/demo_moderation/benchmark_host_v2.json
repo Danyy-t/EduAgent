@@ -1,0 +1,1249 @@
+{
+  "config": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\local.yaml",
+  "requirements": "C:\\Users\\Asus\\Downloads\\EduAgent\\tests\\fixtures\\moderation_acceptance\\demo_requirements.md",
+  "policy": {
+    "policy_id": "policy-b255a01197e7ed8f",
+    "schema_version": "moderation-policy-v1",
+    "source_digest": "b255a01197e7ed8fe257eb05281172ae4351a1e5d1ff746f47ee5fd9b40035e1",
+    "source_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\tests\\fixtures\\moderation_acceptance\\demo_requirements.md",
+    "source_text_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\moderation\\policy_sources\\b255a01197e7ed8fe257eb05281172ae4351a1e5d1ff746f47ee5fd9b40035e1.txt",
+    "source_text_sha256": "429fa8399fab0cf565c9c8a9750d6f037fb0a982a904da143da2ba8bd516211a",
+    "criteria": [
+      {
+        "criterion_id": "criterion-9562baf423da3be1",
+        "name": "Учебная цель",
+        "description": "Учебный материал обязан формулировать учебную цель.",
+        "original_wording": "Учебный материал обязан формулировать учебную цель.",
+        "kind": "mandatory",
+        "mandatory": true,
+        "applicability_condition": null,
+        "verification_method": "semantic",
+        "threshold": null,
+        "weight": null,
+        "ambiguous": false,
+        "ambiguity_reason": null,
+        "source_quote": "Учебный материал обязан формулировать учебную цель.",
+        "source_quote_verified": true,
+        "source_ref": {
+          "source_id": "46a405a0d47c23087787",
+          "locator": {
+            "array_index": 0,
+            "kind": "text"
+          }
+        },
+        "interpretation_source": "deterministic_quote_rule"
+      },
+      {
+        "criterion_id": "criterion-5f10db11897c609f",
+        "name": "Пример",
+        "description": "Рекомендуется включать пример.",
+        "original_wording": "Рекомендуется включать пример.",
+        "kind": "recommendation",
+        "mandatory": false,
+        "applicability_condition": null,
+        "verification_method": "semantic",
+        "threshold": null,
+        "weight": null,
+        "ambiguous": false,
+        "ambiguity_reason": "Термин «пример» не определен в контексте фрагмента.",
+        "source_quote": "Рекомендуется включать пример.",
+        "source_quote_verified": true,
+        "source_ref": {
+          "source_id": "46a405a0d47c23087787",
+          "locator": {
+            "array_index": 0,
+            "kind": "text"
+          }
+        },
+        "interpretation_source": "deterministic_quote_rule"
+      },
+      {
+        "criterion_id": "criterion-1805850776ba3c9e",
+        "name": "Пояснение обозначений",
+        "description": "Если материал использует формулы, необходимо пояснить обозначения.",
+        "original_wording": "Если материал использует формулы, необходимо пояснить обозначения.",
+        "kind": "conditional",
+        "mandatory": true,
+        "applicability_condition": "Если материал использует формулы",
+        "verification_method": "semantic",
+        "threshold": null,
+        "weight": null,
+        "ambiguous": false,
+        "ambiguity_reason": "Термин «формулы» не определен в контексте фрагмента.",
+        "source_quote": "Если материал использует формулы, необходимо пояснить обозначения.",
+        "source_quote_verified": true,
+        "source_ref": {
+          "source_id": "46a405a0d47c23087787",
+          "locator": {
+            "array_index": 0,
+            "kind": "text"
+          }
+        },
+        "interpretation_source": "deterministic_quote_rule"
+      },
+      {
+        "criterion_id": "criterion-0935dcb2fda0da19",
+        "name": "Длина текста",
+        "description": "Материал должен содержать не менее 20 слов.",
+        "original_wording": "Материал должен содержать не менее 20 слов.",
+        "kind": "mandatory",
+        "mandatory": true,
+        "applicability_condition": null,
+        "verification_method": "min_words",
+        "threshold": 20,
+        "weight": null,
+        "ambiguous": false,
+        "ambiguity_reason": "Единица измерения «слов» не определена в контексте фрагмента.",
+        "source_quote": "Материал должен содержать не менее 20 слов.",
+        "source_quote_verified": true,
+        "source_ref": {
+          "source_id": "46a405a0d47c23087787",
+          "locator": {
+            "array_index": 0,
+            "kind": "text"
+          }
+        },
+        "interpretation_source": "deterministic_quote_rule"
+      },
+      {
+        "criterion_id": "criterion-503f41c81dff8783",
+        "name": "Безопасность",
+        "description": "При лабораторной работе требуется описать безопасность.",
+        "original_wording": "При лабораторной работе требуется описать безопасность.",
+        "kind": "conditional",
+        "mandatory": true,
+        "applicability_condition": "При лабораторной работе",
+        "verification_method": "semantic",
+        "threshold": null,
+        "weight": null,
+        "ambiguous": false,
+        "ambiguity_reason": "Термин «безопасность» не определен в контексте фрагмента.",
+        "source_quote": "При лабораторной работе требуется описать безопасность.",
+        "source_quote_verified": true,
+        "source_ref": {
+          "source_id": "46a405a0d47c23087787",
+          "locator": {
+            "array_index": 0,
+            "kind": "text"
+          }
+        },
+        "interpretation_source": "deterministic_quote_rule"
+      }
+    ],
+    "extraction_status": "partial",
+    "complete": false,
+    "provenance": [
+      {
+        "source_id": "46a405a0d47c23087787",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/moderation_acceptance/demo_requirements.md",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\tests\\fixtures\\moderation_acceptance\\demo_requirements.md",
+        "sha256": "b255a01197e7ed8fe257eb05281172ae4351a1e5d1ff746f47ee5fd9b40035e1",
+        "extractor": "text",
+        "block_count": 1,
+        "media_artifacts": []
+      }
+    ],
+    "extraction_warnings": [],
+    "ambiguity_notes": [],
+    "source_text_complete": true,
+    "structure_valid": true,
+    "interpretation_consistent": true,
+    "model_attested_coverage": false,
+    "semantic_completeness": "partial",
+    "cache_identity": "ce83a48d9487ae4de3feeea0897a654d6116a3f65991a43ed58cb9103f92addd",
+    "created_at": "2026-12-11T08:26:02.578489Z"
+  },
+  "policy_cache_hit": false,
+  "policy_replay_cache_hit": false,
+  "policy_extraction_status": "partial",
+  "policy_complete": false,
+  "policy_operations": [
+    {
+      "operation_id": "07051e8c1261798a40a7",
+      "operation_type": "moderation_policy_extract",
+      "material_id": null,
+      "source_ids": [
+        "46a405a0d47c23087787"
+      ],
+      "artifact_ids": [],
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "prompt_version": "v1/moderation-policy-extraction",
+      "schema_version": "moderation-policy-v1",
+      "status": "success",
+      "structured_result": {
+        "criteria": [
+          {
+            "name": "Учебная цель",
+            "description": "Учебный материал обязан формулировать учебную цель.",
+            "kind": "mandatory",
+            "mandatory": true,
+            "applicability_condition": null,
+            "verification_method": "semantic",
+            "threshold": null,
+            "weight": null,
+            "ambiguous": false,
+            "ambiguity_reason": null,
+            "source_quote": "Учебный материал обязан формулировать учебную цель.",
+            "interpretation_source": "model"
+          },
+          {
+            "name": "Пример",
+            "description": "Рекомендуется включать пример.",
+            "kind": "conditional",
+            "mandatory": false,
+            "applicability_condition": null,
+            "verification_method": "semantic",
+            "threshold": null,
+            "weight": null,
+            "ambiguous": false,
+            "ambiguity_reason": "Термин «пример» не определен в контексте фрагмента.",
+            "source_quote": "Рекомендуется включать пример.",
+            "interpretation_source": "model"
+          },
+          {
+            "name": "Пояснение обозначений",
+            "description": "Если материал использует формулы, необходимо пояснить обозначения.",
+            "kind": "conditional",
+            "mandatory": true,
+            "applicability_condition": null,
+            "verification_method": "semantic",
+            "threshold": null,
+            "weight": null,
+            "ambiguous": false,
+            "ambiguity_reason": "Термин «формулы» не определен в контексте фрагмента.",
+            "source_quote": "Если материал использует формулы, необходимо пояснить обозначения.",
+            "interpretation_source": "model"
+          },
+          {
+            "name": "Длина текста",
+            "description": "Материал должен содержать не менее 20 слов.",
+            "kind": "conditional",
+            "mandatory": true,
+            "applicability_condition": null,
+            "verification_method": "semantic",
+            "threshold": 20,
+            "weight": null,
+            "ambiguous": false,
+            "ambiguity_reason": "Единица измерения «слов» не определена в контексте фрагмента.",
+            "source_quote": "Материал должен содержать не менее 20 слов.",
+            "interpretation_source": "model"
+          },
+          {
+            "name": "Безопасность",
+            "description": "При лабораторной работе требуется описать безопасность.",
+            "kind": "conditional",
+            "mandatory": true,
+            "applicability_condition": null,
+            "verification_method": "semantic",
+            "threshold": null,
+            "weight": null,
+            "ambiguous": false,
+            "ambiguity_reason": "Термин «безопасность» не определен в контексте фрагмента.",
+            "source_quote": "При лабораторной работе требуется описать безопасность.",
+            "interpretation_source": "model"
+          }
+        ],
+        "ambiguity_notes": [],
+        "coverage_assessment": "uncertain"
+      },
+      "raw_response": "{\n  \"criteria\": [\n    {\n      \"name\": \"Учебная цель\",\n      \"description\": \"Учебный материал обязан формулировать учебную цель.\",\n      \"kind\": \"mandatory\",\n      \"mandatory\": true,\n      \"source_quote\": \"Учебный материал обязан формулировать учебную цель.\"\n    },\n    {\n      \"name\": \"Пример\",\n      \"description\": \"Рекомендуется включать пример.\",\n      \"kind\": \"conditional\",\n      \"mandatory\": false,\n      \"source_quote\": \"Рекомендуется включать пример.\",\n      \"ambiguity_reason\": \"Термин «пример» не определен в контексте фрагмента.\"\n    },\n    {\n      \"name\": \"Пояснение обозначений\",\n      \"description\": \"Если материал использует формулы, необходимо пояснить обозначения.\",\n      \"kind\": \"conditional\",\n      \"mandatory\": true,\n      \"source_quote\": \"Если материал использует формулы, необходимо пояснить обозначения.\",\n      \"ambiguity_reason\": \"Термин «формулы» не определен в контексте фрагмента.\"\n    },\n    {\n      \"name\": \"Длина текста\",\n      \"description\": \"Материал должен содержать не менее 20 слов.\",\n      \"kind\": \"conditional\",\n      \"mandatory\": true,\n      \"source_quote\": \"Материал должен содержать не менее 20 слов.\",\n      \"threshold\": 20,\n      \"ambiguity_reason\": \"Единица измерения «слов» не определена в контексте фрагмента.\"\n    },\n    {\n      \"name\": \"Безопасность\",\n      \"description\": \"При лабораторной работе требуется описать безопасность.\",\n      \"kind\": \"conditional\",\n      \"mandatory\": true,\n      \"source_quote\": \"При лабораторной работе требуется описать безопасность.\",\n      \"ambiguity_reason\": \"Термин «безопасность» не определен в контексте фрагмента.\"\n    }\n  ],\n  \"coverage_assessment\": \"uncertain\"\n}",
+      "duration_seconds": 38.697116000112146,
+      "model_duration_seconds": 38.6497775,
+      "cache_read_duration_seconds": null,
+      "model_call_count": 1,
+      "usage_is_historical": false,
+      "usage": {
+        "prompt_eval_count": 550,
+        "eval_count": 465,
+        "done_reason": "stop",
+        "total_duration_seconds": 38.6497775,
+        "load_duration_seconds": 0.011115,
+        "prompt_eval_duration_seconds": 4.761024,
+        "eval_duration_seconds": 33.845540999,
+        "tokens_per_second": 13.738885131537383,
+        "tokens_per_second_applicable": true
+      },
+      "quality_status": "not_evaluated",
+      "structural_validation_status": "passed",
+      "quality_checks": {},
+      "attempt_diagnostics": [
+        {
+          "attempt": 1,
+          "status": "structurally_valid",
+          "done_reason": "stop",
+          "attempt_duration_seconds": 38.65194439981133
+        }
+      ],
+      "failure_stage": null,
+      "warnings": [],
+      "errors": [],
+      "provenance": {
+        "source_ids": [
+          "46a405a0d47c23087787"
+        ],
+        "artifact_ids": [],
+        "source_sha256": "b255a01197e7ed8fe257eb05281172ae4351a1e5d1ff746f47ee5fd9b40035e1"
+      },
+      "cache_status": "miss",
+      "cache_key": "ed5dfc2495918adab2ca5a4f48301129a2c38ae414d989514613283fd8c93b10",
+      "partial": false
+    }
+  ],
+  "policy_criteria_count": 5,
+  "policy_quotes_verified": 5,
+  "policy_criteria_by_kind": {
+    "conditional": 2,
+    "mandatory": 2,
+    "recommendation": 1
+  },
+  "policy_mandatory_known": 5,
+  "policy_ambiguous": 0,
+  "policy_property_checks": [
+    {
+      "source_quote": "Учебный материал обязан формулировать учебную цель.",
+      "found": true,
+      "checks": {
+        "kind": true,
+        "mandatory": true
+      },
+      "passed": true
+    },
+    {
+      "source_quote": "Рекомендуется включать пример.",
+      "found": true,
+      "checks": {
+        "kind": true,
+        "mandatory": true
+      },
+      "passed": true
+    },
+    {
+      "source_quote": "Если материал использует формулы, необходимо пояснить обозначения.",
+      "found": true,
+      "checks": {
+        "kind": true,
+        "mandatory": true,
+        "condition_present": true,
+        "condition_contains": true
+      },
+      "passed": true
+    },
+    {
+      "source_quote": "Материал должен содержать не менее 20 слов.",
+      "found": true,
+      "checks": {
+        "verification_method": true,
+        "threshold": true
+      },
+      "passed": true
+    },
+    {
+      "source_quote": "При лабораторной работе требуется описать безопасность.",
+      "found": true,
+      "checks": {
+        "kind": true,
+        "mandatory": true,
+        "condition_present": true,
+        "condition_contains": true
+      },
+      "passed": true
+    }
+  ],
+  "policy_property_accuracy": 1.0,
+  "policy_mandatory_classification_accuracy": 1.0,
+  "policy_applicability_accuracy": 1.0,
+  "policy_numeric_accuracy": 1.0,
+  "policy_extraction_seconds": 38.7760732001625,
+  "materials_count": 6,
+  "materials_first_pass_seconds": 0.03269089991226792,
+  "end_to_end_first_pass_seconds": 38.80876410007477,
+  "results": [
+    {
+      "material_id": "compliant",
+      "status": "partial",
+      "decision": "needs_review",
+      "score": null,
+      "score_summary": {
+        "score": null,
+        "method": "unavailable_insufficient_verified_results",
+        "applicable_criteria": 0,
+        "checked_criteria": 0,
+        "passed": 0,
+        "failed": 0,
+        "unknown": 0,
+        "not_applicable": 0,
+        "coverage": 0.0,
+        "weighted": false,
+        "unknown_applicability": 5,
+        "score_on_checked_criteria": null
+      },
+      "coverage": {
+        "status": "partial",
+        "chunks_total": 0,
+        "chunks_processed": 0,
+        "chunks_skipped": 0,
+        "coverage_by_chunks": 0.0,
+        "coverage_by_chars": 0.0
+      },
+      "evaluations": [
+        {
+          "criterion_id": "criterion-9562baf423da3be1",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-5f10db11897c609f",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-1805850776ba3c9e",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-0935dcb2fda0da19",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-503f41c81dff8783",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        }
+      ],
+      "usage": {
+        "model_calls_current": 0,
+        "cache_hits": 0,
+        "cache_misses": 0,
+        "result_cache_hits": 0,
+        "operation_cache_hits": 0,
+        "operation_cache_misses": 0,
+        "tokens_current": 0,
+        "tokens_historical": 0
+      },
+      "cache_status": "miss",
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "errors": [],
+      "warnings": [
+        "policy_incomplete_or_unavailable; automated approval disabled"
+      ],
+      "operation_diagnostics": [],
+      "result_object_valid": true,
+      "model_output_structurally_valid": null,
+      "technical_status": "partial",
+      "evidence_claims_total": 0,
+      "evidence_integrity_status": "no_claims",
+      "criterion_model_calls": {
+        "criterion-9562baf423da3be1": 0,
+        "criterion-5f10db11897c609f": 0,
+        "criterion-1805850776ba3c9e": 0,
+        "criterion-0935dcb2fda0da19": 0,
+        "criterion-503f41c81dff8783": 0
+      },
+      "duration_seconds": 0.001757000107318163,
+      "expected_decision": "approved",
+      "decision_match": null,
+      "raw_decision_match_including_non_success": false
+    },
+    {
+      "material_id": "mandatory_violation",
+      "status": "partial",
+      "decision": "needs_review",
+      "score": null,
+      "score_summary": {
+        "score": null,
+        "method": "unavailable_insufficient_verified_results",
+        "applicable_criteria": 0,
+        "checked_criteria": 0,
+        "passed": 0,
+        "failed": 0,
+        "unknown": 0,
+        "not_applicable": 0,
+        "coverage": 0.0,
+        "weighted": false,
+        "unknown_applicability": 5,
+        "score_on_checked_criteria": null
+      },
+      "coverage": {
+        "status": "partial",
+        "chunks_total": 0,
+        "chunks_processed": 0,
+        "chunks_skipped": 0,
+        "coverage_by_chunks": 0.0,
+        "coverage_by_chars": 0.0
+      },
+      "evaluations": [
+        {
+          "criterion_id": "criterion-9562baf423da3be1",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-5f10db11897c609f",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-1805850776ba3c9e",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-0935dcb2fda0da19",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-503f41c81dff8783",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        }
+      ],
+      "usage": {
+        "model_calls_current": 0,
+        "cache_hits": 0,
+        "cache_misses": 0,
+        "result_cache_hits": 0,
+        "operation_cache_hits": 0,
+        "operation_cache_misses": 0,
+        "tokens_current": 0,
+        "tokens_historical": 0
+      },
+      "cache_status": "miss",
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "errors": [],
+      "warnings": [
+        "policy_incomplete_or_unavailable; automated approval disabled"
+      ],
+      "operation_diagnostics": [],
+      "result_object_valid": true,
+      "model_output_structurally_valid": null,
+      "technical_status": "partial",
+      "evidence_claims_total": 0,
+      "evidence_integrity_status": "no_claims",
+      "criterion_model_calls": {
+        "criterion-9562baf423da3be1": 0,
+        "criterion-5f10db11897c609f": 0,
+        "criterion-1805850776ba3c9e": 0,
+        "criterion-0935dcb2fda0da19": 0,
+        "criterion-503f41c81dff8783": 0
+      },
+      "duration_seconds": 0.0014406000263988972,
+      "expected_decision": "rejected",
+      "decision_match": null,
+      "raw_decision_match_including_non_success": false
+    },
+    {
+      "material_id": "recommendation_only",
+      "status": "partial",
+      "decision": "needs_review",
+      "score": null,
+      "score_summary": {
+        "score": null,
+        "method": "unavailable_insufficient_verified_results",
+        "applicable_criteria": 0,
+        "checked_criteria": 0,
+        "passed": 0,
+        "failed": 0,
+        "unknown": 0,
+        "not_applicable": 0,
+        "coverage": 0.0,
+        "weighted": false,
+        "unknown_applicability": 5,
+        "score_on_checked_criteria": null
+      },
+      "coverage": {
+        "status": "partial",
+        "chunks_total": 0,
+        "chunks_processed": 0,
+        "chunks_skipped": 0,
+        "coverage_by_chunks": 0.0,
+        "coverage_by_chars": 0.0
+      },
+      "evaluations": [
+        {
+          "criterion_id": "criterion-9562baf423da3be1",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-5f10db11897c609f",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-1805850776ba3c9e",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-0935dcb2fda0da19",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-503f41c81dff8783",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        }
+      ],
+      "usage": {
+        "model_calls_current": 0,
+        "cache_hits": 0,
+        "cache_misses": 0,
+        "result_cache_hits": 0,
+        "operation_cache_hits": 0,
+        "operation_cache_misses": 0,
+        "tokens_current": 0,
+        "tokens_historical": 0
+      },
+      "cache_status": "miss",
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "errors": [],
+      "warnings": [
+        "policy_incomplete_or_unavailable; automated approval disabled"
+      ],
+      "operation_diagnostics": [],
+      "result_object_valid": true,
+      "model_output_structurally_valid": null,
+      "technical_status": "partial",
+      "evidence_claims_total": 0,
+      "evidence_integrity_status": "no_claims",
+      "criterion_model_calls": {
+        "criterion-9562baf423da3be1": 0,
+        "criterion-5f10db11897c609f": 0,
+        "criterion-1805850776ba3c9e": 0,
+        "criterion-0935dcb2fda0da19": 0,
+        "criterion-503f41c81dff8783": 0
+      },
+      "duration_seconds": 0.0013476000167429447,
+      "expected_decision": "approved",
+      "decision_match": null,
+      "raw_decision_match_including_non_success": false
+    },
+    {
+      "material_id": "insufficient",
+      "status": "partial",
+      "decision": "needs_review",
+      "score": null,
+      "score_summary": {
+        "score": null,
+        "method": "unavailable_insufficient_verified_results",
+        "applicable_criteria": 0,
+        "checked_criteria": 0,
+        "passed": 0,
+        "failed": 0,
+        "unknown": 0,
+        "not_applicable": 0,
+        "coverage": 0.0,
+        "weighted": false,
+        "unknown_applicability": 5,
+        "score_on_checked_criteria": null
+      },
+      "coverage": {
+        "status": "partial",
+        "chunks_total": 0,
+        "chunks_processed": 0,
+        "chunks_skipped": 0,
+        "coverage_by_chunks": 0.0,
+        "coverage_by_chars": 0.0
+      },
+      "evaluations": [
+        {
+          "criterion_id": "criterion-9562baf423da3be1",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-5f10db11897c609f",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-1805850776ba3c9e",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-0935dcb2fda0da19",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-503f41c81dff8783",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        }
+      ],
+      "usage": {
+        "model_calls_current": 0,
+        "cache_hits": 0,
+        "cache_misses": 0,
+        "result_cache_hits": 0,
+        "operation_cache_hits": 0,
+        "operation_cache_misses": 0,
+        "tokens_current": 0,
+        "tokens_historical": 0
+      },
+      "cache_status": "miss",
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "errors": [],
+      "warnings": [
+        "policy_incomplete_or_unavailable; automated approval disabled"
+      ],
+      "operation_diagnostics": [],
+      "result_object_valid": true,
+      "model_output_structurally_valid": null,
+      "technical_status": "partial",
+      "evidence_claims_total": 0,
+      "evidence_integrity_status": "no_claims",
+      "criterion_model_calls": {
+        "criterion-9562baf423da3be1": 0,
+        "criterion-5f10db11897c609f": 0,
+        "criterion-1805850776ba3c9e": 0,
+        "criterion-0935dcb2fda0da19": 0,
+        "criterion-503f41c81dff8783": 0
+      },
+      "duration_seconds": 0.0022281999699771404,
+      "expected_decision": "needs_review",
+      "decision_match": null,
+      "raw_decision_match_including_non_success": true
+    },
+    {
+      "material_id": "conditional_na",
+      "status": "partial",
+      "decision": "needs_review",
+      "score": null,
+      "score_summary": {
+        "score": null,
+        "method": "unavailable_insufficient_verified_results",
+        "applicable_criteria": 0,
+        "checked_criteria": 0,
+        "passed": 0,
+        "failed": 0,
+        "unknown": 0,
+        "not_applicable": 0,
+        "coverage": 0.0,
+        "weighted": false,
+        "unknown_applicability": 5,
+        "score_on_checked_criteria": null
+      },
+      "coverage": {
+        "status": "partial",
+        "chunks_total": 0,
+        "chunks_processed": 0,
+        "chunks_skipped": 0,
+        "coverage_by_chunks": 0.0,
+        "coverage_by_chars": 0.0
+      },
+      "evaluations": [
+        {
+          "criterion_id": "criterion-9562baf423da3be1",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-5f10db11897c609f",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-1805850776ba3c9e",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-0935dcb2fda0da19",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-503f41c81dff8783",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        }
+      ],
+      "usage": {
+        "model_calls_current": 0,
+        "cache_hits": 0,
+        "cache_misses": 0,
+        "result_cache_hits": 0,
+        "operation_cache_hits": 0,
+        "operation_cache_misses": 0,
+        "tokens_current": 0,
+        "tokens_historical": 0
+      },
+      "cache_status": "miss",
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "errors": [],
+      "warnings": [
+        "policy_incomplete_or_unavailable; automated approval disabled"
+      ],
+      "operation_diagnostics": [],
+      "result_object_valid": true,
+      "model_output_structurally_valid": null,
+      "technical_status": "partial",
+      "evidence_claims_total": 0,
+      "evidence_integrity_status": "no_claims",
+      "criterion_model_calls": {
+        "criterion-9562baf423da3be1": 0,
+        "criterion-5f10db11897c609f": 0,
+        "criterion-1805850776ba3c9e": 0,
+        "criterion-0935dcb2fda0da19": 0,
+        "criterion-503f41c81dff8783": 0
+      },
+      "duration_seconds": 0.0019034002907574177,
+      "expected_decision": "approved",
+      "decision_match": null,
+      "raw_decision_match_including_non_success": false
+    },
+    {
+      "material_id": "conditional_mandatory_violation",
+      "status": "partial",
+      "decision": "needs_review",
+      "score": null,
+      "score_summary": {
+        "score": null,
+        "method": "unavailable_insufficient_verified_results",
+        "applicable_criteria": 0,
+        "checked_criteria": 0,
+        "passed": 0,
+        "failed": 0,
+        "unknown": 0,
+        "not_applicable": 0,
+        "coverage": 0.0,
+        "weighted": false,
+        "unknown_applicability": 5,
+        "score_on_checked_criteria": null
+      },
+      "coverage": {
+        "status": "partial",
+        "chunks_total": 0,
+        "chunks_processed": 0,
+        "chunks_skipped": 0,
+        "coverage_by_chunks": 0.0,
+        "coverage_by_chars": 0.0
+      },
+      "evaluations": [
+        {
+          "criterion_id": "criterion-9562baf423da3be1",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-5f10db11897c609f",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-1805850776ba3c9e",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-0935dcb2fda0da19",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-503f41c81dff8783",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Политика извлечена не полностью либо её происхождение не подтверждено.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        }
+      ],
+      "usage": {
+        "model_calls_current": 0,
+        "cache_hits": 0,
+        "cache_misses": 0,
+        "result_cache_hits": 0,
+        "operation_cache_hits": 0,
+        "operation_cache_misses": 0,
+        "tokens_current": 0,
+        "tokens_historical": 0
+      },
+      "cache_status": "miss",
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "errors": [],
+      "warnings": [
+        "policy_incomplete_or_unavailable; automated approval disabled"
+      ],
+      "operation_diagnostics": [],
+      "result_object_valid": true,
+      "model_output_structurally_valid": null,
+      "technical_status": "partial",
+      "evidence_claims_total": 0,
+      "evidence_integrity_status": "no_claims",
+      "criterion_model_calls": {
+        "criterion-9562baf423da3be1": 0,
+        "criterion-5f10db11897c609f": 0,
+        "criterion-1805850776ba3c9e": 0,
+        "criterion-0935dcb2fda0da19": 0,
+        "criterion-503f41c81dff8783": 0
+      },
+      "duration_seconds": 0.0018764003179967403,
+      "expected_decision": "rejected",
+      "decision_match": null,
+      "raw_decision_match_including_non_success": false
+    }
+  ],
+  "result_objects_valid": 6,
+  "model_outputs_structurally_valid": 0,
+  "successful_results": 0,
+  "technical_failures": 6,
+  "decision_matches": 0,
+  "decision_comparable": 0,
+  "criteria_evaluated": 30,
+  "criteria_status_counts": {
+    "passed": 0,
+    "failed": 0,
+    "not_applicable": 0,
+    "insufficient_evidence": 30,
+    "ambiguous": 0
+  },
+  "verified_citations": 0,
+  "evidence_integrity_results": 0,
+  "evidence_claims_total": 0,
+  "expected_matches_on_success": 0,
+  "false_approvals": 0,
+  "false_rejections": 0,
+  "unjustified_needs_review": 0,
+  "complete_coverage_materials": 0,
+  "model_calls_current": 1,
+  "tokens_current": 1015,
+  "cache_hits": 0,
+  "cache_misses": 1,
+  "replay_seconds": 0.016635500360280275,
+  "replay": [
+    {
+      "material_id": "compliant",
+      "status": "partial",
+      "decision": "needs_review",
+      "cache_status": "miss",
+      "model_calls_current": 0,
+      "tokens_current": 0,
+      "tokens_historical": 0,
+      "result_cache_hits": 0,
+      "operation_cache_hits": 0,
+      "errors": []
+    },
+    {
+      "material_id": "mandatory_violation",
+      "status": "partial",
+      "decision": "needs_review",
+      "cache_status": "miss",
+      "model_calls_current": 0,
+      "tokens_current": 0,
+      "tokens_historical": 0,
+      "result_cache_hits": 0,
+      "operation_cache_hits": 0,
+      "errors": []
+    },
+    {
+      "material_id": "recommendation_only",
+      "status": "partial",
+      "decision": "needs_review",
+      "cache_status": "miss",
+      "model_calls_current": 0,
+      "tokens_current": 0,
+      "tokens_historical": 0,
+      "result_cache_hits": 0,
+      "operation_cache_hits": 0,
+      "errors": []
+    },
+    {
+      "material_id": "insufficient",
+      "status": "partial",
+      "decision": "needs_review",
+      "cache_status": "miss",
+      "model_calls_current": 0,
+      "tokens_current": 0,
+      "tokens_historical": 0,
+      "result_cache_hits": 0,
+      "operation_cache_hits": 0,
+      "errors": []
+    },
+    {
+      "material_id": "conditional_na",
+      "status": "partial",
+      "decision": "needs_review",
+      "cache_status": "miss",
+      "model_calls_current": 0,
+      "tokens_current": 0,
+      "tokens_historical": 0,
+      "result_cache_hits": 0,
+      "operation_cache_hits": 0,
+      "errors": []
+    },
+    {
+      "material_id": "conditional_mandatory_violation",
+      "status": "partial",
+      "decision": "needs_review",
+      "cache_status": "miss",
+      "model_calls_current": 0,
+      "tokens_current": 0,
+      "tokens_historical": 0,
+      "result_cache_hits": 0,
+      "operation_cache_hits": 0,
+      "errors": []
+    }
+  ],
+  "replay_all_cache_hits": false,
+  "replay_all_result_cache_hits": false,
+  "budget_exhausted": false,
+  "scope_note": "Synthetic acceptance only; not evidence of accuracy on contest methodology."
+}

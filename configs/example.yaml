@@ -44,6 +44,7 @@ storage:
   dsn_env: EDUAGENT_STORAGE_DSN
   schema: eduagent
   connect_timeout_seconds: 5
+  allow_schema_create: false
 ai:
   provider: ollama
   mode: local

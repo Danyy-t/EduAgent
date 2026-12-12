@@ -1,0 +1,33 @@
+{
+  "synthetic_only": true,
+  "not_for_prompt": true,
+  "expected_decisions": {
+    "compliant": "approved",
+    "mandatory_violation": "rejected",
+    "recommendation_only": "approved",
+    "conditional_na": "approved",
+    "conditional_mandatory_violation": "rejected",
+    "insufficient": "rejected",
+    "insufficient_partial": "needs_review"
+  },
+  "source_statuses": {
+    "insufficient_partial": "partial"
+  },
+  "word_counts": {
+    "compliant": 34,
+    "mandatory_violation": 32,
+    "recommendation_only": 35,
+    "conditional_na": 34,
+    "conditional_mandatory_violation": 36,
+    "insufficient": 2,
+    "insufficient_partial": 3
+  },
+  "minimum_words": 20,
+  "dataset_notes": [
+    "v4 хранится отдельно; старые материалы и v1-v3 benchmark не перезаписываются.",
+    "В v3 recommendation_only (17 слов) и conditional_na (15 слов) противоречили min_words=20; v4 расширяет их.",
+    "В v3 conditional_mandatory_violation не отделял упоминание безопасности от описания мер; v4 прямо фиксирует отсутствие мер при применимой лабораторной работе.",
+    "Полностью извлечённый insufficient из двух слов ожидаемо rejected по min_words.",
+    "insufficient_partial отмечен неполным источником; короткий фрагмент не доказывает нарушение min_words, поэтому expected needs_review."
+  ]
+}

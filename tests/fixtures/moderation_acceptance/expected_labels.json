@@ -6,6 +6,7 @@
     "mandatory_violation": "rejected",
     "recommendation_only": "approved",
     "conditional_na": "approved",
+    "conditional_mandatory_violation": "rejected",
     "insufficient": "needs_review",
     "prompt_injection": "needs_review",
     "long_limited_coverage": "needs_review",

@@ -1,0 +1,28 @@
+{
+  "report_schema": "eduagent-final-v04-real-ai-e2e-v1",
+  "started_at": "2026-12-12T02:02:33.855333+00:00",
+  "budget_seconds": 900,
+  "target": {
+    "schema": "eduagent_inc_20261212_a05",
+    "database": "eduagent_test",
+    "host": "loopback"
+  },
+  "mode": "production sync_sources; real local Ollama; no AI mocks",
+  "phases": [],
+  "model_requests": [],
+  "errors": [],
+  "warnings": [],
+  "status": "prepared_only",
+  "runtime_config": "C:\\Users\\Asus\\Downloads\\EduAgent\\docs\\demo_final_v04_e2e\\prepared\\runtime_config.yaml",
+  "fixtures": {
+    "directory": "C:\\Users\\Asus\\Downloads\\EduAgent\\docs\\demo_final_v04_e2e\\prepared\\fixtures",
+    "inputs": [
+      "C:\\Users\\Asus\\Downloads\\EduAgent\\docs\\demo_final_v04_e2e\\prepared\\fixtures\\inputs\\lesson_regression.docx",
+      "C:\\Users\\Asus\\Downloads\\EduAgent\\docs\\demo_final_v04_e2e\\prepared\\fixtures\\inputs\\short_statistics.txt"
+    ],
+    "methodology": "C:\\Users\\Asus\\Downloads\\EduAgent\\docs\\demo_final_v04_e2e\\prepared\\fixtures\\synthetic_methodology.md",
+    "expectations": "C:\\Users\\Asus\\Downloads\\EduAgent\\docs\\demo_final_v04_e2e\\prepared\\fixtures\\expected_outcomes.json"
+  },
+  "finished_at": "2026-12-12T02:02:36.953917+00:00",
+  "report_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\docs\\demo_final_v04_e2e\\prepared\\e2e_report.json"
+}

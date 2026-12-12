@@ -25,9 +25,285 @@ from eduagent.multimodal_models import EnrichedMaterial
 app = typer.Typer(help="EduAgent — инструменты подготовки учебных материалов", no_args_is_help=True)
 config_app = typer.Typer(help="Работа с конфигурацией")
 app.add_typer(config_app, name="config")
+db_app=typer.Typer(help="Диагностика и управление хранилищем PostgreSQL");app.add_typer(db_app,name="db")
 ai_app=typer.Typer(help='Проверки AI Engine');app.add_typer(ai_app,name='ai')
 moderation_app=typer.Typer(help='Извлечение методической политики');app.add_typer(moderation_app,name='moderation')
+education_app=typer.Typer(help="Аналитика связей, пробелов и генерация по выбору пользователя")
+app.add_typer(education_app,name="education")
 console = Console()
+
+
+def _db_repository(config: Path):
+    cfg=load_config(config)
+    from eduagent.storage.postgres import PostgresRepository
+    return cfg,PostgresRepository.from_env(cfg.storage)
+
+
+def _safe_db_error(exc: Exception, repository) -> str:
+    """Keep connection credentials out of CLI diagnostics, including nested error text."""
+    message=f"{type(exc).__name__}: {exc}"
+    try:
+        from eduagent.storage.postgres import safe_database_error
+        return safe_database_error(exc,repository.engine.url.render_as_string(hide_password=False))
+    except Exception:
+        pass
+    return message
+
+
+@db_app.command("doctor")
+def db_doctor(config: Path=typer.Option(...,"--config","-c",exists=True,readable=True)):
+    """Read-only connection, permissions, and schema compatibility check."""
+    repository=None
+    try:
+        cfg=load_config(config)
+        missing=[name for name in ("sqlalchemy","psycopg") if importlib.util.find_spec(name) is None]
+        if missing:
+            console.print("PostgreSQL Python dependencies are missing: "+", ".join(missing)+"; install the postgres extra.")
+            raise typer.Exit(2)
+        from eduagent.storage.postgres import PostgresRepository
+        repository=PostgresRepository.from_env(cfg.storage)
+        report=repository.diagnose()
+        if not report.get("connected"):
+            console.print_json(json.dumps(report,ensure_ascii=False,default=str));raise typer.Exit(1)
+        console.print_json(json.dumps(report,ensure_ascii=False,default=str))
+        if not report.get("ready"):raise typer.Exit(1)
+    except typer.Exit:raise
+    except Exception as exc:
+        message=_safe_db_error(exc,repository) if repository is not None else f"{type(exc).__name__}: {exc}"
+        console.print(f"[red]DB doctor failed:[/red] {message}");raise typer.Exit(1)
+    finally:
+        if repository is not None:repository.close()
+
+
+@db_app.command("init")
+def db_init(config: Path=typer.Option(...,"--config","-c",exists=True,readable=True),
+            create_schema: bool=typer.Option(False,"--create-schema")):
+    """Explicitly initialize an empty compatible target schema."""
+    repository=None
+    try:
+        cfg,repository=_db_repository(config)
+        if create_schema and not cfg.storage.allow_schema_create:
+            raise ValueError("--create-schema requires storage.allow_schema_create=true in config")
+        lock=repository.acquire_sync_lock()
+        try:report=repository.initialize(create_missing_schema=create_schema)
+        finally:lock.release()
+        console.print_json(json.dumps(report,ensure_ascii=False,default=str))
+    except Exception as exc:
+        message=_safe_db_error(exc,repository) if repository is not None else f"{type(exc).__name__}: {exc}"
+        console.print(f"[red]DB init failed:[/red] {message}");raise typer.Exit(1)
+    finally:
+        if repository is not None:repository.close()
+
+
+@db_app.command("status")
+def db_status(config: Path=typer.Option(...,"--config","-c",exists=True,readable=True)):
+    """Show compatible schema version and key table counts (read-only)."""
+    repository=None
+    try:
+        _,repository=_db_repository(config)
+        state=repository.schema_state()
+        report={"schema_state":state,"counts":repository.table_counts() if state.get("state")=="compatible" else {}}
+        console.print_json(json.dumps(report,ensure_ascii=False,default=str))
+        if state.get("state")!="compatible":raise typer.Exit(1)
+    except typer.Exit:raise
+    except Exception as exc:
+        message=_safe_db_error(exc,repository) if repository is not None else f"{type(exc).__name__}: {exc}"
+        console.print(f"[red]DB status failed:[/red] {message}");raise typer.Exit(1)
+    finally:
+        if repository is not None:repository.close()
+
+
+@db_app.command("export")
+def db_export(config: Path=typer.Option(...,"--config","-c",exists=True,readable=True),
+              output: Path=typer.Option(...,"--output","-o")):
+    """Write a versioned full storage snapshot, including technical provenance."""
+    repository=None
+    try:
+        _,repository=_db_repository(config);snapshot=repository.export_snapshot()
+        output.parent.mkdir(parents=True,exist_ok=True)
+        output.write_text(json.dumps(snapshot,ensure_ascii=False,indent=2),encoding="utf-8")
+        console.print(f"Snapshot exported: {output}")
+    except Exception as exc:
+        message=_safe_db_error(exc,repository) if repository is not None else f"{type(exc).__name__}: {exc}"
+        console.print(f"[red]DB export failed:[/red] {message}");raise typer.Exit(1)
+    finally:
+        if repository is not None:repository.close()
+
+
+@db_app.command("export-approved")
+def db_export_approved(config: Path=typer.Option(...,"--config","-c",exists=True,readable=True),
+                       output: Path=typer.Option(...,"--output","-o"),
+                       expected_schema: str=typer.Option(...,"--expected-schema"),
+                       expected_run_ids: str=typer.Option(...,"--expected-run-ids",
+                           help="Comma-separated run IDs to confirm are present before read-only export")):
+    """Export only current approved records after checking source/stage/moderation lineage."""
+    repository=None
+    try:
+        cfg=load_config(config)
+        if cfg.storage.schema_name != expected_schema:
+            raise ValueError("Configured PostgreSQL schema does not match --expected-schema")
+        requested={value.strip() for value in expected_run_ids.split(",") if value.strip()}
+        if not requested:
+            raise ValueError("At least one --expected-run-ids value is required")
+        from eduagent.storage.exporting import export_approved_analysis
+        from eduagent.storage.postgres import PostgresRepository
+        repository=PostgresRepository.from_env(cfg.storage)
+        snapshot=repository.export_snapshot()
+        tables=snapshot.get("tables",{})
+        present={item.get("run_id") for item in tables.get("processing_runs",[])}
+        missing=sorted(requested-present)
+        if missing:
+            raise ValueError(f"Expected processing run IDs are absent from this schema: {missing}")
+        result=export_approved_analysis(repository,analysis_dir=cfg.analysis.output_dir,output_dir=output)
+        console.print_json(json.dumps({"schema":expected_schema,"verified_run_ids":sorted(requested),
+            "export":result},ensure_ascii=False))
+    except Exception as exc:
+        message=_safe_db_error(exc,repository) if repository is not None else f"{type(exc).__name__}: {exc}"
+        console.print(f"[red]Approved export failed:[/red] {message}");raise typer.Exit(1)
+    finally:
+        if repository is not None:repository.close()
+
+
+@education_app.command("features")
+def education_features(config:Path=typer.Option(...,"--config","-c",exists=True,readable=True),
+                       output:Path=typer.Option(...,"--output","-o")):
+    """Estimate descriptive influence of dataset attributes on pairwise similarity."""
+    repository=None
+    try:
+        from eduagent.education import analyze_feature_importance
+        _,repository=_db_repository(config)
+        report=analyze_feature_importance(repository.approved_records())
+        output.parent.mkdir(parents=True,exist_ok=True)
+        output.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+        console.print_json(json.dumps(report,ensure_ascii=False))
+    except Exception as exc:
+        message=_safe_db_error(exc,repository) if repository is not None else f"{type(exc).__name__}: {exc}"
+        console.print(f"[red]Feature analysis failed:[/red] {message}");raise typer.Exit(1)
+    finally:
+        if repository is not None:repository.close()
+
+
+@education_app.command("graph")
+def education_graph(config:Path=typer.Option(...,"--config","-c",exists=True,readable=True),
+                    output:Path=typer.Option(...,"--output","-o"),
+                    minimum_similarity:float=typer.Option(0.8,min=0.0,max=1.0),
+                    persist:bool=typer.Option(False,"--persist/--no-persist")):
+    """Build evidence-backed directed prerequisite edges from current approved materials."""
+    repository=None;run_id=None
+    try:
+        import hashlib
+        from eduagent.education import build_education_graph
+        cfg,repository=_db_repository(config)
+        records=repository.approved_records()
+        graph=build_education_graph(records,minimum_similarity=minimum_similarity)
+        semantic_input=[{key:value for key,value in row.items() if key not in {"previous_ids","next_ids"}}
+            for row in records]
+        def digest(value):
+            return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,
+                separators=(",",":"),default=str).encode("utf-8")).hexdigest()
+        input_digest=digest(semantic_input);output_digest=digest(graph)
+        graph["input_digest"]=input_digest;graph["output_digest"]=output_digest
+        if persist:
+            run_id=repository.start_run()
+            try:
+                count=repository.persist_educational_graph(graph=graph,
+                    material_ids=[row["id"] for row in records],run_id=run_id,
+                    input_digest=input_digest,output_digest=output_digest)
+                repository.finish_run(run_id,"success",{"stage":"education_graph",
+                    "nodes":count,"edges":len(graph["edges"])})
+                graph["persistence"]={"status":"success","run_id":run_id,"materialized_nodes":count}
+            except Exception:
+                repository.finish_run(run_id,"failed",{"stage":"education_graph"},
+                    [{"type":"graph_persistence_failed"}])
+                raise
+        output.parent.mkdir(parents=True,exist_ok=True)
+        output.write_text(json.dumps(graph,ensure_ascii=False,indent=2),encoding="utf-8")
+        console.print_json(json.dumps(graph,ensure_ascii=False))
+    except Exception as exc:
+        message=_safe_db_error(exc,repository) if repository is not None else f"{type(exc).__name__}: {exc}"
+        console.print(f"[red]Education graph failed:[/red] {message}");raise typer.Exit(1)
+    finally:
+        if repository is not None:repository.close()
+
+
+@education_app.command("gaps")
+def education_gaps(config:Path=typer.Option(...,"--config","-c",exists=True,readable=True),
+                   output:Path=typer.Option(...,"--output","-o"),
+                   minimum_topic_count:int=typer.Option(2,min=1)):
+    """Suggest evidenced prerequisite and topic-coverage gaps for user selection."""
+    repository=None
+    try:
+        from eduagent.gap_analysis import propose_topic_gaps
+        _,repository=_db_repository(config)
+        report=propose_topic_gaps(repository.approved_records(),minimum_topic_count=minimum_topic_count)
+        output.parent.mkdir(parents=True,exist_ok=True)
+        output.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+        console.print_json(json.dumps(report,ensure_ascii=False))
+    except Exception as exc:
+        message=_safe_db_error(exc,repository) if repository is not None else f"{type(exc).__name__}: {exc}"
+        console.print(f"[red]Gap analysis failed:[/red] {message}");raise typer.Exit(1)
+    finally:
+        if repository is not None:repository.close()
+
+
+@education_app.command("generate")
+def education_generate(config:Path=typer.Option(...,"--config","-c",exists=True,readable=True),
+                       topic:str|None=typer.Option(None,"--topic"),
+                       subject:str|None=typer.Option(None,"--subject"),
+                       proposal_file:Path|None=typer.Option(None,"--proposal-file",exists=True,readable=True),
+                       proposal_id:str|None=typer.Option(None,"--proposal-id"),
+                       request_id:str|None=typer.Option(None,"--request-id"),
+                       force:bool=typer.Option(False,"--force")):
+    """Generate a selected topic, analyze it, moderate it, and retain every decision in PostgreSQL."""
+    repository=None
+    try:
+        from eduagent.generation import generate_and_moderate
+        cfg=load_config(config)
+        proposal=None
+        if proposal_file:
+            payload=json.loads(proposal_file.read_text(encoding="utf-8"))
+            items=payload.get("proposals",[]) if isinstance(payload,dict) else []
+            proposal=next((item for item in items if item.get("proposal_id")==proposal_id),None)
+            if proposal is None:raise ValueError("Selected --proposal-id was not found in proposal file")
+            topic=topic or proposal.get("suggested_topic")
+            subject=subject or proposal.get("subject")
+        if not topic:raise ValueError("Select --topic or provide --proposal-file and --proposal-id")
+        from eduagent.ai_engine import make_provider
+        from eduagent.storage.postgres import PostgresRepository
+        repository=PostgresRepository.from_env(cfg.storage)
+        provider=make_provider(cfg.ai)
+        policy_agent=MethodologicalModerationAgent(cfg,provider=provider)
+        policy=policy_agent.extract_policy()
+        result=generate_and_moderate(config=cfg,repository=repository,policy=policy,
+            topic=topic,subject=subject,proposal=proposal,request_id=request_id,force=force,
+            output_dir=cfg.app.results_dir/"generation",provider=provider)
+        console.print_json(json.dumps(result,ensure_ascii=False))
+        if not result.get("persisted"):raise typer.Exit(1)
+    except typer.Exit:raise
+    except Exception as exc:
+        message=_safe_db_error(exc,repository) if repository is not None else f"{type(exc).__name__}: {exc}"
+        console.print(f"[red]Generation workflow failed:[/red] {message}");raise typer.Exit(1)
+    finally:
+        if repository is not None:repository.close()
+
+
+@db_app.command("import")
+def db_import(config: Path=typer.Option(...,"--config","-c",exists=True,readable=True),
+              input_path: Path=typer.Option(...,"--input",exists=True,readable=True)):
+    """Merge only a full versioned EduAgent storage snapshot; never run inference."""
+    repository=None
+    try:
+        _,repository=_db_repository(config)
+        snapshot=json.loads(input_path.read_text(encoding="utf-8"))
+        lock=repository.acquire_sync_lock()
+        try:counts=repository.import_snapshot(snapshot)
+        finally:lock.release()
+        console.print_json(json.dumps({"imported_rows":counts},ensure_ascii=False))
+    except Exception as exc:
+        message=_safe_db_error(exc,repository) if repository is not None else f"{type(exc).__name__}: {exc}"
+        console.print(f"[red]DB import failed:[/red] {message}");raise typer.Exit(1)
+    finally:
+        if repository is not None:repository.close()
 
 def config_or_default(config: Path | None):
     return load_config(config) if config else None
@@ -112,7 +388,8 @@ def group(config: Path=typer.Option(...,"--config","-c",exists=True), mode: str|
     cfg=load_config(config);roots=[Path(x) if Path(x).is_absolute() else (config.resolve().parent/x).resolve() for x in cfg.source.locations]
     excluded=[cfg.moderation.requirements_path] if cfg.moderation.requirements_path else []
     files,_=inventory_paths(roots,exclude_paths=excluded);selected=mode or cfg.source.grouping_mode
-    grouped=group_files(files,selected,depth=cfg.extraction.grouping_depth,pattern=cfg.extraction.filename_pattern);dest=cfg.app.results_dir/'materials.json';dest.parent.mkdir(parents=True,exist_ok=True)
+    grouped=group_files(files,selected,depth=cfg.extraction.grouping_depth,pattern=cfg.extraction.filename_pattern,
+        manifest=cfg.source.grouping_manifest_path);dest=cfg.app.results_dir/'materials.json';dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_text(__import__('json').dumps([m.model_dump(mode='json') for m in grouped],ensure_ascii=False,indent=2),encoding='utf-8')
     console.print(f"Материалов: {len(grouped)}; {dest}")
 
@@ -338,6 +615,31 @@ def moderate(config:Path=typer.Option(...,"--config","-c",exists=True),
         if errors or policy_report.policy.extraction_status!="success":raise typer.Exit(1)
     except Exception:
         raise
+
+@app.command()
+def sync(config:Path=typer.Option(...,"--config","-c",exists=True,readable=True),
+         requirements_path:Path|None=typer.Option(None,"--requirements-path",exists=True,file_okay=True,dir_okay=False),
+         budget_seconds:int|None=typer.Option(None,"--budget-seconds",min=1,max=7200),
+         force:bool=typer.Option(False,"--force")):
+    """Recheck sources, incrementally process materials and checkpoint them in PostgreSQL."""
+    try:
+        cfg=load_config(config)
+        from eduagent.storage.sync import sync_sources
+        summary=sync_sources(cfg,config_path=config.resolve(),requirements_path=requirements_path,
+            budget_seconds=budget_seconds,force=force)
+    except Exception as exc:
+        try:
+            from eduagent.storage.postgres import safe_database_error
+            dsn=os.environ.get(load_config(config).storage.dsn_env,"")
+            error=safe_database_error(exc,dsn)
+        except Exception:
+            dsn=os.environ.get("EDUAGENT_STORAGE_DSN","")
+            error=f"{type(exc).__name__}: {exc}".replace(dsn,"<redacted DSN>") if dsn else f"{type(exc).__name__}: {exc}"
+        console.print(f"[red]Синхронизация не выполнена:[/red] {error}")
+        raise typer.Exit(1)
+    console.print_json(json.dumps(summary,ensure_ascii=False,default=str))
+    if summary.get("status")!="success":raise typer.Exit(1)
+
 
 @ai_app.command('doctor')
 def ai_doctor(config:Path=typer.Option(...,'--config','-c',exists=True),connect:bool=typer.Option(False,'--connect'),

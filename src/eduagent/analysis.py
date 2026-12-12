@@ -20,10 +20,11 @@ from .ai_engine import AIOperationCache, make_provider, structured_operation
 from .ai_models import AIOperationResult
 from .config import EduAgentConfig
 from .multimodal_models import EnrichedMaterial
+from .provenance import reference_belongs_to_material
 
 ANALYZER_VERSION = "material-analysis-v1"
 ANALYSIS_SCHEMA_VERSION = "analytical-record-v1"
-PROMPT_VERSION = "v3/material-analysis-1"
+PROMPT_VERSION = "v4/material-analysis"
 RULES_VERSION = "material-analysis-rules-v1"
 _GENERIC_CONCEPTS = {"это", "данные", "информация", "материал", "тема", "предмет", "знания"}
 _UNRESOLVED_DIGEST = object()
@@ -156,17 +157,22 @@ def validate_evidence_references(result: MaterialAnalysisResult, enriched: Enric
         seen.add(ref_key)
         label=f"{field}:" if field else f"{ref.kind}:{ref.source_id}:{ref.artifact_id or ''}:"
         invalid_owner=False
-        if ref.source_id not in source_ids:
-            errors.append(f"{label}unknown_source_id:{ref.source_id}")
-            invalid_owner=True
         if ref.artifact_id:
             artifact = artifacts.get(ref.artifact_id)
             if artifact is None:
+                if ref.source_id not in source_ids:
+                    errors.append(f"{label}unknown_source_id:{ref.source_id}")
                 errors.append(f"{label}unknown_artifact_id:{ref.artifact_id}")
                 invalid_owner=True
             elif artifact.get("source_id") != ref.source_id:
                 errors.append(f"{label}artifact_source_mismatch:{ref.source_id}:{ref.artifact_id}")
                 invalid_owner=True
+            elif not reference_belongs_to_material(ref.source_id, ref.artifact_id, source_ids, artifacts):
+                errors.append(f"{label}unknown_source_id:{ref.source_id}")
+                invalid_owner=True
+        elif ref.source_id not in source_ids:
+            errors.append(f"{label}unknown_source_id:{ref.source_id}")
+            invalid_owner=True
         if invalid_owner:
             continue
         locator = ref.locator
@@ -284,7 +290,7 @@ def _unique_evidence(values: list[EvidenceReference] | tuple[EvidenceReference, 
 
 
 def _load_prompt(name: str) -> str:
-    root = Path(__file__).resolve().parents[2] / "prompts" / "v3" / "material_analysis"
+    root = Path(__file__).resolve().parents[2] / "prompts" / "v4" / "material_analysis"
     return (root / name).read_text(encoding="utf-8")
 
 
@@ -312,12 +318,8 @@ class MaterialAnalysisAgent:
     def _evidence(self, *, source_id: str | None, artifact_id: str | None, kind: str,
                   locator: dict[str, Any] | None = None, sha256: str | None = None,
                   source_ids: set[str], artifacts: dict[str, Any]) -> EvidenceReference | None:
-        if not source_id or source_id not in source_ids:
+        if not reference_belongs_to_material(source_id, artifact_id, source_ids, artifacts):
             return None
-        if artifact_id:
-            artifact = artifacts.get(artifact_id)
-            if artifact is None or artifact.get("source_id") != source_id:
-                return None
         return EvidenceReference(source_id=source_id, artifact_id=artifact_id, kind=kind,
                                  locator=locator or {}, sha256=sha256)
 
@@ -496,7 +498,7 @@ class MaterialAnalysisAgent:
     def _input_digest(self, enriched: EnrichedMaterial) -> tuple[str, list[_Segment], str, list[str], str]:
         segments, media_description, warnings, content = self._collect(enriched)
         # Exclude paths, timestamps, cache state and runtime metrics; hash semantic data and stable provenance.
-        prompt_root = Path(__file__).resolve().parents[2] / "prompts" / "v3" / "material_analysis"
+        prompt_root = Path(__file__).resolve().parents[2] / "prompts" / "v4" / "material_analysis"
         prompt_hashes = {name: hashlib.sha256((prompt_root / name).read_bytes()).hexdigest()
                          for name in ("system.txt", "short.txt", "long_chunk.txt", "aggregate.txt", "examples.txt")}
         candidate_text = content + "\n" + media_description
@@ -699,6 +701,9 @@ class MaterialAnalysisAgent:
             warnings.append("lesson_type_outside_configured_taxonomy")
         if _norm(payload.annotation) == _norm(payload.topic):
             warnings.append("annotation_repeats_topic_without_explanation")
+        if re.search(r"\bchunk\s*\d+\b|\bфрагмент\s*\d+\b|синтез\s+(?:chunk|фрагмент)|по\s+результатам\s+(?:chunk|фрагмент)",
+                     payload.annotation, flags=re.IGNORECASE):
+            warnings.append("annotation_describes_processing_instead_of_material")
         if payload.subject.casefold() == payload.topic.casefold():
             warnings.append("subject_topic_not_distinguished")
         return payload.model_copy(update={
@@ -849,6 +854,7 @@ class MaterialAnalysisAgent:
                             "lesson_type_outside_configured_taxonomy",
                             "annotation_repeats_topic_without_explanation",
                             "subject_topic_not_distinguished",
+                            "annotation_describes_processing_instead_of_material",
                         })
                     except ValidationError as exc:
                         failed_indices.append(chunk.index)
@@ -895,6 +901,7 @@ class MaterialAnalysisAgent:
                                     "lesson_type_outside_configured_taxonomy",
                                     "annotation_repeats_topic_without_explanation",
                                     "subject_topic_not_distinguished",
+                                    "annotation_describes_processing_instead_of_material",
                                 })
                             except ValidationError as exc:
                                 aggregate_failed=True

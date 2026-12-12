@@ -43,7 +43,8 @@ class OllamaProvider(AIProvider):
         self.think, self.num_ctx, self.num_predict = think, num_ctx, num_predict
         self.temperature, self.keep_alive, self.max_retries = temperature, keep_alive, max_retries
         self.max_input_chars=max_input_chars
-        self.deadline=min(deadline, time.monotonic()+overall_budget_seconds) if deadline is not None else time.monotonic()+overall_budget_seconds
+        self.overall_deadline=min(deadline, time.monotonic()+overall_budget_seconds) if deadline is not None else time.monotonic()+overall_budget_seconds
+        self.deadline=self.overall_deadline
         self._semaphore=threading.BoundedSemaphore(max_concurrency)
         self.request_counts = {}
         self.client = httpx.Client(timeout=timeout, trust_env=False, follow_redirects=False, transport=transport)
@@ -73,7 +74,10 @@ class OllamaProvider(AIProvider):
             if acquired:self._semaphore.release()
 
     def set_shared_deadline(self, deadline: float | None) -> None:
-        if deadline is not None:self.deadline=min(self.deadline,deadline)
+        # A per-operation/material deadline must not permanently shrink the shared
+        # provider budget for later materials. Each synchronous operation replaces
+        # this active limit while remaining bounded by the overall run deadline.
+        self.deadline=self.overall_deadline if deadline is None else min(self.overall_deadline,deadline)
 
     def ensure_budget(self) -> None:
         if time.monotonic()>=self.deadline:raise ProviderError("Local AI overall time budget exhausted")

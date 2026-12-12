@@ -1,0 +1,46 @@
+{
+  "provenance": {
+    "kind": "saved_real_ollama_response_replay_only",
+    "run_id": "42a85514-b4d6-4f99-8ed6-27fec8b0a9b3",
+    "model": "qwen3.5:4b",
+    "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "prompt_version": "v1/moderation-policy-extraction",
+    "schema_version": "moderation-policy-v2"
+  },
+  "source_text": "# Синтетическое правило для технического E2E, не конкурсная методичка\n\nКаждый учебный материал должен содержать не менее 40 слов. Если объёма или evidence недостаточно для проверки, решение должно быть needs_review.\n",
+  "response": {
+    "criteria": [
+      {
+        "name": "Объём текста",
+        "description": "Каждый учебный материал должен содержать не менее 40 слов.",
+        "kind": "mandatory",
+        "mandatory": true,
+        "applicability_condition": null,
+        "verification_method": "semantic",
+        "threshold": 40,
+        "weight": null,
+        "ambiguous": false,
+        "ambiguity_reason": null,
+        "source_quote": "не менее 40 слов",
+        "interpretation_source": "model"
+      },
+      {
+        "name": "Проверка объёма и доказательств",
+        "description": "Если объёма или evidence недостаточно для проверки, решение должно быть needs_review.",
+        "kind": "conditional",
+        "mandatory": true,
+        "applicability_condition": null,
+        "verification_method": "semantic",
+        "threshold": null,
+        "weight": null,
+        "ambiguous": false,
+        "ambiguity_reason": "Неясно, что именно подразумевается под 'evidence' в контексте проверки объёма текста.",
+        "source_quote": "Если объёма или evidence недостаточно для проверки, решение должно быть needs_review",
+        "interpretation_source": "model"
+      }
+    ],
+    "ambiguity_notes": [],
+    "coverage_assessment": "uncertain"
+  },
+  "raw_response": "{\n  \"criteria\": [\n    {\n      \"name\": \"Объём текста\",\n      \"description\": \"Каждый учебный материал должен содержать не менее 40 слов.\",\n      \"kind\": \"mandatory\",\n      \"mandatory\": true,\n      \"source_quote\": \"не менее 40 слов\",\n      \"threshold\": 40,\n      \"weight\": null\n    },\n    {\n      \"name\": \"Проверка объёма и доказательств\",\n      \"description\": \"Если объёма или evidence недостаточно для проверки, решение должно быть needs_review.\",\n      \"kind\": \"conditional\",\n      \"mandatory\": true,\n      \"source_quote\": \"Если объёма или evidence недостаточно для проверки, решение должно быть needs_review\",\n      \"threshold\": null,\n      \"weight\": null,\n      \"ambiguity_reason\": \"Неясно, что именно подразумевается под 'evidence' в контексте проверки объёма текста.\"\n    }\n  ],\n  \"coverage_assessment\": \"uncertain\"\n}"
+}

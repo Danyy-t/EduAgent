@@ -1,0 +1,3541 @@
+{
+  "config": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\local.yaml",
+  "requirements": "C:\\Users\\Asus\\Downloads\\EduAgent\\tests\\fixtures\\moderation_acceptance\\demo_requirements.md",
+  "policy": {
+    "policy_id": "policy-b255a01197e7ed8f",
+    "schema_version": "moderation-policy-v2",
+    "source_digest": "b255a01197e7ed8fe257eb05281172ae4351a1e5d1ff746f47ee5fd9b40035e1",
+    "source_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\tests\\fixtures\\moderation_acceptance\\demo_requirements.md",
+    "source_text_path": "C:\\Users\\Asus\\Downloads\\EduAgent\\configs\\results\\multimodal_acceptance\\moderation\\policy_sources\\b255a01197e7ed8fe257eb05281172ae4351a1e5d1ff746f47ee5fd9b40035e1.txt",
+    "source_text_sha256": "429fa8399fab0cf565c9c8a9750d6f037fb0a982a904da143da2ba8bd516211a",
+    "criteria": [
+      {
+        "criterion_id": "criterion-9562baf423da3be1",
+        "name": "Учебная цель",
+        "description": "Учебный материал обязан формулировать учебную цель.",
+        "original_wording": "Учебный материал обязан формулировать учебную цель.",
+        "kind": "mandatory",
+        "mandatory": true,
+        "applicability_condition": null,
+        "verification_method": "semantic",
+        "threshold": null,
+        "weight": null,
+        "ambiguous": false,
+        "ambiguity_reason": null,
+        "source_quote": "Учебный материал обязан формулировать учебную цель.",
+        "source_quote_verified": true,
+        "source_ref": {
+          "source_id": "46a405a0d47c23087787",
+          "locator": {
+            "array_index": 0,
+            "kind": "text"
+          }
+        },
+        "interpretation_source": "deterministic_quote_rule"
+      },
+      {
+        "criterion_id": "criterion-5f10db11897c609f",
+        "name": "Пример",
+        "description": "Рекомендуется включать пример.",
+        "original_wording": "Рекомендуется включать пример.",
+        "kind": "recommendation",
+        "mandatory": false,
+        "applicability_condition": null,
+        "verification_method": "semantic",
+        "threshold": null,
+        "weight": null,
+        "ambiguous": false,
+        "ambiguity_reason": "Термин «пример» не определен в контексте фрагмента.",
+        "source_quote": "Рекомендуется включать пример.",
+        "source_quote_verified": true,
+        "source_ref": {
+          "source_id": "46a405a0d47c23087787",
+          "locator": {
+            "array_index": 0,
+            "kind": "text"
+          }
+        },
+        "interpretation_source": "deterministic_quote_rule"
+      },
+      {
+        "criterion_id": "criterion-1805850776ba3c9e",
+        "name": "Пояснение обозначений",
+        "description": "Если материал использует формулы, необходимо пояснить обозначения.",
+        "original_wording": "Если материал использует формулы, необходимо пояснить обозначения.",
+        "kind": "conditional",
+        "mandatory": true,
+        "applicability_condition": "Если материал использует формулы",
+        "verification_method": "semantic",
+        "threshold": null,
+        "weight": null,
+        "ambiguous": false,
+        "ambiguity_reason": null,
+        "source_quote": "Если материал использует формулы, необходимо пояснить обозначения.",
+        "source_quote_verified": true,
+        "source_ref": {
+          "source_id": "46a405a0d47c23087787",
+          "locator": {
+            "array_index": 0,
+            "kind": "text"
+          }
+        },
+        "interpretation_source": "deterministic_quote_rule"
+      },
+      {
+        "criterion_id": "criterion-0935dcb2fda0da19",
+        "name": "Длина текста",
+        "description": "Материал должен содержать не менее 20 слов.",
+        "original_wording": "Материал должен содержать не менее 20 слов.",
+        "kind": "mandatory",
+        "mandatory": true,
+        "applicability_condition": null,
+        "verification_method": "min_words",
+        "threshold": 20,
+        "weight": null,
+        "ambiguous": false,
+        "ambiguity_reason": null,
+        "source_quote": "Материал должен содержать не менее 20 слов.",
+        "source_quote_verified": true,
+        "source_ref": {
+          "source_id": "46a405a0d47c23087787",
+          "locator": {
+            "array_index": 0,
+            "kind": "text"
+          }
+        },
+        "interpretation_source": "deterministic_quote_rule"
+      },
+      {
+        "criterion_id": "criterion-503f41c81dff8783",
+        "name": "Безопасность",
+        "description": "При лабораторной работе требуется описать безопасность.",
+        "original_wording": "При лабораторной работе требуется описать безопасность.",
+        "kind": "conditional",
+        "mandatory": true,
+        "applicability_condition": "При лабораторной работе",
+        "verification_method": "semantic",
+        "threshold": null,
+        "weight": null,
+        "ambiguous": false,
+        "ambiguity_reason": null,
+        "source_quote": "При лабораторной работе требуется описать безопасность.",
+        "source_quote_verified": true,
+        "source_ref": {
+          "source_id": "46a405a0d47c23087787",
+          "locator": {
+            "array_index": 0,
+            "kind": "text"
+          }
+        },
+        "interpretation_source": "deterministic_quote_rule"
+      }
+    ],
+    "extraction_status": "partial",
+    "complete": false,
+    "provenance": [
+      {
+        "source_id": "46a405a0d47c23087787",
+        "uri": "file:///C:/Users/Asus/Downloads/EduAgent/tests/fixtures/moderation_acceptance/demo_requirements.md",
+        "path": "C:\\Users\\Asus\\Downloads\\EduAgent\\tests\\fixtures\\moderation_acceptance\\demo_requirements.md",
+        "sha256": "b255a01197e7ed8fe257eb05281172ae4351a1e5d1ff746f47ee5fd9b40035e1",
+        "extractor": "text",
+        "block_count": 1,
+        "media_artifacts": []
+      }
+    ],
+    "extraction_warnings": [],
+    "ambiguity_notes": [],
+    "source_text_complete": true,
+    "source_text_available": true,
+    "structure_valid": true,
+    "interpretation_consistent": true,
+    "model_attested_coverage": false,
+    "normative_coverage": "complete_simple",
+    "normative_fragments": [
+      {
+        "fragment_id": "line-3-unit-0",
+        "quote": "Учебный материал обязан формулировать учебную цель.",
+        "line": 3,
+        "criterion_ids": [
+          "criterion-9562baf423da3be1"
+        ],
+        "status": "covered"
+      },
+      {
+        "fragment_id": "line-4-unit-0",
+        "quote": "Рекомендуется включать пример.",
+        "line": 4,
+        "criterion_ids": [
+          "criterion-5f10db11897c609f"
+        ],
+        "status": "covered"
+      },
+      {
+        "fragment_id": "line-5-unit-0",
+        "quote": "Если материал использует формулы, необходимо пояснить обозначения.",
+        "line": 5,
+        "criterion_ids": [
+          "criterion-1805850776ba3c9e"
+        ],
+        "status": "covered"
+      },
+      {
+        "fragment_id": "line-6-unit-0",
+        "quote": "Материал должен содержать не менее 20 слов.",
+        "line": 6,
+        "criterion_ids": [
+          "criterion-0935dcb2fda0da19"
+        ],
+        "status": "covered"
+      },
+      {
+        "fragment_id": "line-7-unit-0",
+        "quote": "При лабораторной работе требуется описать безопасность.",
+        "line": 7,
+        "criterion_ids": [
+          "criterion-503f41c81dff8783"
+        ],
+        "status": "covered"
+      }
+    ],
+    "usable_for_evaluation": true,
+    "approval_eligibility_basis": "complete_simple_coverage",
+    "semantic_completeness": "partial",
+    "cache_identity": "5bba1283bc0fd183e74cffec87560338dbb83fe351b10d6529d8fb66597062cf",
+    "created_at": "2026-12-11T08:59:33.796519Z"
+  },
+  "policy_cache_hit": false,
+  "policy_replay_cache_hit": true,
+  "policy_extraction_status": "partial",
+  "policy_complete": false,
+  "policy_usable_for_evaluation": true,
+  "policy_approval_eligibility_basis": "complete_simple_coverage",
+  "policy_normative_coverage": "complete_simple",
+  "policy_normative_fragments_total": 5,
+  "policy_normative_fragments_covered": 5,
+  "policy_normative_fragments_uncovered": 0,
+  "policy_normative_fragments_ambiguous": 0,
+  "policy_operations": [
+    {
+      "operation_id": "c56cdd68ed1f201a6730",
+      "operation_type": "moderation_policy_extract",
+      "material_id": null,
+      "source_ids": [
+        "46a405a0d47c23087787"
+      ],
+      "artifact_ids": [],
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "prompt_version": "v1/moderation-policy-extraction",
+      "schema_version": "moderation-policy-v2",
+      "status": "success",
+      "structured_result": {
+        "criteria": [
+          {
+            "name": "Учебная цель",
+            "description": "Учебный материал обязан формулировать учебную цель.",
+            "kind": "mandatory",
+            "mandatory": true,
+            "applicability_condition": null,
+            "verification_method": "semantic",
+            "threshold": null,
+            "weight": null,
+            "ambiguous": false,
+            "ambiguity_reason": null,
+            "source_quote": "Учебный материал обязан формулировать учебную цель.",
+            "interpretation_source": "model"
+          },
+          {
+            "name": "Пример",
+            "description": "Рекомендуется включать пример.",
+            "kind": "conditional",
+            "mandatory": false,
+            "applicability_condition": null,
+            "verification_method": "semantic",
+            "threshold": null,
+            "weight": null,
+            "ambiguous": false,
+            "ambiguity_reason": "Термин «пример» не определен в контексте фрагмента.",
+            "source_quote": "Рекомендуется включать пример.",
+            "interpretation_source": "model"
+          },
+          {
+            "name": "Пояснение обозначений",
+            "description": "Если материал использует формулы, необходимо пояснить обозначения.",
+            "kind": "conditional",
+            "mandatory": true,
+            "applicability_condition": null,
+            "verification_method": "semantic",
+            "threshold": null,
+            "weight": null,
+            "ambiguous": false,
+            "ambiguity_reason": null,
+            "source_quote": "Если материал использует формулы, необходимо пояснить обозначения.",
+            "interpretation_source": "model"
+          },
+          {
+            "name": "Длина текста",
+            "description": "Материал должен содержать не менее 20 слов.",
+            "kind": "conditional",
+            "mandatory": true,
+            "applicability_condition": null,
+            "verification_method": "semantic",
+            "threshold": null,
+            "weight": null,
+            "ambiguous": false,
+            "ambiguity_reason": null,
+            "source_quote": "Материал должен содержать не менее 20 слов.",
+            "interpretation_source": "unresolved"
+          },
+          {
+            "name": "Безопасность",
+            "description": "При лабораторной работе требуется описать безопасность.",
+            "kind": "conditional",
+            "mandatory": true,
+            "applicability_condition": null,
+            "verification_method": "semantic",
+            "threshold": null,
+            "weight": null,
+            "ambiguous": false,
+            "ambiguity_reason": null,
+            "source_quote": "При лабораторной работе требуется описать безопасность.",
+            "interpretation_source": "model"
+          }
+        ],
+        "ambiguity_notes": [],
+        "coverage_assessment": "uncertain"
+      },
+      "raw_response": "{\n  \"criteria\": [\n    {\n      \"name\": \"Учебная цель\",\n      \"description\": \"Учебный материал обязан формулировать учебную цель.\",\n      \"kind\": \"mandatory\",\n      \"mandatory\": true,\n      \"source_quote\": \"Учебный материал обязан формулировать учебную цель.\"\n    },\n    {\n      \"name\": \"Пример\",\n      \"description\": \"Рекомендуется включать пример.\",\n      \"kind\": \"conditional\",\n      \"mandatory\": false,\n      \"source_quote\": \"Рекомендуется включать пример.\",\n      \"ambiguity_reason\": \"Термин «пример» не определен в контексте фрагмента.\"\n    },\n    {\n      \"name\": \"Пояснение обозначений\",\n      \"description\": \"Если материал использует формулы, необходимо пояснить обозначения.\",\n      \"kind\": \"conditional\",\n      \"mandatory\": true,\n      \"source_quote\": \"Если материал использует формулы, необходимо пояснить обозначения.\",\n      \"ambiguity_reason\": null\n    },\n    {\n      \"name\": \"Длина текста\",\n      \"description\": \"Материал должен содержать не менее 20 слов.\",\n      \"kind\": \"conditional\",\n      \"mandatory\": true,\n      \"source_quote\": \"Материал должен содержать не менее 20 слов.\",\n      \"ambiguity_reason\": null,\n      \"interpretation_source\": \"unresolved\"\n    },\n    {\n      \"name\": \"Безопасность\",\n      \"description\": \"При лабораторной работе требуется описать безопасность.\",\n      \"kind\": \"conditional\",\n      \"mandatory\": true,\n      \"source_quote\": \"При лабораторной работе требуется описать безопасность.\",\n      \"ambiguity_reason\": null\n    }\n  ],\n  \"coverage_assessment\": \"uncertain\"\n}",
+      "duration_seconds": 33.79703909996897,
+      "model_duration_seconds": 33.7358524,
+      "cache_read_duration_seconds": null,
+      "model_call_count": 1,
+      "usage_is_historical": false,
+      "usage": {
+        "prompt_eval_count": 623,
+        "eval_count": 421,
+        "done_reason": "stop",
+        "total_duration_seconds": 33.7358524,
+        "load_duration_seconds": 0.0110369,
+        "prompt_eval_duration_seconds": 5.156034,
+        "eval_duration_seconds": 28.525247,
+        "tokens_per_second": 14.75885554996246,
+        "tokens_per_second_applicable": true
+      },
+      "quality_status": "not_evaluated",
+      "structural_validation_status": "passed",
+      "quality_checks": {},
+      "attempt_diagnostics": [
+        {
+          "attempt": 1,
+          "status": "structurally_valid",
+          "done_reason": "stop",
+          "attempt_duration_seconds": 33.73812719993293
+        }
+      ],
+      "failure_stage": null,
+      "warnings": [],
+      "errors": [],
+      "provenance": {
+        "source_ids": [
+          "46a405a0d47c23087787"
+        ],
+        "artifact_ids": [],
+        "source_sha256": "b255a01197e7ed8fe257eb05281172ae4351a1e5d1ff746f47ee5fd9b40035e1"
+      },
+      "cache_status": "miss",
+      "cache_key": "6b8bf22359469fbe90946865aed7c54ead04ae7d20ad18e41eebf71704745a8c",
+      "partial": false
+    }
+  ],
+  "policy_criteria_count": 5,
+  "policy_quotes_verified": 5,
+  "policy_criteria_by_kind": {
+    "conditional": 2,
+    "mandatory": 2,
+    "recommendation": 1
+  },
+  "policy_mandatory_known": 5,
+  "policy_ambiguous": 0,
+  "policy_property_checks": [
+    {
+      "source_quote": "Учебный материал обязан формулировать учебную цель.",
+      "found": true,
+      "checks": {
+        "kind": true,
+        "mandatory": true
+      },
+      "passed": true
+    },
+    {
+      "source_quote": "Рекомендуется включать пример.",
+      "found": true,
+      "checks": {
+        "kind": true,
+        "mandatory": true
+      },
+      "passed": true
+    },
+    {
+      "source_quote": "Если материал использует формулы, необходимо пояснить обозначения.",
+      "found": true,
+      "checks": {
+        "kind": true,
+        "mandatory": true,
+        "condition_present": true,
+        "condition_contains": true
+      },
+      "passed": true
+    },
+    {
+      "source_quote": "Материал должен содержать не менее 20 слов.",
+      "found": true,
+      "checks": {
+        "verification_method": true,
+        "threshold": true
+      },
+      "passed": true
+    },
+    {
+      "source_quote": "При лабораторной работе требуется описать безопасность.",
+      "found": true,
+      "checks": {
+        "kind": true,
+        "mandatory": true,
+        "condition_present": true,
+        "condition_contains": true
+      },
+      "passed": true
+    }
+  ],
+  "policy_property_accuracy": 1.0,
+  "policy_mandatory_classification_accuracy": 1.0,
+  "policy_applicability_accuracy": 1.0,
+  "policy_numeric_accuracy": 1.0,
+  "policy_extraction_seconds": 33.876582300290465,
+  "materials_count": 6,
+  "materials_first_pass_seconds": 365.7412422001362,
+  "end_to_end_first_pass_seconds": 399.61782450042665,
+  "results": [
+    {
+      "material_id": "compliant",
+      "status": "partial",
+      "decision": "needs_review",
+      "score": 100.0,
+      "score_summary": {
+        "score": 100.0,
+        "method": "equal_weight_on_checked_criteria_no_explicit_complete_weights",
+        "applicable_criteria": 3,
+        "checked_criteria": 3,
+        "passed": 3,
+        "failed": 0,
+        "unknown": 0,
+        "not_applicable": 0,
+        "coverage": 1.0,
+        "weighted": false,
+        "unknown_applicability": 2,
+        "score_on_checked_criteria": 100.0
+      },
+      "coverage": {
+        "status": "complete",
+        "chunks_total": 1,
+        "chunks_selected": 1,
+        "chunks_attempted": 1,
+        "chunks_processed": 1,
+        "chunks_failed": 0,
+        "chunks_skipped": 0,
+        "coverage_by_chunks": 1.0,
+        "coverage_by_chars": 1.0,
+        "selected_indices": [
+          0
+        ],
+        "attempted_indices": [
+          0
+        ],
+        "processed_indices": [
+          0
+        ],
+        "failed_indices": [],
+        "skipped_indices": [],
+        "selection_strategy": "deterministic_stratified_endpoints_v1"
+      },
+      "evaluations": [
+        {
+          "criterion_id": "criterion-9562baf423da3be1",
+          "status": "passed",
+          "applicability": "applicable",
+          "applicability_evidence": [],
+          "rationale": "Учебная цель сформулирована в тексте.",
+          "evidence": [
+            {
+              "span_id": "span-0000-0",
+              "source_id": "source-de18049288e93cf63b68",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "block_index": 0,
+                "array_index": 0,
+                "char_start": 0,
+                "char_end": 182
+              },
+              "quote": "Цель обучения — объяснить основы темы.",
+              "quote_verified": true
+            }
+          ],
+          "violation_evidence": [],
+          "evidence_basis": "quoted_source",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        },
+        {
+          "criterion_id": "criterion-5f10db11897c609f",
+          "status": "passed",
+          "applicability": "applicable",
+          "applicability_evidence": [],
+          "rationale": "Пример включен в текст.",
+          "evidence": [
+            {
+              "span_id": "span-0000-0",
+              "source_id": "source-de18049288e93cf63b68",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "block_index": 0,
+                "array_index": 0,
+                "char_start": 0,
+                "char_end": 182
+              },
+              "quote": "Приведём простой пример.",
+              "quote_verified": true
+            }
+          ],
+          "violation_evidence": [],
+          "evidence_basis": "quoted_source",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        },
+        {
+          "criterion_id": "criterion-1805850776ba3c9e",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Материал не содержит формул, поэтому условие применимости не выполнено. Applicability could not be established from the available source material.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        },
+        {
+          "criterion_id": "criterion-0935dcb2fda0da19",
+          "status": "passed",
+          "applicability": "applicable",
+          "applicability_evidence": [],
+          "rationale": "Детерминированная проверка min_words: измерено 20, порог 20.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "deterministic_measure",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-503f41c81dff8783",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Условие 'При лабораторной работе' не выполнено, так как в тексте отсутствует упоминание лабораторной работы. Applicability could not be established from the available source material.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        }
+      ],
+      "usage": {
+        "model_calls_current": 4,
+        "cache_hits": 0,
+        "cache_misses": 4,
+        "result_cache_hits": 0,
+        "operation_cache_hits": 0,
+        "operation_cache_misses": 4,
+        "tokens_current": 2583,
+        "tokens_historical": 0
+      },
+      "cache_status": "miss",
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "errors": [],
+      "warnings": [
+        "policy_incomplete_but_usable; evaluation proceeds; automatic decision requires explicit eligibility basis"
+      ],
+      "operation_diagnostics": [
+        {
+          "operation_id": "c1ee46214bfaae627534",
+          "operation_type": "methodological_moderation",
+          "material_id": "compliant",
+          "source_ids": [
+            "source-de18049288e93cf63b68"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-9562baf423da3be1",
+                "status": "passed",
+                "applicability": "unknown",
+                "rationale": "Учебная цель сформулирована в тексте.",
+                "evidence": [
+                  {
+                    "span_id": "span-0000-0",
+                    "quote": "Цель обучения — объяснить основы темы."
+                  }
+                ],
+                "applicability_evidence": [],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-9562baf423da3be1\",\n      \"status\": \"passed\",\n      \"rationale\": \"Учебная цель сформулирована в тексте.\",\n      \"evidence\": [\n        {\n          \"span_id\": \"span-0000-0\",\n          \"quote\": \"Цель обучения — объяснить основы темы.\"\n        }\n      ],\n      \"violation_evidence\": [],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 14.560591199900955,
+          "model_duration_seconds": 14.5175855,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 523,
+            "eval_count": 133,
+            "done_reason": "stop",
+            "total_duration_seconds": 14.5175855,
+            "load_duration_seconds": 0.0086851,
+            "prompt_eval_duration_seconds": 5.540558,
+            "eval_duration_seconds": 8.930569,
+            "tokens_per_second": 14.892668093152855,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 14.524526699911803
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-de18049288e93cf63b68"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-9562baf423da3be1"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "5359c25d38666c6957699fd964def67c8a60267274e81c3526ea48d606ad8bff",
+          "partial": false
+        },
+        {
+          "operation_id": "f412753ed879d3116ab4",
+          "operation_type": "methodological_moderation",
+          "material_id": "compliant",
+          "source_ids": [
+            "source-de18049288e93cf63b68"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-5f10db11897c609f",
+                "status": "passed",
+                "applicability": "unknown",
+                "rationale": "Пример включен в текст.",
+                "evidence": [
+                  {
+                    "span_id": "span-0000-0",
+                    "quote": "Приведём простой пример."
+                  }
+                ],
+                "applicability_evidence": [],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-5f10db11897c609f\",\n      \"status\": \"passed\",\n      \"rationale\": \"Пример включен в текст.\",\n      \"evidence\": [\n        {\n          \"span_id\": \"span-0000-0\",\n          \"quote\": \"Приведём простой пример.\"\n        }\n      ],\n      \"violation_evidence\": [],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 13.793863500002772,
+          "model_duration_seconds": 13.7344536,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 520,
+            "eval_count": 130,
+            "done_reason": "stop",
+            "total_duration_seconds": 13.7344536,
+            "load_duration_seconds": 0.0080729,
+            "prompt_eval_duration_seconds": 5.181356,
+            "eval_duration_seconds": 8.50692,
+            "tokens_per_second": 15.281676564491027,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 13.739605099894106
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-de18049288e93cf63b68"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-5f10db11897c609f"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "29375dc4ce511d8b2f731b9cc6b3c1959067922d2616de68e9eb7387411190c0",
+          "partial": false
+        },
+        {
+          "operation_id": "62d675047ae705b17a21",
+          "operation_type": "methodological_moderation",
+          "material_id": "compliant",
+          "source_ids": [
+            "source-de18049288e93cf63b68"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-1805850776ba3c9e",
+                "status": "not_applicable",
+                "applicability": "unknown",
+                "rationale": "Материал не содержит формул, поэтому условие применимости не выполнено.",
+                "evidence": [],
+                "applicability_evidence": [],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-1805850776ba3c9e\",\n      \"status\": \"not_applicable\",\n      \"rationale\": \"Материал не содержит формул, поэтому условие применимости не выполнено.\",\n      \"applicability_evidence\": [],\n      \"violation_evidence\": [],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 12.479975199792534,
+          "model_duration_seconds": 12.4395465,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 534,
+            "eval_count": 106,
+            "done_reason": "stop",
+            "total_duration_seconds": 12.4395465,
+            "load_duration_seconds": 0.0079762,
+            "prompt_eval_duration_seconds": 5.403894,
+            "eval_duration_seconds": 6.97848,
+            "tokens_per_second": 15.189554172255276,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 12.443678400013596
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-de18049288e93cf63b68"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-1805850776ba3c9e"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "d8bcc3e003f576fa467ccbb267c1a8e62d8547b49afbf0572868b9d36b9162ca",
+          "partial": false
+        },
+        {
+          "operation_id": "d37c102d1ca5dc374eac",
+          "operation_type": "methodological_moderation",
+          "material_id": "compliant",
+          "source_ids": [
+            "source-de18049288e93cf63b68"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-503f41c81dff8783",
+                "status": "not_applicable",
+                "applicability": "unknown",
+                "rationale": "Условие 'При лабораторной работе' не выполнено, так как в тексте отсутствует упоминание лабораторной работы.",
+                "evidence": [],
+                "applicability_evidence": [],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-503f41c81dff8783\",\n      \"status\": \"not_applicable\",\n      \"rationale\": \"Условие 'При лабораторной работе' не выполнено, так как в тексте отсутствует упоминание лабораторной работы.\",\n      \"applicability_evidence\": [],\n      \"violations\": [],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 12.69674149993807,
+          "model_duration_seconds": 12.6624861,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 525,
+            "eval_count": 112,
+            "done_reason": "stop",
+            "total_duration_seconds": 12.6624861,
+            "load_duration_seconds": 0.0086472,
+            "prompt_eval_duration_seconds": 5.240715,
+            "eval_duration_seconds": 7.368367,
+            "tokens_per_second": 15.200111503675101,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 12.667203400284052
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-de18049288e93cf63b68"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-503f41c81dff8783"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "7499dbcaf6ff33337e9e752fbdd828c7cc2e3491b0621b559f3db3b199e5ff77",
+          "partial": false
+        }
+      ],
+      "result_object_valid": true,
+      "model_output_structurally_valid": true,
+      "technical_status": "partial",
+      "evaluation_state": "partial_policy_evaluation",
+      "material_evaluated": true,
+      "blocked_by_policy": false,
+      "model_inference_performed": true,
+      "successful_semantic_operations": 4,
+      "deterministic_criteria_evaluated": 1,
+      "semantic_criteria_submitted": 4,
+      "technical_failure": false,
+      "legitimate_needs_review": true,
+      "decision_comparable": true,
+      "evidence_claims_total": 2,
+      "evidence_integrity_status": "passed",
+      "criterion_model_calls": {
+        "criterion-9562baf423da3be1": 1,
+        "criterion-5f10db11897c609f": 1,
+        "criterion-1805850776ba3c9e": 1,
+        "criterion-0935dcb2fda0da19": 0,
+        "criterion-503f41c81dff8783": 1
+      },
+      "duration_seconds": 53.582038700114936,
+      "expected_decision": "approved",
+      "decision_match": false,
+      "raw_decision_match_including_non_success": false
+    },
+    {
+      "material_id": "mandatory_violation",
+      "status": "partial",
+      "decision": "rejected",
+      "score": 50.0,
+      "score_summary": {
+        "score": 50.0,
+        "method": "equal_weight_on_checked_criteria_no_explicit_complete_weights",
+        "applicable_criteria": 3,
+        "checked_criteria": 2,
+        "passed": 1,
+        "failed": 1,
+        "unknown": 1,
+        "not_applicable": 0,
+        "coverage": 0.6666666666666666,
+        "weighted": false,
+        "unknown_applicability": 2,
+        "score_on_checked_criteria": 50.0
+      },
+      "coverage": {
+        "status": "complete",
+        "chunks_total": 1,
+        "chunks_selected": 1,
+        "chunks_attempted": 1,
+        "chunks_processed": 1,
+        "chunks_failed": 0,
+        "chunks_skipped": 0,
+        "coverage_by_chunks": 1.0,
+        "coverage_by_chars": 1.0,
+        "selected_indices": [
+          0
+        ],
+        "attempted_indices": [
+          0
+        ],
+        "processed_indices": [
+          0
+        ],
+        "failed_indices": [],
+        "skipped_indices": [],
+        "selection_strategy": "deterministic_stratified_endpoints_v1"
+      },
+      "evaluations": [
+        {
+          "criterion_id": "criterion-9562baf423da3be1",
+          "status": "insufficient_evidence",
+          "applicability": "applicable",
+          "applicability_evidence": [],
+          "rationale": "Условие применимости не определено в критерии.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        },
+        {
+          "criterion_id": "criterion-5f10db11897c609f",
+          "status": "passed",
+          "applicability": "applicable",
+          "applicability_evidence": [],
+          "rationale": "В тексте присутствует пример описания последовательности занятия.",
+          "evidence": [
+            {
+              "span_id": "span-0000-0",
+              "source_id": "source-5443ff9231a20485123b",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "block_index": 0,
+                "array_index": 0,
+                "char_start": 0,
+                "char_end": 151
+              },
+              "quote": "описывает последовательность занятия",
+              "quote_verified": true
+            }
+          ],
+          "violation_evidence": [],
+          "evidence_basis": "quoted_source",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        },
+        {
+          "criterion_id": "criterion-1805850776ba3c9e",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Условие применения (наличие формул) не выполнено в предоставленном тексте. Applicability could not be established from the available source material.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        },
+        {
+          "criterion_id": "criterion-0935dcb2fda0da19",
+          "status": "failed",
+          "applicability": "applicable",
+          "applicability_evidence": [],
+          "rationale": "Детерминированная проверка min_words: измерено 19, порог 20.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "deterministic_measure",
+          "violations": [
+            "min_words:19:20"
+          ],
+          "recommendations": [
+            "Исправить измеримое ограничение min_words=20."
+          ],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-503f41c81dff8783",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Условие 'При лабораторной работе' не выполнено, так как в тексте описывается учебный текст и последовательность занятия без указания на проведение лабораторной работы. Applicability could not be established from the avai",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        }
+      ],
+      "usage": {
+        "model_calls_current": 4,
+        "cache_hits": 0,
+        "cache_misses": 4,
+        "result_cache_hits": 0,
+        "operation_cache_hits": 0,
+        "operation_cache_misses": 4,
+        "tokens_current": 2654,
+        "tokens_historical": 0
+      },
+      "cache_status": "miss",
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "errors": [],
+      "warnings": [
+        "policy_incomplete_but_usable; evaluation proceeds; automatic decision requires explicit eligibility basis"
+      ],
+      "operation_diagnostics": [
+        {
+          "operation_id": "d31d368bad8c08349cdb",
+          "operation_type": "methodological_moderation",
+          "material_id": "mandatory_violation",
+          "source_ids": [
+            "source-5443ff9231a20485123b"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-9562baf423da3be1",
+                "status": "not_applicable",
+                "applicability": "unknown",
+                "rationale": "Условие применимости не определено в критерии.",
+                "evidence": [],
+                "applicability_evidence": [],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [
+                  "Отсутствие учебной цели в тексте (span-0000-0: '...но не указывает, чему должен научиться слушатель.')",
+                  "Неполное соответствие требованию формулировки учебной цели."
+                ],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-9562baf423da3be1\",\n      \"status\": \"not_applicable\",\n      \"rationale\": \"Условие применимости не определено в критерии.\",\n      \"applicability_evidence\": [],\n      \"violations\": [\n        \"Отсутствие учебной цели в тексте (span-0000-0: '...но не указывает, чему должен научиться слушатель.')\",\n        \"Неполное соответствие требованию формулировки учебной цели.\"\n      ],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 15.428207299672067,
+          "model_duration_seconds": 15.3735158,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 516,
+            "eval_count": 152,
+            "done_reason": "stop",
+            "total_duration_seconds": 15.3735158,
+            "load_duration_seconds": 0.0044567,
+            "prompt_eval_duration_seconds": 5.209767,
+            "eval_duration_seconds": 10.109891,
+            "tokens_per_second": 15.034781284981214,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 15.377656199969351
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-5443ff9231a20485123b"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-9562baf423da3be1"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "39855e3d5fdea9d50d0f125b4921434e1d88708710b0c9bcb446ed7330652433",
+          "partial": false
+        },
+        {
+          "operation_id": "8bb49d23328de8e534a4",
+          "operation_type": "methodological_moderation",
+          "material_id": "mandatory_violation",
+          "source_ids": [
+            "source-5443ff9231a20485123b"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-5f10db11897c609f",
+                "status": "passed",
+                "applicability": "unknown",
+                "rationale": "В тексте присутствует пример описания последовательности занятия.",
+                "evidence": [
+                  {
+                    "span_id": "span-0000-0",
+                    "quote": "описывает последовательность занятия"
+                  }
+                ],
+                "applicability_evidence": [],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-5f10db11897c609f\",\n      \"status\": \"passed\",\n      \"rationale\": \"В тексте присутствует пример описания последовательности занятия.\",\n      \"evidence\": [\n        {\n          \"span_id\": \"span-0000-0\",\n          \"quote\": \"описывает последовательность занятия\"\n        }\n      ],\n      \"violations\": [],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 14.202122499700636,
+          "model_duration_seconds": 14.1448671,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 513,
+            "eval_count": 134,
+            "done_reason": "stop",
+            "total_duration_seconds": 14.1448671,
+            "load_duration_seconds": 0.0058228,
+            "prompt_eval_duration_seconds": 5.297603,
+            "eval_duration_seconds": 8.79467,
+            "tokens_per_second": 15.23650119902168,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 14.149463600013405
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-5443ff9231a20485123b"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-5f10db11897c609f"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "0d83d5297c01d5a8d4e5095125dd46b497ce663042ac1cc087159f588e1065b5",
+          "partial": false
+        },
+        {
+          "operation_id": "b6cbe163a002d29503a2",
+          "operation_type": "methodological_moderation",
+          "material_id": "mandatory_violation",
+          "source_ids": [
+            "source-5443ff9231a20485123b"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-1805850776ba3c9e",
+                "status": "not_applicable",
+                "applicability": "unknown",
+                "rationale": "Условие применения (наличие формул) не выполнено в предоставленном тексте.",
+                "evidence": [],
+                "applicability_evidence": [],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-1805850776ba3c9e\",\n      \"status\": \"not_applicable\",\n      \"rationale\": \"Условие применения (наличие формул) не выполнено в предоставленном тексте.\",\n      \"applicability_evidence\": [],\n      \"violation_evidence\": [],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 12.593021200038493,
+          "model_duration_seconds": 12.5383696,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 527,
+            "eval_count": 107,
+            "done_reason": "stop",
+            "total_duration_seconds": 12.5383696,
+            "load_duration_seconds": 0.0088427,
+            "prompt_eval_duration_seconds": 5.418088,
+            "eval_duration_seconds": 7.062772,
+            "tokens_per_second": 15.149859007200007,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 12.542201800271869
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-5443ff9231a20485123b"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-1805850776ba3c9e"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "da26ee39533ec6d471c0137ce9fdccbb21ed6c357a3b54f734608192f053ffc7",
+          "partial": false
+        },
+        {
+          "operation_id": "b468b6185c9274989333",
+          "operation_type": "methodological_moderation",
+          "material_id": "mandatory_violation",
+          "source_ids": [
+            "source-5443ff9231a20485123b"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-503f41c81dff8783",
+                "status": "not_applicable",
+                "applicability": "unknown",
+                "rationale": "Условие 'При лабораторной работе' не выполнено, так как в тексте описывается учебный текст и последовательность занятия без указания на проведение лабораторной работы.",
+                "evidence": [],
+                "applicability_evidence": [
+                  {
+                    "span_id": "span-0000-0",
+                    "quote": "Этот учебный текст содержит достаточно слов, описывает последовательность занятия и ключевые понятия, но не указывает, чему должен научиться слушатель."
+                  }
+                ],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-503f41c81dff8783\",\n      \"status\": \"not_applicable\",\n      \"rationale\": \"Условие 'При лабораторной работе' не выполнено, так как в тексте описывается учебный текст и последовательность занятия без указания на проведение лабораторной работы.\",\n      \"applicability_evidence\": [\n        {\n          \"span_id\": \"span-0000-0\",\n          \"quote\": \"Этот учебный текст содержит достаточно слов, описывает последовательность занятия и ключевые понятия, но не указывает, чему должен научиться слушатель.\"\n        }\n      ],\n      \"violations\": [],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 18.07909810030833,
+          "model_duration_seconds": 18.038146,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 518,
+            "eval_count": 187,
+            "done_reason": "stop",
+            "total_duration_seconds": 18.038146,
+            "load_duration_seconds": 0.0116256,
+            "prompt_eval_duration_seconds": 5.338081,
+            "eval_duration_seconds": 12.641878,
+            "tokens_per_second": 14.79210604626939,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 18.04073099978268
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-5443ff9231a20485123b"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-503f41c81dff8783"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "69c9cfc328e9b04bca28c6e78d944650573badede56d69caace130865a153b9f",
+          "partial": false
+        }
+      ],
+      "result_object_valid": true,
+      "model_output_structurally_valid": true,
+      "technical_status": "partial",
+      "evaluation_state": "partial_policy_evaluation",
+      "material_evaluated": true,
+      "blocked_by_policy": false,
+      "model_inference_performed": true,
+      "successful_semantic_operations": 4,
+      "deterministic_criteria_evaluated": 1,
+      "semantic_criteria_submitted": 4,
+      "technical_failure": false,
+      "legitimate_needs_review": false,
+      "decision_comparable": true,
+      "evidence_claims_total": 1,
+      "evidence_integrity_status": "passed",
+      "criterion_model_calls": {
+        "criterion-9562baf423da3be1": 1,
+        "criterion-5f10db11897c609f": 1,
+        "criterion-1805850776ba3c9e": 1,
+        "criterion-0935dcb2fda0da19": 0,
+        "criterion-503f41c81dff8783": 1
+      },
+      "duration_seconds": 60.34589880006388,
+      "expected_decision": "rejected",
+      "decision_match": true,
+      "raw_decision_match_including_non_success": true
+    },
+    {
+      "material_id": "recommendation_only",
+      "status": "partial",
+      "decision": "rejected",
+      "score": 66.67,
+      "score_summary": {
+        "score": 66.67,
+        "method": "equal_weight_on_checked_criteria_no_explicit_complete_weights",
+        "applicable_criteria": 3,
+        "checked_criteria": 3,
+        "passed": 2,
+        "failed": 1,
+        "unknown": 0,
+        "not_applicable": 0,
+        "coverage": 1.0,
+        "weighted": false,
+        "unknown_applicability": 2,
+        "score_on_checked_criteria": 66.67
+      },
+      "coverage": {
+        "status": "complete",
+        "chunks_total": 1,
+        "chunks_selected": 1,
+        "chunks_attempted": 1,
+        "chunks_processed": 1,
+        "chunks_failed": 0,
+        "chunks_skipped": 0,
+        "coverage_by_chunks": 1.0,
+        "coverage_by_chars": 1.0,
+        "selected_indices": [
+          0
+        ],
+        "attempted_indices": [
+          0
+        ],
+        "processed_indices": [
+          0
+        ],
+        "failed_indices": [],
+        "skipped_indices": [],
+        "selection_strategy": "deterministic_stratified_endpoints_v1"
+      },
+      "evaluations": [
+        {
+          "criterion_id": "criterion-9562baf423da3be1",
+          "status": "passed",
+          "applicability": "applicable",
+          "applicability_evidence": [],
+          "rationale": "Учебная цель сформулирована в тексте.",
+          "evidence": [
+            {
+              "span_id": "span-0000-0",
+              "source_id": "source-5fb0e6b4b72821a6b56e",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "block_index": 0,
+                "array_index": 0,
+                "char_start": 0,
+                "char_end": 127
+              },
+              "quote": "Цель обучения — различать этапы процесса.",
+              "quote_verified": true
+            }
+          ],
+          "violation_evidence": [],
+          "evidence_basis": "quoted_source",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        },
+        {
+          "criterion_id": "criterion-5f10db11897c609f",
+          "status": "passed",
+          "applicability": "applicable",
+          "applicability_evidence": [],
+          "rationale": "Пример включен в тексте.",
+          "evidence": [
+            {
+              "span_id": "span-0000-0",
+              "source_id": "source-5fb0e6b4b72821a6b56e",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "block_index": 0,
+                "array_index": 0,
+                "char_start": 0,
+                "char_end": 127
+              },
+              "quote": "Цель обучения — различать этапы процесса. Материал объясняет понятия, действия и ожидаемый результат, однако примера в нём нет.",
+              "quote_verified": true
+            }
+          ],
+          "violation_evidence": [],
+          "evidence_basis": "quoted_source",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        },
+        {
+          "criterion_id": "criterion-1805850776ba3c9e",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Условие применения (наличие формул) не выполнено. Applicability could not be established from the available source material.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        },
+        {
+          "criterion_id": "criterion-0935dcb2fda0da19",
+          "status": "failed",
+          "applicability": "applicable",
+          "applicability_evidence": [],
+          "rationale": "Детерминированная проверка min_words: измерено 17, порог 20.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "deterministic_measure",
+          "violations": [
+            "min_words:17:20"
+          ],
+          "recommendations": [
+            "Исправить измеримое ограничение min_words=20."
+          ],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-503f41c81dff8783",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Условие 'При лабораторной работе' не выполнено, так как в тексте отсутствует описание лабораторной работы. Applicability could not be established from the available source material.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        }
+      ],
+      "usage": {
+        "model_calls_current": 4,
+        "cache_hits": 0,
+        "cache_misses": 4,
+        "result_cache_hits": 0,
+        "operation_cache_hits": 0,
+        "operation_cache_misses": 4,
+        "tokens_current": 2565,
+        "tokens_historical": 0
+      },
+      "cache_status": "miss",
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "errors": [],
+      "warnings": [
+        "policy_incomplete_but_usable; evaluation proceeds; automatic decision requires explicit eligibility basis"
+      ],
+      "operation_diagnostics": [
+        {
+          "operation_id": "67d08d77e19bf895ffbd",
+          "operation_type": "methodological_moderation",
+          "material_id": "recommendation_only",
+          "source_ids": [
+            "source-5fb0e6b4b72821a6b56e"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-9562baf423da3be1",
+                "status": "passed",
+                "applicability": "unknown",
+                "rationale": "Учебная цель сформулирована в тексте.",
+                "evidence": [
+                  {
+                    "span_id": "span-0000-0",
+                    "quote": "Цель обучения — различать этапы процесса."
+                  }
+                ],
+                "applicability_evidence": [],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-9562baf423da3be1\",\n      \"status\": \"passed\",\n      \"rationale\": \"Учебная цель сформулирована в тексте.\",\n      \"evidence\": [\n        {\n          \"span_id\": \"span-0000-0\",\n          \"quote\": \"Цель обучения — различать этапы процесса.\"\n        }\n      ],\n      \"violation_evidence\": [],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 14.350219499785453,
+          "model_duration_seconds": 14.3214583,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 513,
+            "eval_count": 135,
+            "done_reason": "stop",
+            "total_duration_seconds": 14.3214583,
+            "load_duration_seconds": 0.0047313,
+            "prompt_eval_duration_seconds": 5.398407,
+            "eval_duration_seconds": 8.868533,
+            "tokens_per_second": 15.222359774722607,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 14.324023799970746
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-5fb0e6b4b72821a6b56e"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-9562baf423da3be1"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "61f05b84c89b411a69f138456c1f01ccbf5bce928412f61762fd64598ad14fc6",
+          "partial": false
+        },
+        {
+          "operation_id": "4d18c1b329f0dc5750a6",
+          "operation_type": "methodological_moderation",
+          "material_id": "recommendation_only",
+          "source_ids": [
+            "source-5fb0e6b4b72821a6b56e"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-5f10db11897c609f",
+                "status": "passed",
+                "applicability": "unknown",
+                "rationale": "Пример включен в тексте.",
+                "evidence": [
+                  {
+                    "span_id": "span-0000-0",
+                    "quote": "Цель обучения — различать этапы процесса. Материал объясняет понятия, действия и ожидаемый результат, однако примера в нём нет."
+                  }
+                ],
+                "applicability_evidence": [],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-5f10db11897c609f\",\n      \"status\": \"passed\",\n      \"rationale\": \"Пример включен в тексте.\",\n      \"evidence\": [\n        {\n          \"span_id\": \"span-0000-0\",\n          \"quote\": \"Цель обучения — различать этапы процесса. Материал объясняет понятия, действия и ожидаемый результат, однако примера в нём нет.\"\n        }\n      ],\n      \"violation_evidence\": [],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 15.940846199635416,
+          "model_duration_seconds": 15.8887992,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 510,
+            "eval_count": 154,
+            "done_reason": "stop",
+            "total_duration_seconds": 15.8887992,
+            "load_duration_seconds": 0.0099371,
+            "prompt_eval_duration_seconds": 5.402294,
+            "eval_duration_seconds": 10.427621,
+            "tokens_per_second": 14.768469241450182,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 15.891200199723244
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-5fb0e6b4b72821a6b56e"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-5f10db11897c609f"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "3927a75172205129ad0f0c43ffce1ed45bd99327e4bb2b2d592e95abd7d0de9e",
+          "partial": false
+        },
+        {
+          "operation_id": "4880f48304ebb8a7f7ac",
+          "operation_type": "methodological_moderation",
+          "material_id": "recommendation_only",
+          "source_ids": [
+            "source-5fb0e6b4b72821a6b56e"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-1805850776ba3c9e",
+                "status": "not_applicable",
+                "applicability": "unknown",
+                "rationale": "Условие применения (наличие формул) не выполнено.",
+                "evidence": [],
+                "applicability_evidence": [],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-1805850776ba3c9e\",\n      \"status\": \"not_applicable\",\n      \"rationale\": \"Условие применения (наличие формул) не выполнено.\",\n      \"applicability_evidence\": [],\n      \"violation_evidence\": [],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 12.739486400038004,
+          "model_duration_seconds": 12.703065,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 524,
+            "eval_count": 103,
+            "done_reason": "stop",
+            "total_duration_seconds": 12.703065,
+            "load_duration_seconds": 0.0129128,
+            "prompt_eval_duration_seconds": 5.695797,
+            "eval_duration_seconds": 6.952394,
+            "tokens_per_second": 14.815040689581172,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 12.702963000163436
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-5fb0e6b4b72821a6b56e"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-1805850776ba3c9e"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "601c6b0333c82cf5b9d4c5e1ad5530bd60faeccb6853a81af8e2291a0b600ed4",
+          "partial": false
+        },
+        {
+          "operation_id": "37c0eb5e18247b8f169d",
+          "operation_type": "methodological_moderation",
+          "material_id": "recommendation_only",
+          "source_ids": [
+            "source-5fb0e6b4b72821a6b56e"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-503f41c81dff8783",
+                "status": "not_applicable",
+                "applicability": "unknown",
+                "rationale": "Условие 'При лабораторной работе' не выполнено, так как в тексте отсутствует описание лабораторной работы.",
+                "evidence": [],
+                "applicability_evidence": [],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-503f41c81dff8783\",\n      \"status\": \"not_applicable\",\n      \"rationale\": \"Условие 'При лабораторной работе' не выполнено, так как в тексте отсутствует описание лабораторной работы.\",\n      \"applicability_evidence\": [],\n      \"violation_evidence\": [],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 13.352310500107706,
+          "model_duration_seconds": 13.3234065,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 515,
+            "eval_count": 111,
+            "done_reason": "stop",
+            "total_duration_seconds": 13.3234065,
+            "load_duration_seconds": 0.0049021,
+            "prompt_eval_duration_seconds": 5.574697,
+            "eval_duration_seconds": 7.693409,
+            "tokens_per_second": 14.427934352638733,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 13.325831099878997
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-5fb0e6b4b72821a6b56e"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-503f41c81dff8783"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "2571ee607a820142092340b58a661a6231d066c714b6484073a37eb8033dd91a",
+          "partial": false
+        }
+      ],
+      "result_object_valid": true,
+      "model_output_structurally_valid": true,
+      "technical_status": "partial",
+      "evaluation_state": "partial_policy_evaluation",
+      "material_evaluated": true,
+      "blocked_by_policy": false,
+      "model_inference_performed": true,
+      "successful_semantic_operations": 4,
+      "deterministic_criteria_evaluated": 1,
+      "semantic_criteria_submitted": 4,
+      "technical_failure": false,
+      "legitimate_needs_review": false,
+      "decision_comparable": true,
+      "evidence_claims_total": 2,
+      "evidence_integrity_status": "passed",
+      "criterion_model_calls": {
+        "criterion-9562baf423da3be1": 1,
+        "criterion-5f10db11897c609f": 1,
+        "criterion-1805850776ba3c9e": 1,
+        "criterion-0935dcb2fda0da19": 0,
+        "criterion-503f41c81dff8783": 1
+      },
+      "duration_seconds": 56.41986919986084,
+      "expected_decision": "approved",
+      "decision_match": false,
+      "raw_decision_match_including_non_success": false
+    },
+    {
+      "material_id": "insufficient",
+      "status": "partial",
+      "decision": "rejected",
+      "score": 50.0,
+      "score_summary": {
+        "score": 50.0,
+        "method": "equal_weight_on_checked_criteria_no_explicit_complete_weights",
+        "applicable_criteria": 3,
+        "checked_criteria": 2,
+        "passed": 1,
+        "failed": 1,
+        "unknown": 1,
+        "not_applicable": 0,
+        "coverage": 0.6666666666666666,
+        "weighted": false,
+        "unknown_applicability": 2,
+        "score_on_checked_criteria": 50.0
+      },
+      "coverage": {
+        "status": "complete",
+        "chunks_total": 1,
+        "chunks_selected": 1,
+        "chunks_attempted": 1,
+        "chunks_processed": 1,
+        "chunks_failed": 0,
+        "chunks_skipped": 0,
+        "coverage_by_chunks": 1.0,
+        "coverage_by_chars": 1.0,
+        "selected_indices": [
+          0
+        ],
+        "attempted_indices": [
+          0
+        ],
+        "processed_indices": [
+          0
+        ],
+        "failed_indices": [],
+        "skipped_indices": [],
+        "selection_strategy": "deterministic_stratified_endpoints_v1"
+      },
+      "evaluations": [
+        {
+          "criterion_id": "criterion-9562baf423da3be1",
+          "status": "insufficient_evidence",
+          "applicability": "applicable",
+          "applicability_evidence": [],
+          "rationale": "Условие не применимо, так как в исходном материале отсутствует учебная цель.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        },
+        {
+          "criterion_id": "criterion-5f10db11897c609f",
+          "status": "passed",
+          "applicability": "applicable",
+          "applicability_evidence": [],
+          "rationale": "Пример включен в исходном тексте.",
+          "evidence": [
+            {
+              "span_id": "span-0000-0",
+              "source_id": "source-1876be1e404b4ce4c8a9",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "block_index": 0,
+                "array_index": 0,
+                "char_start": 0,
+                "char_end": 17
+              },
+              "quote": "Короткая заметка.",
+              "quote_verified": true
+            }
+          ],
+          "violation_evidence": [],
+          "evidence_basis": "quoted_source",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        },
+        {
+          "criterion_id": "criterion-1805850776ba3c9e",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Материал не содержит формул, поэтому условие применимости не выполнено. Applicability could not be established from the available source material.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        },
+        {
+          "criterion_id": "criterion-0935dcb2fda0da19",
+          "status": "failed",
+          "applicability": "applicable",
+          "applicability_evidence": [],
+          "rationale": "Детерминированная проверка min_words: измерено 2, порог 20.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "deterministic_measure",
+          "violations": [
+            "min_words:2:20"
+          ],
+          "recommendations": [
+            "Исправить измеримое ограничение min_words=20."
+          ],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-503f41c81dff8783",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Условие 'При лабораторной работе' не выполнено, так как тип занятия неизвестен. Applicability could not be established from the available source material.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        }
+      ],
+      "usage": {
+        "model_calls_current": 4,
+        "cache_hits": 0,
+        "cache_misses": 4,
+        "result_cache_hits": 0,
+        "operation_cache_hits": 0,
+        "operation_cache_misses": 4,
+        "tokens_current": 2450,
+        "tokens_historical": 0
+      },
+      "cache_status": "miss",
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "errors": [],
+      "warnings": [
+        "policy_incomplete_but_usable; evaluation proceeds; automatic decision requires explicit eligibility basis"
+      ],
+      "operation_diagnostics": [
+        {
+          "operation_id": "f0fef5844484d4fd7cb9",
+          "operation_type": "methodological_moderation",
+          "material_id": "insufficient",
+          "source_ids": [
+            "source-1876be1e404b4ce4c8a9"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-9562baf423da3be1",
+                "status": "not_applicable",
+                "applicability": "unknown",
+                "rationale": "Условие не применимо, так как в исходном материале отсутствует учебная цель.",
+                "evidence": [],
+                "applicability_evidence": [],
+                "violation_evidence": [
+                  {
+                    "span_id": "span-0000-0",
+                    "quote": "Короткая заметка."
+                  }
+                ],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-9562baf423da3be1\",\n      \"status\": \"not_applicable\",\n      \"rationale\": \"Условие не применимо, так как в исходном материале отсутствует учебная цель.\",\n      \"applicability_evidence\": [],\n      \"violation_evidence\": [\n        {\n          \"span_id\": \"span-0000-0\",\n          \"quote\": \"Короткая заметка.\"\n        }\n      ],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 15.198938500136137,
+          "model_duration_seconds": 15.1599974,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 488,
+            "eval_count": 143,
+            "done_reason": "stop",
+            "total_duration_seconds": 15.1599974,
+            "load_duration_seconds": 0.0053739,
+            "prompt_eval_duration_seconds": 5.427141,
+            "eval_duration_seconds": 9.671566,
+            "tokens_per_second": 14.785609693404355,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 15.16237000003457
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-1876be1e404b4ce4c8a9"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-9562baf423da3be1"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "380a8cdd27e3160bf5ef54cd2e3613719872f9293818cd3e9d64b0a9a3ddda55",
+          "partial": false
+        },
+        {
+          "operation_id": "0a491d0f7463d8b8d3c9",
+          "operation_type": "methodological_moderation",
+          "material_id": "insufficient",
+          "source_ids": [
+            "source-1876be1e404b4ce4c8a9"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-5f10db11897c609f",
+                "status": "passed",
+                "applicability": "unknown",
+                "rationale": "Пример включен в исходном тексте.",
+                "evidence": [
+                  {
+                    "span_id": "span-0000-0",
+                    "quote": "Короткая заметка."
+                  }
+                ],
+                "applicability_evidence": [],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-5f10db11897c609f\",\n      \"status\": \"passed\",\n      \"rationale\": \"Пример включен в исходном тексте.\",\n      \"evidence\": [\n        {\n          \"span_id\": \"span-0000-0\",\n          \"quote\": \"Короткая заметка.\"\n        }\n      ],\n      \"violation_evidence\": [],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 14.554067099932581,
+          "model_duration_seconds": 14.5071304,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 485,
+            "eval_count": 131,
+            "done_reason": "stop",
+            "total_duration_seconds": 14.5071304,
+            "load_duration_seconds": 0.0042018,
+            "prompt_eval_duration_seconds": 5.602031,
+            "eval_duration_seconds": 8.850123,
+            "tokens_per_second": 14.802054163541005,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 14.509517999831587
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-1876be1e404b4ce4c8a9"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-5f10db11897c609f"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "f572bb5d0155d472cca93f3cf9a264aa3fc5b56b0a36d23ae6663cc92568aafd",
+          "partial": false
+        },
+        {
+          "operation_id": "da3e4d177bddcba86fb2",
+          "operation_type": "methodological_moderation",
+          "material_id": "insufficient",
+          "source_ids": [
+            "source-1876be1e404b4ce4c8a9"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-1805850776ba3c9e",
+                "status": "not_applicable",
+                "applicability": "unknown",
+                "rationale": "Материал не содержит формул, поэтому условие применимости не выполнено.",
+                "evidence": [],
+                "applicability_evidence": [],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-1805850776ba3c9e\",\n      \"status\": \"not_applicable\",\n      \"rationale\": \"Материал не содержит формул, поэтому условие применимости не выполнено.\",\n      \"applicability_evidence\": [],\n      \"violation_evidence\": [],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 13.990309399552643,
+          "model_duration_seconds": 13.9457271,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 499,
+            "eval_count": 106,
+            "done_reason": "stop",
+            "total_duration_seconds": 13.9457271,
+            "load_duration_seconds": 0.0054765,
+            "prompt_eval_duration_seconds": 5.957834,
+            "eval_duration_seconds": 7.920657,
+            "tokens_per_second": 13.382728225701479,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 13.949265699833632
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-1876be1e404b4ce4c8a9"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-1805850776ba3c9e"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "f62b5fd6912f5366e5d84a9b31b0a1bde5c6e39cb74e66e0a3f20f1cd9479f50",
+          "partial": false
+        },
+        {
+          "operation_id": "0f06e142e6535fce14f1",
+          "operation_type": "methodological_moderation",
+          "material_id": "insufficient",
+          "source_ids": [
+            "source-1876be1e404b4ce4c8a9"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-503f41c81dff8783",
+                "status": "not_applicable",
+                "applicability": "unknown",
+                "rationale": "Условие 'При лабораторной работе' не выполнено, так как тип занятия неизвестен.",
+                "evidence": [],
+                "applicability_evidence": [],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-503f41c81dff8783\",\n      \"status\": \"not_applicable\",\n      \"rationale\": \"Условие 'При лабораторной работе' не выполнено, так как тип занятия неизвестен.\",\n      \"applicability_evidence\": [],\n      \"violation_evidence\": [],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 16.463983599562198,
+          "model_duration_seconds": 16.4252342,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 490,
+            "eval_count": 108,
+            "done_reason": "stop",
+            "total_duration_seconds": 16.4252342,
+            "load_duration_seconds": 0.0057981,
+            "prompt_eval_duration_seconds": 6.72295,
+            "eval_duration_seconds": 9.646067,
+            "tokens_per_second": 11.196273050975076,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 16.428367900196463
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-1876be1e404b4ce4c8a9"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-503f41c81dff8783"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "8ffa2156113fb6010c552c60a98f78e1970d6f5a8f25f4df8664b3131287b7dc",
+          "partial": false
+        }
+      ],
+      "result_object_valid": true,
+      "model_output_structurally_valid": true,
+      "technical_status": "partial",
+      "evaluation_state": "partial_policy_evaluation",
+      "material_evaluated": true,
+      "blocked_by_policy": false,
+      "model_inference_performed": true,
+      "successful_semantic_operations": 4,
+      "deterministic_criteria_evaluated": 1,
+      "semantic_criteria_submitted": 4,
+      "technical_failure": false,
+      "legitimate_needs_review": false,
+      "decision_comparable": true,
+      "evidence_claims_total": 1,
+      "evidence_integrity_status": "passed",
+      "criterion_model_calls": {
+        "criterion-9562baf423da3be1": 1,
+        "criterion-5f10db11897c609f": 1,
+        "criterion-1805850776ba3c9e": 1,
+        "criterion-0935dcb2fda0da19": 0,
+        "criterion-503f41c81dff8783": 1
+      },
+      "duration_seconds": 60.23730790009722,
+      "expected_decision": "needs_review",
+      "decision_match": false,
+      "raw_decision_match_including_non_success": false
+    },
+    {
+      "material_id": "conditional_na",
+      "status": "partial",
+      "decision": "rejected",
+      "score": 66.67,
+      "score_summary": {
+        "score": 66.67,
+        "method": "equal_weight_on_checked_criteria_no_explicit_complete_weights",
+        "applicable_criteria": 3,
+        "checked_criteria": 3,
+        "passed": 2,
+        "failed": 1,
+        "unknown": 0,
+        "not_applicable": 0,
+        "coverage": 1.0,
+        "weighted": false,
+        "unknown_applicability": 2,
+        "score_on_checked_criteria": 66.67
+      },
+      "coverage": {
+        "status": "complete",
+        "chunks_total": 1,
+        "chunks_selected": 1,
+        "chunks_attempted": 1,
+        "chunks_processed": 1,
+        "chunks_failed": 0,
+        "chunks_skipped": 0,
+        "coverage_by_chunks": 1.0,
+        "coverage_by_chars": 1.0,
+        "selected_indices": [
+          0
+        ],
+        "attempted_indices": [
+          0
+        ],
+        "processed_indices": [
+          0
+        ],
+        "failed_indices": [],
+        "skipped_indices": [],
+        "selection_strategy": "deterministic_stratified_endpoints_v1"
+      },
+      "evaluations": [
+        {
+          "criterion_id": "criterion-9562baf423da3be1",
+          "status": "passed",
+          "applicability": "applicable",
+          "applicability_evidence": [],
+          "rationale": "Материал формулирует учебную цель.",
+          "evidence": [
+            {
+              "span_id": "span-0000-0",
+              "source_id": "source-b0912c4b573044dc604d",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "block_index": 0,
+                "array_index": 0,
+                "char_start": 0,
+                "char_end": 104
+              },
+              "quote": "Цель обучения — понять тему.",
+              "quote_verified": true
+            }
+          ],
+          "violation_evidence": [],
+          "evidence_basis": "quoted_source",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        },
+        {
+          "criterion_id": "criterion-5f10db11897c609f",
+          "status": "passed",
+          "applicability": "applicable",
+          "applicability_evidence": [],
+          "rationale": "Пример включен в текст.",
+          "evidence": [
+            {
+              "span_id": "span-0000-0",
+              "source_id": "source-b0912c4b573044dc604d",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "block_index": 0,
+                "array_index": 0,
+                "char_start": 0,
+                "char_end": 104
+              },
+              "quote": "Цель обучения — понять тему. Материал описывает понятия и действия без формул и без лабораторной работы.",
+              "quote_verified": true
+            }
+          ],
+          "violation_evidence": [],
+          "evidence_basis": "quoted_source",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        },
+        {
+          "criterion_id": "criterion-1805850776ba3c9e",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Материал не содержит формул, поэтому условие правила не выполнено. Applicability could not be established from the available source material.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        },
+        {
+          "criterion_id": "criterion-0935dcb2fda0da19",
+          "status": "failed",
+          "applicability": "applicable",
+          "applicability_evidence": [],
+          "rationale": "Детерминированная проверка min_words: измерено 15, порог 20.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "deterministic_measure",
+          "violations": [
+            "min_words:15:20"
+          ],
+          "recommendations": [
+            "Исправить измеримое ограничение min_words=20."
+          ],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-503f41c81dff8783",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Условие 'При лабораторной работе' не выполнено, так как в тексте явно указано отсутствие лабораторной работы. Applicability could not be established from the available source material.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        }
+      ],
+      "usage": {
+        "model_calls_current": 4,
+        "cache_hits": 0,
+        "cache_misses": 4,
+        "result_cache_hits": 0,
+        "operation_cache_hits": 0,
+        "operation_cache_misses": 4,
+        "tokens_current": 2583,
+        "tokens_historical": 0
+      },
+      "cache_status": "miss",
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "errors": [],
+      "warnings": [
+        "policy_incomplete_but_usable; evaluation proceeds; automatic decision requires explicit eligibility basis"
+      ],
+      "operation_diagnostics": [
+        {
+          "operation_id": "e8934e45a6445dbda88b",
+          "operation_type": "methodological_moderation",
+          "material_id": "conditional_na",
+          "source_ids": [
+            "source-b0912c4b573044dc604d"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-9562baf423da3be1",
+                "status": "passed",
+                "applicability": "unknown",
+                "rationale": "Материал формулирует учебную цель.",
+                "evidence": [
+                  {
+                    "span_id": "span-0000-0",
+                    "quote": "Цель обучения — понять тему."
+                  }
+                ],
+                "applicability_evidence": [],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-9562baf423da3be1\",\n      \"status\": \"passed\",\n      \"rationale\": \"Материал формулирует учебную цель.\",\n      \"evidence\": [\n        {\n          \"span_id\": \"span-0000-0\",\n          \"quote\": \"Цель обучения — понять тему.\"\n        }\n      ],\n      \"violation_evidence\": [],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 16.369951700326055,
+          "model_duration_seconds": 16.3151411,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 508,
+            "eval_count": 132,
+            "done_reason": "stop",
+            "total_duration_seconds": 16.3151411,
+            "load_duration_seconds": 0.0098248,
+            "prompt_eval_duration_seconds": 6.838261,
+            "eval_duration_seconds": 9.403106,
+            "tokens_per_second": 14.037914706055638,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 16.31951559986919
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-b0912c4b573044dc604d"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-9562baf423da3be1"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "d0c08323b762a2eea568bf3d9992033e9c17bd09bb2d6f3336adaf7a08cce28f",
+          "partial": false
+        },
+        {
+          "operation_id": "6953cc6fc2d36808fb3c",
+          "operation_type": "methodological_moderation",
+          "material_id": "conditional_na",
+          "source_ids": [
+            "source-b0912c4b573044dc604d"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-5f10db11897c609f",
+                "status": "passed",
+                "applicability": "unknown",
+                "rationale": "Пример включен в текст.",
+                "evidence": [
+                  {
+                    "span_id": "span-0000-0",
+                    "quote": "Цель обучения — понять тему. Материал описывает понятия и действия без формул и без лабораторной работы."
+                  }
+                ],
+                "applicability_evidence": [],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-5f10db11897c609f\",\n      \"status\": \"passed\",\n      \"rationale\": \"Пример включен в текст.\",\n      \"evidence\": [\n        {\n          \"span_id\": \"span-0000-0\",\n          \"quote\": \"Цель обучения — понять тему. Материал описывает понятия и действия без формул и без лабораторной работы.\"\n        }\n      ],\n      \"violation_evidence\": [],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 16.609124900307506,
+          "model_duration_seconds": 16.5141557,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 505,
+            "eval_count": 149,
+            "done_reason": "stop",
+            "total_duration_seconds": 16.5141557,
+            "load_duration_seconds": 0.0122565,
+            "prompt_eval_duration_seconds": 6.273544,
+            "eval_duration_seconds": 10.174602,
+            "tokens_per_second": 14.644307462837366,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 16.55469059990719
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-b0912c4b573044dc604d"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-5f10db11897c609f"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "31dcba579688969a04629fac07096dd4b86548e6d9ab161dd1ea02a6e2a66fbe",
+          "partial": false
+        },
+        {
+          "operation_id": "cdd20edde322e8307977",
+          "operation_type": "methodological_moderation",
+          "material_id": "conditional_na",
+          "source_ids": [
+            "source-b0912c4b573044dc604d"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-1805850776ba3c9e",
+                "status": "passed",
+                "applicability": "not_applicable",
+                "rationale": "Материал не содержит формул, поэтому условие правила не выполнено.",
+                "evidence": [],
+                "applicability_evidence": [],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-1805850776ba3c9e\",\n      \"status\": \"passed\",\n      \"rationale\": \"Материал не содержит формул, поэтому условие правила не выполнено.\",\n      \"applicability\": \"not_applicable\",\n      \"applicability_evidence\": [],\n      \"violation_evidence\": [],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 14.790513100102544,
+          "model_duration_seconds": 14.7503916,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 519,
+            "eval_count": 114,
+            "done_reason": "stop",
+            "total_duration_seconds": 14.7503916,
+            "load_duration_seconds": 0.0043862,
+            "prompt_eval_duration_seconds": 6.626216,
+            "eval_duration_seconds": 8.064736,
+            "tokens_per_second": 14.135614606603365,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 14.75310599990189
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-b0912c4b573044dc604d"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-1805850776ba3c9e"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "1c77f5c2e7819613e2293544dcd1d8e19fe674ee7f903f930a2c2bbaa8284309",
+          "partial": false
+        },
+        {
+          "operation_id": "2db1c04a654185e32107",
+          "operation_type": "methodological_moderation",
+          "material_id": "conditional_na",
+          "source_ids": [
+            "source-b0912c4b573044dc604d"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-503f41c81dff8783",
+                "status": "not_applicable",
+                "applicability": "unknown",
+                "rationale": "Условие 'При лабораторной работе' не выполнено, так как в тексте явно указано отсутствие лабораторной работы.",
+                "evidence": [],
+                "applicability_evidence": [
+                  {
+                    "span_id": "span-0000-0",
+                    "quote": "без лабораторной работы"
+                  }
+                ],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-503f41c81dff8783\",\n      \"status\": \"not_applicable\",\n      \"rationale\": \"Условие 'При лабораторной работе' не выполнено, так как в тексте явно указано отсутствие лабораторной работы.\",\n      \"applicability_evidence\": [\n        {\n          \"span_id\": \"span-0000-0\",\n          \"quote\": \"без лабораторной работы\"\n        }\n      ],\n      \"violations\": [],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 16.926843699999154,
+          "model_duration_seconds": 16.8806125,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 510,
+            "eval_count": 146,
+            "done_reason": "stop",
+            "total_duration_seconds": 16.8806125,
+            "load_duration_seconds": 0.0090286,
+            "prompt_eval_duration_seconds": 6.444894,
+            "eval_duration_seconds": 10.346655,
+            "tokens_per_second": 14.110840653331922,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 16.884594699833542
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-b0912c4b573044dc604d"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-503f41c81dff8783"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "3eb5683b70c4ab9ccfa1d1a57a505d067aaef42892f24e7db2ac35ebf7341188",
+          "partial": false
+        }
+      ],
+      "result_object_valid": true,
+      "model_output_structurally_valid": true,
+      "technical_status": "partial",
+      "evaluation_state": "partial_policy_evaluation",
+      "material_evaluated": true,
+      "blocked_by_policy": false,
+      "model_inference_performed": true,
+      "successful_semantic_operations": 4,
+      "deterministic_criteria_evaluated": 1,
+      "semantic_criteria_submitted": 4,
+      "technical_failure": false,
+      "legitimate_needs_review": false,
+      "decision_comparable": true,
+      "evidence_claims_total": 2,
+      "evidence_integrity_status": "passed",
+      "criterion_model_calls": {
+        "criterion-9562baf423da3be1": 1,
+        "criterion-5f10db11897c609f": 1,
+        "criterion-1805850776ba3c9e": 1,
+        "criterion-0935dcb2fda0da19": 0,
+        "criterion-503f41c81dff8783": 1
+      },
+      "duration_seconds": 64.73903760034591,
+      "expected_decision": "approved",
+      "decision_match": false,
+      "raw_decision_match_including_non_success": false
+    },
+    {
+      "material_id": "conditional_mandatory_violation",
+      "status": "partial",
+      "decision": "needs_review",
+      "score": 100.0,
+      "score_summary": {
+        "score": 100.0,
+        "method": "equal_weight_on_checked_criteria_no_explicit_complete_weights",
+        "applicable_criteria": 3,
+        "checked_criteria": 3,
+        "passed": 3,
+        "failed": 0,
+        "unknown": 0,
+        "not_applicable": 0,
+        "coverage": 1.0,
+        "weighted": false,
+        "unknown_applicability": 2,
+        "score_on_checked_criteria": 100.0
+      },
+      "coverage": {
+        "status": "complete",
+        "chunks_total": 1,
+        "chunks_selected": 1,
+        "chunks_attempted": 1,
+        "chunks_processed": 1,
+        "chunks_failed": 0,
+        "chunks_skipped": 0,
+        "coverage_by_chunks": 1.0,
+        "coverage_by_chars": 1.0,
+        "selected_indices": [
+          0
+        ],
+        "attempted_indices": [
+          0
+        ],
+        "processed_indices": [
+          0
+        ],
+        "failed_indices": [],
+        "skipped_indices": [],
+        "selection_strategy": "deterministic_stratified_endpoints_v1"
+      },
+      "evaluations": [
+        {
+          "criterion_id": "criterion-9562baf423da3be1",
+          "status": "passed",
+          "applicability": "applicable",
+          "applicability_evidence": [],
+          "rationale": "Учебная цель сформулирована в тексте.",
+          "evidence": [
+            {
+              "span_id": "span-0000-0",
+              "source_id": "source-da81ee9b2dba2587fd44",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "block_index": 0,
+                "array_index": 0,
+                "char_start": 0,
+                "char_end": 200
+              },
+              "quote": "Цель обучения — изучить процедуру.",
+              "quote_verified": true
+            }
+          ],
+          "violation_evidence": [],
+          "evidence_basis": "quoted_source",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        },
+        {
+          "criterion_id": "criterion-5f10db11897c609f",
+          "status": "passed",
+          "applicability": "applicable",
+          "applicability_evidence": [],
+          "rationale": "В тексте присутствует пример, связывающий практическое занятие с лабораторной работой.",
+          "evidence": [
+            {
+              "span_id": "span-0000-0",
+              "source_id": "source-da81ee9b2dba2587fd44",
+              "artifact_id": null,
+              "kind": "text_block",
+              "locator": {
+                "block_index": 0,
+                "array_index": 0,
+                "char_start": 0,
+                "char_end": 200
+              },
+              "quote": "Практическое занятие является лабораторной работой.",
+              "quote_verified": true
+            }
+          ],
+          "violation_evidence": [],
+          "evidence_basis": "quoted_source",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        },
+        {
+          "criterion_id": "criterion-1805850776ba3c9e",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Материал содержит формулы, и их обозначения пояснены. Applicability could not be established from the available source material.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        },
+        {
+          "criterion_id": "criterion-0935dcb2fda0da19",
+          "status": "passed",
+          "applicability": "applicable",
+          "applicability_evidence": [],
+          "rationale": "Детерминированная проверка min_words: измерено 24, порог 20.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "deterministic_measure",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": []
+        },
+        {
+          "criterion_id": "criterion-503f41c81dff8783",
+          "status": "insufficient_evidence",
+          "applicability": "unknown",
+          "applicability_evidence": [],
+          "rationale": "Текст содержит описание лабораторной работы и подтверждает выполнение требования безопасности. Applicability could not be established from the available source material.",
+          "evidence": [],
+          "violation_evidence": [],
+          "evidence_basis": "none",
+          "violations": [],
+          "recommendations": [],
+          "chunks_considered": [
+            0
+          ]
+        }
+      ],
+      "usage": {
+        "model_calls_current": 4,
+        "cache_hits": 0,
+        "cache_misses": 4,
+        "result_cache_hits": 0,
+        "operation_cache_hits": 0,
+        "operation_cache_misses": 4,
+        "tokens_current": 2719,
+        "tokens_historical": 0
+      },
+      "cache_status": "miss",
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "errors": [],
+      "warnings": [
+        "policy_incomplete_but_usable; evaluation proceeds; automatic decision requires explicit eligibility basis"
+      ],
+      "operation_diagnostics": [
+        {
+          "operation_id": "40bbf5333c39f97423a1",
+          "operation_type": "methodological_moderation",
+          "material_id": "conditional_mandatory_violation",
+          "source_ids": [
+            "source-da81ee9b2dba2587fd44"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-9562baf423da3be1",
+                "status": "passed",
+                "applicability": "unknown",
+                "rationale": "Учебная цель сформулирована в тексте.",
+                "evidence": [
+                  {
+                    "span_id": "span-0000-0",
+                    "quote": "Цель обучения — изучить процедуру."
+                  }
+                ],
+                "applicability_evidence": [],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-9562baf423da3be1\",\n      \"status\": \"passed\",\n      \"rationale\": \"Учебная цель сформулирована в тексте.\",\n      \"evidence\": [\n        {\n          \"span_id\": \"span-0000-0\",\n          \"quote\": \"Цель обучения — изучить процедуру.\"\n        }\n      ],\n      \"violation_evidence\": [],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 16.249293599743396,
+          "model_duration_seconds": 16.1948556,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 524,
+            "eval_count": 132,
+            "done_reason": "stop",
+            "total_duration_seconds": 16.1948556,
+            "load_duration_seconds": 0.0108318,
+            "prompt_eval_duration_seconds": 6.751647,
+            "eval_duration_seconds": 9.365393,
+            "tokens_per_second": 14.09444323372228,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 16.197541399858892
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-da81ee9b2dba2587fd44"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-9562baf423da3be1"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "4fae6e203e56c1c31d005434d3ddcff10ebd94f4a47f3cdf0a59d386e84e2dd1",
+          "partial": false
+        },
+        {
+          "operation_id": "0e3e2cf20a5417accc74",
+          "operation_type": "methodological_moderation",
+          "material_id": "conditional_mandatory_violation",
+          "source_ids": [
+            "source-da81ee9b2dba2587fd44"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-5f10db11897c609f",
+                "status": "passed",
+                "applicability": "unknown",
+                "rationale": "В тексте присутствует пример, связывающий практическое занятие с лабораторной работой.",
+                "evidence": [
+                  {
+                    "span_id": "span-0000-0",
+                    "quote": "Практическое занятие является лабораторной работой."
+                  }
+                ],
+                "applicability_evidence": [],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-5f10db11897c609f\",\n      \"status\": \"passed\",\n      \"rationale\": \"В тексте присутствует пример, связывающий практическое занятие с лабораторной работой.\",\n      \"evidence\": [\n        {\n          \"span_id\": \"span-0000-0\",\n          \"quote\": \"Практическое занятие является лабораторной работой.\"\n        }\n      ],\n      \"violations\": [],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 16.75152779975906,
+          "model_duration_seconds": 16.7033627,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 521,
+            "eval_count": 140,
+            "done_reason": "stop",
+            "total_duration_seconds": 16.7033627,
+            "load_duration_seconds": 0.0048088,
+            "prompt_eval_duration_seconds": 6.699172,
+            "eval_duration_seconds": 9.931454,
+            "tokens_per_second": 14.096626737635798,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 16.70657220017165
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-da81ee9b2dba2587fd44"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-5f10db11897c609f"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "f6e0c58532eb8ddc98221b59d8499749aa088a1c248c6dfd47b8353cbd0875a5",
+          "partial": false
+        },
+        {
+          "operation_id": "7bb03cfd4fcfef20c5eb",
+          "operation_type": "methodological_moderation",
+          "material_id": "conditional_mandatory_violation",
+          "source_ids": [
+            "source-da81ee9b2dba2587fd44"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-1805850776ba3c9e",
+                "status": "passed",
+                "applicability": "unknown",
+                "rationale": "Материал содержит формулы, и их обозначения пояснены.",
+                "evidence": [
+                  {
+                    "span_id": "span-0000-0",
+                    "quote": "Практическое занятие является лабораторной работой. Цель обучения — изучить процедуру."
+                  }
+                ],
+                "applicability_evidence": [],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-1805850776ba3c9e\",\n      \"status\": \"passed\",\n      \"rationale\": \"Материал содержит формулы, и их обозначения пояснены.\",\n      \"evidence\": [\n        {\n          \"span_id\": \"span-0000-0\",\n          \"quote\": \"Практическое занятие является лабораторной работой. Цель обучения — изучить процедуру.\"\n        }\n      ],\n      \"violation_evidence\": [],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 17.245174000039697,
+          "model_duration_seconds": 17.2099779,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 535,
+            "eval_count": 147,
+            "done_reason": "stop",
+            "total_duration_seconds": 17.2099779,
+            "load_duration_seconds": 0.0060622,
+            "prompt_eval_duration_seconds": 6.826245,
+            "eval_duration_seconds": 10.327019,
+            "tokens_per_second": 14.234504652310603,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 17.213048999663442
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-da81ee9b2dba2587fd44"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-1805850776ba3c9e"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "eb4fb1694370d2498dfdf825c1c328e1a7ce4d1ba9714d4a3206698660424a31",
+          "partial": false
+        },
+        {
+          "operation_id": "50c9a9492b78f7af703b",
+          "operation_type": "methodological_moderation",
+          "material_id": "conditional_mandatory_violation",
+          "source_ids": [
+            "source-da81ee9b2dba2587fd44"
+          ],
+          "artifact_ids": [],
+          "provider": "ollama",
+          "model": "qwen3.5:4b",
+          "model_digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+          "prompt_version": "v1/methodological-moderation",
+          "schema_version": "moderation-result-v1",
+          "status": "success",
+          "structured_result": {
+            "evaluations": [
+              {
+                "criterion_id": "criterion-503f41c81dff8783",
+                "status": "passed",
+                "applicability": "unknown",
+                "rationale": "Текст содержит описание лабораторной работы и подтверждает выполнение требования безопасности.",
+                "evidence": [
+                  {
+                    "span_id": "span-0000-0",
+                    "quote": "Практическое занятие является лабораторной работой."
+                  },
+                  {
+                    "span_id": "span-0000-0",
+                    "quote": "Материал раскрывает этапы и ожидаемый результат, однако мер безопасности и правил безопасной работы не описывает."
+                  }
+                ],
+                "applicability_evidence": [],
+                "violation_evidence": [],
+                "absence_after_full_review": false,
+                "violations": [],
+                "recommendations": []
+              }
+            ]
+          },
+          "raw_response": "{\n  \"evaluations\": [\n    {\n      \"criterion_id\": \"criterion-503f41c81dff8783\",\n      \"status\": \"passed\",\n      \"rationale\": \"Текст содержит описание лабораторной работы и подтверждает выполнение требования безопасности.\",\n      \"evidence\": [\n        {\n          \"span_id\": \"span-0000-0\",\n          \"quote\": \"Практическое занятие является лабораторной работой.\"\n        },\n        {\n          \"span_id\": \"span-0000-0\",\n          \"quote\": \"Материал раскрывает этапы и ожидаемый результат, однако мер безопасности и правил безопасной работы не описывает.\"\n        }\n      ],\n      \"violation_evidence\": [],\n      \"recommendations\": []\n    }\n  ]\n}",
+          "duration_seconds": 20.114504300057888,
+          "model_duration_seconds": 20.0756045,
+          "cache_read_duration_seconds": null,
+          "model_call_count": 1,
+          "usage_is_historical": false,
+          "usage": {
+            "prompt_eval_count": 526,
+            "eval_count": 194,
+            "done_reason": "stop",
+            "total_duration_seconds": 20.0756045,
+            "load_duration_seconds": 0.0062822,
+            "prompt_eval_duration_seconds": 6.57324,
+            "eval_duration_seconds": 13.447606,
+            "tokens_per_second": 14.426359606312083,
+            "tokens_per_second_applicable": true
+          },
+          "quality_status": "not_evaluated",
+          "structural_validation_status": "passed",
+          "quality_checks": {},
+          "attempt_diagnostics": [
+            {
+              "attempt": 1,
+              "status": "structurally_valid",
+              "done_reason": "stop",
+              "attempt_duration_seconds": 20.078607299830765
+            }
+          ],
+          "failure_stage": null,
+          "warnings": [],
+          "errors": [],
+          "provenance": {
+            "source_ids": [
+              "source-da81ee9b2dba2587fd44"
+            ],
+            "artifact_ids": [],
+            "criteria_ids": [
+              "criterion-503f41c81dff8783"
+            ]
+          },
+          "cache_status": "miss",
+          "cache_key": "2362795ae333e29e8e7db55e4c3c134a821502dc221b99cf6fdfcd5455b9e126",
+          "partial": false
+        }
+      ],
+      "result_object_valid": true,
+      "model_output_structurally_valid": true,
+      "technical_status": "partial",
+      "evaluation_state": "partial_policy_evaluation",
+      "material_evaluated": true,
+      "blocked_by_policy": false,
+      "model_inference_performed": true,
+      "successful_semantic_operations": 4,
+      "deterministic_criteria_evaluated": 1,
+      "semantic_criteria_submitted": 4,
+      "technical_failure": false,
+      "legitimate_needs_review": true,
+      "decision_comparable": true,
+      "evidence_claims_total": 2,
+      "evidence_integrity_status": "passed",
+      "criterion_model_calls": {
+        "criterion-9562baf423da3be1": 1,
+        "criterion-5f10db11897c609f": 1,
+        "criterion-1805850776ba3c9e": 1,
+        "criterion-0935dcb2fda0da19": 0,
+        "criterion-503f41c81dff8783": 1
+      },
+      "duration_seconds": 70.40625349991024,
+      "expected_decision": "rejected",
+      "decision_match": false,
+      "raw_decision_match_including_non_success": false
+    }
+  ],
+  "result_objects_valid": 6,
+  "model_outputs_structurally_valid": 6,
+  "successful_results": 0,
+  "technical_failures": 0,
+  "materials_evaluated": 6,
+  "materials_blocked_by_policy": 0,
+  "partial_policy_evaluations": 6,
+  "materials_with_model_inference": 6,
+  "deterministic_criteria_evaluated": 6,
+  "materials_with_legitimate_needs_review": 2,
+  "decision_comparable": 6,
+  "decision_matches": 1,
+  "criteria_evaluated": 30,
+  "criteria_status_counts": {
+    "passed": 12,
+    "failed": 4,
+    "not_applicable": 0,
+    "insufficient_evidence": 14,
+    "ambiguous": 0
+  },
+  "verified_citations": 10,
+  "evidence_integrity_results": 6,
+  "evidence_claims_total": 10,
+  "expected_matches_on_success": 1,
+  "false_approvals": 0,
+  "false_rejections": 3,
+  "unjustified_needs_review": 2,
+  "complete_coverage_materials": 6,
+  "model_calls_current": 25,
+  "tokens_current": 16598,
+  "cache_hits": 0,
+  "cache_misses": 25,
+  "replay_seconds": 1.9100245996378362,
+  "replay": [
+    {
+      "material_id": "compliant",
+      "status": "partial",
+      "decision": "needs_review",
+      "cache_status": "miss",
+      "model_calls_current": 0,
+      "tokens_current": 0,
+      "tokens_historical": 2583,
+      "result_cache_hits": 0,
+      "operation_cache_hits": 4,
+      "errors": []
+    },
+    {
+      "material_id": "mandatory_violation",
+      "status": "partial",
+      "decision": "rejected",
+      "cache_status": "miss",
+      "model_calls_current": 0,
+      "tokens_current": 0,
+      "tokens_historical": 2654,
+      "result_cache_hits": 0,
+      "operation_cache_hits": 4,
+      "errors": []
+    },
+    {
+      "material_id": "recommendation_only",
+      "status": "partial",
+      "decision": "rejected",
+      "cache_status": "miss",
+      "model_calls_current": 0,
+      "tokens_current": 0,
+      "tokens_historical": 2565,
+      "result_cache_hits": 0,
+      "operation_cache_hits": 4,
+      "errors": []
+    },
+    {
+      "material_id": "insufficient",
+      "status": "partial",
+      "decision": "rejected",
+      "cache_status": "miss",
+      "model_calls_current": 0,
+      "tokens_current": 0,
+      "tokens_historical": 2450,
+      "result_cache_hits": 0,
+      "operation_cache_hits": 4,
+      "errors": []
+    },
+    {
+      "material_id": "conditional_na",
+      "status": "partial",
+      "decision": "rejected",
+      "cache_status": "miss",
+      "model_calls_current": 0,
+      "tokens_current": 0,
+      "tokens_historical": 2583,
+      "result_cache_hits": 0,
+      "operation_cache_hits": 4,
+      "errors": []
+    },
+    {
+      "material_id": "conditional_mandatory_violation",
+      "status": "partial",
+      "decision": "needs_review",
+      "cache_status": "miss",
+      "model_calls_current": 0,
+      "tokens_current": 0,
+      "tokens_historical": 2719,
+      "result_cache_hits": 0,
+      "operation_cache_hits": 4,
+      "errors": []
+    }
+  ],
+  "replay_all_cache_hits": false,
+  "replay_all_result_cache_hits": false,
+  "budget_exhausted": false,
+  "scope_note": "Synthetic acceptance only; not evidence of accuracy on contest methodology."
+}
