@@ -2,9 +2,13 @@
 
 Обновлено: 2026-12-12.
 
-## Актуальный статус — Final Export Fix и переход v0.5–v0.6
+## Актуальный статус — экспертная ревизия Module A
 
-**Экспорт a06 исправлен в коде и подтверждён offline regression по сохранённому реальному снимку; для финального подтверждения текущей схемы нужен один read-only host export. Образовательные функции и генерационный workflow реализованы как начальный функциональный слой; реальный inference генерации и интеграционная проверка на PostgreSQL ещё не выполнялись.** Новых sync/E2E/host acceptance запусков в текущем цикле нет.
+**Экспорт a06 из существующей схемы выполнен read-only и сохранён. Исходный `e2e_report.json` остался `not_ready`: поздний экспорт не меняет исторический release gate.** После этой проверки исправлены process-аннотации, неподтверждённое поле `subject` и дублирующая обработка одинакового физического media-artifact. Targeted regression прошёл: 42 passed. PostgreSQL S01–S15 повторно не запускались; полный E2E и новый LLM inference не запускались.
+
+Код содержит частичную реализацию Module A и экспериментальные Feature Analysis, Education Graph, Gap Analysis и пользовательский Generation workflow. D18 не имеет достаточного доказательства обученной/причинной важности, D19 не доказывает учебную последовательность; D27 не подтверждён реальным generated результатом. Модули Б–Д в текущей ревизии не разрабатывались.
+
+Standalone EXE, portable Python, offline wheelhouse и полный комплект моделей/инструментов не собраны и не проверены на чистой Windows. Выпуск бинарной поставки также остановлен до проверки лицензии PyMuPDF и точной native closure PyAV/FFmpeg. Актуальная трассировка реализации и доказательств — в [аудите](FINAL_V04_RELEASE_AUDIT.md), [матрице](SCORING_MATRIX.md) и [инвентаризации](COMPONENT_INVENTORY.md).
 
 ### v0.4: сохранённое E2E и устранение экспорта
 
@@ -12,7 +16,7 @@
 
 Экспорт упал с `ValueError: An approved PostgreSQL record has no corresponding production analysis result for export`. Первопричина подтверждена артефактами: runner искал `pipeline-results/analysis/<id>.json`, хотя production `sync` пишет в настроенный `analysis.output_dir` (`.../analysis`). `export_approved_analysis` и runner теперь используют правильную директорию; exporter проверяет точную связь version digest → успешный analysis stage → metadata input digest и stage output digest → сохранённый результат → актуальную moderation. Текущий DB row остаётся источником статуса moderation. Export теперь запускается после каждой E2E-фазы и пустая approved выборка выдаётся с явной quality limitation.
 
-Сохранены immutable fixture snapshot и реальный analysis JSON в `tests/fixtures/final_v04_export_a06/`. Демо-экспорт, построенный только из этих сохранённых фактов без сети и БД, находится в `docs/demo_final_v04_e2e/export_recovery/`: 1 актуально approved запись, JSON/JSONL/CSV, integrity check passed. Это регрессионное доказательство exporter, **не повторный PostgreSQL host export**. В текущем процессе нет ни `EDUAGENT_TEST_POSTGRES_DSN`, ни `EDUAGENT_INCREMENTAL_TEST_DSN`; схема a06 не изменялась. Для host завершения используйте один read-only `db export-approved` блок в `FINAL_V04_RELEASE_AUDIT.md`; он проверит точную схему и три run ID, затем сравнит ID экспортированной выборки. Полный 254-секундный E2E и уже принятый S01–S15 acceptance повторять не нужно.
+Сохранены immutable fixture snapshot и реальный analysis JSON в `tests/fixtures/final_v04_export_a06/`. Экспорт из текущей схемы позднее был проверен отдельно read-only; snapshot и approved JSON/JSONL/CSV сохранены под `results/final_v04_e2e/20261212-060839/export_recovery_host_20261212-070352/`. Это не изменяет исторический `e2e_report.json` и не подменяет его `not_ready` gate. Полный 254-секундный E2E и уже принятый S01–S15 acceptance повторять не нужно.
 
 ### v0.5: образовательные функции
 
@@ -29,10 +33,10 @@
 
 ### Проверки текущего цикла
 
-- Полный локальный suite после всех изменений: **197 passed, 11 skipped, 0 failed, 7 warnings за 39.08 с** (208 cases). Сюда входят экспорт graph-overlay и графовая SQLite persistence регрессии, package import и generation guard/draft проверки.
-- `compileall src scripts tests`, `uv lock --check --offline --cache-dir .uv-cache-final`, строгая валидация `configs/local.yaml`, `education --help` и `db export-approved --help` завершились с exit 0.
-- Skips текущей среды: 6 PostgreSQL host checks без DSN, 1 явный incremental PG opt-in и 4 FFmpeg/video/media checks вне доступного sandbox PATH. Это не host acceptance.
-- Изменённые CLI команды и проектные материалы не обращались к Ollama в этом цикле.
+- Текущая targeted регрессия для `tests/test_multimodal.py` и `tests/test_material_analysis.py`: **42 passed, 0 failed** после последней стабилизации.
+- Help для всех 22 source entry points, `configs/teacher_demo.yaml` и синтаксис шести PowerShell helper/setup/build scripts проверены.
+- `uv lock --check --offline` и `uv pip check` в существующей `.venv` прошли. Developer setup не завершён на другом/чистом ПК; в sandbox не удалось достоверно определить свободное дисковое пространство.
+- Полный pytest/E2E, PostgreSQL acceptance и live inference в этой ревизии не запускались. Эти границы не следует путать с историческими проверками ниже.
 
 История предыдущих этапов ниже сохранена без переписывания их фактических исходов.
 
@@ -119,7 +123,7 @@ v0.3.4 принят пользователем как рабочая базов�
 Read-only экспорт ранее сохранённого a06 состояния — инструкции в [FINAL_V04_RELEASE_AUDIT.md](FINAL_V04_RELEASE_AUDIT.md). Образовательные команды: `eduagent education features|graph|gaps|generate`; генерация требует настроенного локального Ollama, а graph persistence требует уже принятой схемы PostgreSQL. Не выполняйте `db init` для существующей схемы в рамках этого финального экспорта.
 
 ```powershell
-Set-Location C:\Users\Asus\Downloads\EduAgent
+# Выполняйте команды из корня распакованного проекта.
 .\.venv\Scripts\eduagent.exe config validate --config configs\local.yaml
 .\.venv\Scripts\eduagent.exe education --help
 .\.venv\Scripts\eduagent.exe db export-approved --help

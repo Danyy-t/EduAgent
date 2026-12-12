@@ -12,7 +12,7 @@ from eduagent.ai_models import ArtifactRef, MaterialEnvelope, SourceRef
 from eduagent.asr import FasterWhisperASR, pyav_compatibility
 from eduagent.config import ASRConfig, OCRConfig, load_config
 from eduagent.enrichment import MultimodalEnrichmentEngine, merge_audio_subtitle_timeline, merge_overlapping_transcripts
-from eduagent.multimodal_models import ASRResult, ASRSegment, ASRWord
+from eduagent.multimodal_models import ASRResult, ASRSegment, ASRWord, OCRResult
 from eduagent.ocr import TesseractOCR
 from eduagent.providers.ollama import OllamaProvider
 
@@ -41,7 +41,8 @@ def make_envelope(path:Path,*,artifact_type="image",start=0.0,end=None):
 def test_real_local_multimodal_config_is_strict_and_typed():
     cfg=load_config("configs/local.yaml")
     assert cfg.multimodal.ocr.enabled and cfg.multimodal.ocr.languages==["rus","eng"]
-    assert str(cfg.multimodal.ocr.executable)=="C:\\Program Files\\Tesseract-OCR\\tesseract.exe"
+    assert cfg.multimodal.ocr.executable is None
+    assert cfg.multimodal.ocr.tessdata_dir is None
     assert cfg.multimodal.asr.device=="cpu" and cfg.multimodal.asr.compute_type=="int8"
     assert cfg.multimodal.asr.enabled is True
     assert cfg.multimodal.asr.model_path.name=="faster-whisper-base"
@@ -49,7 +50,7 @@ def test_real_local_multimodal_config_is_strict_and_typed():
     assert cfg.multimodal.vision.model=="qwen3.5:4b"
     assert cfg.multimodal.vision.enabled
     assert cfg.source.grouping_mode=="file"
-    assert cfg.source.locations==["../tests/fixtures/multimodal"]
+    assert cfg.source.locations==["../demo/input"]
     assert cfg.app.results_dir.name=="multimodal_acceptance"
     bad=cfg.model_dump(mode="python");bad["multimodal"]["asr"]["unexpected"]=True
     import pytest
@@ -203,6 +204,58 @@ def test_vision_enrichment_cache_and_provenance(tmp_path):
     assert first.vision_results[0].provenance["root_id"]=="source-1"
     assert second.vision_results[0].cache_status=="hit" and len(chat_calls)==1
     assert json.loads(next((tmp_path/"out").glob("*.json")).read_text(encoding="utf-8"))["material_id"]==env.material_id
+
+
+def test_exact_duplicate_media_is_processed_once_and_keeps_alias_provenance(tmp_path):
+    image=tmp_path/"diagram.png";make_image(image)
+    alias_path=tmp_path/"diagram-normalized.png";alias_path.write_bytes(image.read_bytes())
+    env=make_envelope(image)
+    canonical=env.artifacts[0]
+    alias=canonical.model_copy(update={"artifact_id":"artifact-alias","artifact_type":"normalized_image",
+        "parent_id":canonical.artifact_id,"path":str(alias_path),
+        "provenance":canonical.provenance|{"derived_from_artifact_id":canonical.artifact_id}})
+    env=env.model_copy(update={"artifacts":[canonical,alias],"images":[canonical,alias],
+        "requires_analysis":[canonical.artifact_id,alias.artifact_id]})
+    vision_calls=[]
+    response=json.dumps({"image_type":"diagram","description":"Схема линейной модели.",
+        "visible_text":["linear model"],"educational_information":"Показана модель.",
+        "key_concepts":["модель"],"limitations":[]},ensure_ascii=False)
+    def handler(request):
+        if request.url.path=="/api/tags":return httpx.Response(200,json={"models":[{"name":"qwen3.5:4b","digest":"fixture"}]})
+        if request.url.path=="/api/show":return httpx.Response(200,json={"capabilities":["completion","vision"]})
+        vision_calls.append(request)
+        return httpx.Response(200,json={"done":True,"done_reason":"stop",
+            "message":{"content":response}})
+    class CountingOCR:
+        calls=[]
+        def recognize(self,path,*,material_id,source_id,artifact_id,root_id=None,parent_id=None,
+                      provenance=None,force=False,deadline=None):
+            self.calls.append(artifact_id)
+            return OCRResult(operation_id="ocr",material_id=material_id,source_id=source_id,
+                artifact_id=artifact_id,root_id=root_id,parent_id=parent_id,status="success",
+                text="linear model",provenance=provenance or {})
+    ocr=CountingOCR()
+    cfg=load_config("configs/local.yaml")
+    mm=cfg.multimodal.model_copy(update={"cache_dir":tmp_path/"mm-cache",
+        "ocr":cfg.multimodal.ocr.model_copy(update={"enabled":True}),
+        "asr":cfg.multimodal.asr.model_copy(update={"enabled":False}),
+        "vision":cfg.multimodal.vision.model_copy(update={"enabled":True})})
+    ai=cfg.ai.model_copy(update={"cache_dir":tmp_path/"ai-cache"})
+    engine=MultimodalEnrichmentEngine(cfg.model_copy(update={"multimodal":mm,"ai":ai}),
+        provider=OllamaProvider(transport=httpx.MockTransport(handler)),ocr=ocr)
+    result=engine.enrich(env,output_dir=tmp_path/"out")
+    assert result.processing_status=="success"
+    assert ocr.calls==[canonical.artifact_id]
+    assert len(vision_calls)==1
+    assert result.artifact_coverage["ocr_attempted"]==1
+    assert result.artifact_coverage["vision_attempted"]==1
+    assert result.artifact_coverage["vision_skipped_duplicate"]==1
+    alias_ocr=next(item for item in result.ocr_results if item.artifact_id==alias.artifact_id)
+    alias_vision=next(item for item in result.vision_results if item.artifact_id==alias.artifact_id)
+    assert alias_ocr.status==alias_vision.status=="skipped"
+    assert alias_ocr.provenance["duplicate_of_artifact_id"]==canonical.artifact_id
+    assert alias_vision.provenance["duplicate_of_artifact_id"]==canonical.artifact_id
+    assert sum(item["kind"]=="vision_description" for item in result.merged_content)==1
 
 
 def test_partial_enrichment_on_missing_artifact_keeps_original(tmp_path):

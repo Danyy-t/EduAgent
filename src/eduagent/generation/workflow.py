@@ -16,6 +16,7 @@ from ..config import EduAgentConfig
 from ..moderation import MethodologicalModerationAgent, ModerationPolicy, moderation_policy_digest
 from ..multimodal_models import EnrichedMaterial
 from ..providers.base import ProviderError
+from ..prompts import prompt_path
 
 GENERATION_PROMPT_VERSION = "v1/selected-topic-lesson"
 GENERATION_SCHEMA_VERSION = "generated-lesson-v1"
@@ -35,8 +36,7 @@ def _digest(value: Any) -> str:
 
 
 def _read_prompt(name: str) -> str:
-    path = Path(__file__).resolve().parents[2] / "prompts" / "v1" / "generation" / name
-    return path.read_text(encoding="utf-8")
+    return prompt_path("v1", "generation", name).read_text(encoding="utf-8")
 
 
 def _record_context(records: list[dict[str, Any]], topic: str, *, limit: int = 3) -> list[dict[str, Any]]:

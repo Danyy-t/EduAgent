@@ -23,6 +23,7 @@ from .models import SourceFile
 from .multimodal_cache import OperationCache
 from .multimodal_models import EnrichedMaterial
 from .provenance import reference_belongs_to_material
+from .prompts import prompt_path
 
 POLICY_SCHEMA_VERSION = "moderation-policy-v2"
 MODERATION_SCHEMA_VERSION = "moderation-result-v2"
@@ -456,8 +457,7 @@ def _atomic_json(path: Path, payload: Any) -> None:
 
 
 def _read_prompt(name: str) -> str:
-    path = Path(__file__).resolve().parents[2] / "prompts" / "v2" / "moderation" / name
-    return path.read_text(encoding="utf-8")
+    return prompt_path("v2", "moderation", name).read_text(encoding="utf-8")
 
 
 def _stable_id(name: str, quote: str) -> str:

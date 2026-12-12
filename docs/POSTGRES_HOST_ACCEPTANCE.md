@@ -96,7 +96,7 @@ SELECT has_schema_privilege(current_user, 'eduagent', 'USAGE') AS can_use_schema
 From the project directory, enter a process-only password prompt and construct the DSN in memory, so the password is not typed into a shell command/history. This variable is the only DSN used by the app; integration tests use a separate variable.
 
 ```powershell
-Set-Location C:\Users\Asus\Downloads\EduAgent
+# Выполняйте команды из корня распакованного проекта.
 $pgSecure = Read-Host 'Password for eduagent_participant' -AsSecureString
 $pgPtr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($pgSecure)
 try {

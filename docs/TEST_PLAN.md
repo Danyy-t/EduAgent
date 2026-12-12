@@ -47,7 +47,7 @@ Known qualification: S12 verifies a controlled `KeyboardInterrupt` after a commi
 Local checks use unique basetemp:
 
 ```powershell
-Set-Location C:\Users\Asus\Downloads\EduAgent
+# Выполняйте команды из корня распакованного проекта.
 .\.venv\Scripts\python.exe -m pytest -v --basetemp .pytest-tmp\v043-local
 .\.venv\Scripts\python.exe -m compileall -q src scripts tests
 uv lock --check --offline --cache-dir .uv-cache-v043
@@ -69,7 +69,7 @@ Do not run `eduagent sync`, an LLM benchmark, or incremental acceptance against 
 Повторить после изменений:
 
 ```powershell
-Set-Location C:\Users\Asus\Downloads\EduAgent
+# Выполняйте команды из корня распакованного проекта.
 \.venv\Scripts\python.exe -m pytest -v --basetemp .pytest-tmp\v041-tests
 \.venv\Scripts\eduagent.exe config validate --config configs\local.yaml
 \.venv\Scripts\eduagent.exe sync --help

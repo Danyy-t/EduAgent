@@ -6,7 +6,7 @@ app:
   cache_ttl_seconds: 86400
   parallelism: 4
   timeout_seconds: 60
-  enabled_stages: [inventory, extract, analyze, report]
+  enabled_stages: [inventory, extract, group, enrich, analyze, moderate, persist]
 extraction:
   ffmpeg_path: null
   ffprobe_path: null
@@ -33,13 +33,13 @@ extraction:
   filename_pattern: '{stem}'
 source:
   kind: local
-  locations: [../sample_materials]
+  locations: [../demo/input]
   download_dir: downloads
   max_download_bytes: 104857600
   allowed_hosts: []
-  grouping_mode: auto
+  grouping_mode: folder
   manifest_name: eduagent-manifest.json
-methodology_path: ../docs/Конспект.txt
+methodology_path: ../demo/input/synthetic_methodology.md
 storage:
   dsn_env: EDUAGENT_STORAGE_DSN
   schema: eduagent

@@ -18,6 +18,7 @@ from .config import EduAgentConfig
 from .multimodal_cache import OperationCache
 from .multimodal_models import ASRResult, EnrichedMaterial, OCRResult, VisionResult
 from .ocr import TesseractOCR
+from .prompts import prompt_path
 
 VISION_PROMPT_VERSION="v2/educational-vision"
 VISION_SCHEMA_VERSION="educational-vision-v1"
@@ -128,6 +129,24 @@ def _file_sha256(path:Path)->str:
     return digest.hexdigest()
 
 
+def _physical_visual_duplicates(artifacts):
+    """Map exact-content aliases to one canonical artifact without dropping their links."""
+    canonical_by_digest={}
+    aliases={}
+    for artifact in artifacts:
+        path=Path(artifact.path)
+        try:
+            if not path.is_file():
+                continue
+            digest=_file_sha256(path)
+        except OSError:
+            continue
+        canonical=canonical_by_digest.setdefault(digest,artifact)
+        if canonical.artifact_id!=artifact.artifact_id:
+            aliases[artifact.artifact_id]=(canonical,digest)
+    return aliases
+
+
 class MultimodalEnrichmentEngine:
     def __init__(self,config:EduAgentConfig,*,provider=None,ocr=None,asr=None):
         self.config=config
@@ -137,7 +156,7 @@ class MultimodalEnrichmentEngine:
         self.provider=provider
         self.ocr=ocr or TesseractOCR(mm.ocr,cache=OperationCache(mm.cache_dir/"ocr") if mm.cache_enabled else None)
         self.asr=asr or FasterWhisperASR(mm.asr,cache=OperationCache(mm.cache_dir/"asr") if mm.cache_enabled else None)
-        self._vision_prompt=(Path(__file__).resolve().parents[2]/"prompts"/"v2"/"educational_vision.txt").read_text(encoding="utf-8")
+        self._vision_prompt=prompt_path("v2","educational_vision.txt").read_text(encoding="utf-8")
 
     def _provider(self):
         if self.provider is None:self.provider=make_provider(self.config.ai)
@@ -161,6 +180,7 @@ class MultimodalEnrichmentEngine:
         ocr_results:list[OCRResult]=[];asr_results:list[ASRResult]=[];vision_results:list[VisionResult]=[]
         artifacts=list(envelope.artifacts)
         visual=[a for a in artifacts if a.artifact_type in {"image","embedded_image","image_page","page_render","normalized_image","video_frame"}]
+        visual_aliases=_physical_visual_duplicates(visual)
         audio=[a for a in artifacts if a.artifact_type in {"audio_segment","audio"}]
         subtitles=[{"source_id":a.source_id,"artifact_id":a.artifact_id,"path":a.path,
                     "start_time_seconds":a.start_time_seconds,"end_time_seconds":a.end_time_seconds,
@@ -182,6 +202,16 @@ class MultimodalEnrichmentEngine:
         # OCR only raster artifacts. Scanned/vector page renders are OCR'd; a page with
         # an existing text layer is skipped as a page image, while embedded pictures remain eligible.
         for artifact in visual:
+            alias=visual_aliases.get(artifact.artifact_id)
+            if alias:
+                canonical,digest=alias
+                reason=f"exact duplicate physical media; canonical artifact {canonical.artifact_id}"
+                ocr_results.append(OCRResult(operation_id=uuid.uuid4().hex,material_id=envelope.material_id,
+                    source_id=artifact.source_id,artifact_id=artifact.artifact_id,root_id=artifact.root_id,
+                    parent_id=artifact.parent_id,status="skipped",warnings=[reason],
+                    provenance=artifact_provenance(artifact)|{"duplicate_of_artifact_id":canonical.artifact_id,
+                        "duplicate_of_source_id":canonical.source_id,"physical_content_sha256":digest}))
+                continue
             if not self.config.multimodal.ocr.enabled:
                 ocr_results.append(OCRResult(operation_id=uuid.uuid4().hex,material_id=envelope.material_id,
                     source_id=artifact.source_id,artifact_id=artifact.artifact_id,root_id=artifact.root_id,
@@ -263,6 +293,14 @@ class MultimodalEnrichmentEngine:
                 frame_index=frame_position[id(artifact)]
                 if frame_index not in frame_indexes.get(group,set()):
                     vision_results.append(self._skipped_vision(envelope,artifact,"per-video frame limit"));coverage["vision_skipped_frame_limit"]+=1;continue
+            alias=visual_aliases.get(artifact.artifact_id)
+            if alias:
+                canonical,digest=alias
+                reason=f"exact duplicate physical media; canonical artifact {canonical.artifact_id}"
+                vision_results.append(self._skipped_vision(envelope,artifact,reason,
+                    duplicate_of=canonical,content_sha256=digest))
+                coverage["vision_skipped_duplicate"]+=1
+                continue
             if not self.config.multimodal.vision.enabled:
                 vision_results.append(self._skipped_vision(envelope,artifact,"Vision is disabled in configuration"));continue
             if vision_processed_count>=vision_budget:
@@ -349,7 +387,10 @@ class MultimodalEnrichmentEngine:
         failures=[*errors,*[error for item in [*ocr_results,*asr_results,*vision_results] for error in item.errors]]
         statuses=[item.status for item in [*ocr_results,*asr_results,*vision_results]]
         warnings.extend(warning for item in [*ocr_results,*asr_results,*vision_results] for warning in item.warnings)
-        skipped=any(state in {"skipped","unavailable","timeout","failed","low_quality","low_confidence"} for state in statuses)
+        needs_attention=[item for item in [*ocr_results,*asr_results,*vision_results]
+            if item.status in {"skipped","unavailable","timeout","failed","low_quality","low_confidence"}
+            and not item.provenance.get("duplicate_of_artifact_id")]
+        skipped=bool(needs_attention)
         processing_status="partial" if skipped or failures else "success"
         coverage.update({"ocr_status_counts":self._counts(ocr_results),"asr_status_counts":self._counts(asr_results),
             "vision_status_counts":self._counts(vision_results),"vision_skipped_budget":coverage["vision_skipped_budget"],
@@ -376,12 +417,16 @@ class MultimodalEnrichmentEngine:
         return result
 
     @staticmethod
-    def _skipped_vision(envelope,artifact,reason):
+    def _skipped_vision(envelope,artifact,reason,*,duplicate_of=None,content_sha256=None):
+        provenance=dict(artifact.provenance)|{"path":artifact.path,"start_time_seconds":artifact.start_time_seconds,
+            "end_time_seconds":artifact.end_time_seconds}
+        if duplicate_of is not None:
+            provenance.update({"duplicate_of_artifact_id":duplicate_of.artifact_id,
+                "duplicate_of_source_id":duplicate_of.source_id,"physical_content_sha256":content_sha256})
         return VisionResult(operation_id=uuid.uuid4().hex,material_id=envelope.material_id,
             source_id=artifact.source_id,artifact_id=artifact.artifact_id,root_id=artifact.root_id,
             parent_id=artifact.parent_id,status="skipped",limitations=[reason],warnings=[reason],
-            provenance=dict(artifact.provenance)|{"path":artifact.path,"start_time_seconds":artifact.start_time_seconds,
-            "end_time_seconds":artifact.end_time_seconds})
+            provenance=provenance)
 
     @staticmethod
     def _failed_vision(envelope,artifact,error):

@@ -96,6 +96,35 @@ def test_annotation_rejects_chunk_processing_description_and_prompt_is_current(t
     assert "чему посвящён материал" in aggregate
 
 
+def test_process_annotation_is_replaced_with_source_text_and_flagged_for_review(tmp_path):
+    text=("Линейная регрессия позволяет оценивать числовое значение на основе признаков. "
+          "Коэффициент наклона показывает изменение результата при изменении признака.")
+    bad={"done":True,"done_reason":"stop","message":{"content":json.dumps(answer(
+        annotation="Синтез основан на фрагменте 0, так как он содержит цели обучения. "
+        "Данные фрагмента 1 не использовались для формирования общей записи."),ensure_ascii=False)}}
+    result=MaterialAnalysisAgent(config(tmp_path),provider=FakeProvider([bad])).analyze(make_enriched(text))
+    assert result.record.annotation==text
+    assert "фрагмент" not in result.record.annotation.casefold()
+    assert "annotation_replaced_with_extractive_source_summary" in result.metadata.warnings
+    assert "annotation_describes_processing_instead_of_material" in result.metadata.warnings
+    assert result.metadata.status=="partial"
+    assert result.metadata.semantic_quality_status=="manual_review_required"
+
+
+def test_unmentioned_subject_is_marked_for_review_without_claiming_confidence(tmp_path):
+    text=("Линейная регрессия позволяет оценивать числовое значение на основе признаков. "
+          "Коэффициент наклона описывает изменение результата при изменении признака.")
+    response={"done":True,"done_reason":"stop","message":{"content":json.dumps(
+        answer(subject="data science",topic="линейная регрессия"),ensure_ascii=False)}}
+    result=MaterialAnalysisAgent(config(tmp_path),provider=FakeProvider([response])).analyze(make_enriched(text))
+    assert result.record.subject=="unknown"  # unsupported model proposal is not presented as a fact
+    assert "subject_not_explicitly_named_in_source; manual_review_required" in result.metadata.warnings
+    assert "unverified_subject_proposal:data science" in result.metadata.warnings
+    assert result.metadata.field_level_support_status=="manual_review_required"
+    assert result.metadata.semantic_quality_status=="manual_review_required"
+    assert result.metadata.status=="success"  # successful processing is separate from semantic approval
+
+
 def test_analysis_keeps_deterministic_content_and_valid_evidence(tmp_path):
     text="В инерциальной системе F = ma связывает силу, массу и ускорение."
     enriched=make_enriched(text)
@@ -109,7 +138,8 @@ def test_analysis_keeps_deterministic_content_and_valid_evidence(tmp_path):
     assert result.metadata.structural_validation_status=="passed"
     assert result.metadata.field_evidence=={}
     assert result.metadata.context_considered[0].source_id==enriched.source_ids[0]
-    assert result.metadata.field_level_support_status=="not_evaluated"
+    assert result.metadata.field_level_support_status=="manual_review_required"
+    assert "subject_not_explicitly_named_in_source; manual_review_required" in result.metadata.warnings
     assert validate_evidence_references(result,enriched)==[]
     assert agent.input_digest(enriched)==agent.input_digest(enriched.model_copy())
     assert provider.calls==1
@@ -273,11 +303,13 @@ def test_evidence_validator_rejects_nonexistent_source_and_artifact(tmp_path):
 def test_json_jsonl_csv_exports_preserve_russian_and_lists(tmp_path):
     result=MaterialAnalysisAgent(config(tmp_path),provider=FakeProvider()).analyze(make_enriched())
     paths=export_results([result],tmp_path/"export",run_summary={"materials":1})
-    assert json.loads(paths["json"].read_text(encoding="utf-8"))["results"][0]["record"]["subject"]=="Физика"
+    exported=json.loads(paths["json"].read_text(encoding="utf-8"))["results"][0]
+    assert exported["record"]["subject"]=="unknown"
+    assert "unverified_subject_proposal:Физика" in exported["metadata"]["warnings"]
     assert json.loads(paths["jsonl"].read_text(encoding="utf-8"))["record"]["key_concepts"]==["сила","масса","ускорение"]
     csv_text=paths["csv"].read_text(encoding="utf-8-sig")
     row=next(csv.DictReader(io.StringIO(csv_text)))
-    assert row["subject"]=="Физика" and json.loads(row["key_concepts"])==["сила","масса","ускорение"]
+    assert row["subject"]=="unknown" and json.loads(row["key_concepts"])==["сила","масса","ускорение"]
 
 
 def test_prompt_files_are_separate_and_guard_untrusted_material(tmp_path):
@@ -455,7 +487,8 @@ def test_aggregation_failure_preserves_chunk_results_as_partial(tmp_path):
     agent._call=fail_aggregate
     result=agent.analyze(make_enriched(text,material_id="aggregate-fail"))
     assert result.metadata.status=="partial"
-    assert result.record.subject!="unknown" and result.record.annotation
+    assert result.record.subject=="unknown" and result.record.annotation
+    assert "unverified_subject_proposal:Физика" in result.metadata.warnings
     assert "aggregation_not_completed; partial deterministic merge used" in result.metadata.warnings
 
 

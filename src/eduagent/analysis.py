@@ -21,6 +21,7 @@ from .ai_models import AIOperationResult
 from .config import EduAgentConfig
 from .multimodal_models import EnrichedMaterial
 from .provenance import reference_belongs_to_material
+from .prompts import prompt_path
 
 ANALYZER_VERSION = "material-analysis-v1"
 ANALYSIS_SCHEMA_VERSION = "analytical-record-v1"
@@ -28,6 +29,41 @@ PROMPT_VERSION = "v4/material-analysis"
 RULES_VERSION = "material-analysis-rules-v1"
 _GENERIC_CONCEPTS = {"это", "данные", "информация", "материал", "тема", "предмет", "знания"}
 _UNRESOLVED_DIGEST = object()
+_PROCESS_ANNOTATION = re.compile(
+    r"\bchunk\s*\d+\b|\bчанк\w*\s*\d+\b|\bфрагмент\w*\s*\d+\b|"
+    r"синтез\s+(?:основан|выполнен|сформирован)|"
+    r"(?:данные|результаты)\s+(?:из\s+)?фрагмент\w*.*(?:игнорир|объединен)|"
+    r"по\s+результатам\s+(?:chunk|чанк|фрагмент)", re.IGNORECASE | re.DOTALL)
+
+
+def _extractive_annotation(content: str) -> str:
+    """Produce a concise fallback from source text when the model describes processing."""
+    candidates=[]
+    for paragraph in re.split(r"\n\s*\n|\n+", content):
+        paragraph=" ".join(paragraph.split()).strip()
+        if len(paragraph)<35 or len(paragraph.split())<6:
+            continue
+        for sentence in re.split(r"(?<=[.!?])\s+",paragraph):
+            sentence=sentence.strip()
+            if len(sentence)>=35 and len(sentence.split())>=6:
+                candidates.append(sentence)
+    if not candidates:
+        return ""
+    selected=[]
+    for sentence in candidates:
+        candidate=" ".join([*selected,sentence])
+        if len(candidate)<=400:
+            selected.append(sentence)
+        elif not selected:
+            clipped=sentence[:397].rsplit(" ",1)[0].rstrip(" ,;:")
+            if len(clipped)>=35:
+                selected.append(clipped+"…")
+            break
+        else:
+            break
+        if len(selected)>=2:
+            break
+    return " ".join(selected)
 
 
 class StrictRecord(BaseModel):
@@ -113,7 +149,7 @@ class AnalysisMetadata(StrictRecord):
     # References describe input provenance and context; they do not prove each model field.
     content_provenance: list[EvidenceReference] = Field(default_factory=list)
     context_considered: list[EvidenceReference] = Field(default_factory=list)
-    field_level_support_status: Literal["not_evaluated"] = "not_evaluated"
+    field_level_support_status: Literal["not_evaluated", "manual_review_required"] = "not_evaluated"
     manual_quality_review_status: Literal["not_reviewed", "reviewed"] = "not_reviewed"
     evidence_reference_integrity: Literal["passed", "failed", "not_evaluated"] = "not_evaluated"
     completeness: dict[str, Any] = Field(default_factory=dict)
@@ -290,8 +326,7 @@ def _unique_evidence(values: list[EvidenceReference] | tuple[EvidenceReference, 
 
 
 def _load_prompt(name: str) -> str:
-    root = Path(__file__).resolve().parents[2] / "prompts" / "v4" / "material_analysis"
-    return (root / name).read_text(encoding="utf-8")
+    return prompt_path("v4", "material_analysis", name).read_text(encoding="utf-8")
 
 
 class MaterialAnalysisAgent:
@@ -498,8 +533,7 @@ class MaterialAnalysisAgent:
     def _input_digest(self, enriched: EnrichedMaterial) -> tuple[str, list[_Segment], str, list[str], str]:
         segments, media_description, warnings, content = self._collect(enriched)
         # Exclude paths, timestamps, cache state and runtime metrics; hash semantic data and stable provenance.
-        prompt_root = Path(__file__).resolve().parents[2] / "prompts" / "v4" / "material_analysis"
-        prompt_hashes = {name: hashlib.sha256((prompt_root / name).read_bytes()).hexdigest()
+        prompt_hashes = {name: hashlib.sha256(prompt_path("v4", "material_analysis", name).read_bytes()).hexdigest()
                          for name in ("system.txt", "short.txt", "long_chunk.txt", "aggregate.txt", "examples.txt")}
         candidate_text = content + "\n" + media_description
         has_analyzable_content = len(_norm(candidate_text)) >= self.analysis_config.minimum_content_chars
@@ -701,8 +735,7 @@ class MaterialAnalysisAgent:
             warnings.append("lesson_type_outside_configured_taxonomy")
         if _norm(payload.annotation) == _norm(payload.topic):
             warnings.append("annotation_repeats_topic_without_explanation")
-        if re.search(r"\bchunk\s*\d+\b|\bфрагмент\s*\d+\b|синтез\s+(?:chunk|фрагмент)|по\s+результатам\s+(?:chunk|фрагмент)",
-                     payload.annotation, flags=re.IGNORECASE):
+        if _PROCESS_ANNOTATION.search(payload.annotation):
             warnings.append("annotation_describes_processing_instead_of_material")
         if payload.subject.casefold() == payload.topic.casefold():
             warnings.append("subject_topic_not_distinguished")
@@ -735,7 +768,12 @@ class MaterialAnalysisAgent:
         envelope=enriched.original_envelope
         artifacts={item.get("artifact_id"):item for item in envelope.get("artifacts",[])}
         required=list(dict.fromkeys(envelope.get("requires_analysis") or []))
-        vision={item.artifact_id for item in enriched.vision_results if item.status in {"success","partial"}}
+        successful_vision={item.artifact_id for item in enriched.vision_results if item.status in {"success","partial"}}
+        vision=set(successful_vision)
+        for item in enriched.vision_results:
+            canonical=item.provenance.get("duplicate_of_artifact_id")
+            if item.status=="skipped" and canonical in successful_vision:
+                vision.add(item.artifact_id)
         ocr={item.artifact_id for item in enriched.ocr_results if item.status in {"success","low_quality","empty"}}
         asr={item.artifact_id for item in enriched.asr_results if item.status in {"success","low_confidence","no_speech"}}
         subtitles={item.get("artifact_id") for item in enriched.subtitles if item.get("artifact_id")}
@@ -940,6 +978,21 @@ class MaterialAnalysisAgent:
         if payload is None:
             payload=AnalysisPayload.model_construct(subject="unknown", topic="unknown", annotation="",
                 lesson_type="unknown", key_concepts=[], prerequisites=[], learning_outcomes=[], difficulty="unknown")
+        annotation_replaced=False
+        if _PROCESS_ANNOTATION.search(payload.annotation):
+            source_annotation=_extractive_annotation(content)
+            if source_annotation:
+                payload=payload.model_copy(update={"annotation":source_annotation})
+                annotation_replaced=True
+                warnings.append("annotation_replaced_with_extractive_source_summary")
+        normalized_source = _norm(content + " " + media_description)
+        normalized_subject = _norm(payload.subject)
+        subject_unmentioned = bool(normalized_subject and normalized_subject != "unknown"
+                                   and normalized_subject not in normalized_source)
+        if subject_unmentioned:
+            warnings.append("subject_not_explicitly_named_in_source; manual_review_required")
+            warnings.append(f"unverified_subject_proposal:{payload.subject}")
+            payload = payload.model_copy(update={"subject": "unknown"})
         lesson_types={item.casefold():item for item in self.analysis_config.lesson_types}
         lesson_type=lesson_types.get(payload.lesson_type.casefold(), "unknown")
         if lesson_type == "unknown" and payload.lesson_type.casefold() != "unknown":
@@ -1037,10 +1090,12 @@ class MaterialAnalysisAgent:
             model_digest=next((item.model_digest for item in operations if item.model_digest),None),
             status=status,
             structural_validation_status="passed" if operations and all(item.status=="success" for item in operations) else ("failed" if operations else "not_evaluated"),
+            semantic_quality_status="manual_review_required" if annotation_replaced or subject_unmentioned else "not_manually_reviewed",
             content_provenance=content_provenance,
             context_considered=context_considered,
             evidence_reference_integrity="passed" if content_provenance or context_considered else "not_evaluated",
             completeness=completeness,
+            field_level_support_status="manual_review_required" if subject_unmentioned else "not_evaluated",
             explicit_and_inferred={"prerequisites":payload.prerequisites,"learning_outcomes":payload.learning_outcomes},
             operations=operations,
             chunking=chunking,

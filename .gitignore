@@ -14,6 +14,10 @@ results/
 *.egg-info/
 dist/
 build/
+offline_payload/
+.offline-payload-build/
+.pyinstaller-work/
+.pyinstaller-spec/
 models/
 data/host_acceptance/*.wav
 tests/fixtures/multimodal/known_russian_speech.wav

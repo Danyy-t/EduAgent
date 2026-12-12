@@ -19,9 +19,34 @@ test = ["pytest==8.4.1", "pytest-cov==6.2.1"]
 
 [project.scripts]
 eduagent = "eduagent.cli:app"
+eduagent-inventory = "eduagent.entrypoints:inventory"
+eduagent-doctor = "eduagent.entrypoints:doctor"
+eduagent-extract = "eduagent.entrypoints:extract"
+eduagent-group = "eduagent.entrypoints:group"
+eduagent-prepare = "eduagent.entrypoints:prepare"
+eduagent-enrich = "eduagent.entrypoints:enrich"
+eduagent-analyze = "eduagent.entrypoints:analyze"
+eduagent-moderate = "eduagent.entrypoints:moderate"
+eduagent-policy = "eduagent.entrypoints:policy"
+eduagent-sync = "eduagent.entrypoints:sync"
+eduagent-config = "eduagent.entrypoints:config_validate"
+eduagent-db-doctor = "eduagent.entrypoints:db_doctor"
+eduagent-db-init = "eduagent.entrypoints:db_init"
+eduagent-db-status = "eduagent.entrypoints:db_status"
+eduagent-db-export = "eduagent.entrypoints:db_export"
+eduagent-db-export-approved = "eduagent.entrypoints:db_export_approved"
+eduagent-db-import = "eduagent.entrypoints:db_import"
+eduagent-ai-doctor = "eduagent.entrypoints:ai_doctor"
+eduagent-education-features = "eduagent.entrypoints:education_features"
+eduagent-education-graph = "eduagent.entrypoints:education_graph"
+eduagent-education-gaps = "eduagent.entrypoints:education_gaps"
+eduagent-education-generate = "eduagent.entrypoints:education_generate"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/eduagent"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"prompts" = "eduagent/prompts"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

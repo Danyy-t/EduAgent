@@ -52,7 +52,7 @@
 Локальный PostgreSQL Server не обязателен на отборе: EduAgent подключается как клиент к предоставленной индивидуальной базе. Версия сервера, SSL и точные права конкурсной роли неизвестны. DSN храните только в переменной процесса/user environment или secret store, не в YAML/Git.
 
 ```powershell
-Set-Location C:\Users\Asus\Downloads\EduAgent
+# Выполняйте команды из корня распакованного проекта.
 uv sync --extra documents --extra local-ai --extra asr --extra test --extra postgres
 $env:OLLAMA_NO_CLOUD = "1"
 .\.venv\Scripts\eduagent.exe config validate --config configs\local.yaml

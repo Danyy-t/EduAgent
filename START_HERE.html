@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduAgent — материалы для преподавателя</title>
+  <style>
+    :root { color-scheme: light; --ink:#17202a; --muted:#526171; --line:#d8e0e8; --blue:#174a7e; --pale:#f3f7fb; --warn:#fff3d4; --warn-line:#e4b54a; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#eef2f6; font:16px/1.55 "Segoe UI",Arial,sans-serif; }
+    main { max-width:980px; margin:34px auto; padding:0 20px; }
+    header, section { background:#fff; border:1px solid var(--line); border-radius:12px; padding:24px 28px; margin:0 0 16px; }
+    h1 { font-size:30px; line-height:1.2; margin:0 0 8px; }
+    h2 { font-size:20px; margin:0 0 12px; }
+    p { margin:8px 0; }
+    .subtle { color:var(--muted); }
+    .status { background:var(--warn); border-left:5px solid var(--warn-line); padding:14px 16px; margin-top:18px; border-radius:4px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
+    a.card { display:block; padding:15px 16px; border:1px solid var(--line); border-radius:8px; text-decoration:none; color:var(--ink); background:var(--pale); }
+    a.card:hover, a.card:focus { border-color:var(--blue); outline:2px solid #bfd4e8; }
+    a.card strong { display:block; color:var(--blue); margin-bottom:4px; }
+    code { background:#eef2f5; padding:1px 5px; border-radius:4px; overflow-wrap:anywhere; }
+    ul { margin:6px 0 0; padding-left:22px; }
+    footer { color:var(--muted); font-size:14px; padding:0 4px 20px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>EduAgent</h1>
+    <p class="subtle">Региональный чемпионат «Московские профессионалы 2027» · компетенция «Машинное обучение и большие данные» · текущая область — модуль А</p>
+    <div class="status">
+      <strong>Статус: исследовательский прототип, не готовая конкурсная поставка.</strong>
+      <div>PostgreSQL acceptance и проверенный экспорт сохранены. Мультимодальная обработка и локальная LLM имеют реальные результаты, но качество отдельных записей и полный автономный комплект ещё требуют подтверждения. Подробности и ограничения собраны в README.</div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Сначала откройте результаты</h2>
+    <div class="grid">
+      <a class="card" href="demo/results/research_dataset.json"><strong>Полный исследовательский набор</strong>Две записи a06: одна одобрена, одна отклонена; техническая проверка и решение модерации показаны раздельно.</a>
+      <a class="card" href="demo/results/approved_export/analysis.json"><strong>Approved selection</strong>Отдельный результат допустимого применения: одна запись. Он не подменяет полный набор.</a>
+      <a class="card" href="demo/results/approved_export/analysis.csv"><strong>Approved CSV</strong>Фактический CSV экспорт PostgreSQL, открывается в Excel.</a>
+      <a class="card" href="demo/results/multimodal_a06.json"><strong>OCR и Vision</strong>Сохранённые результаты для встроенной иллюстрации и нормализованного alias с provenance.</a>
+      <a class="card" href="demo/results/verification_summary.json"><strong>Проверки</strong>PostgreSQL 15/15, SQL-инварианты, исходный статус E2E и последующий экспорт.</a>
+      <a class="card" href="demo/results/current_source_smoke.json"><strong>Текущий source smoke</strong>Фактические inventory, extract, group и prepare на синтетических входах: 3 файла, 0 ошибок, 1 материал.</a>
+      <a class="card" href="demo/README.md"><strong>Как собрана демонстрация</strong>Источники каждого файла, ограничения и пояснения к сохранённым результатам.</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Синтетические входы</h2>
+    <ul>
+      <li><a href="demo/input/lesson_regression.docx">Урок о линейной регрессии (DOCX)</a></li>
+      <li><a href="demo/input/linear_regression_diagram.png">Иллюстрация к уроку (PNG)</a></li>
+      <li><a href="demo/input/short_statistics.txt">Короткий материал о медиане (TXT)</a></li>
+      <li><a href="demo/input/synthetic_methodology.md">Синтетические методические требования</a></li>
+    </ul>
+    <p class="subtle">Это синтетические материалы и методика тестового запуска; они не являются документами чемпионата или реальными образовательными рекомендациями.</p>
+  </section>
+
+  <section>
+    <h2>Работа с проектом</h2>
+    <p>Для чтения сохранённых материалов Python, PostgreSQL и Ollama не требуются. Чтобы проверить комплект на компьютере с Windows, запустите <code>Check_Environment.cmd</code>. Для работы с исходным кодом следуйте разделам «Быстрый старт» и «Установка» в README.</p>
+    <p><a href="README.md">Открыть руководство по проекту и запуску</a> · <a href="docs/SCORING_MATRIX.md">Матрица критериев</a> · <a href="docs/FINAL_V04_RELEASE_AUDIT.md">Аудит a06 и экспорт</a></p>
+  </section>
+
+  <footer>Локальная страница без внешних ресурсов и сетевых запросов. Исторические отчёты сохранены в репозитории без изменений.</footer>
+</main>
+</body>
+</html>

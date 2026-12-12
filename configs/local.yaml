@@ -9,7 +9,7 @@ app:
   enabled_stages: [inventory, extract, prepare]
 source:
   kind: local
-  locations: [../tests/fixtures/multimodal]
+  locations: [../demo/input]
   download_dir: downloads
   max_download_bytes: 104857600
   grouping_mode: file
@@ -87,8 +87,8 @@ moderation:
 multimodal:
   ocr:
     enabled: true
-    executable: C:/Program Files/Tesseract-OCR/tesseract.exe
-    tessdata_dir: C:/Program Files/Tesseract-OCR/tessdata
+    executable: null
+    tessdata_dir: null
     languages: [rus, eng]
     timeout_seconds: 30
     min_mean_confidence: 25
@@ -96,7 +96,7 @@ multimodal:
     scale: 1.5
   asr:
     enabled: true
-    model_path: ../models/faster-whisper-base
+    model_path: ../offline_payload/models/faster-whisper-base
     model_id: Systran/faster-whisper-base
     device: cpu
     compute_type: int8
